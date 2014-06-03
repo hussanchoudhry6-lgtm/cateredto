@@ -1,0 +1,10 @@
+{
+  "name": "catered-to",
+  "dependencies": {
+    "angular": "*",
+    "angular-ui": "*",
+    "angular-ui-router": "*",
+    "angular-resource": "*",
+    "bootstrap": "*"
+  }
+}

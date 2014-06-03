@@ -1,0 +1,24 @@
+'use strict';
+
+angular.module('restfulResource', ['ngResource'])
+.factory('restfulResource', function($resource) {
+    return function(url, params, actions) {
+        var defaultActions = {
+            update: {method: 'PUT', isArray: false},
+            create: {method: 'POST'}
+        };
+
+        actions = angular.extend(defaultActions, actions);
+
+        var resource = $resource(url, params, actions);
+        return resource;
+    };
+});
+
+angular.module('cateredTo')
+.factory('Property', ['restfulResource', function($resource) {
+    return $resource(
+        '/properties/:id',
+        {id: '@id'}
+    );
+}]);

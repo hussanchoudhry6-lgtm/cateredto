@@ -1,0 +1,105 @@
+<form class="form-horizontal" role="form">
+
+    <div class="form-group">
+        <label for="first_name" class="col-sm-2 control-label">First Name</label>
+        <div class="col-sm-10">
+            <input type="text" class="form-control" ng-model="details.first_name">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="last_name" class="col-sm-2 control-label">Last Name</label>
+        <div class="col-sm-10">
+            <input type="text" class="form-control" ng-model="details.last_name">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="address1" class="col-sm-2 control-label">Address 1</label>
+        <div class="col-sm-10">
+            <input type="text" class="form-control" ng-model="details.address2">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="address2" class="col-sm-2 control-label">Address 2</label>
+        <div class="col-sm-10">
+            <input type="text" class="form-control" ng-model="details.address2">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="city" class="col-sm-2 control-label">City</label>
+        <div class="col-sm-10">
+            <input type="text" class="form-control" ng-model="details.city">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="state" class="col-sm-2 control-label">State</label>
+        <div class="col-sm-10">
+            <select class="form-control" ng-model="details.state" ng-options="s.name for s in states">
+                <option value="">Not Applicable</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="region_abb" class="col-sm-2 control-label">Province/Region Abbreviation</label>
+        <div class="col-sm-10">
+            <input type="text" class="form-control" ng-model="details.region_abb">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="zip" class="col-sm-2 control-label">ZIP Code</label>
+        <div class="col-sm-10">
+            <input type="text" class="form-control" ng-model="details.zip">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="country" class="col-sm-2 control-label">Country</label>
+        <div class="col-sm-10">
+            <select class="form-control" ng-model="details.country" ng-options="c.name for c in countries">
+                <option value="">Not Applicable</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="phone" class="col-sm-2 control-label">Phone</label>
+        <div class="col-sm-10">
+            <input type="text" class="form-control" ng-model="details.phone">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="work_phone" class="col-sm-2 control-label">Work Phone</label>
+        <div class="col-sm-10">
+            <input type="text" class="form-control" ng-model="details.work_phone">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="email" class="col-sm-2 control-label">Email</label>
+        <div class="col-sm-10">
+            <input type="text" class="form-control" ng-model="details.email">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="num_adults" class="col-sm-2 control-label">No of Adults</label>
+        <div class="col-sm-10">
+            <select class="form-control" ng-model="details.num_adults" ng-options="n for n in [] | range:1:15"></select>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="num_children" class="col-sm-2 control-label">No of Children</label>
+        <div class="col-sm-10">
+            <select class="form-control" ng-model="details.num_children" ng-options="n for n in [] | range:0:15"></select>
+        </div>
+    </div>
+
+</form>
