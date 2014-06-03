@@ -6,35 +6,44 @@ angular.module('cateredTo', ['ui.router', 'restfulResource'])
     function ($stateProvider,   $urlRouterProvider) {
 
         $stateProvider
-        .state('home', {
-            url: '/home',
-            templateUrl: 'views/home.html',
-            controller: 'HomeCtrl',
+        .state('villas', {
+            url: '/villas',
+            templateUrl: 'views/search/villas.html',
+            controller: 'SearchCtrl',
             resolve: {
                 properties: function(Property) {
-                    return Property.query();
+                    return Property.query().$promise.then(function(data) {
+                        return data;
+                    });
                 }
             }
         });
 
         $stateProvider
-        .state('booking', {
-            url: '/booking/{strId}',
-            templateUrl: 'views/booking/booking.html',
-            controller: 'BookingCtrl'
+        .state('villa', {
+            url: '/villa/{strId}',
+            templateUrl: 'views/villa/villa.html',
+            controller: 'VillaCtrl',
+            resolve: {
+                villa: function(Property, $stateParams) {
+                    return Property.get({id: $stateParams.strId}).$promise.then(function(data) {
+                        return data;
+                    });
+                }
+            }
         })
-        .state('dates', {
+        .state('villa.description', {
+            url: '/description',
+            templateUrl: 'views/villa/description.html'
+        })
+        .state('villa.dates', {
             url: '/dates',
-            templateUrl: 'views/booking/dates.html',
+            templateUrl: 'views/villa/dates.html',
             controller: 'DatesCtrl'
         })
-        .state('booking.details', {
-            url: '/details',
-            templateUrl: 'views/booking/details.html'
-        })
-        .state('booking.payment', {
-            url: '/payment',
-            templateUrl: 'views/booking/payment.html'
+        .state('villa.booking', {
+            url: '/booking',
+            templateUrl: 'views/villa/booking.html'
         });
 
     }

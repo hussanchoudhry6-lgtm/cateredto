@@ -1,11 +1,13 @@
 'use strict';
 
 angular.module('cateredTo')
-.controller('BookingCtrl',
+.controller('VillaCtrl',
 
-    function($scope, Property, $stateParams) {
+    function($scope, villa) {
 
-        $scope.villa = Property.get({id: $stateParams.strId});
+        console.log(villa);
+
+        $scope.villa = villa;
         $scope.states = [
             {name: 'Alabama'},
             {name: 'Alaska'},

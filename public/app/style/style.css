@@ -1,4 +1,6 @@
 
+.active                     { color: #666; }
+
 .header                     { background-color: #ddd; }
 .header .links              {}
 .header .links a            {}

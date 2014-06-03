@@ -1,0 +1,6 @@
+<h3>Villas</h3>
+<div class="row">
+    <div class="col-xs-3" ng-repeat="villa in properties">
+        <a ui-sref="villa({strId: villa.strId})">{{villa.strName}}</a>
+    </div>
+</div>
