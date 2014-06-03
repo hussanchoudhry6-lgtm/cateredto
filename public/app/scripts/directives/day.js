@@ -5,7 +5,11 @@ angular.module('cateredTo')
 {
     function link(scope, element, attrs)
     {
-
+        element.on('click', function() {
+            scope.$apply(function() {
+                scope.$emit('day.click', scope.data);
+            });
+        });
     }
 
     return {

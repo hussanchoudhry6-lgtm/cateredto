@@ -1,5 +1,8 @@
 <h4>Dates</h4>
 
+<div>Checkin: {{ dates.checkin | date : 'fullDate' }}</div>
+<div>Checkout: {{ dates.checkout | date : 'fullDate' }}</div>
+
 <div>
     <monthpane ahead="0" classify="classifyDay"></monthpane>
     <monthpane ahead="1" classify="classifyDay"></monthpane>

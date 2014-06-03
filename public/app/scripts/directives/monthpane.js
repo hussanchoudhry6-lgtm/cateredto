@@ -3,6 +3,17 @@
 angular.module('cateredTo')
 .directive('monthpane', function()
 {
+    function controller($scope)
+    {
+        $scope.$on('monthpane.reclassify', function(event) {
+            for (var i = 0; i < $scope.days.length; i++) {
+                var obj = $scope.days[i];
+
+                obj.classes = obj.date ? $scope.classify()(obj.date) : {empty: true}
+            }
+        });
+    }
+
     function link(scope, element, attrs) {
 
         scope.ahead = parseInt(scope.ahead);
@@ -53,6 +64,7 @@ angular.module('cateredTo')
         template: '<div class="monthpane"><div>{{ first.getMonth() }}</div>'
                     + '<div class="daypane"><day ng-repeat="day in days" data="day"></day></div>'
                 + '</div>',
-        link: link
+        link: link,
+        controller: controller
     }
 });
