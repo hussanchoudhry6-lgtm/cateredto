@@ -22,4 +22,5 @@ Route::get('properties/{strId}/availability', array(
     'uses' => 'PropertyController@availability',
 ));
 
+Route::get('test/env', 'TestController@env');
 Route::get('test/{method}', 'TestController@test');

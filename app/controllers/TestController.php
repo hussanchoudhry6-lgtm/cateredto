@@ -7,4 +7,9 @@ class TestController extends BaseController
         $response = HA::$method();
         return var_dump($response);
     }
+
+    public function env()
+    {
+        return 'Environment: ' . App::environment();
+    }
 }
