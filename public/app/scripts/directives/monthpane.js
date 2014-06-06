@@ -24,7 +24,7 @@ angular.module('cateredTo')
         function makeDates()
         {
             var current = new Date();
-            // current.setHours(12);
+            current.setHours(12, 0, 0);
             current.setMonth(current.getMonth() + scope.ahead);
             current.setDate(1);
 

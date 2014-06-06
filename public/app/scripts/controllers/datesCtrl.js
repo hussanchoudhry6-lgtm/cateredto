@@ -3,61 +3,87 @@
 angular.module('cateredTo')
 .controller('DatesCtrl', [
 
-            '$scope',
-    function($scope) {
+        '$scope', '$filter',
+function($scope,   $filter)
+{
+    $scope.today = new Date();
+    $scope.today.setHours(12, 0, 0);
 
-        $scope.today = new Date();
-        $scope.today.setHours(12);
-        $scope.dates = {};
+    $scope.$on('day.click', function(event, data)
+    {
+        var d = $scope.details;
+        var date = new Date(data.date);
 
-        $scope.$on('day.click', function(event, data) {
-            if (!$scope.dates.checkin) {
-                $scope.dates.checkin = data.date;
-            } else if (!$scope.dates.checkout) {
-                $scope.dates.checkout = data.date;
-            } else {
-                $scope.dates.checkin = data.date;
-                $scope.dates.checkout = null;
+        if (!d.checkin) {
+            d.checkin = date;
+        }
+        else if (!d.checkout) {
+            if (date < d.checkin) {
+                d.checkout = d.checkin;
+                d.checkin = date;
             }
-            $scope.$broadcast('monthpane.reclassify');
-        });
-
-        $scope.classifyDay = function(date)
-        {
-            return {
-                booked: isBooked(date),
-                disabled: isBeforeNow(date),
-                selected: isWithinSelection(date)
+            else {
+                d.checkout = date;
             }
+            d.strCheckIn = $filter('date')(d.checkion, "MM/dd/yyyy");
+            d.intNights = daysBetween(d.checkin, d.checkout);
+        }
+        else {
+            d.checkin = date;
+            d.checkout = null;
         }
 
-        function isBooked(date)
-        {
-            var booked = $scope.villa.arrNonAvailDates.clsNonAvailDates;
-            for (var idx = 0; idx < booked.length; idx++) {
+        $scope.$broadcast('monthpane.reclassify');
+    });
 
-                var booking = booked[idx];
-                if (date >= new Date(booking.dtFromDate) && date <= new Date(booking.dtToDate)) {
-                    return true;
-                }
-            }
-            return false
+    $scope.classifyDay = function(date)
+    {
+        return {
+            booked: isBooked(date),
+            disabled: isBeforeNow(date),
+            selected: isWithinSelection(date)
         }
-
-        function isWithinSelection(date)
-        {
-            if (!$scope.dates.checkin) {
-                return false;
-            } else if (!$scope.dates.checkout) {
-                return date == $scope.dates.checkin;
-            }
-            return date >= $scope.dates.checkin && date <= $scope.dates.checkout;
-        }
-
-        function isBeforeNow(date)
-        {
-            return date < $scope.today;
-        }
-
     }
-]);
+
+    function isBooked(date)
+    {
+        var booked = $scope.villa.arrNonAvailDates.clsNonAvailDates;
+        for (var idx = 0; idx < booked.length; idx++) {
+
+            var booking = booked[idx];
+            if (date >= new Date(booking.dtFromDate) && date <= new Date(booking.dtToDate)) {
+                return true;
+            }
+        }
+        return false
+    }
+
+    function isWithinSelection(date)
+    {
+        var d = $scope.details;
+        if (!d.checkin) {
+            return false;
+        } else if (!d.checkout) {
+            return date == d.checkin;
+        }
+        return date >= d.checkin && date <= d.checkout;
+    }
+
+    function isBeforeNow(date)
+    {
+        return date < $scope.today;
+    }
+
+    function daysBetween(first, second)
+    {
+        var one = new Date(first.getFullYear(), first.getMonth(), first.getDate());
+        var two = new Date(second.getFullYear(), second.getMonth(), second.getDate());
+
+        var millisecondsPerDay = 1000 * 60 * 60 * 24;
+        var millisBetween = two.getTime() - one.getTime();
+        var days = millisBetween / millisecondsPerDay;
+
+        return Math.floor(days);
+    }
+
+}]);

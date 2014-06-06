@@ -21,6 +21,7 @@ angular.module('cateredTo', ['ui.router', 'restfulResource'])
 
         $stateProvider
         .state('villa', {
+            abstract: true,
             url: '/villa/{strId}',
             templateUrl: 'views/villa/villa.html',
             controller: 'VillaCtrl',
@@ -33,7 +34,7 @@ angular.module('cateredTo', ['ui.router', 'restfulResource'])
             }
         })
         .state('villa.description', {
-            url: '/description',
+            url: '',
             templateUrl: 'views/villa/description.html'
         })
         .state('villa.dates', {
@@ -41,9 +42,10 @@ angular.module('cateredTo', ['ui.router', 'restfulResource'])
             templateUrl: 'views/villa/dates.html',
             controller: 'DatesCtrl'
         })
-        .state('villa.booking', {
-            url: '/booking',
-            templateUrl: 'views/villa/booking.html'
+        .state('villa.details', {
+            url: '/details',
+            templateUrl: 'views/villa/details.html',
+            controller: 'DetailsCtrl'
         });
 
     }

@@ -1,6 +1,6 @@
 <html ng-app="cateredTo">
     <head>
-        <title>Dates</title>
+        <title>Catered To</title>
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
         <link rel="stylesheet" type="text/css" href="../components/bootstrap/dist/css/bootstrap.css">
@@ -25,11 +25,15 @@
         <script type="text/javascript" src="scripts/controllers/searchCtrl.js"></script>
         <script type="text/javascript" src="scripts/controllers/villaCtrl.js"></script>
         <script type="text/javascript" src="scripts/controllers/datesCtrl.js"></script>
+        <script type="text/javascript" src="scripts/controllers/detailsCtrl.js"></script>
 
         <script type="text/javascript" src="scripts/filters/range.js"></script>
 
         <script type="text/javascript" src="scripts/directives/monthpane.js"></script>
         <script type="text/javascript" src="scripts/directives/day.js"></script>
+
+        <script type="text/javascript" src="scripts/services/usStates.js"></script>
+        <script type="text/javascript" src="scripts/services/countries.js"></script>
 
         <script type="text/javascript" src="scripts/models/models.js"></script>
     </body>

@@ -2,6 +2,7 @@
 /vendor
 /public/components
 /app/config/local
+/app/storage
 composer.phar
 composer.lock
 .env.*.php

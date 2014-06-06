@@ -1,21 +1,84 @@
-## Laravel PHP Framework
+## Catered To
 
-[![Latest Stable Version](https://poser.pugx.org/laravel/framework/version.png)](https://packagist.org/packages/laravel/framework) [![Total Downloads](https://poser.pugx.org/laravel/framework/d/total.png)](https://packagist.org/packages/laravel/framework) [![Build Status](https://travis-ci.org/laravel/framework.png)](https://travis-ci.org/laravel/framework) [![License](https://poser.pugx.org/laravel/framework/license.png)](https://packagist.org/packages/laravel/framework)
+## Ref
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable, creative experience to be truly fulfilling. Laravel attempts to take the pain out of development by easing common tasks used in the majority of web projects, such as authentication, routing, sessions, and caching.
+I am not sure if you were sent the following but below are some pointers at using the API and I have attached a document on the RESCO site.
 
-Laravel aims to make the development process a pleasing one for the developer without sacrificing application functionality. Happy developers make the best code. To this end, we've attempted to combine the very best of what we have seen in other web frameworks, including frameworks implemented in other languages, such as Ruby on Rails, ASP.NET MVC, and Sinatra.
+Since logging in we’ve looked at the API, but cannot find anything regarding the payment process or checking out - are there additional documents or parts of the API which deal with this?
 
-Laravel is accessible, yet powerful, providing powerful tools needed for large, robust applications. A superb inversion of control container, expressive migration system, and tightly integrated unit testing support give you the tools you need to build any application with which you are tasked.
+You have two options when you are ready to book the unit:
+1.       Build in your system the ability to take a credit card and tokenize it and pass it to the end PMS (in the createBooking call)so they can process the credit card.
+2.       The second option is to just use the createBooking call and not send any credit card information with the booking.
 
-## Official Documentation
+Please let me know if you are going to pass credit tokens as there another set of documentation you will need.
 
-Documentation for the entire framework can be found on the [Laravel website](http://laravel.com/docs).
 
-### Contributing To Laravel
 
-**All issues and pull requests should be filed on the [laravel/framework](http://github.com/laravel/framework) repository.**
+By now you should have received your log in and password to the WebLink Plus RESCO site.
+If not you will have to follow the procedures noted in the release notes attached to this email on how to use “Forgot Password”
+The URL for your RESCO site is found at: https://secure.instantsoftwareonline.com/stayusa/resco/. Your RESCO ID is Pxxxx.
+Any follow up questions you may have should be emailed to channelsupport@instantsoftware.com.
+I’ve attached a document that describes the main features of the RESCO site.
 
-### License
+In brief, most of the web service calls are pretty self explanatory as to their use.
+The biggest challenge you will face in using the WSDL technology is in building your guest availability search engine as there isn’t a specific web service provided for that.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](http://opensource.org/licenses/MIT)
+You build that guest search array based on the following steps:
+1. Use getPropertyIndexes to bring back an array of the Property Codes and Property Names.
+2. Use getPropertyDescription to bring back an array of the unit details including rates, min nights, availability, descriptions and images.
+3. Use getReservationContract and getStartUpInfo data to bring in additional booking rules
+4. Now based upon your design of the data base you would build a search engine to query upon.
+5. Once the guest has selected a specific unit with a specific arrival date and number of nights via your search engine you use getReservationQuery to get final pricing and final availability for that one specific unit.
+    Calls to this method must be originated by a human. Calls via automated means such as a bot are not permitted.
+6. Last you would use getReservationBooking to book the unit through the WebLink system.
+7. Other tools include the getChangeLogInfo which would then tell you to update your database using the getPropertyDescription service.
+
+Please note that as you work on developing and testing your arrays, that the utility section on the RESCO site allows you to test/use many of the web services.
+
+## Payment
+
+Below is a copy of the emails that have been sent out to ISILink API users on the tokenization process. I have also attached detailed instructions as well.
+
+The 3 major process steps you need to do are:
+1.       Getting your HAT Credentials
+2.       Fetching tokens for CC PAN information.
+3.       Changing your booking process to use the createBooking API call instead of getReservationBooking call.
+
+Here is a sample of the tokenization request:
+
+QueryParameters
+·         time (required): UTC time in milliseconds
+·         digest (required): This is generated by you, by taking the time, appending on the apiKey, then hashing the string using sha-256(preferred) or md5. If you use md5, you must specify the alg=md5 queryParam as well.
+·         clientId (required): The clientId provided to you by the account administrator
+·         alg (optional, default:sha256): Possible values are "sha256" or "md5".
+POST Data
+You will then post the credit card number as a simple json or xml document. The response is a reference to the stored PAN, which is really is just a plain text string.
+Example POST
+ServerUrl = https:// /payments.homeaway.com
+
+ApiKey = c5de60cfccd04f84a502bfb9c63d2f28
+ClientId = a7209c11-32e5-4c55-bff5-617607d85e8f
+
+Request
+URL:
+https://payments.homeaway.com/tokens?time=1301602208909&digest=85f9a6b9a73db7eadd3ac99ac49f323dfc36e276b0f78fe7ff068c031593dec0&clientId=a7209c11-32e5-4c55-bff5-617607d85e8f
+POST data (json or xml):
+<tokenForm><tokenType>CC</tokenType><value>4111111111111111</value></tokenForm>
+
+OR
+
+{CC,"value": "4111111111111111"}
+
+Response
+Created
+<token id = "2824bbca-06ec-4598-a4b8-9001ece2f3d8">
+    <cardType>VISA</cardType>,
+    <createDateUtc>2011-05-24T02:59:30.676-05:00</createDateUtc>,
+    <digest>Sll4/qcSyOkD2X5YWecaXVTvF8SpRJV4qK8WZ5NXcsg=</digest>,
+    <hapiUser id="4085ada0-229c-11e0-ac64-0800200c9a66" href="/users/4085ada0-229c-11e0-ac64-0800200c9a66"/>
+    <maskedValue>************1111</maskedValue>
+    <tokenType>CC</tokenType>
+</token>
+
+You can do a sample testing at
+If he downloads the project from http://secure.instantsoftwareonline.com/hapireference/ , he will get some idea on how to send the time.
