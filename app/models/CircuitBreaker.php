@@ -6,6 +6,8 @@ use \Eloquent;
 
 class CircuitBreaker extends Eloquent
 {
+    public $timestamps = false;
+
     /**
      * Increments the counters on any circuit breakers that match the specified service and exception.
      * @param string $service
@@ -47,16 +49,16 @@ class CircuitBreaker extends Eloquent
      *      The circuit breakers's message is treated as regular expression.
      */
     protected function isMatch($exception) {
-        if (!is_subclass_of($exception, $cb->exception)) {
+        if (!is_subclass_of($exception, $this->attributes['exception'])) {
             return false;
         }
 
-        if (!empty($cb->code)) {
-            return $exception->getCode() == $cb->code;
+        if (!empty($this->attributes['code'])) {
+            return $exception->getCode() == $this->attributes['code'];
         }
 
-        if (!empty($cb->message)) {
-            return preg_match($cb->message, $exception->getMessage());
+        if (!empty($this->attributes['message'])) {
+            return preg_match($this->attributes['message'], $exception->getMessage());
         }
 
         return true;

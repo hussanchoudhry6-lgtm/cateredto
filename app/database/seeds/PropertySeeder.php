@@ -4,7 +4,10 @@ class PropertySeeder extends Seeder
 {
     public function run()
     {
-        $indexes = HA::getPropertyIndexes();
-        $villas = HA::describeProperties($indexes->clsPropIndex);
+        $response = HA::getPropertyIndexes();
+        $indexes = $response->clsPropIndex;
+
+        array_splice($indexes, 0, 1);
+        $villas = HA::describeProperties($indexes);
     }
 }

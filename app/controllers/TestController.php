@@ -12,4 +12,18 @@ class TestController extends BaseController
     {
         return 'Environment: ' . App::environment();
     }
+
+    public function schema()
+    {
+        $traverser = App::make('HATraverser');
+        return Response::json($traverser->schema());
+    }
+
+
+    public function seed()
+    {
+        $traverser = App::make('HATraverser');
+        return Response::json($traverser->seed());
+    }
+
 }

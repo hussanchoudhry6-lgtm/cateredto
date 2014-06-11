@@ -26,11 +26,4 @@ class PropertyController extends BaseController
 
         return Response::json($response->clsProperty);
     }
-
-    public function test()
-    {
-        $indexes = HA::getPropertyIndexes();
-        $villas = HA::describeProperties($indexes->clsPropIndex);
-        return Response::json($villas);
-    }
 }

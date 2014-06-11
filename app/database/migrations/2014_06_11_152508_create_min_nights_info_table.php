@@ -1,0 +1,39 @@
+<?php
+
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+
+class CreateMinNightsInfoTable extends Migration {
+
+	/**
+	 * Run the migrations.
+	 *
+	 * @return void
+	 */
+	public function up()
+	{
+		Schema::create('min_nights_info', function(Blueprint $table)
+		{
+			$table->increments('id');
+			$table->integer('property_id')->unsigned();
+			$table->date("dtBeginDate");
+			$table->date("dtEndDate");
+			$table->integer("intMinNights");
+			$table->integer("intStayIncrement");
+			$table->timestamps();
+
+			$table->index(array('property_id', 'dtBeginDate'));
+		});
+	}
+
+	/**
+	 * Reverse the migrations.
+	 *
+	 * @return void
+	 */
+	public function down()
+	{
+		Schema::drop('min_nights_info');
+	}
+
+}

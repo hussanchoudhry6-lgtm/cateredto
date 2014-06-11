@@ -15,10 +15,37 @@ class CreatePropertiesTable extends Migration {
 		Schema::create('properties', function(Blueprint $table)
 		{
 			$table->increments('id');
-			$table->string('strId', 3);
+			$table->string('strPropId', 3);
 			$table->string('strName', 100);
-			$table->boolean('hasSpecial');
+			$table->string('strAddress1');
+			$table->string('strAddress2');
+			$table->string('strCity', 50);
+			$table->string('strState', 50);
+			$table->string('strLocation');
+			$table->string('strCountry', 100);
+			$table->string('strZip', 20);
+			$table->string('strPhone', 40);
+			$table->text('strDesc');
+			$table->float('dblBeds');
+			$table->float('dblBaths');
+			$table->string('strTurnDay', 30);
+			$table->string('strUnitType', 30);
+			$table->string('strComplex', 30);
+			$table->string('strArea', 50);
+			$table->string('strType', 50);
+			$table->integer('intOccu');
+			$table->float('dblRate');
+			$table->string('strPropertyHeadLine', 100);
+			$table->string('strMapRef', 50);
+			$table->float('dblLongitude')->nullable();
+			$table->float('dblLatitude')->nullable();
+			$table->integer('intDefaultMapZoomLevel')->nullable();
+			$table->float('dblAvgRating')->nullable();
+			$table->text('strDescPlainText');
 			$table->timestamps();
+
+
+			$table->unique('strPropId');
 		});
 	}
 

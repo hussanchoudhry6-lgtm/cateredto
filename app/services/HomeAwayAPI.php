@@ -23,6 +23,11 @@ class HomeAwayAPI
         $this->strCOID = $response->clsCustomerInfo->strCoId;
     }
 
+    public function getClient()
+    {
+        return $this->client;
+    }
+
     public function __call($name, $arguments=array())
     {
         $params = isset($arguments[0]) ? $arguments[0] : array();
@@ -87,8 +92,7 @@ class HomeAwayAPI
             $sep = ',';
         }
 
-        return $this->makeCall('getPropertyDesc', array(
-            'strPropID' => $ids,
+        return $this->getPropertyDesc(array(
             'strPropId' => $ids,
             'blnSendNonAvail' => true,
         ));
@@ -96,7 +100,9 @@ class HomeAwayAPI
 
     public function getReservationQuery($booking)
     {
-        $connected = $this->getConnectionStatus();
+        // if (!$this->isConnected()) {
+        //     throw new RuntimeException('Service Unavailable.', 1);
+        // }
 
         $booking['strUserId'] = $this->user;
         $booking['strPassword'] = $this->pass;

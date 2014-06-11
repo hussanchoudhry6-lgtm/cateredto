@@ -20,5 +20,6 @@ Route::resource('properties', 'PropertyController');
 Route::resource('bookings', 'BookingController');
 
 Route::get('test/env', 'TestController@env');
-Route::get('test/seed', 'PropertyController@test');
+Route::get('test/schema', 'TestController@schema');
+Route::get('test/seed', 'TestController@seed');
 Route::get('test/{method}', 'TestController@test');
