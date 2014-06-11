@@ -2,6 +2,7 @@
     <head>
         <title>Catered To</title>
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta charset="UTF-8">
 
         <link rel="stylesheet" type="text/css" href="../components/bootstrap/dist/css/bootstrap.css">
         <link rel="stylesheet" type="text/css" href="../components/angular-ui/build/angular-ui.css">

@@ -17,10 +17,8 @@ Route::get('/', function()
 });
 
 Route::resource('properties', 'PropertyController');
-Route::get('properties/{strId}/availability', array(
-    'as' => 'properties.availability',
-    'uses' => 'PropertyController@availability',
-));
+Route::resource('bookings', 'BookingController');
 
 Route::get('test/env', 'TestController@env');
+Route::get('test/seed', 'PropertyController@test');
 Route::get('test/{method}', 'TestController@test');

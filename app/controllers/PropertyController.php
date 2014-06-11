@@ -27,13 +27,10 @@ class PropertyController extends BaseController
         return Response::json($response->clsProperty);
     }
 
-
-    public function availability($strId)
+    public function test()
     {
-        $response = HA::getPropertyAvailabilityInfo(array(
-            'strPropID' => $strId,
-        ));
-
-        return Response::json($response);
+        $indexes = HA::getPropertyIndexes();
+        $villas = HA::describeProperties($indexes->clsPropIndex);
+        return Response::json($villas);
     }
 }

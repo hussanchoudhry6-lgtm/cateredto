@@ -1,7 +1,7 @@
 <h4>Dates</h4>
 
-<div>Checkin: {{ details.checkin | date : 'fullDate' }}</div>
-<div>Checkout: {{ details.checkout | date : 'fullDate' }}</div>
+<div>Checkin: {{ booking.checkin | date : 'fullDate' }}</div>
+<div>Checkout: {{ booking.checkout | date : 'fullDate' }}</div>
 
 <div>
     <a ui-sref="^.details">Book Now</a>

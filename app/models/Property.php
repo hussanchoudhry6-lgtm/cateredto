@@ -3,8 +3,7 @@
 class Property extends Eloquent
 {
     protected $table = 'properties';
-    protected $guarded = array('id');
-    protected $hidden = array();
+    protected $guarded = array('id', 'links');
     protected $appends = array('links');
 
 
@@ -12,7 +11,6 @@ class Property extends Eloquent
     {
         return array(
             'show' => URL::route('properties.show', array('strId' => $this->attributes['strId'])),
-            'availability' => URL::route('properties.availability', array('strId' => $this->attributes['strId'])),
         );
     }
 }

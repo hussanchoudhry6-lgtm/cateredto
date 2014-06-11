@@ -11,7 +11,7 @@ function($scope,   $filter)
 
     $scope.$on('day.click', function(event, data)
     {
-        var d = $scope.details;
+        var d = $scope.booking;
         var date = new Date(data.date);
 
         if (!d.checkin) {
@@ -25,7 +25,7 @@ function($scope,   $filter)
             else {
                 d.checkout = date;
             }
-            d.strCheckIn = $filter('date')(d.checkion, "MM/dd/yyyy");
+            d.strCheckIn = $filter('date')(d.checkin, "MM/dd/yyyy");
             d.intNights = daysBetween(d.checkin, d.checkout);
         }
         else {
@@ -60,11 +60,13 @@ function($scope,   $filter)
 
     function isWithinSelection(date)
     {
-        var d = $scope.details;
+        var d = $scope.booking;
         if (!d.checkin) {
             return false;
         } else if (!d.checkout) {
-            return date == d.checkin;
+            return date.getFullYear() == d.checkin.getFullYear()
+                && date.getMonth() == d.checkin.getMonth()
+                && date.getDate() == d.checkin.getDate();
         }
         return date >= d.checkin && date <= d.checkout;
     }

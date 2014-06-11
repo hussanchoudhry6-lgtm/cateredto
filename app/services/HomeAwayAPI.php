@@ -1,12 +1,16 @@
 <?php
 
+use Designwerk\Stability\CircuitBreaker;
+
 class HomeAwayAPI
 {
+    const NAME = 'ISI Link';
+    const CUSTOMER = 'Catered To';
+
     protected $wsdl = 'https://secure.instantsoftwareonline.com/StayUSA/ChannelPartners/wsWeblinkPlusAPI.asmx?wsdl';
     protected $user = 'P1472';
     protected $pass = 'P1472E1W3SS';
     protected $client;
-    protected $debug = false;
     protected $cache = array();
     protected $strCOID;
 
@@ -19,27 +23,32 @@ class HomeAwayAPI
         $this->strCOID = $response->clsCustomerInfo->strCoId;
     }
 
-
-    public function __call($name, $arguments)
+    public function __call($name, $arguments=array())
     {
         $params = isset($arguments[0]) ? $arguments[0] : array();
-        if ($this->debug) {
-            $this->log("<pre>API Call: $name\n" . print_r($params, true) . "\n");
-        }
+        $this->log("<pre>API Call: $name\n" . print_r($params, true) . "\n");
 
         $params['strUserId'] = $this->user;
         $params['strPassword'] = $this->pass;
         $params['strCOID'] = $this->strCOID;
 
-        $response = $this->client->$name($params);
-        if ($this->debug) {
-            $this->log("Response:\n" . print_r($response, true) . "\n");
-        }
+        $response = $this->makeCall($name, $params);
+        $this->log("Response:\n" . print_r($response, true) . "\n");
 
         $result = $name . 'Result';
         return $response->$result;
     }
 
+    protected function makeCall($name, $params, $requiresCustomerLink=false)
+    {
+        $serviceName = $requiresCustomerLink ? self::CUSTOMER : self::NAME;
+        try {
+            return $this->client->$name($params);
+        } catch (Exception $ex) {
+            CircuitBreaker::trigger($serviceName, $ex);
+            throw new RuntimeException('Service unavailable: ' . $ex->getMessage(), 1, $ex);
+        }
+    }
 
     public function __get($name)
     {
@@ -55,48 +64,20 @@ class HomeAwayAPI
         throw new Exception("Field [$name] doesn't exist.");
     }
 
-
-    public function debug($bool)
-    {
-        $this->debug = (bool) $bool;
-    }
-
-
     protected function log($msg) {
-        echo $msg;
+        // echo "<pre>$msg</pre>";
+        Log::info($msg, array('context' => 'HomeAwayAPI'));
     }
-
 
     protected function fetchStartupInfo()
     {
-        $res = $this->getStartupInfo(array(
-            'strCOID' => $this->strCOID,
-        ));
-
-        return $res->getStartupInfoResult;
+        return $this->getStartupInfo();
     }
-
 
     protected function fetchConnectionStatus()
     {
-        $res = $this->getSocketConnectionStatus(array(
-            'strCOID' => $this->strCOID,
-        ));
-
-        return $res->getSocketConnectionStatusResult;
+        return $this->getSocketConnectionStatus();
     }
-
-
-    public function fetchPropertyIndexes()
-    {
-        $res = $this->getPropertyIndexes(array(
-            'strCOID' => $this->strCOID,
-            'strSortBy' => 'name',
-        ));
-
-        return $res->getPropertyIndexesResult->clsPropIndex;
-    }
-
 
     public function describeProperties(array $properties)
     {
@@ -106,13 +87,28 @@ class HomeAwayAPI
             $sep = ',';
         }
 
-        $res = $this->getPropertyDesc(array(
-            'strCOID' => $this->strCOID,
+        return $this->makeCall('getPropertyDesc', array(
             'strPropID' => $ids,
             'strPropId' => $ids,
             'blnSendNonAvail' => true,
         ));
+    }
 
-        return $res->getPropertyDescResult->clsProperty;
+    public function getReservationQuery($booking)
+    {
+        $connected = $this->getConnectionStatus();
+
+        $booking['strUserId'] = $this->user;
+        $booking['strPassword'] = $this->pass;
+        $booking['strCOID'] = $this->strCOID;
+
+        $this->makeCall('getReservationQuery', array(
+            'objResQueryInfo' => $booking,
+        ));
+    }
+
+    public function isConnected()
+    {
+        return $this->connectionStatus === 'ONLINE';
     }
 }

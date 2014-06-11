@@ -22,3 +22,11 @@ angular.module('cateredTo')
         {id: '@id'}
     );
 }]);
+
+angular.module('cateredTo')
+.factory('Booking', ['restfulResource', function($resource) {
+    return $resource(
+        '/bookings/:id',
+        {id: '@id'}
+    );
+}]);
