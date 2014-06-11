@@ -1,6 +1,6 @@
 /bootstrap/compiled.php
 /vendor
-/public/components
+#/public/components
 /app/config/local
 /app/storage
 composer.phar
