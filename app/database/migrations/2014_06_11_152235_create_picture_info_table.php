@@ -15,7 +15,7 @@ class CreatePictureInfoTable extends Migration {
 		Schema::create('pictures', function(Blueprint $table)
 		{
 			$table->increments('id');
-			$table->integer('property_id')->unsigned();
+			$table->integer('property_id')->unsigned()->default(0);
 			$table->string('strURL');
 			$table->integer('intWidth');
 			$table->integer('intHeight');

@@ -15,7 +15,7 @@ class CreateNonAvailDatesTable extends Migration {
 		Schema::create('non_avail_dates', function(Blueprint $table)
 		{
 			$table->increments('id');
-			$table->integer('property_id')->unsigned();
+			$table->integer('property_id')->unsigned()->default(0);
 			$table->date("dtFromDate");
 			$table->date("dtToDate");
 			$table->string("strStayType", 1);

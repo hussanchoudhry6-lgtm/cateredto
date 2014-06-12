@@ -15,7 +15,7 @@ class CreateMinNightsInfoTable extends Migration {
 		Schema::create('min_nights_info', function(Blueprint $table)
 		{
 			$table->increments('id');
-			$table->integer('property_id')->unsigned();
+			$table->integer('property_id')->unsigned()->default(0);
 			$table->date("dtBeginDate");
 			$table->date("dtEndDate");
 			$table->integer("intMinNights");

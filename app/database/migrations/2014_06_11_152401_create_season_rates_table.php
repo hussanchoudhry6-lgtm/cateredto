@@ -15,7 +15,7 @@ class CreateSeasonRatesTable extends Migration {
 		Schema::create('season_rates', function(Blueprint $table)
 		{
 			$table->increments('id');
-			$table->integer('property_id')->unsigned();
+			$table->integer('property_id')->unsigned()->default(0);
 			$table->string('strChargeBasis');
 			$table->date('dtBeginDate');
 			$table->date('dtEndDate');

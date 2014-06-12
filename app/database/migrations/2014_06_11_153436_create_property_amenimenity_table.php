@@ -15,7 +15,7 @@ class CreatePropertyAmenimenityTable extends Migration {
 		Schema::create('amenities', function(Blueprint $table)
 		{
 			$table->increments('id');
-			$table->integer('property_id')->unsigned();
+			$table->integer('property_id')->unsigned()->default(0);
 			$table->string("strName");
 			$table->string("strValue");
 			$table->string("strCategoryName");

@@ -15,7 +15,7 @@ class CreatePropertyAttributeTable extends Migration {
 		Schema::create('property_attributes', function(Blueprint $table)
 		{
 			$table->increments('id');
-			$table->integer('property_id')->unsigned();
+			$table->integer('property_id')->unsigned()->default(0);
 			$table->string('strAttributeName', 50);
 			$table->string('strAttributeValue', 50);
 			$table->timestamps();
