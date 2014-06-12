@@ -26,7 +26,7 @@ $app = new Illuminate\Foundation\Application;
 
 $env = $app->detectEnvironment(function() {
 
-	return getenv("APPLICATION_ENV") ? : "local";
+	return getenv("ENV") ? : "local";
 
 });
 
