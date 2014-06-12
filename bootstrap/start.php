@@ -26,7 +26,15 @@ $app = new Illuminate\Foundation\Application;
 
 $env = $app->detectEnvironment(function() {
 
-	return getenv("ENV") ? : "local";
+	// Detect Environment for CLI
+    if ( isset( $_SERVER['SHELL'] ) ){
+        if (getenv('ENV') == 'dev') return 'dev';
+        if (array_key_exists('PWD', $_SERVER) && strpos($_SERVER['PWD'], 'dev') !== false) return 'dev';
+    } else {
+        if( $_SERVER['SERVER_NAME']=='dev.research.designwerk.co.uk' ) return 'dev';
+    }
+
+    return 'local';
 
 });
 
