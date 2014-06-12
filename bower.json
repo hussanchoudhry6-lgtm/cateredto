@@ -5,6 +5,10 @@
     "angular-ui": "*",
     "angular-ui-router": "*",
     "angular-resource": "*",
-    "bootstrap": "*"
+    "bootstrap": "*",
+    "angular-bootstrap": "*"
+  },
+  "resolutions": {
+    "dw-ng-commons": "1.*"
   }
 }

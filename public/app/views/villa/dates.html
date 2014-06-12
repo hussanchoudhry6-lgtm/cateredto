@@ -4,7 +4,7 @@
 <div>Checkout: {{ booking.checkout | date : 'fullDate' }}</div>
 
 <div>
-    <a ui-sref="^.details">Book Now</a>
+    <a ui-sref="^.details" class="btn btn-default" ng-disabled="!isValidBooking()">Book Now</a>
 </div>
 
 <div>
@@ -17,3 +17,8 @@
     <monthpane ahead="4" classify="classifyDay"></monthpane>
     <monthpane ahead="5" classify="classifyDay"></monthpane>
 </div>
+
+<div ng-show="isClashedBooking()">
+    The selected dates clash with an existing booking.
+</div>
+

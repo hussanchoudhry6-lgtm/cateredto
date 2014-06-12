@@ -9,6 +9,7 @@
 .daypane                    { width: 140px; height: 120px; }
 .daypane .day               { width: 20px; height: 20px; border: 1px solid #ddd; float: left; }
 .daypane .day.empty         { border: none; }
-.daypane .day.booked        { background-color: red; }
-.daypane .day.disabled      { background-color: #ccc; }
 .daypane .day.selected      { background-color: green; }
+.daypane .day.booked        { background-color: red; }
+.daypane .day.booked.selected { background-color: orange; }
+.daypane .day.disabled      { background-color: #ccc; }

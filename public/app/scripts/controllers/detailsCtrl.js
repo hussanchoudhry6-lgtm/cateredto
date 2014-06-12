@@ -3,8 +3,8 @@
 angular.module('cateredTo')
 .controller('DetailsCtrl', [
 
-        '$scope', 'UsStates', 'Countries', 'Booking',
-function($scope,   UsStates,   Countries,   Booking)
+        '$scope', 'UsStates', 'Countries', 'Booking', 'Alert',
+function($scope,   UsStates,   Countries,   Booking,   Alert)
 {
     $scope.UsStates = UsStates;
     $scope.Countries = Countries;
@@ -23,7 +23,7 @@ function($scope,   UsStates,   Countries,   Booking)
         booking.$create(function() {
 
         }, function() {
-
+            Alert('Sorry, we are unable to process your booking online at this time.');
         });
     }
 }]);

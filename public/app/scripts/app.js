@@ -1,6 +1,6 @@
 'use strict';
 
-angular.module('cateredTo', ['ui.router', 'restfulResource'])
+angular.module('cateredTo', ['ui.router', 'restfulResource', 'ui.bootstrap', 'dw-ng-commons'])
 .config([
              '$stateProvider', '$urlRouterProvider',
     function ($stateProvider,   $urlRouterProvider) {
