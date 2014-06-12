@@ -31,7 +31,7 @@ $env = $app->detectEnvironment(function() {
         if (getenv('ENV') == 'dev') return 'dev';
         if (array_key_exists('PWD', $_SERVER) && strpos($_SERVER['PWD'], 'dev') !== false) return 'dev';
     } else {
-        if( $_SERVER['SERVER_NAME']=='dev.research.designwerk.co.uk' ) return 'dev';
+        if( strpos($_SERVER['SERVER_NAME'], 'dev.') !== false ) return 'dev';
     }
 
     return 'local';
