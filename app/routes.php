@@ -13,7 +13,7 @@
 
 Route::get('/', function()
 {
-    //return Redirect::to('app');
+    return Redirect::to('app');
 });
 
 Route::resource('properties', 'PropertyController');

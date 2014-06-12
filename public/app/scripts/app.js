@@ -6,6 +6,12 @@ angular.module('cateredTo', ['ui.router', 'restfulResource', 'ui.bootstrap', 'dw
     function ($stateProvider,   $urlRouterProvider) {
 
         $stateProvider
+        .state('home', {
+            url: '',
+            templateUrl: 'views/home/home.html'
+        });
+
+        $stateProvider
         .state('villas', {
             url: '/villas',
             templateUrl: 'views/search/villas.html',

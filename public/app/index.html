@@ -1,12 +1,14 @@
-<html ng-app="cateredTo">
+<!doctype html>
+<html ng-app="cateredTo" ng-controller="IndexCtrl">
     <head>
-        <title>Catered To</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Catered To Vacation Homes</title>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+        <link rel="icon" href="favicon.ico" type="image/x-icon">
 
         <link rel="stylesheet" type="text/css" href="../components/bootstrap/dist/css/bootstrap.css">
         <link rel="stylesheet" type="text/css" href="../components/angular-ui/build/angular-ui.css">
-        <link rel="stylesheet" type="text/css" href="style/style.css">
+        <link rel="stylesheet" type="text/css" href="../styles/style.css">
 
         <script type="text/javascript" src="../components/angular/angular.js"></script>
         <script type="text/javascript" src="../components/angular-ui-router/release/angular-ui-router.js"></script>
@@ -18,15 +20,37 @@
         <script type="text/javascript" src="../components/dw-ng-commons/src/services/confirm.js"></script>
     </head>
     <body>
+        <!-- header content footer -->
+        <section id="content" class="container transition">
 
-        <div ng-include="'views/header.html'"></div>
+            <div ng-include="'views/header.html'"></div>
+            <div ui-view></div>
+            <div ng-include="'views/footer.html'"></div>
 
-        <div class="container" ui-view>
+        </section>
+        <!-- header content footer ends -->
 
-        </div>
+        <!-- fontdeck fonts script -->
+        <script type="text/javascript">
+            WebFontConfig = { fontdeck: { id: '46210' } };
 
+            (function() {
+              var wf = document.createElement('script');
+              wf.src = ('https:' == document.location.protocol ? 'https' : 'http') +
+              '://ajax.googleapis.com/ajax/libs/webfont/1/webfont.js';
+              wf.type = 'text/javascript';
+              wf.async = 'true';
+              var s = document.getElementsByTagName('script')[0];
+              s.parentNode.insertBefore(wf, s);
+            })();
+        </script>
+        <!-- fontdeck fonts script ends -->
+
+
+        <!-- ANGULAR APP -->
         <script type="text/javascript" src="scripts/app.js"></script>
 
+        <script type="text/javascript" src="scripts/controllers/indexCtrl.js"></script>
         <script type="text/javascript" src="scripts/controllers/searchCtrl.js"></script>
         <script type="text/javascript" src="scripts/controllers/villaCtrl.js"></script>
         <script type="text/javascript" src="scripts/controllers/datesCtrl.js"></script>
