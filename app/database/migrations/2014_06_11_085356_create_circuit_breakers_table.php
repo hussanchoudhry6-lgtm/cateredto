@@ -19,7 +19,7 @@ class CreateCircuitBreakersTable extends Migration {
 			$table->string('exception');
 			$table->string('code')->nullable();
 			$table->string('message')->nullable();
-			$table->integer('count');
+			$table->integer('count')->default(0);
 			$table->integer('max');
 			$table->integer('decrement_delay');
 			$table->integer('reset_delay');
