@@ -47,7 +47,7 @@ function($scope,   $filter)
 
     function isBooked(date)
     {
-        var booked = $scope.villa.arrNonAvailDates.clsNonAvailDates;
+        var booked = $scope.villa.non_avail_dates;
         for (var idx = 0; idx < booked.length; idx++) {
 
             var booking = booked[idx];

@@ -4,10 +4,16 @@ class PropertySeeder extends Seeder
 {
     public function run()
     {
-        $response = HA::getPropertyIndexes();
-        $indexes = $response->clsPropIndex;
+        DB::table('properties')->truncate();
+        DB::table('amenities')->truncate();
+        DB::table('min_nights_info')->truncate();
+        DB::table('non_avail_dates')->truncate();
+        DB::table('pictures')->truncate();
+        DB::table('property_attributes')->truncate();
+        DB::table('season_rates')->truncate();
+        DB::table('turn_days')->truncate();
 
-        array_splice($indexes, 0, 1);
-        $villas = HA::describeProperties($indexes);
+        $traverser = App::make('HATraverser');
+        $traverser->seed();
     }
 }

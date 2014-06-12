@@ -19,7 +19,7 @@ angular.module('cateredTo')
 .factory('Property', ['restfulResource', function($resource) {
     return $resource(
         '/properties/:id',
-        {id: '@id'}
+        {id: '@strId'}
     );
 }]);
 

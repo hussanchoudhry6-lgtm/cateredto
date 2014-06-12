@@ -4,26 +4,30 @@ use Illuminate\Database\Eloquent\Collection;
 
 class PropertyController extends BaseController
 {
+    /**
+     * Display a simple listing of the resources
+     *
+     * @return Response
+     */
     public function index()
     {
-        $response = HA::getPropertyIndexes();
+        $models = Property::query()
+                ->addSelect('strPropId', 'strName')
+                // ->with('firstPic')
+                ->orderBy('strName')
+                ->get();
 
-        $objects = new Collection();
-        foreach ($response->clsPropIndex as $item) {
-            $objects[] = new Property((array) $item);
-        }
-
-        return Response::json($objects);
+        return Response::json($models);
     }
 
-
-    public function show($strId)
+    public function show($id)
     {
-        $response = HA::getPropertyDesc(array(
-            'strPropId' => $strId,
-            'blnSendNonAvail' => true,
-        ));
+        $model = Property::where('strPropId', $id)
+                ->with('picList', 'stayUSAAttributes', 'nonAvailDates')
+                ->firstOrFail();
 
-        return Response::json($response->clsProperty);
+        return Response::json($model);
     }
+
+
 }

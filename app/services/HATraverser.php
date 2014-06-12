@@ -21,7 +21,7 @@ class HATraverser
         $response = HA::getPropertyIndexes();
         $indexes = $response->clsPropIndex;
         $response = HA::describeProperties($indexes);
-        return $this->processObjects($response);
+        $this->processObjects($response);
     }
 
     protected function processClass(stdClass $objectList)

@@ -12,7 +12,7 @@ class DatabaseSeeder extends Seeder {
 		Eloquent::unguard();
 
 		$this->call('CircuitBreakerSeeder');
-		// $this->call('PropertySeeder');
+		$this->call('PropertySeeder');
 	}
 
 }
