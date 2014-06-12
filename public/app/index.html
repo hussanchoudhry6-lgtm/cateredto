@@ -24,7 +24,17 @@
         <section id="content" class="container transition">
 
             <div ng-include="'views/header.html'"></div>
-            <div ui-view></div>
+
+            <!-- main content -->
+            <div id="body-content-container" class="row" ng-class="pageClass">
+                <div id="gradient"></div>
+                <div id="body-content" class="container">
+                    <div id="body-content-inner">
+                        <div ui-view></div>
+                   </div>
+                </div>
+            </div>
+
             <div ng-include="'views/footer.html'"></div>
 
         </section>

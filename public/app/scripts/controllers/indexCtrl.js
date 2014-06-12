@@ -3,11 +3,15 @@
 angular.module('cateredTo')
 .controller('IndexCtrl', [
 
-        '$scope', '$state',
-function($scope,   $state)
+        '$rootScope', '$state',
+function($rootScope,   $state)
 {
-    $scope.isHome = function()
-    {
-        return $state.is('home');
-    }
+    $rootScope.isHome = false;
+    $rootScope.pageClass = '';
+
+    $rootScope.$on('$stateChangeStart',
+    function(event, toState, toParams, fromState, fromParams){
+        $rootScope.isHome = toState.name == 'home';
+        $rootScope.pageClass = toState.data.pageClass ? toState.data.pageClass : '';
+    });
 }]);

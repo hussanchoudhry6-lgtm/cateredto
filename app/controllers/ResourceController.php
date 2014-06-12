@@ -11,6 +11,7 @@ abstract class ResourceController extends BaseController {
 
     public function __construct(Eloquent $model)
     {
+        parent::__construct();
         $this->model = $model;
     }
 

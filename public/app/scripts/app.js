@@ -8,7 +8,10 @@ angular.module('cateredTo', ['ui.router', 'restfulResource', 'ui.bootstrap', 'dw
         $stateProvider
         .state('home', {
             url: '',
-            templateUrl: 'views/home/home.html'
+            templateUrl: 'views/home/home.html',
+            data: {
+                pageClass: 'home-page'
+            }
         });
 
         $stateProvider
@@ -16,6 +19,9 @@ angular.module('cateredTo', ['ui.router', 'restfulResource', 'ui.bootstrap', 'dw
             url: '/villas',
             templateUrl: 'views/search/villas.html',
             controller: 'SearchCtrl',
+            data: {
+                pageClass: 'villa-listings-page'
+            },
             resolve: {
                 properties: function(Property) {
                     return Property.query().$promise.then(function(data) {
@@ -31,6 +37,9 @@ angular.module('cateredTo', ['ui.router', 'restfulResource', 'ui.bootstrap', 'dw
             url: '/villa/{strId}',
             templateUrl: 'views/villa/villa.html',
             controller: 'VillaCtrl',
+            data: {
+                pageClass: ''
+            },
             resolve: {
                 villa: function(Property, $stateParams) {
                     return Property.get({id: $stateParams.strId}).$promise.then(function(data) {

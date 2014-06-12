@@ -15,11 +15,6 @@ class Property extends Eloquent
         );
     }
 
-    public function firstPic()
-    {
-        return $this->hasMany('PictureInfo')->first();
-    }
-
     public function picList()
     {
         return $this->hasMany('PictureInfo');

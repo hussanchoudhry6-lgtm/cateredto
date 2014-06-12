@@ -11,9 +11,13 @@ class PropertyController extends BaseController
      */
     public function index()
     {
-        $models = Property::query()
-                ->addSelect('strPropId', 'strName')
-                // ->with('firstPic')
+        $models = Property::with(array(
+                    'picList' => function($query) {
+                        $query->select('property_id', 'strUrl', 'intWidth', 'intHeight')
+                                ->groupBy('property_id');
+                    }
+                ))
+                ->select('id', 'strPropId', 'strName', 'dblBeds', 'dblBaths', 'intOccu')
                 ->orderBy('strName')
                 ->get();
 
