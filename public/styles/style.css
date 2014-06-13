@@ -799,6 +799,11 @@ button:focus {
     width: 100%;
 }
 
+#villa-feed li .img-container img.wide {
+    width: auto;
+    height: 100%;
+}
+
 #villa-feed .villa-name {
     max-height: 16px;
     overflow: hidden;
