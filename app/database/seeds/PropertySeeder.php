@@ -14,6 +14,7 @@ class PropertySeeder extends Seeder
         DB::table('turn_days')->truncate();
 
         $traverser = App::make('HATraverser');
+        echo "Downloading properties from HomeAway API.\n";
         $traverser->seed();
     }
 }

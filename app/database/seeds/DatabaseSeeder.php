@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder {
 
 		$this->call('CircuitBreakerSeeder');
 		$this->call('PropertySeeder');
+		$this->call('ImageFileSeeder');
 	}
 
 }
