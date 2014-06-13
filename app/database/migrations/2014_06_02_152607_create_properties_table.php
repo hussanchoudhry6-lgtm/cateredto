@@ -26,21 +26,21 @@ class CreatePropertiesTable extends Migration {
 			$table->string('strZip', 20);
 			$table->string('strPhone', 40);
 			$table->text('strDesc');
-			$table->float('dblBeds');
-			$table->float('dblBaths');
+			$table->decimal('dblBeds', 3, 1);
+			$table->decimal('dblBaths', 3, 1);
 			$table->string('strTurnDay', 30);
 			$table->string('strUnitType', 30);
 			$table->string('strComplex', 30);
 			$table->string('strArea', 50);
 			$table->string('strType', 50);
 			$table->integer('intOccu');
-			$table->float('dblRate');
+			$table->double('dblRate');
 			$table->string('strPropertyHeadLine', 100);
 			$table->string('strMapRef', 50);
-			$table->float('dblLongitude')->nullable();
-			$table->float('dblLatitude')->nullable();
+			$table->double('dblLongitude')->nullable();
+			$table->double('dblLatitude')->nullable();
 			$table->integer('intDefaultMapZoomLevel')->nullable();
-			$table->float('dblAvgRating')->nullable();
+			$table->double('dblAvgRating')->nullable();
 			$table->text('strDescPlainText');
 			$table->timestamps();
 

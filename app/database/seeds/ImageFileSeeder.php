@@ -19,9 +19,11 @@ class ImageFileSeeder extends Seeder
 
         // Download each file from the remote URL and place locally in the public folder
         $failed = 0;
+        $messages = array();
         $list = PictureInfo::with('property')->get();
         $count = $list->count();
         $i = 0;
+
         foreach ($list as $pic) {
 
             $i++;
@@ -64,8 +66,9 @@ class ImageFileSeeder extends Seeder
                 $contents = file_get_contents($url);
                 File::put($filepath, $contents);
             } catch (ErrorException $ex) {
-                $pic->delete();
+                //$pic->delete();
                 $failed++;
+                $messages[] = $ex->getMessage();
                 continue;
             }
 
@@ -76,6 +79,10 @@ class ImageFileSeeder extends Seeder
 
         if ($failed) {
             echo "Failed to download [$failed] images.\n";
+            echo implode("\n", $messages) . "\n";
         }
+
+        $bad = PictureInfo::whereNotNull('deleted_at')->count();
+        echo "There are [$bad] unresolved images.\n";
     }
 }
