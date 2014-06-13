@@ -7,8 +7,5 @@
     "angular-resource": "*",
     "bootstrap": "*",
     "angular-bootstrap": "*"
-  },
-  "resolutions": {
-    "dw-ng-commons": "1.*"
   }
 }
