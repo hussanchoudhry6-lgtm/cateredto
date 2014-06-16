@@ -17,6 +17,7 @@ class CreatePropertiesTable extends Migration {
 			$table->increments('id');
 			$table->string('strPropId', 3);
 			$table->string('strName', 100);
+
 			$table->string('strAddress1');
 			$table->string('strAddress2');
 			$table->string('strCity', 50);
@@ -26,14 +27,18 @@ class CreatePropertiesTable extends Migration {
 			$table->string('strZip', 20);
 			$table->string('strPhone', 40);
 			$table->text('strDesc');
+
 			$table->decimal('dblBeds', 3, 1);
 			$table->decimal('dblBaths', 3, 1);
+
 			$table->string('strTurnDay', 30);
 			$table->string('strUnitType', 30);
 			$table->string('strComplex', 30);
 			$table->string('strArea', 50);
 			$table->string('strType', 50);
+
 			$table->integer('intOccu');
+
 			$table->double('dblRate');
 			$table->string('strPropertyHeadLine', 100);
 			$table->string('strMapRef', 50);

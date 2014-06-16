@@ -3,27 +3,22 @@
 angular.module('cateredTo')
 .controller('DetailsCtrl', [
 
-        '$scope', 'UsStates', 'Countries', 'Booking', 'Alert',
-function($scope,   UsStates,   Countries,   Booking,   Alert)
+        '$scope', '$state', 'UsStates', 'Countries', 'Alert',
+function($scope,   $state,   UsStates,   Countries,   Alert)
 {
     $scope.UsStates = UsStates;
     $scope.Countries = Countries;
 
+    var testData = {"strFName":"Julian","strLName":"Craske","strAddress1":"405 Metropolitan Wharf","strCity":"London","strZIP":"","strCountry":"GB","strHPhone":"+4420 7488 7572","strEmail":"jcraske@designwerk.co.uk","intAdults":2,"intChildren":0};
+    angular.extend($scope.booking, testData);
+
+
     $scope.submit = function()
     {
-        var info = angular.extend({}, $scope.details);
-        info.strCheckIn = $scope.booking.strCheckIn;
-        info.intNights = $scope.booking.intNights;
-        info.strProperty = $scope.villa.strId;
-        var booking = new Booking(info);
-
-        console.log(info);
-        console.log(booking);
-
-        booking.$create(function() {
-
+        $scope.booking.$update(function() {
+            $state.go('^.charges');
         }, function() {
-            Alert('Sorry, we are unable to process your booking online at this time.');
+            Alert('Sorry, we are unable to process your booking at the moment.');
         });
     }
 }]);
