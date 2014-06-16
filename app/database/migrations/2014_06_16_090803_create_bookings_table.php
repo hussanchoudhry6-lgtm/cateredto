@@ -19,8 +19,8 @@ class CreateBookingsTable extends Migration {
 			$table->string('strCheckIn', 20);
 
 			$table->integer('intNights')->unsigned();
-			$table->integer('intAdults')->unsigned();
-			$table->integer('intChildren')->unsigned();
+			$table->integer('intAdults')->unsigned()->default(0);
+			$table->integer('intChildren')->unsigned()->default(0);
 
 			$table->string('strAddress1', 30);
 			$table->string('strAddress2', 30);
