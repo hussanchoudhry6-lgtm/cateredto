@@ -1,44 +1,47 @@
 <form class="form-horizontal" role="form">
 
+    <div>Checkin: {{ booking.strCheckIn }}</div>
+    <div>Nights: {{ booking.intNights }}</div>
+
     <div class="form-group">
         <label class="col-sm-2 control-label">First Name</label>
         <div class="col-sm-10">
-            <input type="text" class="form-control" ng-model="details.strFName">
+            <input type="text" class="form-control" ng-model="booking.strFName">
         </div>
     </div>
 
     <div class="form-group">
         <label class="col-sm-2 control-label">Last Name</label>
         <div class="col-sm-10">
-            <input type="text" class="form-control" ng-model="details.strLName">
+            <input type="text" class="form-control" ng-model="booking.strLName">
         </div>
     </div>
 
     <div class="form-group">
         <label class="col-sm-2 control-label">Address 1</label>
         <div class="col-sm-10">
-            <input type="text" class="form-control" ng-model="details.strAddress1">
+            <input type="text" class="form-control" ng-model="booking.strAddress1">
         </div>
     </div>
 
     <div class="form-group">
         <label class="col-sm-2 control-label">Address 2</label>
         <div class="col-sm-10">
-            <input type="text" class="form-control" ng-model="details.strAddress2">
+            <input type="text" class="form-control" ng-model="booking.strAddress2">
         </div>
     </div>
 
     <div class="form-group">
         <label class="col-sm-2 control-label">City</label>
         <div class="col-sm-10">
-            <input type="text" class="form-control" ng-model="details.strCity">
+            <input type="text" class="form-control" ng-model="booking.strCity">
         </div>
     </div>
 
     <div class="form-group">
         <label class="col-sm-2 control-label">State</label>
         <div class="col-sm-10">
-            <select class="form-control" ng-model="details.strState" ng-options="s.name for s in UsStates">
+            <select class="form-control" ng-model="booking.strState" ng-options="s.name for s in UsStates">
                 <option value="">Not Applicable</option>
             </select>
         </div>
@@ -47,21 +50,21 @@
     <div class="form-group">
         <label class="col-sm-2 control-label">Province/Region Abbreviation</label>
         <div class="col-sm-10">
-            <input type="text" class="form-control" ng-model="details.strProvince">
+            <input type="text" class="form-control" ng-model="booking.strProvince">
         </div>
     </div>
 
     <div class="form-group">
         <label class="col-sm-2 control-label">ZIP Code</label>
         <div class="col-sm-10">
-            <input type="text" class="form-control" ng-model="details.strZIP">
+            <input type="text" class="form-control" ng-model="booking.strZIP">
         </div>
     </div>
 
     <div class="form-group">
         <label class="col-sm-2 control-label">Country</label>
         <div class="col-sm-10">
-            <select class="form-control" ng-model="details.strCountry" ng-options="c.a2 as c.name for c in Countries">
+            <select class="form-control" ng-model="booking.strCountry" ng-options="c.a2 as c.name for c in Countries">
                 <option value="">Not Applicable</option>
             </select>
         </div>
@@ -70,35 +73,35 @@
     <div class="form-group">
         <label class="col-sm-2 control-label">Phone</label>
         <div class="col-sm-10">
-            <input type="text" class="form-control" ng-model="details.strHPhone">
+            <input type="text" class="form-control" ng-model="booking.strHPhone">
         </div>
     </div>
 
     <div class="form-group">
         <label class="col-sm-2 control-label">Work Phone</label>
         <div class="col-sm-10">
-            <input type="text" class="form-control" ng-model="details.strWPhone">
+            <input type="text" class="form-control" ng-model="booking.strWPhone">
         </div>
     </div>
 
     <div class="form-group">
         <label class="col-sm-2 control-label">Email</label>
         <div class="col-sm-10">
-            <input type="text" class="form-control" ng-model="details.strEmail">
+            <input type="text" class="form-control" ng-model="booking.strEmail">
         </div>
     </div>
 
     <div class="form-group">
         <label class="col-sm-2 control-label">No of Adults</label>
         <div class="col-sm-10">
-            <select class="form-control" ng-model="details.intAdults" ng-options="n for n in [] | range:1:15"></select>
+            <select class="form-control" ng-model="booking.intAdults" ng-options="n for n in [] | range:1:15"></select>
         </div>
     </div>
 
     <div class="form-group">
         <label class="col-sm-2 control-label">No of Children</label>
         <div class="col-sm-10">
-            <select class="form-control" ng-model="details.intChildren" ng-options="n for n in [] | range:0:15"></select>
+            <select class="form-control" ng-model="booking.intChildren" ng-options="n for n in [] | range:0:15"></select>
         </div>
     </div>
 

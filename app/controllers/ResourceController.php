@@ -7,17 +7,14 @@ abstract class ResourceController extends BaseController {
      * @var Eloquent
      */
     protected $model;
+    protected $class;
 
 
     public function __construct(Eloquent $model)
     {
         parent::__construct();
         $this->model = $model;
-    }
-
-    protected function getEntity()
-    {
-        return get_class($this->model);
+        $this->class = get_class($model);
     }
 
     /**
@@ -27,13 +24,13 @@ abstract class ResourceController extends BaseController {
      */
     public function index()
     {
-        return Response::json($this->indexResult());
+        $query = $this->search(Input::all());
+        return Response::json($query->get());
     }
 
-    protected function indexResult()
+    protected function search($options)
     {
-        $entity = $this->getEntity();
-        $query = $entity::select();
+        $query = $this->query();
 
         $inputs = Input::all();
         foreach ($inputs as $input => $value) {
@@ -44,7 +41,24 @@ abstract class ResourceController extends BaseController {
             }
         }
 
-        return $query->get();
+        return $query;
+    }
+
+    protected function query()
+    {
+        $class = $this->class;
+        return $class::query();
+    }
+
+    public function store()
+    {
+        try {
+            $model = $this->createEntity(Input::all());
+        }
+        catch (ValidationException $ex) {
+            return $this->invalid($ex);
+        }
+        return $this->created($model);
     }
 
     /**
@@ -52,18 +66,19 @@ abstract class ResourceController extends BaseController {
      *
      * @return Response
      */
-    public function store()
+    protected function createEntity(array $input, array $only=null)
     {
-        $entity = $this->getEntity();
-        $input = Input::all();
-
-        $validation = Validator::make($input, $entity::$rules);
-        if ($validation->passes()) {
-            $model = $this->model->create($input);
-            return $this->created($model);
+        if ($only) {
+            $input = array_only($input, $only);
         }
 
-        return $this->failed($validation->messages()->toArray());
+        $validation = $this->validator($input, $only);
+        if ($validation->passes()) {
+            $model = $this->model->create($input);
+            return $model;
+        }
+
+        throw new ValidationException($validation->messages()->toArray());
     }
 
     /**
@@ -87,18 +102,28 @@ abstract class ResourceController extends BaseController {
      */
     public function update($id)
     {
-        $entity = $this->getEntity();
         $input = array_except(Input::all(), '_method');
-        $validation = Validator::make($input, $entity::$rules);
+        try {
+            $model = $this->updateEntity($id, $input);
+        }
+        catch (ValidationException $ex) {
+            return $this->invalid($ex);
+        }
 
+        return $this->ok($model);
+    }
+
+    protected function updateEntity($id, $input)
+    {
+        $validation = $this->validator($input);
         if ($validation->passes()) {
             $model = $this->model->find($id);
             $model->update($input);
 
-            return $this->ok($model);
+            return $model;
         }
 
-        return $this->failed($validation->messages()->toArray());
+        throw new ValidationException($validation->messages()->toArray());
     }
 
     /**
@@ -122,8 +147,23 @@ abstract class ResourceController extends BaseController {
         return Response::json($data, 201);
     }
 
+    protected function invalid(ValidationException $ex)
+    {
+        return $this->failed($ex->getMessageList());
+    }
+
     protected function failed($data = null)
     {
         return Response::json($data, 422);
+    }
+
+    protected function validator($input, array $only=null)
+    {
+        $class = $this->class;
+        $rules = $class::$rules;
+        if ($only) {
+            $rules = array_only($rules, $only);
+        }
+        return Validator::make($input, $rules);
     }
 }

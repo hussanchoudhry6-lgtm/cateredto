@@ -1,10 +1,10 @@
 <h4>Dates</h4>
 
-<div>Checkin: {{ booking.checkin | date : 'fullDate' }}</div>
-<div>Checkout: {{ booking.checkout | date : 'fullDate' }}</div>
+<div>Checkin: {{ dates.checkin | date : 'fullDate' }}</div>
+<div>Checkout: {{ dates.checkout | date : 'fullDate' }}</div>
 
 <div>
-    <a ui-sref="^.details" class="btn btn-default" ng-disabled="!isValidBooking()">Book Now</a>
+    <a ng-click="bookNow()" class="btn btn-default" ng-disabled="!isValidBooking()">Book Now</a>
 </div>
 
 <div>

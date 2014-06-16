@@ -16,8 +16,12 @@ Route::get('/', function()
     return Redirect::to('app');
 });
 
-Route::resource('properties', 'PropertyController');
-Route::resource('bookings', 'BookingController');
+Route::resource('properties', 'PropertyController', array(
+    'only' => array('index', 'show'),
+));
+Route::resource('bookings', 'BookingController', array(
+    'only' => array('index', 'show', 'store', 'update'),
+));
 
 Route::get('test/env', 'TestController@env');
 Route::get('test/schema', 'TestController@schema');

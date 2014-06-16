@@ -2,8 +2,15 @@
 
 use Illuminate\Database\Eloquent\Collection;
 
-class PropertyController extends BaseController
+class PropertyController extends ResourceController
 {
+
+
+    public function __construct(Property $model)
+    {
+        parent::__construct($model);
+    }
+
     /**
      * Display a simple listing of the resources
      *

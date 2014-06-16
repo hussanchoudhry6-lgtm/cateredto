@@ -2,6 +2,49 @@
 
 class Booking extends Eloquent
 {
+    public static $rules = array(
+        'strProperty'   => 'required',
+        'intAdults'     => 'required|integer|min:1',
+        'intChildren'   => 'integer|min:0',
+        'intNights'     => 'required|integer|min:1',
+        'strAddress1'   => 'required',
+        'strAddress2'   => '',
+        'strCheckIn'    => 'required|date_format:m/d/Y',
+        'strCity'       => '',
+        'strCountry'    => 'required',
+        'strEmail'      => 'required|email',
+        'strFName'      => 'required',
+        'strLName'      => 'required',
+        'strHPhone'     => 'required',
+        'strProvince'   => '',
+        'strState'      => '',
+        'strWPhone'     => '',
+        'strZIP'        => '',
+    );
+
+    public static $quoteFields = array(
+        'dblTotalGoods',
+        'dblTotalTax',
+        'dblTotalCost',
+        'blnHasCSA',
+        'dblCSAAmount',
+        'dblDues',
+        'charges',
+        'payments',
+    );
+
     protected $guarded = array('id');
     protected $hidden = array();
+    protected $with = array('charges', 'payments');
+
+
+    public function charges()
+    {
+        return $this->hasMany('Charge');
+    }
+
+    public function payments()
+    {
+        return $this->hasMany('Payment');
+    }
 }

@@ -31,6 +31,7 @@ angular.module('cateredTo', ['ui.router', 'restfulResource', 'ui.bootstrap', 'dw
             }
         });
 
+
         $stateProvider
         .state('villa', {
             abstract: true,
@@ -56,11 +57,34 @@ angular.module('cateredTo', ['ui.router', 'restfulResource', 'ui.bootstrap', 'dw
             url: '/dates',
             templateUrl: 'views/villa/dates.html',
             controller: 'DatesCtrl'
+        });
+
+
+        $stateProvider
+        .state('booking', {
+            abstract: true,
+            url: '/booking/{id}',
+            template: '<div ui-view />',
+            controller: 'BookingCtrl',
+            data: {
+                pageClass: ''
+            },
+            resolve: {
+                booking: function(Booking, $stateParams) {
+                    return Booking.get({id: $stateParams.id}).$promise.then(function(data) {
+                        return data;
+                    });
+                }
+            }
         })
-        .state('villa.details', {
+        .state('booking.details', {
             url: '/details',
-            templateUrl: 'views/villa/details.html',
+            templateUrl: 'views/villa/booking/details.html',
             controller: 'DetailsCtrl'
+        })
+        .state('booking.charges', {
+            url: '/charges',
+            templateUrl: 'views/villa/booking/charges.html'
         });
 
     }

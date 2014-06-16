@@ -49,9 +49,15 @@ class HomeAwayAPI
         $serviceName = $requiresCustomerLink ? self::CUSTOMER : self::NAME;
         try {
             return $this->client->$name($params);
-        } catch (Exception $ex) {
+        }
+        catch (SoapFault $ex) {
             CircuitBreaker::trigger($serviceName, $ex);
-            throw new RuntimeException('Service unavailable: ' . $ex->getMessage(), 1, $ex);
+            $msg = preg_replace('/^Error: ', '', $ex->getMessage());
+            throw new RuntimeException($msg, 102, $ex);
+        }
+        catch (Exception $Ex) {
+            CircuitBreaker::trigger($serviceName, $ex);
+            throw new $ex;
         }
     }
 
@@ -70,7 +76,6 @@ class HomeAwayAPI
     }
 
     protected function log($msg) {
-        // echo "<pre>$msg</pre>";
         Log::info($msg, array('context' => 'HomeAwayAPI'));
     }
 
@@ -100,17 +105,18 @@ class HomeAwayAPI
 
     public function getReservationQuery($booking)
     {
-        // if (!$this->isConnected()) {
-        //     throw new RuntimeException('Service Unavailable.', 1);
-        // }
+        if (!$this->isConnected()) {
+            throw new RuntimeException('Service Unavailable.', 101);
+        }
 
         $booking['strUserId'] = $this->user;
         $booking['strPassword'] = $this->pass;
         $booking['strCOID'] = $this->strCOID;
 
-        $this->makeCall('getReservationQuery', array(
+        $res = $this->makeCall('getReservationQuery', array(
             'objResQueryInfo' => $booking,
         ));
+        return $res->getReservationQueryResult;
     }
 
     public function isConnected()

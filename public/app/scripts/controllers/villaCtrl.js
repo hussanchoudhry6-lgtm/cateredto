@@ -3,13 +3,29 @@
 angular.module('cateredTo')
 .controller('VillaCtrl',
 
-    function($scope, villa) {
+    function($scope, $state, villa, Booking, Alert) {
 
         console.log(villa);
 
-        $scope.booking = {"checkin":"2014-10-14T11:00:00.951Z","checkout":"2014-10-17T11:00:00.951Z","intNights":3};
-        $scope.details = {"strFName":"Julian","strLName":"Craske","strAddress1":"405 Metropolitan Wharf","strCity":"London","strZIP":"","strCountry":"GB","strHPhone":"+4420 7488 7572","strEmail":"jcraske@designwerk.co.uk","intAdults":2,"intChildren":0};
+        $scope.dates = {};
         $scope.villa = villa;
 
+
+        $scope.bookNow = function()
+        {
+            var booking = new Booking();
+            booking.strProperty = $scope.villa.strPropId;
+            booking.strCheckIn = $scope.dates.strCheckIn;
+            booking.intNights = $scope.dates.intNights;
+
+            booking.$create(
+                function() {
+                    $state.go('booking.details', {id: booking.id});
+                },
+                function() {
+                    Alert('Sorry, we are unable to take your booking at the moment.');
+                }
+            );
+        }
     }
 );

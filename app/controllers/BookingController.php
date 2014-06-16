@@ -11,10 +11,39 @@ class BookingController extends ResourceController
     public function store()
     {
         try {
-            $res = HA::getReservationQuery(Input::all());
-        } catch (SoapFault $ex) {
-            return $this->failed($ex->getMessage());
+            $booking = parent::createEntity(Input::all(), array('strProperty', 'strCheckIn', 'intNights'));
         }
-        return Response::json($res);
+        catch (ValidationException $ex) {
+            return $this->invalid($ex);
+        }
+
+        return Response::json($booking);
+    }
+
+    public function update($id)
+    {
+        $input = array_except(Input::all(), Booking::$quoteFields);
+        try {
+            $booking = $this->updateEntity($id, $input);
+        }
+        catch (ValidationException $ex) {
+            return $this->invalid($ex);
+        }
+
+        try {
+            $quote = HA::getReservationQuery(Input::all());
+            $this->saveQuote($booking, $quote);
+        }
+        catch (SoapFault $ex) {
+            return $this->alert($ex->getMessage());
+        }
+
+        return Response::json($booking);
+    }
+
+    protected function saveQuote(Booking $booking, stdClass $quote)
+    {
+        $traverser = App::make('HATraverser');
+        $traverser->processData($booking, $quote);
     }
 }
