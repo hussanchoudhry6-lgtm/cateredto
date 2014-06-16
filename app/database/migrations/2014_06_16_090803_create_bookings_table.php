@@ -22,18 +22,18 @@ class CreateBookingsTable extends Migration {
 			$table->integer('intAdults')->unsigned()->default(0);
 			$table->integer('intChildren')->unsigned()->default(0);
 
-			$table->string('strAddress1', 30);
-			$table->string('strAddress2', 30);
-			$table->string('strCity', 30);
-			$table->string('strProvince', 30);
-			$table->string('strState', 2);
-			$table->string('strCountry', 2);
-			$table->string('strEmail');
-			$table->string('strFName', 30);
-			$table->string('strLName', 30);
-			$table->string('strHPhone', 50);
-			$table->string('strWPhone', 50);
-			$table->string('strZIP', 30);
+			$table->string('strAddress1', 30)->nullable();
+			$table->string('strAddress2', 30)->nullable();
+			$table->string('strCity', 30)->nullable();
+			$table->string('strProvince', 30)->nullable();
+			$table->string('strState', 2)->nullable();
+			$table->string('strCountry', 2)->nullable();
+			$table->string('strEmail')->nullable();
+			$table->string('strFName', 30)->nullable();
+			$table->string('strLName', 30)->nullable();
+			$table->string('strHPhone', 50)->nullable();
+			$table->string('strWPhone', 50)->nullable();
+			$table->string('strZIP', 30)->nullable();
 			$table->timestamps();
 
 			$table->decimal('dblTotalGoods', 10, 2)->nullable();
