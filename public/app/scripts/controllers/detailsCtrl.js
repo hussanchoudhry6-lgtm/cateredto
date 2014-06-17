@@ -3,8 +3,8 @@
 angular.module('cateredTo')
 .controller('DetailsCtrl', [
 
-        '$scope', '$state', 'UsStates', 'Countries', 'Alert',
-function($scope,   $state,   UsStates,   Countries,   Alert)
+        '$scope', 'ErrorHandler', '$state', 'UsStates', 'Countries', 'Alert',
+function($scope,   ErrorHandler,   $state,   UsStates,   Countries,   Alert)
 {
     $scope.UsStates = UsStates;
     $scope.Countries = Countries;
@@ -16,12 +16,13 @@ function($scope,   $state,   UsStates,   Countries,   Alert)
     $scope.saveDetails = function()
     {
         $scope.loading(true);
-        $scope.booking.$update(function() {
-            $scope.loading(false);
-            $state.go('^.charges');
-        }, function() {
-            $scope.loading(false);
-            Alert('Sorry, we are unable to process your booking at the moment.');
-        });
+        $scope.booking.$update(
+            function()
+            {
+                $scope.loading(false);
+                $state.go('^.charges');
+            },
+            ErrorHandler.response
+        );
     }
 }]);

@@ -3,8 +3,8 @@
 angular.module('cateredTo')
 .controller('BookingCtrl', [
 
-        '$scope', 'booking', 'Payment',
-function($scope,   booking,   Payment)
+        '$scope', 'ErrorHandler', 'booking', 'Payment',
+function($scope,   ErrorHandler,   booking,   Payment)
 {
     $scope.booking = booking;
     $scope.payment = new Payment();
@@ -12,8 +12,16 @@ function($scope,   booking,   Payment)
     var testData = {card: 4111111111111111};
     angular.extend($scope.payment, testData);
 
+
     $scope.beginPayment = function()
     {
+        var payment = new Payment($scope.payment);
+        payment.$create(
+            function()
+            {
 
+            },
+            ErrorHandler.response
+        );
     }
 }]);

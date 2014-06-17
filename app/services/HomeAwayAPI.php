@@ -6,10 +6,12 @@ class HomeAwayAPI
 {
     const NAME = 'ISI Link';
     const CUSTOMER = 'Catered To';
+    const TIMEOUT = 15;
 
     protected $client;
     protected $cache = array();
 
+    protected $wsdl;
     protected $user;
     protected $pass;
     protected $strCOID;
@@ -17,10 +19,15 @@ class HomeAwayAPI
 
     public function __construct()
     {
-        $this->client = new SoapClient(Config::get('homeaway.soap.wsdl'));
+        $this->wsdl = Config::get('homeaway.soap.wsdl');
         $this->user = Config::get('homeaway.soap.user');
         $this->pass = Config::get('homeaway.soap.pass');
         $this->strCOID = Config::get('homeaway.soap.coid');
+
+        ini_set("default_socket_timeout", self::TIMEOUT);
+        $this->client = new SoapClient($this->wsdl, array(
+            'connection_timeout' => self::TIMEOUT,
+        ));
     }
 
     public function getClient()
@@ -31,7 +38,7 @@ class HomeAwayAPI
     public function __call($name, $arguments=array())
     {
         $params = isset($arguments[0]) ? $arguments[0] : array();
-        $this->log("<pre>API Call: $name\n" . print_r($params, true) . "\n");
+        $this->log("API Call: $name\n" . print_r($params, true) . "\n");
 
         $params['strUserId'] = $this->user;
         $params['strPassword'] = $this->pass;
@@ -53,7 +60,7 @@ class HomeAwayAPI
         catch (SoapFault $ex) {
             CircuitBreaker::trigger($serviceName, $ex);
             $msg = preg_replace('/^Error: /', '', $ex->getMessage());
-            throw new RuntimeException($msg, 102, $ex);
+            throw new AlertException($msg);
         }
         catch (Exception $Ex) {
             CircuitBreaker::trigger($serviceName, $ex);
@@ -106,7 +113,7 @@ class HomeAwayAPI
     public function getReservationQuery($booking)
     {
         if (!$this->isConnected()) {
-            throw new RuntimeException('Service Unavailable.', 101);
+            throw new AlertException('Sorry, we are unable to place your booking at this time.', 101);
         }
 
         $booking['strUserId'] = $this->user;

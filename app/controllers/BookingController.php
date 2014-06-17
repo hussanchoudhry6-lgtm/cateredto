@@ -10,12 +10,11 @@ class BookingController extends ResourceController
 
     public function store()
     {
-        try {
-            $booking = parent::createEntity(Input::all(), array('strProperty', 'strCheckIn', 'intNights'));
-        }
-        catch (ValidationException $ex) {
-            return $this->invalid($ex);
-        }
+        $booking = parent::createEntity(Input::all(), array(
+            'strProperty',
+            'strCheckIn',
+            'intNights'
+        ));
 
         return Response::json($booking);
     }
@@ -23,21 +22,12 @@ class BookingController extends ResourceController
     public function update($id)
     {
         $input = array_except(Input::all(), Booking::$quoteFields);
-        try {
-            $booking = $this->updateEntity($id, $input);
-            $booking->forgetQuote();
-        }
-        catch (ValidationException $ex) {
-            return $this->invalid($ex);
-        }
 
-        try {
-            $quote = HA::getReservationQuery(Input::all());
-            $this->saveQuote($booking, $quote);
-        }
-        catch (SoapFault $ex) {
-            return $this->alert($ex->getMessage());
-        }
+        $booking = $this->updateEntity($id, $input);
+        $booking->forgetQuote();
+
+        $quote = HA::getReservationQuery(Input::all());
+        $this->saveQuote($booking, $quote);
 
         return $this->show($booking->id);
     }

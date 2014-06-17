@@ -20,7 +20,10 @@ Route::resource('properties', 'PropertyController', array(
     'only' => array('index', 'show'),
 ));
 Route::resource('bookings', 'BookingController', array(
-    'only' => array('index', 'show', 'store', 'update'),
+    'only' => array('show', 'store', 'update'),
+));
+Route::resource('payments', 'PaymentController', array(
+    'only' => array('store'),
 ));
 
 Route::get('test/env', 'TestController@env');
