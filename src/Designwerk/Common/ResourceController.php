@@ -23,7 +23,7 @@ abstract class ResourceController extends ClockworkController
      * Inheriting controllers must call this method in their constructor.
      * Type hint in the subclass constructor to get the desired model injected.
      */
-    public function __construct(Eloquent $model)
+    public function __construct(Model $model)
     {
         parent::__construct();
         $this->model = $model;
