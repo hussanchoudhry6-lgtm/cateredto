@@ -3,6 +3,7 @@
 namespace Designwerk\Common;
 
 use \BaseController;
+use \Event;
 
 class ClockworkController extends BaseController
 {
