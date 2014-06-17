@@ -30,3 +30,11 @@ angular.module('cateredTo')
         {id: '@id'}
     );
 }]);
+
+angular.module('cateredTo')
+.factory('Payment', ['restfulResource', function($resource) {
+    return $resource(
+        '/payments/:id',
+        {id: '@id'}
+    );
+}]);

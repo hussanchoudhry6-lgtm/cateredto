@@ -5,6 +5,8 @@ angular.module('cateredTo', ['ui.router', 'restfulResource', 'ui.bootstrap', 'dw
              '$stateProvider', '$urlRouterProvider',
     function ($stateProvider,   $urlRouterProvider) {
 
+        $urlRouterProvider.otherwise('/');
+
         $stateProvider
         .state('home', {
             url: '/',
