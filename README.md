@@ -11,6 +11,19 @@
 		"designwerk/laravel-commons": "1.*"
 	},
 
+# Add this to your dev and local config app.php
+
+    'providers' => append_config(array(
+
+        'Clockwork\Support\Laravel\ClockworkServiceProvider',
+
+    )),
+    'aliases' => append_config(array(
+
+        'Clockwork'       => 'Clockwork\Support\Laravel\Facade',
+
+    )),
+
 # Recommend you also add the following line to your app/start/global.php
 This works well with angular commons, ErrorHandler
 
