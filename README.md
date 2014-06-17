@@ -15,6 +15,7 @@
 
 * This works well with angular commons, ErrorHandler
 
+
 	App::error(function(Designwerk\Common\AlertException $ex, $code)
 	{
     	return Response::json(array(
