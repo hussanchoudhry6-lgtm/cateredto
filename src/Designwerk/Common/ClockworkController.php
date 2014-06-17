@@ -6,6 +6,10 @@ use \BaseController;
 
 class ClockworkController extends BaseController
 {
+    /**
+     * This first clockwork events (useful for viewing your database queries)
+     * Install the Clockwork chrome extension
+     */
     public function __construct()
     {
         $this->beforeFilter(function()
