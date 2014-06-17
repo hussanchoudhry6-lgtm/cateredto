@@ -2,7 +2,9 @@
 
 namespace Designwerk\Common;
 
-use \Illuminate\Database\Eloquent\Model;
+use \Eloquent;
+use \Response;
+use \Input;
 
 abstract class ResourceController extends ClockworkController
 {
@@ -23,7 +25,7 @@ abstract class ResourceController extends ClockworkController
      * Inheriting controllers must call this method in their constructor.
      * Type hint in the subclass constructor to get the desired model injected.
      */
-    public function __construct(Model $model)
+    public function __construct(Eloquent $model)
     {
         parent::__construct();
         $this->model = $model;
