@@ -2,6 +2,8 @@
 
 namespace Designwerk\Common;
 
+use \Illuminate\Database\Eloquent\Model;
+
 abstract class ResourceController extends ClockworkController
 {
     /**
