@@ -1,0 +1,19 @@
+{
+    "name": "designwerk/laravel-commons",
+    "description": "General classes used across all applicable projects.",
+    "version": "0.1.0",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Julian Craske",
+            "email": "julian@craske.net",
+            "homepage": "http://designwerk.co.uk",
+            "role": "Architect"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Designwerk\\Common\\": "src/Designwerk/Common/"
+        }
+    }
+}
