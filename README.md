@@ -12,7 +12,8 @@
 	},
 
 # Recommend you also add the following line to your app/start/global.php
-# This works well with angular commons, ErrorHandler
+
+* This works well with angular commons, ErrorHandler
 
 	App::error(function(Designwerk\Common\AlertException $ex, $code)
 	{
