@@ -3,8 +3,8 @@
 angular.module('cateredTo')
 .controller('BookingCtrl', [
 
-        '$scope', 'booking',
-function($scope,   booking)
+        '$scope', 'booking', 'Payment',
+function($scope,   booking,   Payment)
 {
     $scope.booking = booking;
     $scope.payment = new Payment();
