@@ -25,6 +25,8 @@
 
             <div ng-include="'views/header.html'"></div>
 
+            <img ng-show="loading()" class="loading" src="../images/loading.gif" />
+
             <!-- main content -->
             <div id="body-content-container" class="row" ng-class="pageClass">
                 <div id="gradient"></div>

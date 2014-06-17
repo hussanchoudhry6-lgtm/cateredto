@@ -47,4 +47,16 @@ class Booking extends Eloquent
     {
         return $this->hasMany('Payment');
     }
+
+    public function forgetQuote()
+    {
+        $this->charges()->delete();
+        $this->payments()->delete();
+        $this->dblTotalGoods = null;
+        $this->dblTotalTax = null;
+        $this->dblTotalCost = null;
+        $this->blnHasCSA = null;
+        $this->dblCSAAmount = null;
+        $this->save();
+    }
 }

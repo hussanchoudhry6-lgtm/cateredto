@@ -51,9 +51,8 @@ class HATraverser
         }
     }
 
-    public function processObjects(stdClass $objectList)
+    public function processObjects(stdClass $objectList, Eloquent $parent=null, $relation=null)
     {
-        $objects = array();
         foreach ($objectList as $class => $list) {
 
             if (substr($class, 0, 3) != 'cls') {
@@ -73,35 +72,34 @@ class HATraverser
             foreach ($list as $data) {
                 $obj = new $class();
                 $this->processData($obj, $data);
-                $objects[] = $obj;
+
+                if ($parent) {
+                    $parent->$relation()->save($obj);
+                } else {
+                    $obj->save();
+                }
+
+                $this->processRelations($obj, $data);
             }
         }
-        return $objects;
     }
 
     public function processData($obj, $data)
     {
-        $relations = array();
-
         foreach ($data as $field => $value) {
-
-            if (substr($field, 0, 3) == 'arr') {
-                $name = lcfirst(substr($field, 3));
-                $relations[$name] = $this->processObjects($value);
-            }
-            else {
+            if (substr($field, 0, 3) != 'arr') {
                 $obj->$field = $value;
             }
         }
+    }
 
-        $obj->save();
-        foreach ($relations as $name => $list) {
-            if (empty($list)) {
-                continue;
+    public function processRelations($obj, $data)
+    {
+        foreach ($data as $field => $value) {
+            if (substr($field, 0, 3) == 'arr') {
+                $name = lcfirst(substr($field, 3));
+                $this->processObjects($value, $obj, $name);
             }
-            $obj->$name()->saveMany($list);
         }
-
-        return $obj;
     }
 }

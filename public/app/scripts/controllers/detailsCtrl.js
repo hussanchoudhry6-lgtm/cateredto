@@ -13,11 +13,14 @@ function($scope,   $state,   UsStates,   Countries,   Alert)
     angular.extend($scope.booking, testData);
 
 
-    $scope.submit = function()
+    $scope.saveDetails = function()
     {
+        $scope.loading(true);
         $scope.booking.$update(function() {
+            $scope.loading(false);
             $state.go('^.charges');
         }, function() {
+            $scope.loading(false);
             Alert('Sorry, we are unable to process your booking at the moment.');
         });
     }

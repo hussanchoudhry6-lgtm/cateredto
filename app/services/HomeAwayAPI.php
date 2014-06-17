@@ -7,9 +7,6 @@ class HomeAwayAPI
     const NAME = 'ISI Link';
     const CUSTOMER = 'Catered To';
 
-    protected $wsdl = 'https://secure.instantsoftwareonline.com/StayUSA/ChannelPartners/wsWeblinkPlusAPI.asmx?wsdl';
-    protected $user = 'P1472';
-    protected $pass = 'P1472E1W3SS';
     protected $client;
     protected $cache = array();
     protected $strCOID;
@@ -17,10 +14,7 @@ class HomeAwayAPI
 
     public function __construct()
     {
-        $this->client = new SoapClient($this->wsdl);
-
-        $response = $this->getCustomerList();
-        $this->strCOID = $response->clsCustomerInfo->strCoId;
+        $this->client = new SoapClient(Config::get('homeaway.soap.wsdl'));
     }
 
     public function getClient()
@@ -33,9 +27,9 @@ class HomeAwayAPI
         $params = isset($arguments[0]) ? $arguments[0] : array();
         $this->log("<pre>API Call: $name\n" . print_r($params, true) . "\n");
 
-        $params['strUserId'] = $this->user;
-        $params['strPassword'] = $this->pass;
-        $params['strCOID'] = $this->strCOID;
+        $params['strUserId'] = Config::get('homeaway.soap.user');
+        $params['strPassword'] = Config::get('homeaway.soap.pass');
+        $params['strCOID'] = Config::get('homeaway.soap.coid');
 
         $response = $this->makeCall($name, $params);
         $this->log("Response:\n" . print_r($response, true) . "\n");

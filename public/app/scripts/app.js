@@ -7,7 +7,7 @@ angular.module('cateredTo', ['ui.router', 'restfulResource', 'ui.bootstrap', 'dw
 
         $stateProvider
         .state('home', {
-            url: '',
+            url: '/',
             templateUrl: 'views/home/home.html',
             data: {
                 pageClass: 'home-page'
@@ -16,7 +16,7 @@ angular.module('cateredTo', ['ui.router', 'restfulResource', 'ui.bootstrap', 'dw
 
         $stateProvider
         .state('blog', {
-            url: '',
+            url: '/blog',
             templateUrl: 'views/blog/blog-listing.html',
             data: {
                 pageClass: 'blog-page'
@@ -94,6 +94,10 @@ angular.module('cateredTo', ['ui.router', 'restfulResource', 'ui.bootstrap', 'dw
         .state('booking.charges', {
             url: '/charges',
             templateUrl: 'views/villa/booking/charges.html'
+        })
+        .state('booking.payment', {
+            url: '/payment',
+            templateUrl: 'views/villa/booking/payment.html',
         });
 
     }

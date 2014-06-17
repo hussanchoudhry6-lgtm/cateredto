@@ -25,6 +25,7 @@ class BookingController extends ResourceController
         $input = array_except(Input::all(), Booking::$quoteFields);
         try {
             $booking = $this->updateEntity($id, $input);
+            $booking->forgetQuote();
         }
         catch (ValidationException $ex) {
             return $this->invalid($ex);
@@ -38,12 +39,14 @@ class BookingController extends ResourceController
             return $this->alert($ex->getMessage());
         }
 
-        return Response::json($booking);
+        return $this->show($booking->id);
     }
 
     protected function saveQuote(Booking $booking, stdClass $quote)
     {
         $traverser = App::make('HATraverser');
         $traverser->processData($booking, $quote);
+        $booking->save();
+        $traverser->processRelations($booking, $quote);
     }
 }
