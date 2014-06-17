@@ -1,5 +1,7 @@
 <?php
 
+use Designwerk\Common\ResourceController;
+
 class BookingController extends ResourceController
 {
     public function __construct(Booking $model)

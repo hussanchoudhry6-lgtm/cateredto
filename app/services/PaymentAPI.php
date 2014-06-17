@@ -1,5 +1,7 @@
 <?php
 
+use Designwerk\Common\AlertException;
+
 class PaymentAPI
 {
     protected $url;

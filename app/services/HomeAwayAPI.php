@@ -1,6 +1,7 @@
 <?php
 
 use Designwerk\Stability\CircuitBreaker;
+use Designwerk\Common\AlertException;
 
 class HomeAwayAPI
 {

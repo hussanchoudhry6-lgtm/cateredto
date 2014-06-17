@@ -1,6 +1,6 @@
 <?php
 
-use Illuminate\Database\Eloquent\Collection;
+use Designwerk\Common\ResourceController;
 
 class PropertyController extends ResourceController
 {
