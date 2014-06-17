@@ -2,6 +2,8 @@
 
 namespace Designwerk\Common;
 
+use \RuntimeException;
+
 class ValidationException extends RuntimeException
 {
     /**
