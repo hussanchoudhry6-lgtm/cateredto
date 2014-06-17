@@ -9,12 +9,18 @@ class HomeAwayAPI
 
     protected $client;
     protected $cache = array();
+
+    protected $user;
+    protected $pass;
     protected $strCOID;
 
 
     public function __construct()
     {
         $this->client = new SoapClient(Config::get('homeaway.soap.wsdl'));
+        $this->user = Config::get('homeaway.soap.user');
+        $this->pass = Config::get('homeaway.soap.pass');
+        $this->strCOID = Config::get('homeaway.soap.coid');
     }
 
     public function getClient()
@@ -27,9 +33,9 @@ class HomeAwayAPI
         $params = isset($arguments[0]) ? $arguments[0] : array();
         $this->log("<pre>API Call: $name\n" . print_r($params, true) . "\n");
 
-        $params['strUserId'] = Config::get('homeaway.soap.user');
-        $params['strPassword'] = Config::get('homeaway.soap.pass');
-        $params['strCOID'] = Config::get('homeaway.soap.coid');
+        $params['strUserId'] = $this->user;
+        $params['strPassword'] = $this->pass;
+        $params['strCOID'] = $this->strCOID;
 
         $response = $this->makeCall($name, $params);
         $this->log("Response:\n" . print_r($response, true) . "\n");
@@ -46,7 +52,7 @@ class HomeAwayAPI
         }
         catch (SoapFault $ex) {
             CircuitBreaker::trigger($serviceName, $ex);
-            $msg = preg_replace('/^Error: ', '', $ex->getMessage());
+            $msg = preg_replace('/^Error: /', '', $ex->getMessage());
             throw new RuntimeException($msg, 102, $ex);
         }
         catch (Exception $Ex) {
