@@ -15,5 +15,11 @@
         "psr-4": {
             "Designwerk\\Common\\": "src/Designwerk/Common/"
         }
-    }
+    },
+    "require": {
+        "laravel/framework": "4.*"
+    },
+    "require-dev": {
+        "itsgoingd/clockwork": "dev-master"
+    },
 }

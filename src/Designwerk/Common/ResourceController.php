@@ -2,9 +2,7 @@
 
 namespace Designwerk\Common;
 
-use \BaseController;
-
-abstract class ResourceController extends BaseController
+abstract class ResourceController extends ClockworkController
 {
     /**
      *
