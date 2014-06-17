@@ -86,49 +86,76 @@
 
             <h2>Select Amenities</h2>
 
-            <form id="amenities" class="form-horizontal push-bottom">
-                <label class="checkbox-inline">
-                    <input type="checkbox">Pool</input>
-                </label>
-                <label class="checkbox-inline">
-                    <input type="checkbox">Outdoor shower</input>
-                </label>
-                <label class="checkbox-inline">
-                    <input type="checkbox">Hot tub</input>
-                </label>
-                <label class="checkbox-inline">
-                    <input type="checkbox">Walk to beach</input>
-                </label>
-                <label class="checkbox-inline">
-                    <input type="checkbox">AC bedrooms</input>
-                </label>
-                <label class="checkbox-inline">
-                    <input type="checkbox">Walk to town</input>
-                </label>
-                <label class="checkbox-inline">
-                    <input type="checkbox">AC full house</input>
-                </label>
-                <label class="checkbox-inline">
-                    <input type="checkbox">Sunrise views</input>
-                </label>
-                <label class="checkbox-inline">
-                    <input type="checkbox">Waterfront</input>
-                </label>
-                <label class="checkbox-inline">
-                    <input type="checkbox">Outdoor grill</input>
-                </label>
-                <label class="checkbox-inline">
-                    <input type="checkbox">Children welcome</input>
-                </label>
-                <label class="checkbox-inline">
-                    <input type="checkbox">Walking trails</input>
-                </label>
-                <label class="checkbox-inline">
-                    <input type="checkbox">Heated pools</input>
-                </label>
-                <label class="checkbox-inline">
-                    <input type="checkbox">Stereo</input>
-                </label>
+            <form id="amenities-form" class="form-horizontal push-bottom">
+                <div class="amenity">
+                    <input type="checkbox" value="None" id="pool" name="check">Pool</input>
+                    <label for="pool"></label>
+                </div>
+
+                <div class="amenity">
+                    <input type="checkbox" value="None" id="outdoorShower" name="check">Outdoor shower</input>
+                    <label for="outdoorShower"></label>
+                </div>   
+
+                <div class="amenity">
+                    <input type="checkbox" value="None" id="hotTub" name="check">Hot Tub</input>
+                    <label for="hotTub"></label>
+                </div>
+
+                <div class="amenity">
+                    <input type="checkbox" value="None" id="walkToBeach" name="check">Walk to beach</input>
+                    <label for="walkToBeach"></label>
+                </div>
+
+                <div class="amenity">
+                    <input type="checkbox" value="None" id="acBedrooms" name="check">AC bedrooms</input>
+                    <label for="acBedrooms"></label>
+                </div>
+
+                <div class="amenity">
+                    <input type="checkbox" value="None" id="walkToTown" name="check">Walk to town</input>
+                    <label for="walkToTown"></label>
+                </div>
+
+                <div class="amenity">
+                    <input type="checkbox" value="None" id="acFullHouse" name="check">AC full house</input>
+                    <label for="acFullHouse"></label>
+                </div>
+
+                <div class="amenity">
+                    <input type="checkbox" value="None" id="sunriseViews" name="check">Sunrise views</input>
+                    <label for="sunriseViews"></label>
+                </div>
+
+                <div class="amenity">
+                    <input type="checkbox" value="None" id="waterfront" name="check">Waterfront</input>
+                    <label for="waterfront"></label>
+                </div>
+
+                <div class="amenity">
+                    <input type="checkbox" value="None" id="outdoorGrill" name="check">Outdoor grill</input>
+                    <label for="outdoorGrill"></label>
+                </div>
+
+                <div class="amenity">
+                    <input type="checkbox" value="None" id="childrenWelcome" name="check">Children welcome</input>
+                    <label for="childrenWelcome"></label>
+                </div>
+
+                <div class="amenity">
+                    <input type="checkbox" value="None" id="walkingTrails" name="check">Walking trails</input>
+                    <label for="walkingTrails"></label>
+                </div>
+
+                <div class="amenity">
+                    <input type="checkbox" value="None" id="heatedPool" name="check">Heated pool</input>
+                    <label for="heatedPool"></label>
+                </div>                
+
+                <div class="amenity">
+                    <input type="checkbox" value="None" id="stereo" name="check">Stereo</input>
+                    <label for="stereo"></label>
+                </div>
             </form>
 
             <button class="full-width">Update Results</button>

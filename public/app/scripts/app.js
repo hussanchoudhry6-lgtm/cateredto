@@ -15,6 +15,15 @@ angular.module('cateredTo', ['ui.router', 'restfulResource', 'ui.bootstrap', 'dw
         });
 
         $stateProvider
+        .state('blog', {
+            url: '',
+            templateUrl: 'views/blog/blog-listing.html',
+            data: {
+                pageClass: 'blog-page'
+            }
+        });
+
+        $stateProvider
         .state('villas', {
             url: '/villas',
             templateUrl: 'views/search/villas.html',
