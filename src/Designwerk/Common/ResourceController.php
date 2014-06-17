@@ -5,6 +5,7 @@ namespace Designwerk\Common;
 use \Eloquent;
 use \Response;
 use \Input;
+use \Validator;
 
 abstract class ResourceController extends ClockworkController
 {
