@@ -184,6 +184,7 @@ h4 {
 #masthead .unit {
     line-height: 1;
     font-size: 14px;
+    float: left;
 }
 
 #masthead .small {
@@ -389,6 +390,7 @@ a.black:hover {
 header {
     width: 100%;
     background-color: #EC6C49;
+    height: 20px;
 }
 
 #header-strapline {
@@ -725,6 +727,7 @@ button:focus {
 .blog-details {
     width: 42%;
     padding-top: 10px;
+    padding-right: 12px;
 }
 
 .blog-date {
@@ -889,15 +892,19 @@ button:focus {
 
 /* Re-usable universal styles */
 .no-right-margin {
-    margin-right: 0 !important;
+    margin-right: 0;
 }
 
 .left-margin {
-    margin-left: 10px !important;
+    margin-left: 10px;
 }
 
 .no-right-padding {
-    padding-right: 0 !important;
+    padding-right: 0;
+}
+
+.no-left-padding {
+    padding-left: 0;
 }
 
 /* SVG icons css - iconizr.com */
@@ -964,19 +971,61 @@ button:focus {
     }
 
     #masthead-strapline {
-    position: relative !important;
-    bottom: auto !important;
-    right: auto !important;
-    width: auto !important;
+        position: relative !important;
+        bottom: auto !important;
+        right: auto !important;
+        width: auto !important;
     }
 
-  .icon-catered-to-logo-dims {
-    margin-bottom: 200px;
-  }
+    .icon-catered-to-logo-dims {
+        margin-bottom: 200px;
+    }
 
-  #masthead {
-    background-position: -180px -150px !important;
+    #masthead {
+        background-position: -180px -150px !important;
+    }
+
+    #header-strapline {
+        width: 100%;
+        text-align: center;
+        margin-left: 0;
+    }
+
+    .no-right-padding {
+        padding-right: 30px;
+    }
+
+    .no-left-padding {
+        padding-left: 30px;
+    }
+
+    #navOuter {
+        display: inline-block;
+        position: relative;
+        left: 50%;
+        transition: margin-left 1s;
+        -moz-transition: margin-left 1s;
+        -webkit-transition: margin-left 1s;
+        -o-transition: margin-left 1s;
 }
+
+    #navInner {
+        position: relative;
+        left: -50%;
+    }
+
+    nav > ul > li {
+        margin-right: 15%;
+    }
+
+    .mobile-hide {
+        display: none;
+    }
+
+    #content {
+        background-size: inherit;
+        background-position: -160px -25px;
+    }
 }
 /* mobile styles end */
 
@@ -996,6 +1045,12 @@ button:focus {
 @media (min-width: 788px) {
   .container {
     width: 100% !important;
+  }
+}
+
+@media (max-width: 992px) {
+  .blog-details {
+    width: auto;
   }
 }
 
