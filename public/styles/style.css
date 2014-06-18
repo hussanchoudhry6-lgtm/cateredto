@@ -618,6 +618,7 @@ button:focus {
 
 #search-filters {
     width: 250px;
+    overflow: auto;
 }
 
 #search-filters li {
@@ -660,6 +661,7 @@ button:focus {
     width: 100%;
     text-transform: uppercase;
     background-position:right 8px center;
+    border: 1px solid #ccc;
 }
 
 .list-inline > li {
@@ -903,6 +905,10 @@ button:focus {
     margin-left: 10px;
 }
 
+.nowrap {
+    white-space: nowrap;
+}
+
 .no-right-padding {
     padding-right: 0;
 }
@@ -961,7 +967,45 @@ button:focus {
 /* *************** MEDIA QUERIES *************** */
 
 /* mobile styles */
-@media (max-width: 768px) {
+
+@media (max-width: 480px) {
+    #search-filters {
+        width: 100%;
+    }
+
+    #search-filters li {
+        width: 48.5%;
+        margin: 0 3% 3% 0;
+    }
+    
+    #social {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    #search-block {
+        margin-right: 0 !important;
+    }
+
+    #search {
+        width: 100%;
+        border-left: 2px solid #EC6C49;
+        padding-left: 10px;
+        margin-right: 0 !important;
+        padding-top: 0 !important;
+        padding-bottom: 5px;
+    }
+
+    #details .component {
+        min-height: inherit;
+    }
+
+    #search a {
+        margin-right: 10px;
+    }
+}
+
+@media (max-width: 767px) {
     footer ul li {
         float: none;
     }
@@ -1000,11 +1044,11 @@ button:focus {
     }
 
     .no-left-padding {
-        padding-left: 30px;
+        padding-left: 0px;
     }
 
     nav > ul > li {
-        margin-right: 10px;
+        margin-right: 0px;
     }
 
     #header-navigation {
@@ -1033,7 +1077,7 @@ button:focus {
 
 @media (min-width: 768px) {
     #details {
-        width: 392px;
+        width: 393px;
         padding: 0;
         margin-right: 30px;
     }
