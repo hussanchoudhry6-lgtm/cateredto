@@ -591,7 +591,6 @@ button:focus {
 #masthead-strapline {
     width: 380px;
     margin-top: 85px;
-    padding-left: 10px;
 }
 
 #masthead-strapline q {
@@ -1006,6 +1005,14 @@ button:focus {
 }
 
 @media (max-width: 767px) {
+    #masthead-strapline small {
+        float: none !important;
+    }
+
+    #quick-search {
+        height: auto;
+    }
+
     footer ul li {
         float: none;
     }
@@ -1023,6 +1030,8 @@ button:focus {
         bottom: auto !important;
         right: auto !important;
         width: auto !important;
+        margin-top: 30px;
+        padding: 0 30px;
     }
 
     .icon-catered-to-logo-dims {
@@ -1076,6 +1085,12 @@ button:focus {
 /* mobile styles end */
 
 @media (min-width: 768px) {
+    #masthead-strapline {
+        padding-left: 10px;
+        padding-right: 0px;
+        }
+
+
     #details {
         width: 393px;
         padding: 0;
