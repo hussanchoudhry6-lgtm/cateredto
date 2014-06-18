@@ -1017,8 +1017,17 @@ button:focus {
 
     #content {
         background-size: inherit;
-        background-position: -160px -25px;
+        background-position: -160px -40px;
     }
+
+    .icon-catered-to-logo-dims {
+        margin: 15px auto;
+    }
+
+    .icon-catered-to-logo-dims {
+        margin-bottom: 265px;
+    }
+
 }
 /* mobile styles end */
 
