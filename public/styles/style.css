@@ -372,6 +372,10 @@ a.black:hover {
     color: #e1342b;
 }
 
+#social {
+    margin-right: 0px !important;
+}
+
 #social .full-width {
     margin: 5px 0;
     overflow: auto;
