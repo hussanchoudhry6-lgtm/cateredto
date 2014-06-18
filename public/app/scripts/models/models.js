@@ -32,9 +32,9 @@ angular.module('cateredTo')
 }]);
 
 angular.module('cateredTo')
-.factory('Payment', ['restfulResource', function($resource) {
+.factory('Card', ['restfulResource', function($resource) {
     return $resource(
-        '/payments/:id',
+        '/cards/:id',
         {id: '@id'}
     );
 }]);

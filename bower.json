@@ -7,6 +7,6 @@
     "angular-resource": "*",
     "bootstrap": "*",
     "angular-bootstrap": "*",
-    "dw-ng-commons": "git@bitbucket.org:designwerk/angular-js-commons.git#1.*"
+    "dw-ng-commons": "git@bitbucket.org:designwerk/angular-commons.git#1.*"
   }
 }

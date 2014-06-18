@@ -22,7 +22,7 @@ Route::resource('properties', 'PropertyController', array(
 Route::resource('bookings', 'BookingController', array(
     'only' => array('show', 'store', 'update'),
 ));
-Route::resource('payments', 'PaymentController', array(
+Route::resource('cards', 'CreditCardController', array(
     'only' => array('store'),
 ));
 

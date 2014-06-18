@@ -51,14 +51,14 @@ App::error(function(Exception $ex, $code)
 	Log::error($ex);
 });
 
-App::error(function(AlertException $ex, $code)
+App::error(function(Designwerk\Common\AlertException $ex, $code)
 {
     return Response::json(array(
         'alert' => $ex->getMessage(),
     ), 500);
 });
 
-App::error(function(ValidationException $ex, $code)
+App::error(function(Designwerk\Common\ValidationException $ex, $code)
 {
     return Response::json(array(
         'validation' => $ex->getMessageList(),
