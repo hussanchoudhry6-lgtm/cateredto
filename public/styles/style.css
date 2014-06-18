@@ -709,6 +709,7 @@ button:focus {
     padding: 5px 3px 3px 5px;
     line-height: 0.9;
     background-position: right 2px center;
+    position: relative;
 }
 
 #subscribe:hover {
@@ -716,6 +717,11 @@ button:focus {
     background-color: #EC6C49;
 }
 
+#subscribe .icon-crosshair-dims {
+    position: absolute;
+    right: 3px;
+    top: 3px;
+}
 
 .full-width {
     width:100%
@@ -784,18 +790,23 @@ button:focus {
 
 #villas .previous-arrow, #villas .next-arrow{
     height: 157px;
-    width: 18px;
+    width: 2%;
 }
 
 #villa-feed {
     padding-top: 5px;
+    width: 90%;
 }
 
 #villa-feed li {
     margin-right: 20px;
     padding: 0;
-    width: 206px;
+    width: 23%;
     float: left;
+}
+
+#villa-feed img {
+    width: 100%;
 }
 
 .villa-listings-page #villa-feed li:nth-child(3n) {
@@ -929,7 +940,7 @@ button:focus {
 .icon-checkin-dims{width:21px;height:15px}
 .icon-checkout,.icon-checkout\:regular{background-image:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20id%3D%22checkout-Layer_1%22%20xml%3Aspace%3D%22preserve%22%20height%3D%2215%22%20viewBox%3D%220%200%2021.32%2014.522%22%20width%3D%2221%22%20version%3D%221.1%22%20y%3D%220px%22%20x%3D%220px%22%20enable-background%3D%22new%200%200%2021.32%2014.522%22%3E%3Crect%20y%3D%220%22%20x%3D%220%22%20height%3D%2214.522%22%20width%3D%2221.32%22%20fill%3D%22%23D4D4D3%22%2F%3E%3Cpolygon%20points%3D%2221.32%200%2021.32%2014.522%200%2014.522%22%20fill%3D%22%23EC6C49%22%2F%3E%3C%2Fsvg%3E');background-repeat:no-repeat}
 .icon-checkout-dims{width:21px;height:15px}
-.icon-crosshair,.icon-crosshair\:regular, #subscribe{background-image:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20id%3D%22crosshair-Layer_1%22%20xml%3Aspace%3D%22preserve%22%20height%3D%2213%22%20viewBox%3D%220%200%2013.333%2013.333%22%20width%3D%2213%22%20version%3D%221.1%22%20y%3D%220px%22%20x%3D%220px%22%20enable-background%3D%22new%200%200%2013.333%2013.333%22%3E%3Cpolygon%20points%3D%2213.333%205.671%207.661%205.671%207.661%200%205.672%200%205.672%205.671%200%205.671%200%207.662%205.672%207.662%205.672%2013.333%207.661%2013.333%207.661%207.662%2013.333%207.662%22%20fill%3D%22%23EC6C49%22%2F%3E%3C%2Fsvg%3E');background-repeat:no-repeat}
+.icon-crosshair,.icon-crosshair\:regular{background-image:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20id%3D%22crosshair-Layer_1%22%20xml%3Aspace%3D%22preserve%22%20height%3D%2213%22%20viewBox%3D%220%200%2013.333%2013.333%22%20width%3D%2213%22%20version%3D%221.1%22%20y%3D%220px%22%20x%3D%220px%22%20enable-background%3D%22new%200%200%2013.333%2013.333%22%3E%3Cpolygon%20points%3D%2213.333%205.671%207.661%205.671%207.661%200%205.672%200%205.672%205.671%200%205.671%200%207.662%205.672%207.662%205.672%2013.333%207.661%2013.333%207.661%207.662%2013.333%207.662%22%20fill%3D%22%23EC6C49%22%2F%3E%3C%2Fsvg%3E');background-repeat:no-repeat}
 .icon-crosshair-dims{width:13px;height:13px}
 .icon-dropdown,.icon-dropdown\:regular {background-image:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20id%3D%22dropdown-Layer_1%22%20xml%3Aspace%3D%22preserve%22%20height%3D%2210%22%20viewBox%3D%220%200%2010.204%2010.2%22%20width%3D%2210%22%20version%3D%221.1%22%20y%3D%220px%22%20x%3D%220px%22%20enable-background%3D%22new%200%200%2010.204%2010.2%22%3E%3Cpolygon%20points%3D%2210.204%200%2010.204%2010.2%200%2010.2%22%20fill%3D%22%23EC6C49%22%2F%3E%3C%2Fsvg%3E');background-repeat:no-repeat}
 .icon-dropdown-dims{width:10px;height:10px}
@@ -1005,6 +1016,26 @@ button:focus {
 }
 
 @media (max-width: 767px) {
+    .review {
+        margin-bottom: 30px;
+    }
+
+    #villa-container {
+        display: none;
+    }
+
+    #body-content-inner {
+        margin-top: 0 !important;
+    }
+
+    #body-content {
+        margin-top: 30px;
+    }
+
+    #gradient {
+        display: none;
+    }
+
     #masthead-strapline small {
         float: none !important;
     }
@@ -1022,7 +1053,8 @@ button:focus {
     }
 
     #footer-strapline {
-    margin-left: 0px !important;
+        margin-left: 0px !important;
+        width: auto;
     }
 
     #masthead-strapline {
@@ -1090,7 +1122,6 @@ button:focus {
         padding-right: 0px;
         }
 
-
     #details {
         width: 393px;
         padding: 0;
@@ -1101,6 +1132,11 @@ button:focus {
         margin-left: 0;
         margin-right: 0;
     }
+
+    #footer-strapline {
+        padding: 0; 
+    }
+
 }
 
 @media (min-width: 788px) {
