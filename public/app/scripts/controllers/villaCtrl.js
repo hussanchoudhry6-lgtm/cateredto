@@ -7,7 +7,10 @@ angular.module('cateredTo')
 function($scope,   ErrorHandler,   $state,   villa,   Booking) {
 
     $scope.villa = villa;
-
+    $scope.selected = {
+        picture: villa.pic_list[0],
+        offset: 0
+    };
 
     $scope.getQuote = function()
     {

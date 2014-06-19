@@ -51,7 +51,7 @@ function ($stateProvider,   $urlRouterProvider) {
         templateUrl: 'views/villa/villa.html',
         controller: 'VillaCtrl',
         data: {
-            pageClass: ''
+            pageClass: 'villa-details-page'
         },
         resolve: {
             villa: function(Property, $stateParams) {

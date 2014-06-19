@@ -1,10 +1,51 @@
+<!-- title -->
 <div>
-    <h1>Villa {{villa.strName}}</h1>
-
-    <div class="villa-nav">
-        <a ui-sref=".description" ui-sref-active="active" class="btn btn-default">Description</a>
-        <a ui-sref=".dates" ui-sref-active="active" class="btn btn-default">Availability</a>
-    </div>
-
-    <div ui-view></div>
+    <span class="villa-name">Villa {{villa.strName}}</span>
+    <span class="villa-stats">{{ villa.dblBeds }} BED | {{ villa.dblBaths }} BATH | SLEEPS {{ villa.intOccu }}</span>
 </div>
+
+<div class="row">
+    <div class="col-md-9">
+
+        <!-- main villa picture -->
+        <div class="row">
+            <div class="col-md-12">
+                <div class="content-container main clearfix">
+                    <div class="img-container">
+                        <img ng-src="{{selected.picture.strURL}}" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- picture browser -->
+        <div class="feed picture-feed">
+            <div class="previous-arrow">
+                <a class="icon icon-carousel-previous icon-carousel-previous-dims"></a>
+            </div>
+
+            <div class="row">
+                <div ng-repeat="p in villa.pic_list | limitTo: selected.offset + 4 | limitTo: -4" class="col-sm-3 col-xs-6">
+                    <div class="content-container">
+                        <div class="img-container">
+                            <a ng-mouseover="selected.picture = p"><img ng-src="{{p.strURL}}" ng-class="p.classes" /></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="next-arrow">
+                <a class="icon icon-carousel-next icon-carousel-next-dims"></a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- navigation -->
+<div class="villa-nav">
+    <a ui-sref=".description" ui-sref-active="active" class="btn btn-default">Description</a>
+    <a ui-sref=".dates" ui-sref-active="active" class="btn btn-default">Availability</a>
+</div>
+
+<div ui-view></div>
