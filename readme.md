@@ -1,5 +1,11 @@
 ## Catered To
 
+# Requires
+
+* SASS
+* Composer
+* Bower
+
 ## Ref
 
 I am not sure if you were sent the following but below are some pointers at using the API and I have attached a document on the RESCO site.
