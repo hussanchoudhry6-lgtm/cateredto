@@ -1,6 +1,10 @@
 <div>
-    <h3>Villa {{villa.strName}}</h3>
-    <a ui-sref=".description" ui-sref-active="active">Description</a>
-    <a ui-sref=".dates" ui-sref-active="active">Availability</a>
+    <h1>Villa {{villa.strName}}</h1>
+
+    <div class="villa-nav">
+        <a ui-sref=".description" ui-sref-active="active" class="btn btn-default">Description</a>
+        <a ui-sref=".dates" ui-sref-active="active" class="btn btn-default">Availability</a>
+    </div>
+
     <div ui-view></div>
 </div>

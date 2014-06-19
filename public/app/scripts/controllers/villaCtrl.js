@@ -6,22 +6,39 @@ angular.module('cateredTo')
         '$scope', 'ErrorHandler', '$state', 'villa', 'Booking',
 function($scope,   ErrorHandler,   $state,   villa,   Booking) {
 
-    $scope.dates = {};
     $scope.villa = villa;
 
 
-    $scope.bookNow = function()
+    $scope.getQuote = function()
     {
         var booking = new Booking();
         booking.strProperty = $scope.villa.strPropId;
-        booking.strCheckIn = $scope.dates.strCheckIn;
-        booking.intNights = $scope.dates.intNights;
 
-        booking.$create(
-            function() {
-                $state.go('booking.details', {id: booking.id});
+        booking.strCheckIn = $scope.details.strCheckIn;
+        booking.intNights = $scope.details.intNights;
+
+        booking.intAdults = $scope.details.intAdults;
+        booking.intChildren = $scope.details.intChildren;
+
+        $scope.loading(true);
+        return booking.$create(
+            function()
+            {
+                $scope.booking = booking;
             },
             ErrorHandler.response
         );
+    }
+
+    $scope.bookNow = function()
+    {
+        if ($scope.booking) {
+            $state.go('booking.details', {id: $scope.booking.id});
+        }
+        else {
+            $scope.getQuote().then(function() {
+                $state.go('booking.details', {id: $scope.booking.id});
+            });
+        }
     }
 }]);

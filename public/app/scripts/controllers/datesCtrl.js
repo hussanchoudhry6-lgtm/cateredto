@@ -16,7 +16,7 @@ function($scope,   $filter)
             return;
         }
 
-        var d = $scope.dates;
+        var d = $scope.details;
         var date = new Date(data.date);
 
         if (!d.checkin) {
@@ -52,7 +52,7 @@ function($scope,   $filter)
 
     $scope.isValidBooking = function()
     {
-        var d = $scope.dates;
+        var d = $scope.details;
         if (!d.checkin || ! d.checkout) {
             return false;
         }
@@ -74,7 +74,7 @@ function($scope,   $filter)
 
     function isWithinSelection(date)
     {
-        var d = $scope.dates;
+        var d = $scope.details;
         if (!d.checkin) {
             return false;
         } else if (!d.checkout) {
@@ -104,7 +104,7 @@ function($scope,   $filter)
 
     $scope.isClashedBooking = function()
     {
-        var d = $scope.dates;
+        var d = $scope.details;
         if (!d.checkin || !d.checkout) {
             return false;
         }

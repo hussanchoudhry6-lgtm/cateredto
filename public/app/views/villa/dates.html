@@ -1,24 +1,47 @@
-<h4>Dates</h4>
+<form class="form-horizontal row" role="form">
 
-<div>Checkin: {{ dates.checkin | date : 'fullDate' }}</div>
-<div>Checkout: {{ dates.checkout | date : 'fullDate' }}</div>
+    <div class="col-md-7">
+        <div>
+            <monthpane ahead="0" classify="classifyDay"></monthpane>
+            <monthpane ahead="1" classify="classifyDay"></monthpane>
+            <monthpane ahead="2" classify="classifyDay"></monthpane>
+        </div>
+        <div>
+            <monthpane ahead="3" classify="classifyDay"></monthpane>
+            <monthpane ahead="4" classify="classifyDay"></monthpane>
+            <monthpane ahead="5" classify="classifyDay"></monthpane>
+        </div>
 
-<div>
-    <a ng-click="bookNow()" class="btn btn-default" ng-disabled="!isValidBooking()">Book Now</a>
-</div>
+        <div ng-show="isClashedBooking()">
+            The selected dates clash with an existing booking.
+        </div>
+    </div>
 
-<div>
-    <monthpane ahead="0" classify="classifyDay"></monthpane>
-    <monthpane ahead="1" classify="classifyDay"></monthpane>
-    <monthpane ahead="2" classify="classifyDay"></monthpane>
-</div>
-<div>
-    <monthpane ahead="3" classify="classifyDay"></monthpane>
-    <monthpane ahead="4" classify="classifyDay"></monthpane>
-    <monthpane ahead="5" classify="classifyDay"></monthpane>
-</div>
+    <div class="col-md-5">
 
-<div ng-show="isClashedBooking()">
-    The selected dates clash with an existing booking.
-</div>
+        <div>Checkin: {{ details.checkin | date : 'fullDate' }}</div>
+        <div>Nights: {{ details.intNights }}</div>
+
+        <div form-group="intAdults">
+            <label class="control-label">No of Adults</label>
+            <div>
+                <select class="form-control tiny-control" ng-model="details.intAdults" ng-options="n for n in [] | range:1:16"></select>
+            </div>
+        </div>
+
+        <div form-group="intChildren">
+            <label class="control-label">No of Children</label>
+            <div>
+                <select class="form-control tiny-control" ng-model="details.intChildren" ng-options="n for n in [] | range:0:16"></select>
+            </div>
+        </div>
+
+        <a ng-click="bookNow()" class="btn btn-default" ng-disabled="!isValidBooking()">Book Now</a>
+        <a ng-click="getQuote()" class="btn btn-default" ng-disabled="!isValidBooking()">Get Quote</a>
+
+        <div>Cost: {{ booking.dblTotalCost }}</div>
+
+    </div>
+
+</form>
 

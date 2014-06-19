@@ -22,6 +22,14 @@ class Booking extends Eloquent
         'strZIP'        => '',
     );
 
+    public static $basicFields = array(
+        'strProperty',
+        'strCheckIn',
+        'intNights',
+        'intAdults',
+        'intChildren',
+    );
+
     public static $quoteFields = array(
         'dblTotalGoods',
         'dblTotalTax',

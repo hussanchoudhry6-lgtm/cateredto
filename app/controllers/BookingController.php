@@ -12,24 +12,20 @@ class BookingController extends ResourceController
 
     public function store()
     {
-        $booking = parent::createEntity(Input::all(), array(
-            'strProperty',
-            'strCheckIn',
-            'intNights'
-        ));
+        $booking = parent::createEntity(Input::all(), Booking::$basicFields);
 
-        return Response::json($booking);
+        $quote = HA::getReservationQuery(Input::all());
+        $this->saveQuote($booking, $quote);
+
+        return $this->show($booking->id);
     }
 
     public function update($id)
     {
-        $input = array_except(Input::all(), Booking::$quoteFields);
+        $except = array_merge(Booking::$quoteFields, Booking::$basicFields);
+        $input = array_except(Input::all(), $except);
 
         $booking = $this->updateEntity($id, $input);
-        $booking->forgetQuote();
-
-        $quote = HA::getReservationQuery(Input::all());
-        $this->saveQuote($booking, $quote);
 
         return $this->show($booking->id);
     }

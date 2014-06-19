@@ -2,6 +2,8 @@
 
     <div>Checkin: {{ booking.strCheckIn }}</div>
     <div>Nights: {{ booking.intNights }}</div>
+    <div>Adults: {{ booking.intAdults }}</div>
+    <div>Children: {{ booking.intChildren }}</div>
 
     <div form-group="strFName">
         <label class="col-sm-2 control-label">First Name</label>
@@ -88,20 +90,6 @@
         <label class="col-sm-2 control-label">Email</label>
         <div class="col-sm-10">
             <input type="text" class="form-control" ng-model="booking.strEmail">
-        </div>
-    </div>
-
-    <div form-group="intAdults">
-        <label class="col-sm-2 control-label">No of Adults</label>
-        <div class="col-sm-10">
-            <select class="form-control" ng-model="booking.intAdults" ng-options="n for n in [] | range:1:15"></select>
-        </div>
-    </div>
-
-    <div form-group="intChildren">
-        <label class="col-sm-2 control-label">No of Children</label>
-        <div class="col-sm-10">
-            <select class="form-control" ng-model="booking.intChildren" ng-options="n for n in [] | range:0:15"></select>
         </div>
     </div>
 

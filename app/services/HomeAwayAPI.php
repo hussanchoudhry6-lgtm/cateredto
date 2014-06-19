@@ -39,14 +39,12 @@ class HomeAwayAPI
     public function __call($name, $arguments=array())
     {
         $params = isset($arguments[0]) ? $arguments[0] : array();
-        $this->log("API Call: $name\n" . print_r($params, true) . "\n");
 
         $params['strUserId'] = $this->user;
         $params['strPassword'] = $this->pass;
         $params['strCOID'] = $this->strCOID;
 
         $response = $this->makeCall($name, $params);
-        $this->log("Response:\n" . print_r($response, true) . "\n");
 
         $result = $name . 'Result';
         return $response->$result;
@@ -56,16 +54,20 @@ class HomeAwayAPI
     {
         $serviceName = $requiresCustomerLink ? self::CUSTOMER : self::NAME;
         try {
-            return $this->client->$name($params);
+            $this->log("API Call: $name\n" . print_r($params, true) . "\n");
+            $response = $this->client->$name($params);
+            $this->log("Response:\n" . print_r($response, true) . "\n");
+            return $response;
         }
         catch (SoapFault $ex) {
             CircuitBreaker::trigger($serviceName, $ex);
-            $msg = preg_replace('/^Error: /', '', $ex->getMessage());
+            $msg = preg_replace('/^Error:\s*/', '', $ex->getMessage());
             throw new AlertException($msg);
         }
-        catch (Exception $Ex) {
+        catch (Exception $ex) {
+            Log::error($ex);
             CircuitBreaker::trigger($serviceName, $ex);
-            throw new $ex;
+            throw new AlertException('Something went wrong.');
         }
     }
 
