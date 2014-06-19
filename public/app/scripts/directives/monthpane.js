@@ -3,8 +3,12 @@
 angular.module('cateredTo')
 .directive('monthpane', function()
 {
+    var daysOfWeek = ['Su', 'M', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+
     function controller($scope)
     {
+        $scope.daysOfWeek = daysOfWeek;
+
         $scope.$on('monthpane.reclassify', function(event) {
             for (var i = 0; i < $scope.days.length; i++) {
                 var obj = $scope.days[i];
@@ -61,10 +65,40 @@ angular.module('cateredTo')
             ahead: '@',
             classify: '&'
         },
-        template: '<div class="monthpane"><div>{{ first.getMonth() }}</div>'
-                    + '<div class="daypane"><day ng-repeat="day in days" data="day"></day></div>'
+        template: '<div class="monthpane">'
+                    + '<div class="month-header">'
+                        + '<span class="month-name">{{ first | date: \'MMMM\' }}</span>'
+                        + '<span class="year">{{ first | date: \'yyyy\' }}</span>'
+                    + '</div>'
+                    + '<div class="daypane">'
+                        + '<span class="day day-header" ng-repeat="dayName in daysOfWeek">{{ dayName }}</span>'
+                        + '<day ng-repeat="day in days" data="day"></day>'
+                    + '</div>'
                 + '</div>',
         link: link,
         controller: controller
     }
 });
+
+angular.module('cateredTo')
+.directive('day', function()
+{
+    function link(scope, element, attrs)
+    {
+        element.on('click', function() {
+            scope.$apply(function() {
+                scope.$emit('day.click', scope.data);
+            });
+        });
+    }
+
+    return {
+        restrict: 'E',
+        scope: {
+            data: '='
+        },
+        template: '<span class="day" ng-class="data.classes">{{ data.date.getDate() }}</span>',
+        link: link
+    }
+});
+

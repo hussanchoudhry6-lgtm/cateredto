@@ -2,46 +2,46 @@
 <div class="row">
     <header class="col-md-12">
         <div class="row">
-            <div class="col-sm-4 col-xs-12">
+            <div class="col-sm-5 col-xs-12 no-right-padding mobile-hide">
                 <p id="header-strapline" class="pull-left">On island experts since 1989</p>
             </div>
-            <nav class="col-sm-6 col-xs-12 pull-right">
-                <ul id="header-navigation" class="list-unstyled list-inline">
-                    <li dropdown>
-                        <a class="dropdown-toggle">Villas</a>
-                        <ul class="dropdown-menu" role="menu" aria-labelledby="menu1">
-                            <li><a ui-sref="villas">Villas</a></li>
-                            <li><a>Advanced Search</a></li>
-                            <li><a>Map Search</a></li>
-                            <li><a>Amenities</a></li>
+                    <nav class="col-sm-7 col-xs-12 no-left-padding">
+                        <ul id="header-navigation" class="list-unstyled list-inline">
+                            <li dropdown>
+                                <a class="dropdown-toggle">Villas</a>
+                                <ul class="dropdown-menu" role="menu" aria-labelledby="menu1">
+                                    <li><a ui-sref="villas">Villas</a></li>
+                                    <li><a>Advanced Search</a></li>
+                                    <li><a>Map Search</a></li>
+                                    <li><a>Amenities</a></li>
+                                </ul>
+                            </li>
+                            <li dropdown>
+                                <a id="menu2" data-toggle="dropdown">Specials</a>
+                                <ul class="dropdown-menu" role="menu" aria-labelledby="menu2">
+                                    <li><a>Special dd 1</a></li>
+                                    <li><a>Special dd 2</a></li>
+                                    <li><a>Special dd 3</a></li>
+                                </ul>
+                            </li>
+                            <li dropdown>
+                                <a class="dropdown-toggle">About</a>
+                                <ul class="dropdown-menu" role="menu" aria-labelledby="menu3">
+                                    <li><a>About dd 1</a></li>
+                                    <li><a>About dd 2</a></li>
+                                    <li><a>About dd 3</a></li>
+                                </ul>
+                            </li>
+                            <li dropdown class="no-right-margin">
+                                <a class="dropdown-toggle">Contact</a>
+                                <ul class="dropdown-menu" role="menu" aria-labelledby="menu4">
+                                    <li><a>Contact dd 1</a></li>
+                                    <li><a>Contact dd 2</a></li>
+                                    <li><a>Contact dd 3</a></li>
+                                </ul>
+                            </li>
                         </ul>
-                    </li>
-                    <li dropdown>
-                        <a id="menu2" data-toggle="dropdown">Specials</a>
-                        <ul class="dropdown-menu" role="menu" aria-labelledby="menu2">
-                            <li><a>Special dd 1</a></li>
-                            <li><a>Special dd 2</a></li>
-                            <li><a>Special dd 3</a></li>
-                        </ul>
-                    </li>
-                    <li dropdown>
-                        <a class="dropdown-toggle">About</a>
-                        <ul class="dropdown-menu" role="menu" aria-labelledby="menu3">
-                            <li><a>About dd 1</a></li>
-                            <li><a>About dd 2</a></li>
-                            <li><a>About dd 3</a></li>
-                        </ul>
-                    </li>
-                    <li dropdown class="no-right-margin">
-                        <a class="dropdown-toggle">Contact</a>
-                        <ul class="dropdown-menu" role="menu" aria-labelledby="menu4">
-                            <li><a>Contact dd 1</a></li>
-                            <li><a>Contact dd 2</a></li>
-                            <li><a>Contact dd 3</a></li>
-                        </ul>
-                    </li>
-                </ul>
-            </nav>
+                    </nav>
         </div>
     </header>
 </div>
@@ -53,7 +53,7 @@
         <!-- row -->
         <div class="row">
             <!-- fl -->
-            <div class="fl col-sm-4 col-xs-6">
+            <div class="fl col-sm-4">
                 <a ui-sref="home">
                     <div class="icon icon-catered-to-logo icon-catered-to-logo-dims"></div>
                 </a>
@@ -63,14 +63,10 @@
             <!-- pull-right -->
             <div id="details" class="pull-right _col-sm-4 col-xs-12">
 
-                <!-- row -->
-                <div class="row">
-                    <h2 class="lg">VACATION VILLAS of ST. JOHN, USVI</h2>
-                </div>
-                <!-- row end -->
+                    <h2 class="lg">VACATION VILLAS of <span class="nowrap">ST. JOHN</span>, USVI</h2>
 
                 <!-- row -->
-                <div id="details" class="row unit">
+                <div class="unit">
                     <div id="weather" class="component orange-border-left">
                         <p id="temperature">92<sup>&deg;</sup></p>
                         <p class="small">Clear skies<br>with sun</p>
@@ -91,21 +87,22 @@
                             <div class="icon icon-social-count icon-social-count-dims no-right-margin"></div>
                         </div>
 
-                        <a id="subscribe" href="#">SUBSCRIBE</a>
+                        <a id="subscribe" href="#">SUBSCRIBE<div class="icon-crosshair icon-crosshair-dims"></div>
+                        </a>
                     </div>
                 </div>
 
                 <!-- only in home state -->
-                <div ng-show="isHome">
+                <div ng-show="isHome" class="full-width pull-left">
                     <!-- row -->
-                    <div class="row" >
+                    <div class="full-width unit" >
                         <h2 class="alt">SEARCH OUR VACATION VILLAS</h2>
                     </div>
                     <!-- row end -->
 
                     <!-- row -->
-                    <div id="quick-search" class="row unit">
-                        <div class="component orange-border-left">
+                    <div id="quick-search" class="_row unit">
+                        <div id="search-block" class="component orange-border-left">
                             <ul id="search-filters" class="list-unstyled">
                                 <li><a class="white-background" href="#">Arrive</a></li>
                                 <li><a class="white-background" href="#">Depart</a></li>
@@ -122,9 +119,9 @@
                     <!-- row end -->
 
                     <!-- row -->
-                    <div class="row">
-                        <div id="masthead-strapline" class="_col-xs-12">
-                            <q>Whatever your Holiday desires, we cater to you. <small class="text-right pull-right">&ndash; Our Promise</small></q>
+                    <div class="row pull-left">
+                        <div id="masthead-strapline" class="col-xs-12">
+                            <q>Whatever your Holiday desires, we cater to you. <small class="text-right pull-right nowrap">&ndash; Our Promise</small></q>
                         </div>
                     </div>
                     <!-- row end -->

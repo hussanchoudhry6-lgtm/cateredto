@@ -3,13 +3,18 @@
 angular.module('cateredTo')
 .controller('IndexCtrl', [
 
-        '$rootScope', '$state',
-function($rootScope,   $state)
+        '$rootScope', 'Loading',
+function($rootScope,   Loading)
 {
     $rootScope.isHome = false;
     $rootScope.pageClass = '';
+    $rootScope.loading = Loading;
+    $rootScope.details = {
+        intAdults: 2,
+        intChildren: 0
+    };
 
-    $rootScope.$on('$stateChangeStart',
+    $rootScope.$on('$stateChangeSuccess',
     function(event, toState, toParams, fromState, fromParams){
         $rootScope.isHome = toState.name == 'home';
         $rootScope.pageClass = toState.data.pageClass ? toState.data.pageClass : '';

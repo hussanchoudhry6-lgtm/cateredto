@@ -15,6 +15,16 @@ class Property extends Eloquent
         );
     }
 
+    public function getDblBedsAttribute()
+    {
+        return rtrim($this->attributes['dblBeds'], '.0');
+    }
+
+    public function getDblBathsAttribute()
+    {
+        return rtrim($this->attributes['dblBaths'], '.0');
+    }
+
     public function picList()
     {
         return $this->hasMany('PictureInfo');

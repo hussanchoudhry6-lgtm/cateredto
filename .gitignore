@@ -8,4 +8,5 @@ composer.lock
 .env.*.php
 .env.php
 .DS_Store
+.sass-cache
 Thumbs.db

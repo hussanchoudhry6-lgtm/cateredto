@@ -1,20 +1,7 @@
 <?php
 
-class BaseController extends Controller {
-
-	public function __construct()
-	{
-		$this->beforeFilter(function()
-	 	{
-	 	    Event::fire('clockwork.controller.start');
-	 	});
-
-	 	$this->afterFilter(function()
-	 	{
-	 	    Event::fire('clockwork.controller.end');
-	 	});
-	}
-
+class BaseController extends Controller
+{
 	/**
 	 * Setup the layout used by the controller.
 	 *
@@ -27,5 +14,4 @@ class BaseController extends Controller {
 			$this->layout = View::make($this->layout);
 		}
 	}
-
 }

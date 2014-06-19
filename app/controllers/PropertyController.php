@@ -1,9 +1,16 @@
 <?php
 
-use Illuminate\Database\Eloquent\Collection;
+use Designwerk\Common\ResourceController;
 
-class PropertyController extends BaseController
+class PropertyController extends ResourceController
 {
+
+
+    public function __construct(Property $model)
+    {
+        parent::__construct($model);
+    }
+
     /**
      * Display a simple listing of the resources
      *
@@ -13,7 +20,7 @@ class PropertyController extends BaseController
     {
         $models = Property::with(array(
                     'picList' => function($query) {
-                        $query->select('property_id', 'strUrl', 'intWidth', 'intHeight')
+                        $query->select('property_id', 'strURL', 'intWidth', 'intHeight')
                                 ->groupBy('property_id');
                     }
                 ))

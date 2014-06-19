@@ -6,9 +6,7 @@
     "angular-ui-router": "*",
     "angular-resource": "*",
     "bootstrap": "*",
-    "angular-bootstrap": "*"
-  },
-  "resolutions": {
-    "dw-ng-commons": "1.*"
+    "angular-bootstrap": "*",
+    "dw-ng-commons": "git@bitbucket.org:designwerk/angular-commons.git#1.*"
   }
 }

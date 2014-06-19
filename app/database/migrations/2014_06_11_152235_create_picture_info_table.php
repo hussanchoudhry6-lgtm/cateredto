@@ -22,6 +22,7 @@ class CreatePictureInfoTable extends Migration {
 			$table->boolean('blnHasLargeImage');
 			$table->string('strImageHash');
 			$table->timestamps();
+			$table->softDeletes();
 
 			$table->index('property_id');
 		});

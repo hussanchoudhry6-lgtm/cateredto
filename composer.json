@@ -3,12 +3,19 @@
 	"description": "The Laravel Framework.",
 	"keywords": ["framework", "laravel"],
 	"license": "MIT",
+	"repositories": [
+	    {
+	        "type": "vcs",
+	        "url": "git@bitbucket.org:designwerk/laravel-commons.git"
+	    }
+	],
 	"require": {
-		"laravel/framework": "4.1.*"
+		"laravel/framework": "4.*",
+		"designwerk/laravel-commons": "1.0.*"
 	},
-	"require-dev": {
-		"itsgoingd/clockwork": "dev-master"
-	},
+    "require-dev": {
+        "itsgoingd/clockwork": "dev-master"
+    },
 	"autoload": {
 		"classmap": [
 			"app/commands",

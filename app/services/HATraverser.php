@@ -51,9 +51,8 @@ class HATraverser
         }
     }
 
-    protected function processObjects(stdClass $objectList)
+    public function processObjects(stdClass $objectList, Eloquent $parent=null, $relation=null)
     {
-        $objects = array();
         foreach ($objectList as $class => $list) {
 
             if (substr($class, 0, 3) != 'cls') {
@@ -70,31 +69,37 @@ class HATraverser
                 $list = array($list);
             }
 
-            foreach ($list as $item) {
+            foreach ($list as $data) {
                 $obj = new $class();
-                $relations = array();
+                $this->processData($obj, $data);
 
-                foreach ($item as $field => $value) {
-
-                    if (substr($field, 0, 3) == 'arr') {
-                        $name = lcfirst(substr($field, 3));
-                        $relations[$name] = $this->processObjects($value);
-                    } else {
-                        $obj->$field = $value;
-                    }
+                if ($parent) {
+                    $parent->$relation()->save($obj);
+                } else {
+                    $obj->save();
                 }
 
-                $obj->save();
-                foreach ($relations as $name => $list) {
-                    if (empty($list)) {
-                        continue;
-                    }
-                    $obj->$name()->saveMany($list);
-                }
-
-                $objects[] = $obj;
+                $this->processRelations($obj, $data);
             }
         }
-        return $objects;
+    }
+
+    public function processData($obj, $data)
+    {
+        foreach ($data as $field => $value) {
+            if (substr($field, 0, 3) != 'arr') {
+                $obj->$field = $value;
+            }
+        }
+    }
+
+    public function processRelations($obj, $data)
+    {
+        foreach ($data as $field => $value) {
+            if (substr($field, 0, 3) == 'arr') {
+                $name = lcfirst(substr($field, 3));
+                $this->processObjects($value, $obj, $name);
+            }
+        }
     }
 }

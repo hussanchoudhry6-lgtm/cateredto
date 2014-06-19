@@ -46,9 +46,23 @@ Log::useDailyFiles(storage_path() . '/logs/laravel.log', 0, Config::get('app.log
 |
 */
 
-App::error(function(Exception $exception, $code)
+App::error(function(Exception $ex, $code)
 {
-	Log::error($exception);
+	Log::error($ex);
+});
+
+App::error(function(Designwerk\Common\AlertException $ex, $code)
+{
+    return Response::json(array(
+        'alert' => $ex->getMessage(),
+    ), 500);
+});
+
+App::error(function(Designwerk\Common\ValidationException $ex, $code)
+{
+    return Response::json(array(
+        'validation' => $ex->getMessageList(),
+    ), 422);
 });
 
 /*

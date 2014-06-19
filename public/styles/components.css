@@ -1,0 +1,106 @@
+@import url(../components/bootstrap/dist/css/bootstrap.css);
+@import url(../components/angular-ui/build/angular-ui.css);
+@import url(style.css);
+.border-left, .feed .previous-arrow {
+  border-left: 2px solid #ec6c49; }
+
+.border-right, .feed .next-arrow {
+  border-right: 2px solid #ec6c49; }
+
+.side-arrow, .feed .previous-arrow, .feed .next-arrow {
+  position: absolute;
+  height: 100%;
+  top: 0; }
+  .side-arrow .icon, .feed .previous-arrow .icon, .feed .next-arrow .icon {
+    position: absolute;
+    top: 50%;
+    margin-top: -8px; }
+
+.feed {
+  position: relative;
+  padding: 10px 18px 0;
+  margin: 10px 0; }
+  .feed .previous-arrow {
+    left: 0; }
+    .feed .previous-arrow .icon {
+      left: -8px; }
+  .feed .next-arrow {
+    right: 0; }
+    .feed .next-arrow .icon {
+      right: -8px; }
+
+.content-container .img-container {
+  overflow: hidden;
+  width: 190px;
+  height: 130px; }
+  .content-container .img-container img {
+    width: 100%; }
+    .content-container .img-container img.wide {
+      width: auto;
+      height: 100%; }
+
+.villa-details-page .villa-name {
+  font-size: 36px; }
+.villa-details-page .villa-stats {
+  font-size: 22px; }
+.villa-details-page .content-container.main {
+  width: 100%;
+  height: 400px;
+  padding: 14px !important; }
+  .villa-details-page .content-container.main .img-container {
+    width: 100%;
+    height: 100%; }
+    .villa-details-page .content-container.main .img-container img:hover {
+      opacity: 1; }
+.villa-details-page .picture-feed .img-container {
+  width: 129px;
+  height: 88px; }
+.villa-details-page .villa-nav {
+  margin-bottom: 20px; }
+
+.monthpane {
+  padding: 5px;
+  border: 1px solid black;
+  display: inline-block; }
+  .monthpane .month-header {
+    border-bottom: 2px solid #ec6c49;
+    position: relative; }
+    .monthpane .month-header .month-name {
+      font-size: 14px;
+      line-height: 16px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: bold; }
+    .monthpane .month-header .year {
+      position: absolute;
+      right: 5px;
+      bottom: 0;
+      font-size: 11px;
+      line-height: 13px; }
+  .monthpane .daypane {
+    width: 182px;
+    height: 120px; }
+    .monthpane .daypane .day {
+      width: 24px;
+      height: 18px;
+      background-color: #ddd;
+      float: left;
+      margin: 1px;
+      text-align: center;
+      cursor: pointer; }
+      .monthpane .daypane .day.day-header {
+        background-color: transparent;
+        color: #ec6c49;
+        cursor: default; }
+      .monthpane .daypane .day.empty {
+        background-color: transparent;
+        border: none;
+        cursor: default; }
+      .monthpane .daypane .day.selected {
+        background-color: green; }
+      .monthpane .daypane .day.booked {
+        background-color: #ec6c49; }
+      .monthpane .daypane .day.disabled {
+        background-color: transparent;
+        opacity: 0.5;
+        cursor: default; }

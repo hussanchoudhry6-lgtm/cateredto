@@ -1,26 +1,34 @@
 <?php
 
 use Designwerk\Stability\CircuitBreaker;
+use Designwerk\Common\AlertException;
 
 class HomeAwayAPI
 {
     const NAME = 'ISI Link';
     const CUSTOMER = 'Catered To';
+    const TIMEOUT = 15;
 
-    protected $wsdl = 'https://secure.instantsoftwareonline.com/StayUSA/ChannelPartners/wsWeblinkPlusAPI.asmx?wsdl';
-    protected $user = 'P1472';
-    protected $pass = 'P1472E1W3SS';
     protected $client;
     protected $cache = array();
+
+    protected $wsdl;
+    protected $user;
+    protected $pass;
     protected $strCOID;
 
 
     public function __construct()
     {
-        $this->client = new SoapClient($this->wsdl);
+        $this->wsdl = Config::get('homeaway.soap.wsdl');
+        $this->user = Config::get('homeaway.soap.user');
+        $this->pass = Config::get('homeaway.soap.pass');
+        $this->strCOID = Config::get('homeaway.soap.coid');
 
-        $response = $this->getCustomerList();
-        $this->strCOID = $response->clsCustomerInfo->strCoId;
+        ini_set("default_socket_timeout", self::TIMEOUT);
+        $this->client = new SoapClient($this->wsdl, array(
+            'connection_timeout' => self::TIMEOUT,
+        ));
     }
 
     public function getClient()
@@ -31,14 +39,12 @@ class HomeAwayAPI
     public function __call($name, $arguments=array())
     {
         $params = isset($arguments[0]) ? $arguments[0] : array();
-        $this->log("<pre>API Call: $name\n" . print_r($params, true) . "\n");
 
         $params['strUserId'] = $this->user;
         $params['strPassword'] = $this->pass;
         $params['strCOID'] = $this->strCOID;
 
         $response = $this->makeCall($name, $params);
-        $this->log("Response:\n" . print_r($response, true) . "\n");
 
         $result = $name . 'Result';
         return $response->$result;
@@ -48,10 +54,20 @@ class HomeAwayAPI
     {
         $serviceName = $requiresCustomerLink ? self::CUSTOMER : self::NAME;
         try {
-            return $this->client->$name($params);
-        } catch (Exception $ex) {
+            $this->log("API Call: $name\n" . print_r($params, true) . "\n");
+            $response = $this->client->$name($params);
+            $this->log("Response:\n" . print_r($response, true) . "\n");
+            return $response;
+        }
+        catch (SoapFault $ex) {
             CircuitBreaker::trigger($serviceName, $ex);
-            throw new RuntimeException('Service unavailable: ' . $ex->getMessage(), 1, $ex);
+            $msg = preg_replace('/^Error:\s*/', '', $ex->getMessage());
+            throw new AlertException($msg);
+        }
+        catch (Exception $ex) {
+            Log::error($ex);
+            CircuitBreaker::trigger($serviceName, $ex);
+            throw new AlertException('Something went wrong.');
         }
     }
 
@@ -70,7 +86,6 @@ class HomeAwayAPI
     }
 
     protected function log($msg) {
-        // echo "<pre>$msg</pre>";
         Log::info($msg, array('context' => 'HomeAwayAPI'));
     }
 
@@ -100,17 +115,18 @@ class HomeAwayAPI
 
     public function getReservationQuery($booking)
     {
-        // if (!$this->isConnected()) {
-        //     throw new RuntimeException('Service Unavailable.', 1);
-        // }
+        if (!$this->isConnected()) {
+            throw new AlertException('Sorry, we are unable to place your booking at this time.', 101);
+        }
 
         $booking['strUserId'] = $this->user;
         $booking['strPassword'] = $this->pass;
         $booking['strCOID'] = $this->strCOID;
 
-        $this->makeCall('getReservationQuery', array(
+        $res = $this->makeCall('getReservationQuery', array(
             'objResQueryInfo' => $booking,
         ));
+        return $res->getReservationQueryResult;
     }
 
     public function isConnected()

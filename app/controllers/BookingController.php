@@ -1,5 +1,7 @@
 <?php
 
+use Designwerk\Common\ResourceController;
+
 class BookingController extends ResourceController
 {
     public function __construct(Booking $model)
@@ -10,11 +12,29 @@ class BookingController extends ResourceController
 
     public function store()
     {
-        try {
-            $res = HA::getReservationQuery(Input::all());
-        } catch (SoapFault $ex) {
-            return $this->failed($ex->getMessage());
-        }
-        return Response::json($res);
+        $booking = parent::createEntity(Input::all(), Booking::$basicFields);
+
+        $quote = HA::getReservationQuery(Input::all());
+        $this->saveQuote($booking, $quote);
+
+        return $this->show($booking->id);
+    }
+
+    public function update($id)
+    {
+        $except = array_merge(Booking::$quoteFields, Booking::$basicFields);
+        $input = array_except(Input::all(), $except);
+
+        $booking = $this->updateEntity($id, $input);
+
+        return $this->show($booking->id);
+    }
+
+    protected function saveQuote(Booking $booking, stdClass $quote)
+    {
+        $traverser = App::make('HATraverser');
+        $traverser->processData($booking, $quote);
+        $booking->save();
+        $traverser->processRelations($booking, $quote);
     }
 }

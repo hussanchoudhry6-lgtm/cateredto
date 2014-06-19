@@ -6,9 +6,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
         <link rel="icon" href="favicon.ico" type="image/x-icon">
 
-        <link rel="stylesheet" type="text/css" href="../components/bootstrap/dist/css/bootstrap.css">
-        <link rel="stylesheet" type="text/css" href="../components/angular-ui/build/angular-ui.css">
-        <link rel="stylesheet" type="text/css" href="../styles/style.css">
+        <link rel="stylesheet" type="text/css" href="../styles/components.css">
 
         <script type="text/javascript" src="../components/angular/angular.js"></script>
         <script type="text/javascript" src="../components/angular-ui-router/release/angular-ui-router.js"></script>
@@ -18,12 +16,17 @@
         <script type="text/javascript" src="../components/dw-ng-commons/src/app.js"></script>
         <script type="text/javascript" src="../components/dw-ng-commons/src/services/alert.js"></script>
         <script type="text/javascript" src="../components/dw-ng-commons/src/services/confirm.js"></script>
+        <script type="text/javascript" src="../components/dw-ng-commons/src/services/errorHandler.js"></script>
+        <script type="text/javascript" src="../components/dw-ng-commons/src/services/loading.js"></script>
+        <script type="text/javascript" src="../components/dw-ng-commons/src/directives/formGroup.js"></script>
     </head>
     <body>
         <!-- header content footer -->
         <section id="content" class="container transition">
 
             <div ng-include="'views/header.html'"></div>
+
+            <img ng-show="loading()" class="loading" src="../images/loading.gif" />
 
             <!-- main content -->
             <div id="body-content-container" class="row" ng-class="pageClass">
@@ -64,12 +67,12 @@
         <script type="text/javascript" src="scripts/controllers/searchCtrl.js"></script>
         <script type="text/javascript" src="scripts/controllers/villaCtrl.js"></script>
         <script type="text/javascript" src="scripts/controllers/datesCtrl.js"></script>
+        <script type="text/javascript" src="scripts/controllers/bookingCtrl.js"></script>
         <script type="text/javascript" src="scripts/controllers/detailsCtrl.js"></script>
 
         <script type="text/javascript" src="scripts/filters/range.js"></script>
 
         <script type="text/javascript" src="scripts/directives/monthpane.js"></script>
-        <script type="text/javascript" src="scripts/directives/day.js"></script>
 
         <script type="text/javascript" src="scripts/services/usStates.js"></script>
         <script type="text/javascript" src="scripts/services/countries.js"></script>
