@@ -12,7 +12,7 @@
             <div class="col-md-12">
                 <div class="content-container main clearfix">
                     <div class="img-container">
-                        <img ng-src="{{selected.picture.strURL}}" />
+                        <img ng-src="{{selected.picture.largeURL}}" />
                     </div>
                 </div>
             </div>
@@ -21,21 +21,23 @@
         <!-- picture browser -->
         <div class="feed picture-feed">
             <div class="previous-arrow">
-                <a class="icon icon-carousel-previous icon-carousel-previous-dims"></a>
+                <a class="icon icon-carousel-previous icon-carousel-previous-dims" ng-click="selected.offset -= 4"></a>
             </div>
 
             <div class="row">
                 <div ng-repeat="p in villa.pic_list | limitTo: selected.offset + 4 | limitTo: -4" class="col-sm-3 col-xs-6">
                     <div class="content-container">
                         <div class="img-container">
-                            <a ng-mouseover="selected.picture = p"><img ng-src="{{p.strURL}}" ng-class="p.classes" /></a>
+                            <a ng-mouseover="selected.picture = p">
+                                <img ng-src="{{p.thumbURL}}" ng-class="p.classes" ng-style="feedStyle(p)" />
+                            </a>
                         </div>
                     </div>
                 </div>
             </div>
 
             <div class="next-arrow">
-                <a class="icon icon-carousel-next icon-carousel-next-dims"></a>
+                <a class="icon icon-carousel-next icon-carousel-next-dims" ng-click="selected.offset += 4"></a>
             </div>
         </div>
 

@@ -20,7 +20,7 @@ class PropertyController extends ResourceController
     {
         $models = Property::with(array(
                     'picList' => function($query) {
-                        $query->select('property_id', 'strURL', 'intWidth', 'intHeight')
+                        $query->select('property_id', 'thumbURL', 'intWidth', 'intHeight')
                                 ->groupBy('property_id');
                     }
                 ))
