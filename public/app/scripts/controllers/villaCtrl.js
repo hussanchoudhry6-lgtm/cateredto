@@ -44,4 +44,27 @@ function($scope,   ErrorHandler,   $state,   villa,   Booking) {
             });
         }
     }
+
+    $scope.feedStyle = function(index)
+    {
+        return {
+            left: (index * 164 - $scope.selected.offset * 164) + 'px'
+        }
+    }
+
+    $scope.next = function()
+    {
+        $scope.selected.offset += 4;
+        if ($scope.selected.offset >= $scope.villa.pic_list.length) {
+            $scope.selected.offset = $scope.villa.pic_list.length - 1;
+        }
+    }
+
+    $scope.previous = function()
+    {
+        $scope.selected.offset -= 4;
+        if ($scope.selected.offset < 0) {
+            $scope.selected.offset = 0;
+        }
+    }
 }]);

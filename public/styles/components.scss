@@ -1,6 +1,7 @@
 @import '../components/bootstrap/dist/css/bootstrap.css';
 @import '../components/angular-ui/build/angular-ui.css';
 @import 'style.css';
+@import 'mixins.scss';
 
 
 $primary-color: #EC6C49;
@@ -30,6 +31,20 @@ $primary-color: #EC6C49;
     position: relative;
     padding: 10px 18px 0;
     margin: 10px 0;
+    height: 130px;
+
+    .feed-container {
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        height: 100%;
+
+        .feed-item {
+            position: absolute;
+            @include transition(left 1s ease);
+        }
+    }
+
 
     .previous-arrow {
         @extend .side-arrow;
