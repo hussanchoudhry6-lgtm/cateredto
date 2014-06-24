@@ -22,7 +22,7 @@ class BookingController extends ResourceController
 
     public function update($id)
     {
-        $except = array_merge(Booking::$quoteFields, Booking::$basicFields);
+        $except = array_merge(Booking::$quoteFields);
         $input = array_except(Input::all(), $except);
 
         $booking = $this->updateEntity($id, $input);

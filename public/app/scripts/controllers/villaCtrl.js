@@ -17,16 +17,17 @@ function($scope,   ErrorHandler,   $state,   villa,   Booking) {
         var booking = new Booking();
         booking.strProperty = $scope.villa.strPropId;
 
-        booking.strCheckIn = $scope.details.strCheckIn;
-        booking.intNights = $scope.details.intNights;
-
-        booking.intAdults = $scope.details.intAdults;
+        booking.strCheckIn  = $scope.details.strCheckIn;
+        booking.intNights   = $scope.details.intNights;
+        booking.intAdults   = $scope.details.intAdults;
         booking.intChildren = $scope.details.intChildren;
+        booking.strPromotionCode = $scope.details.strPromotionCode;
 
         $scope.loading(true);
         return booking.$create(
             function()
             {
+                $scope.loading(false);
                 $scope.booking = booking;
             },
             ErrorHandler.response

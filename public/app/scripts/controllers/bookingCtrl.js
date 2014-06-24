@@ -13,7 +13,7 @@ function($scope,   ErrorHandler,   Alert,   booking,   Card)
     angular.extend($scope.card, testData);
 
 
-    $scope.beginPayment = function()
+    $scope.pay = function()
     {
         $scope.loading(true);
         $scope.card.$create(
@@ -23,11 +23,6 @@ function($scope,   ErrorHandler,   Alert,   booking,   Card)
             },
             ErrorHandler.response
         );
-    }
-
-    $scope.finalizePayment = function()
-    {
-        Alert('Not implemented yet.');
     }
 
     $scope.resetCard = function()

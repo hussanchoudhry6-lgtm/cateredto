@@ -28,6 +28,7 @@ class Booking extends Eloquent
         'intNights',
         'intAdults',
         'intChildren',
+        'strPromotionCode',
     );
 
     public static $quoteFields = array(

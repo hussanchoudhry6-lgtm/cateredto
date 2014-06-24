@@ -2,67 +2,45 @@
 
     <div>Amount Due Now: {{ booking.dblDues }}</div>
 
-    <!-- FIRST ENTER CARD NUMBER -->
-    <div ng-hide="card.id">
-
-        <div form-group="card">
-            <label class="col-sm-3 control-label">Card Number</label>
-            <div class="col-sm-9">
-                <input type="text" class="form-control" ng-model="card.card">
-            </div>
+    <div form-group="card">
+        <label class="col-sm-3 control-label">Card Number</label>
+        <div class="col-sm-9">
+            <input type="text" class="form-control" ng-model="card.card">
         </div>
-
-        <div class="clearfix">
-            <a class="btn btn-default pull-left" ui-sref="^.charges">Back</a>
-            <a class="btn btn-primary pull-right" ng-click="beginPayment()">Submit</a>
-        </div>
-
     </div>
 
-    <!-- THEN ENTER OTHER DETAILS -->
-    <div ng-show="card.id">
-
-        <div form-group="maskedValue">
-            <label class="col-sm-3 control-label">Card Number</label>
-            <div class="col-sm-9">
-                <p class="form-control-static">{{card.maskedValue}}</p>
-            </div>
+    <div form-group="strCCType">
+        <label class="col-sm-3 control-label">Type</label>
+        <div class="col-sm-9">
+            <p class="form-control-static">{{card.strCCType}}</p>
         </div>
+    </div>
 
-        <div form-group="strCCType">
-            <label class="col-sm-3 control-label">Type</label>
-            <div class="col-sm-9">
-                <p class="form-control-static">{{card.strCCType}}</p>
-            </div>
+    <div form-group="strName">
+        <label class="col-sm-3 control-label">Name on Card</label>
+        <div class="col-sm-9">
+            <input type="text" class="form-control" ng-model="card.strName">
         </div>
+    </div>
 
-        <div form-group="strName">
-            <label class="col-sm-3 control-label">Name on Card</label>
-            <div class="col-sm-9">
-                <input type="text" class="form-control" ng-model="card.strName">
-            </div>
+    <div form-group="intExpMonth,intExpYear">
+        <label class="col-sm-3 control-label">Expirey Date</label>
+        <div class="col-sm-9">
+            <input type="text" class="form-control expirey" ng-model="card.intExpMonth" placeholder="MM">
+            <input type="text" class="form-control expirey" ng-model="card.intExpYear" placeholder="YY">
         </div>
+    </div>
 
-        <div form-group="intExpMonth,intExpYear">
-            <label class="col-sm-3 control-label">Expirey Date</label>
-            <div class="col-sm-9">
-                <input type="text" class="form-control expirey" ng-model="card.intExpMonth" placeholder="MM">
-                <input type="text" class="form-control expirey" ng-model="card.intExpYear" placeholder="YY">
-            </div>
+    <div form-group="strEmail">
+        <label class="col-sm-3 control-label">Name on Card</label>
+        <div class="col-sm-9">
+            <input type="text" class="form-control" ng-model="card.strEmail">
         </div>
+    </div>
 
-        <div form-group="strEmail">
-            <label class="col-sm-3 control-label">Name on Card</label>
-            <div class="col-sm-9">
-                <input type="text" class="form-control" ng-model="card.strEmail">
-            </div>
-        </div>
-
-        <div class="clearfix">
-            <a class="btn btn-primary pull-default" ng-click="resetCard()">Reset</a>
-            <a class="btn btn-primary pull-right" ng-click="finalizePayment()">Submit</a>
-        </div>
-
+    <div class="clearfix">
+        <a class="btn btn-default pull-left" ui-sref="^.charges">Back</a>
+        <a class="btn btn-primary pull-right" ng-click="pay()">Submit</a>
     </div>
 
 </form>
