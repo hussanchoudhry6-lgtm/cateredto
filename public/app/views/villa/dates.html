@@ -1,6 +1,6 @@
 <form class="form-horizontal row" role="form">
 
-    <div class="col-md-7">
+    <div class="col-md-8">
         <div>
             <monthpane ahead="0" classify="classifyDay"></monthpane>
             <monthpane ahead="1" classify="classifyDay"></monthpane>
@@ -17,7 +17,7 @@
         </div>
     </div>
 
-    <div class="col-md-5">
+    <div class="col-md-4">
 
         <div>Checkin: {{ details.checkin | date : 'fullDate' }}</div>
         <div>Nights: {{ details.intNights }}</div>
@@ -36,10 +36,35 @@
             </div>
         </div>
 
+        <div form-group="strPromotionCode">
+            <label class="control-label">Coupon</label>
+            <div>
+                <input class="form-control" ng-model="details.strPromotionCode" />
+            </div>
+        </div>
+
         <a ng-click="bookNow()" class="btn btn-default" ng-disabled="!isValidBooking()">Book Now</a>
         <a ng-click="getQuote()" class="btn btn-default" ng-disabled="!isValidBooking()">Get Quote</a>
 
-        <div>Cost: {{ booking.dblTotalCost }}</div>
+        <table class="table table-bordered table-striped table-condensed">
+            <caption>Summary</caption>
+            <thead>
+                <tr>
+                    <th>Goods</th>
+                    <th>Tax</th>
+                    <th>Total</th>
+                    <th>Due Now</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{ booking.dblTotalGoods }}</td>
+                    <td>{{ booking.dblTotalTax }}</td>
+                    <td>{{ booking.dblTotalCost }}</td>
+                    <td>{{ booking.dblDues }}</td>
+                </tr>
+            </tbody>
+        </table>
 
     </div>
 
