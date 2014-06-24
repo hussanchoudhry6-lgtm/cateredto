@@ -61,7 +61,8 @@ class HATraverser
 
             $class = substr($class, 3);
             if (!class_exists($class)) {
-                exit("Unknown class [$class].");
+                echo "Unknown class [$class].";
+                continue;
             }
 
 
