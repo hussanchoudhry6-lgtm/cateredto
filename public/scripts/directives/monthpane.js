@@ -94,10 +94,14 @@ angular.module('cateredTo')
 
     return {
         restrict: 'E',
+        replace: true,
         scope: {
             data: '='
         },
-        template: '<span class="day" ng-class="data.classes">{{ data.date.getDate() }}</span>',
+        template: '<span class="day" ng-class="data.classes">'
+                    + '<div class="bg"></div>'
+                    + '<div class="txt">{{ data.date.getDate() }}</div>'
+                + '</span>',
         link: link
     }
 });

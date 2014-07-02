@@ -43,11 +43,15 @@ function($scope,   $filter)
 
     $scope.classifyDay = function(date)
     {
-        return {
-            booked: isBooked(date),
+        var cls = bookedType(date);
+        var classes = {
             disabled: isBeforeNow(date),
             selected: isWithinSelection(date)
         }
+        if (cls) {
+            classes[cls] = true;
+        }
+        return classes;
     }
 
     $scope.isValidBooking = function()
@@ -59,17 +63,32 @@ function($scope,   $filter)
         return !isBeforeNow(d.checkin) && !$scope.isClashedBooking();
     }
 
-    function isBooked(date)
+    function bookedType(date)
     {
         var booked = $scope.villa.non_avail_dates;
         for (var idx = 0; idx < booked.length; idx++) {
 
             var booking = booked[idx];
-            if (date >= new Date(booking.dtFromDate) && date <= new Date(booking.dtToDate)) {
-                return true;
+            var inDiff = dateCmp(date, new Date(booking.dtFromDate));
+            if (inDiff < 0) {
+                continue;
             }
+
+            var outDiff = dateCmp(date, new Date(booking.dtToDate));
+            if (outDiff > 0) {
+                continue;
+            }
+
+            if (inDiff == 0) {
+                return 'checkin';
+            }
+            if (outDiff == 0) {
+                return 'checkout';
+            }
+
+            return 'reserved';
         }
-        return false
+        return false;
     }
 
     function isWithinSelection(date)
@@ -122,6 +141,19 @@ function($scope,   $filter)
             }
         }
         return false;
+    }
+
+    function dateCmp(a, b)
+    {
+        var diff = a.getFullYear() - b.getFullYear();
+        if (diff) {
+            return diff;
+        }
+        diff = a.getMonth() - b.getMonth();
+        if (diff) {
+            return diff;
+        }
+        return a.getDate() - b.getDate();
     }
 
 }]);

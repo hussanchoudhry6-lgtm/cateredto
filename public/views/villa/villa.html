@@ -96,15 +96,35 @@
                     <span class="arrow-down-right"></span>
                 </a></li>
                 <li><a class="right" ng-click="">
-                    # Children <tiny>12 and under<tiny>
+                    # Children <tiny>12 and under</tiny>
                     <span class="arrow-down-right"></span>
                 </a></li>
                 <li class="wide"><a class="reserve-now">Reserve now</a></li>
             </ul>
         </div>
 
-        <div class="component">
-            <a>Save Property</a>
+        <div class="component actions">
+            <ul class="block-controls clearfix">
+                <li class="wide"><a>
+                    <span class="glyphicon glyphicon-heart"></span><span>
+                    Save property
+                </a></li>
+                <li class="wide"><a>
+                    <span class="glyphicon glyphicon-th-list"></span><span>
+                    View all saved
+                </a></li>
+            </ul>
+
+            <ul class="block-controls clearfix">
+                <li class="wide"><a>
+                    <span class="glyphicon glyphicon-envelope"></span><span>
+                    Send an email
+                </a></li>
+                <li class="wide"><a>
+                    <span class="glyphicon"></span><span>
+                    Share property
+                </a></li>
+            </ul>
         </div>
 
         <div>Checkin: {{ details.checkin | date : 'fullDate' }}</div>

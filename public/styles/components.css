@@ -106,6 +106,22 @@
   text-align: center; }
   .villa-details-page .reserve-now:hover {
     background-color: #ec6c49; }
+.villa-details-page .actions .block-controls {
+  margin: 10px 0; }
+.villa-details-page .actions a {
+  background-color: #e9e9ea;
+  font-size: 1.2em;
+  letter-spacing: 0.1em; }
+  .villa-details-page .actions a .glyphicon {
+    color: #ec6c49; }
+
+ul.datepicker-legend {
+  display: table;
+  width: 100%;
+  list-style: none;
+  margin: 10px 20px; }
+  ul.datepicker-legend li {
+    display: table-cell; }
 
 .monthpane {
   padding: 5px;
@@ -129,30 +145,49 @@
   .monthpane .daypane {
     width: 182px;
     height: 140px; }
-    .monthpane .daypane .day {
-      width: 24px;
-      height: 18px;
-      background-color: #b9bbbf;
-      float: left;
-      margin: 1px;
-      text-align: center;
-      cursor: pointer; }
-      .monthpane .daypane .day.day-header {
-        background-color: transparent;
-        color: #ec6c49;
-        cursor: default; }
-      .monthpane .daypane .day.empty {
-        background-color: transparent;
-        border: none;
-        cursor: default; }
-      .monthpane .daypane .day.selected {
-        background-color: green; }
-      .monthpane .daypane .day.booked {
-        background-color: #ec6c49; }
-      .monthpane .daypane .day.disabled {
-        background-color: transparent;
-        opacity: 0.5;
-        cursor: default; }
+
+.day {
+  position: relative;
+  width: 24px;
+  height: 18px;
+  background-color: #b9bbbf;
+  float: left;
+  margin: 1px;
+  text-align: center;
+  cursor: pointer; }
+  .day.day-header {
+    background-color: transparent;
+    color: #ec6c49;
+    cursor: default; }
+  .day.empty {
+    background-color: transparent;
+    border: none;
+    cursor: default; }
+  .day.selected {
+    background-color: green; }
+  .day.reserved {
+    background-color: #ec6c49; }
+  .day.checkout .bg {
+    border-left-color: #ec6c49;
+    border-top-color: #ec6c49; }
+  .day.checkin .bg {
+    border-bottom-color: #ec6c49;
+    border-right-color: #ec6c49; }
+  .day.disabled {
+    background-color: transparent;
+    opacity: 0.5;
+    cursor: default; }
+  .day .bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-style: solid;
+    border-color: transparent;
+    border-width: 9px 12px; }
+  .day .txt {
+    position: absolute;
+    width: 100%;
+    height: 100%; }
 
 ul.block-controls {
   list-style: none;
