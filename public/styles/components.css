@@ -1,12 +1,6 @@
 @import url(../components/bootstrap/dist/css/bootstrap.css);
 @import url(../components/angular-ui/build/angular-ui.css);
 @import url(style.css);
-.border-left, .feed .previous-arrow {
-  border-left: 2px solid #ec6c49; }
-
-.border-right, .feed .next-arrow {
-  border-right: 2px solid #ec6c49; }
-
 .side-arrow, .feed .previous-arrow, .feed .next-arrow {
   position: absolute;
   height: 100%;
@@ -41,10 +35,6 @@
     right: 0; }
     .feed .next-arrow .icon {
       right: -8px; }
-
-.section-container, .feed {
-  padding-left: 18px;
-  padding-right: 18px; }
 
 .content-container .img-container {
   overflow: hidden;
@@ -110,6 +100,12 @@
   font-style: italic;
   color: #ec6c49;
   margin-bottom: 10px; }
+.villa-details-page .reserve-now {
+  background-color: #e4331a;
+  color: white;
+  text-align: center; }
+  .villa-details-page .reserve-now:hover {
+    background-color: #ec6c49; }
 
 .monthpane {
   padding: 5px;
@@ -136,7 +132,7 @@
     .monthpane .daypane .day {
       width: 24px;
       height: 18px;
-      background-color: #dddddd;
+      background-color: #b9bbbf;
       float: left;
       margin: 1px;
       text-align: center;
@@ -157,3 +153,93 @@
         background-color: transparent;
         opacity: 0.5;
         cursor: default; }
+
+ul.block-controls {
+  list-style: none;
+  padding-top: 5px; }
+  ul.block-controls li {
+    float: left;
+    display: inline-block;
+    width: 50%;
+    height: 2.4em;
+    margin-bottom: 5px; }
+    ul.block-controls li.wide {
+      width: 100%; }
+    ul.block-controls li a {
+      position: relative;
+      display: block;
+      height: 100%;
+      text-transform: uppercase;
+      border: 1px solid #b9bbbf;
+      padding: 5px;
+      color: black;
+      background-color: white; }
+      ul.block-controls li a:hover {
+        background-color: #e9e9ea; }
+      ul.block-controls li a.left {
+        margin-right: 3px; }
+      ul.block-controls li a.right {
+        margin-left: 3px; }
+      ul.block-controls li a tiny {
+        position: absolute;
+        bottom: 0;
+        left: 15px;
+        font-size: 0.6em; }
+      ul.block-controls li a .arrow-down-right {
+        position: absolute;
+        right: 5px;
+        top: 9px; }
+
+.block-title {
+  text-transform: uppercase;
+  margin: 20px 0 10px 5px;
+  font-weight: bold;
+  font-size: 0.9em; }
+
+ul.search-nav {
+  display: table;
+  list-style: none;
+  width: 100%;
+  margin: 10px 0; }
+  ul.search-nav li {
+    display: table-cell; }
+    ul.search-nav li a {
+      display: block;
+      text-transform: uppercase;
+      border: 1px solid #b9bbbf;
+      font-size: 0.7em;
+      line-height: 1.8;
+      background-color: #e9e9ea;
+      color: black;
+      padding: 0 5px; }
+      ul.search-nav li a:hover {
+        background-color: #b9bbbf; }
+      ul.search-nav li a.middle {
+        margin: 0 1px 0 3px; }
+      ul.search-nav li a .glyphicon {
+        color: #ec6c49;
+        margin-top: 4px; }
+
+.section-container, .feed {
+  padding-left: 16px;
+  padding-right: 16px; }
+
+.component {
+  padding-left: 8px;
+  padding-right: 8px;
+  border-left: 2px solid transparent;
+  border-right: 2px solid transparent; }
+
+.right-align {
+  text-align: right; }
+
+.border-left, .feed .previous-arrow {
+  border-left: 2px solid #ec6c49; }
+
+.border-right, .feed .next-arrow {
+  border-right: 2px solid #ec6c49; }
+
+.arrow-down-right {
+  border: 5px solid transparent;
+  border-right-color: #ec6c49;
+  border-bottom-color: #ec6c49; }

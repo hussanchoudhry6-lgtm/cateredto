@@ -4,19 +4,13 @@
 @import 'mixins.scss';
 
 
-$primary: #EC6C49;
-$primary-dark: #E4331A;
-$white: #FFFFFF;
-$grey: #DDDDDD;
+$primary: #ec6c49;
+$primary-dark: #e4331a;
+$white: #ffffff;
+$grey: #b9bbbf;
+$lightgrey: #e9e9ea;
+$black: #000000;
 
-
-.border-left {
-    border-left: 2px solid $primary;
-}
-
-.border-right {
-    border-right: 2px solid $primary;
-}
 
 .side-arrow {
     position: absolute;
@@ -64,11 +58,6 @@ $grey: #DDDDDD;
         right: 0;
         .icon { right: -8px; }
     }
-}
-
-.section-container {
-    padding-left: 18px;
-    padding-right: 18px;
 }
 
 .content-container {
@@ -174,6 +163,16 @@ $grey: #DDDDDD;
         margin-bottom: 10px;
     }
 
+    .reserve-now {
+        background-color: $primary-dark;
+        color: $white;
+        text-align: center;
+
+        &:hover {
+            background-color: $primary;
+        }
+    }
+
 }
 
 .monthpane {
@@ -244,3 +243,128 @@ $grey: #DDDDDD;
     }
 }
 
+ul.block-controls {
+    list-style: none;
+    padding-top: 5px;
+
+    li {
+        float: left;
+        display: inline-block;
+        width: 50%;
+        height: 2.4em;
+        margin-bottom: 5px;
+
+        &.wide {
+            width: 100%;
+        }
+
+        a {
+            position: relative;
+            display: block;
+            height: 100%;
+            text-transform: uppercase;
+            border: 1px solid $grey;
+            padding: 5px;
+            color: $black;
+            background-color: $white;
+
+            &:hover {
+                background-color: $lightgrey;
+            }
+
+            &.left {
+                margin-right: 3px;
+            }
+
+            &.right {
+                margin-left: 3px;
+            }
+
+            tiny {
+                position: absolute;
+                bottom: 0;
+                left: 15px;
+                font-size: 0.6em;
+            }
+
+            .arrow-down-right {
+                position: absolute;
+                right: 5px;
+                top: 9px;
+            }
+        }
+    }
+}
+
+.block-title {
+    text-transform: uppercase;
+    margin: 20px 0 10px 5px;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+ul.search-nav {
+    display: table;
+    list-style: none;
+    width: 100%;
+    margin: 10px 0;
+
+    li {
+        display: table-cell;
+
+        a {
+            display: block;
+            text-transform: uppercase;
+            border: 1px solid $grey;
+            font-size: 0.7em;
+            line-height: 1.8;
+            background-color: $lightgrey;
+            color: $black;
+            padding: 0 5px;
+
+            &:hover {
+                background-color: $grey;
+            }
+
+            &.middle {
+                margin: 0 1px 0 3px;
+            }
+
+            .glyphicon {
+                color: $primary;
+                margin-top: 4px;
+            }
+        }
+    }
+}
+
+.section-container {
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.component {
+    padding-left: 8px;
+    padding-right: 8px;
+
+    border-left: 2px solid transparent;
+    border-right: 2px solid transparent;
+}
+
+.right-align {
+    text-align: right;
+}
+
+.border-left {
+    border-left: 2px solid $primary;
+}
+
+.border-right {
+    border-right: 2px solid $primary;
+}
+
+.arrow-down-right {
+    border: 5px solid transparent;
+    border-right-color: $primary;
+    border-bottom-color: $primary;
+}

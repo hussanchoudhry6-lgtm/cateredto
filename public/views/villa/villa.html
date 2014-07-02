@@ -1,12 +1,12 @@
-<!-- title -->
-<div>
-    <span class="villa-name">Villa {{villa.strName}}</span>
-    <span class="villa-stats">{{ villa.dblBeds }} BED | {{ villa.dblBaths }} BATH | SLEEPS {{ villa.intOccu }}</span>
-</div>
-
 <div class="row">
 
-    <div class="col-md-9">
+    <div class="col-md-8 no-right-padding">
+
+        <!-- villa title -->
+        <div>
+            <span class="villa-name">Villa {{villa.strName}}</span>
+            <span class="villa-stats">{{ villa.dblBeds }} BED | {{ villa.dblBaths }} BATH | SLEEPS {{ villa.intOccu }}</span>
+        </div>
 
         <!-- main villa picture -->
         <div class="row">
@@ -57,12 +57,56 @@
             </ul>
         </div>
 
+        <!-- nested view -->
         <div class="section-container">
             <div ui-view class="villa-info"></div>
         </div>
     </div>
 
-    <div class="col-md-3 no-left-padding">
+    <div class="col-md-4">
+
+        <div class="component">
+            <ul class="search-nav">
+                <li>
+                    <a><span class="glyphicon glyphicon-search"></span> Back to results</a>
+                </li>
+                <li>
+                    <a class="middle"><span class="glyphicon glyphicon-arrow-left"></span> Prev.</a>
+                </li>
+                <li>
+                    <a class="right-align">Next <span class="glyphicon glyphicon-arrow-right"></span></a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="block-title">Book your stay</div>
+
+        <div class="component border-left border-right">
+            <ul class="block-controls clearfix">
+                <li><a class="left" ng-click="">
+                    <span class="glyphicon glyphicon-calendar"></span> Arrive
+                    <span class="arrow-down-right"></span>
+                </a></li>
+                <li><a class="right" ng-click="">
+                    <span class="glyphicon glyphicon-calendar"></span> Depart
+                    <span class="arrow-down-right"></span>
+                </a></li>
+                <li><a class="left" ng-click="">
+                    # Adults
+                    <span class="arrow-down-right"></span>
+                </a></li>
+                <li><a class="right" ng-click="">
+                    # Children <tiny>12 and under<tiny>
+                    <span class="arrow-down-right"></span>
+                </a></li>
+                <li class="wide"><a class="reserve-now">Reserve now</a></li>
+            </ul>
+        </div>
+
+        <div class="component">
+            <a>Save Property</a>
+        </div>
+
         <div>Checkin: {{ details.checkin | date : 'fullDate' }}</div>
         <div>Nights: {{ details.intNights }}</div>
 
