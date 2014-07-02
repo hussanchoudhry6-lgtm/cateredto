@@ -6,6 +6,7 @@ return array(
      * The connection info for ISILink / HomeAway SOAP API
      */
     'soap' => array(
+        'namespace' => 'http://www.instantsoftware.com/SecureWeblinkPlusAPI',
         'wsdl' => 'https://secure.instantsoftwareonline.com/StayUSA/ChannelPartners/wsWeblinkPlusAPI.asmx?wsdl',
         'user' => 'P1472',
         'pass' => 'P1472E1W3SS',

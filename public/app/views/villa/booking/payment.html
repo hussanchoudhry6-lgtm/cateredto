@@ -32,10 +32,19 @@
     </div>
 
     <div form-group="strEmail">
-        <label class="col-sm-3 control-label">Name on Card</label>
+        <label class="col-sm-3 control-label">Email</label>
         <div class="col-sm-9">
             <input type="text" class="form-control" ng-model="card.strEmail">
         </div>
+    </div>
+
+    <div>
+        <label><input type="radio" ng-model="sameBillingAddress" value="1">Same Billing Address</label>
+        <label><input type="radio" ng-model="sameBillingAddress" value="0">New Billing Address</label>
+    </div>
+
+    <div ng-hide="sameBillingAddress">
+        Not Implemented
     </div>
 
     <div class="clearfix">

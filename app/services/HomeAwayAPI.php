@@ -61,7 +61,9 @@ class HomeAwayAPI
         }
         catch (SoapFault $ex) {
             CircuitBreaker::trigger($serviceName, $ex);
+
             $msg = preg_replace('/^Error:\s*/', '', $ex->getMessage());
+            $this->log("Error:\n" . $msg);
             throw new AlertException($msg);
         }
         catch (Exception $ex) {
@@ -127,6 +129,66 @@ class HomeAwayAPI
             'objResQueryInfo' => $booking,
         ));
         return $res->getReservationQueryResult;
+    }
+
+    public function createBooking(CreditCard $card, Booking $booking)
+    {
+        if (!$this->isConnected()) {
+            throw new AlertException('Sorry, we are unable to place your booking at this time.', 101);
+        }
+
+        $addr = array();
+        $addr['strAddress1'] = $booking->strAddress1;
+        $addr['strAddress2'] = $booking->strAddress2;
+        $addr['strCity'] = $booking->strCity;
+        $addr['strState'] = $booking->strState;
+        $addr['strProvince'] = $booking->strProvince;
+        $addr['strZip'] = $booking->strZIP;
+        $addr['strCountry'] = $booking->strCountry;
+        $addr['strHomePhone'] = $booking->strHPhone;
+        $addr['strWorkPhone'] = $booking->strWPhone;
+
+        $data = $card->toArray();
+        $data = array_only($data, array('strToken', 'strName', 'strCCType', 'intExpMonth', 'intExpYear', 'strEmail'));
+        $data['objBillingAddress'] = $addr;
+
+        $auth = array(
+            'strUserID' => $this->user,
+            'strPassword' => $this->pass,
+        );
+        $header = new SoapHeader(Config::get('homeaway.soap.namespace'), 'clsPartnerAuthentication', $auth);
+        $this->client->__setSoapHeaders($header);
+
+        $checkIn = DateTime::createFromFormat('m/d/Y', $booking->strCheckIn);
+        if (!$checkIn) {
+            throw new AlertException(print_r(DateTime::getLastErrors(), true));
+        }
+
+        $res = $this->makeCall('createBooking', array(
+            'objBookingRequest' => array(
+                'strCOID'       => $this->strCOID,
+                'dtCheckIn'     => $checkIn->format('Y-m-d'),
+                'intNights'     => $booking->intNights,
+                'strProperty'   => $booking->strProperty,
+                'intAdults'     => $booking->intAdults,
+                'intChildren'   => $booking->intChildren,
+                'dblCCAmount'   => $booking->dblDues,
+                'blnAcceptCSA'  => false,
+                'dblForcedRent' => 0,
+                'blnCleaning'   => false,
+
+                'strPromotionCode'      => $booking->strPromotionCode,
+                'objCreditCardDetails'  => $data,
+
+                'objGuestDetails'       => array(
+                    'strFirstName'      => $booking->strFName,
+                    'strMiddleInitial'  => '',
+                    'strLastName'       => $booking->strLName,
+                    'strEmail'          => $booking->strEmail,
+                    'objAddress'        => $addr,
+                ),
+            ),
+        ));
     }
 
     public function isConnected()

@@ -26,8 +26,9 @@ class BookingController extends ResourceController
         $input = array_except(Input::all(), $except);
 
         $booking = $this->updateEntity($id, $input);
+        Session::set('booking_id', $id);
 
-        return $this->show($booking->id);
+        return $this->show($id);
     }
 
     protected function saveQuote(Booking $booking, stdClass $quote)
