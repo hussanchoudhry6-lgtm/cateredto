@@ -4,15 +4,18 @@
 @import 'mixins.scss';
 
 
-$primary-color: #EC6C49;
+$primary: #EC6C49;
+$primary-dark: #E4331A;
+$white: #FFFFFF;
+$grey: #DDDDDD;
 
 
 .border-left {
-    border-left: 2px solid $primary-color;
+    border-left: 2px solid $primary;
 }
 
 .border-right {
-    border-right: 2px solid $primary-color;
+    border-right: 2px solid $primary;
 }
 
 .side-arrow {
@@ -28,8 +31,11 @@ $primary-color: #EC6C49;
 }
 
 .feed {
+    @extend .section-container;
+
     position: relative;
-    padding: 10px 18px 0;
+    padding-top: 10px;
+    padding-bottom: 10px;
     margin: 10px 0;
     height: 130px;
 
@@ -45,7 +51,6 @@ $primary-color: #EC6C49;
         }
     }
 
-
     .previous-arrow {
         @extend .side-arrow;
         @extend .border-left;
@@ -59,6 +64,11 @@ $primary-color: #EC6C49;
         right: 0;
         .icon { right: -8px; }
     }
+}
+
+.section-container {
+    padding-left: 18px;
+    padding-right: 18px;
 }
 
 .content-container {
@@ -79,14 +89,20 @@ $primary-color: #EC6C49;
     }
 }
 
+.description {
+    white-space: pre-line;
+}
+
 .villa-details-page {
 
     .villa-name {
-        font-size: 36px;
+        font-size: 2.2em;
     }
 
     .villa-stats {
-        font-size: 22px;
+        font-size: 1.2em;
+        letter-spacing: 0.1em;
+        margin-left: 10px;
     }
 
     .content-container.main {
@@ -111,9 +127,53 @@ $primary-color: #EC6C49;
         }
     }
 
-    .villa-nav {
+    ul.villa-nav {
+        list-style: none;
+        background-color: $primary;
         margin-bottom: 20px;
+        width: 100%;
+        display: table;
+
+        li {
+            display: table-cell;
+
+            a {
+                display: block;
+                height: 100%;
+                color: $white;
+                padding: 0 10px;
+
+                font-size: 0.85em;
+                line-height: 1.8em;
+                text-transform: uppercase;
+                text-align: center;
+
+                border-color: transparent;
+                border-style: solid;
+                border-width: 0 1px;
+
+                &.active {
+                    background-color: $primary-dark;
+                    border-color: $white;
+                }
+            }
+        }
     }
+
+    .villa-info {
+        min-height: 300px;
+        padding-bottom: 20px;
+    }
+
+    .section-title {
+        font-size: 1.8em;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        font-style: italic;
+        color: $primary;
+        margin-bottom: 10px;
+    }
+
 }
 
 .monthpane {
@@ -122,11 +182,11 @@ $primary-color: #EC6C49;
     display: inline-block;
 
     .month-header {
-        border-bottom: 2px solid $primary-color;
+        border-bottom: 2px solid $primary;
         position: relative;
 
         .month-name {
-            font-size: 14px;
+            font-size: 0.7em;
             line-height: 16px;
             text-transform: uppercase;
             letter-spacing: 2px;
@@ -137,19 +197,19 @@ $primary-color: #EC6C49;
             position: absolute;
             right: 5px;
             bottom: 0;
-            font-size: 11px;
+            font-size: 0.5em;
             line-height: 13px;
         }
     }
 
     .daypane {
         width: 182px;
-        height: 120px;
+        height: 140px;
 
         .day {
             width: 24px;
             height: 18px;
-            background-color: #ddd;
+            background-color: $grey;
             float: left;
             margin: 1px;
             text-align: center;
@@ -157,7 +217,7 @@ $primary-color: #EC6C49;
 
             &.day-header {
                 background-color: transparent;
-                color: $primary-color;
+                color: $primary;
                 cursor: default;
             }
 
@@ -172,7 +232,7 @@ $primary-color: #EC6C49;
             }
 
             &.booked {
-                background-color: $primary-color;
+                background-color: $primary;
             }
 
             &.disabled {

@@ -6,6 +6,8 @@ angular.module('cateredTo')
         '$scope', 'ErrorHandler', '$state', 'villa', 'Booking',
 function($scope,   ErrorHandler,   $state,   villa,   Booking) {
 
+    console.log(villa);
+
     $scope.villa = villa;
     $scope.selected = {
         picture: villa.pic_list[0],
@@ -67,5 +69,10 @@ function($scope,   ErrorHandler,   $state,   villa,   Booking) {
         if ($scope.selected.offset < 0) {
             $scope.selected.offset = 0;
         }
+    }
+
+    $scope.strToDate = function(str)
+    {
+        return new Date(str);
     }
 }]);

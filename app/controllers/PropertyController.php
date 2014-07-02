@@ -34,7 +34,7 @@ class PropertyController extends ResourceController
     public function show($id)
     {
         $model = Property::where('strPropId', $id)
-                ->with('picList', 'stayUSAAttributes', 'nonAvailDates')
+                ->with('picList', 'stayUSAAttributes', 'nonAvailDates', 'seasonRates', 'minNightsInfo', 'turnDayInfo')
                 ->firstOrFail();
 
         return Response::json($model);

@@ -65,9 +65,29 @@ function ($stateProvider,   $urlRouterProvider) {
         url: '',
         templateUrl: 'views/villa/description.html'
     })
-    .state('villa.dates', {
-        url: '/dates',
-        templateUrl: 'views/villa/dates.html',
+    .state('villa.map', {
+        url: '/map',
+        templateUrl: 'views/villa/map.html'
+    })
+    .state('villa.floorplans', {
+        url: '/floorplans',
+        templateUrl: 'views/villa/floorplans.html'
+    })
+    .state('villa.amenities', {
+        url: '/amenities',
+        templateUrl: 'views/villa/amenities.html'
+    })
+    .state('villa.reviews', {
+        url: '/reviews',
+        templateUrl: 'views/villa/reviews.html'
+    })
+    .state('villa.rates', {
+        url: '/rates',
+        templateUrl: 'views/villa/rates.html'
+    })
+    .state('villa.availability', {
+        url: '/availability',
+        templateUrl: 'views/villa/availability.html',
         controller: 'DatesCtrl'
     });
 
@@ -91,16 +111,16 @@ function ($stateProvider,   $urlRouterProvider) {
     })
     .state('booking.details', {
         url: '/details',
-        templateUrl: 'views/villa/booking/details.html',
+        templateUrl: 'views/booking/details.html',
         controller: 'DetailsCtrl'
     })
     .state('booking.charges', {
         url: '/charges',
-        templateUrl: 'views/villa/booking/charges.html'
+        templateUrl: 'views/booking/charges.html'
     })
     .state('booking.payment', {
         url: '/payment',
-        templateUrl: 'views/villa/booking/payment.html',
+        templateUrl: 'views/booking/payment.html',
     });
 
 }]);
