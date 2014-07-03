@@ -2,6 +2,7 @@
 
 class PropertyAttribute extends Eloquent
 {
+    protected $table = 'attributes';
     protected $guarded = array('id');
     protected $hidden = array();
 

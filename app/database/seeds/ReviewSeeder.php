@@ -1,9 +1,11 @@
 <?php
 
-class ReviewsSeeder extends Seeder
+class ReviewSeeder extends Seeder
 {
     public function run()
     {
+        DB::table('reviews')->truncate();
+
         $properties = Property::select('id', 'strPropId')->get();
 
         $traverser = App::make('HATraverser');

@@ -2,7 +2,6 @@
 
 class PictureInfo extends Eloquent
 {
-    public $softDeletes = true;
     protected $table = 'pictures';
     protected $guarded = array('id', 'classes');
     protected $hidden = array();

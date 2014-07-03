@@ -12,7 +12,7 @@ class CreatePropertyReviewsTable extends Migration {
 	 */
 	public function up()
 	{
-		Schema::create('property_reviews', function(Blueprint $table)
+		Schema::create('reviews', function(Blueprint $table)
 		{
 			$table->increments('id');
 			$table->integer('property_id')->unsigned()->default(0);
@@ -65,7 +65,7 @@ class CreatePropertyReviewsTable extends Migration {
 	 */
 	public function down()
 	{
-		Schema::drop('property_reviews');
+		Schema::drop('reviews');
 	}
 
 }

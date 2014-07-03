@@ -35,6 +35,11 @@ class Property extends Eloquent
         return $this->hasMany('PropertyAttribute');
     }
 
+    public function attributes()
+    {
+        return $this->stayUSAAttributes();
+    }
+
     public function seasonRates()
     {
         return $this->hasMany('SeasonRates');
@@ -63,5 +68,10 @@ class Property extends Eloquent
     public function propertyReviews()
     {
         return $this->hasMany('PropertyReview');
+    }
+
+    public function specials()
+    {
+        return $this->hasMany('SpecialsInfo');
     }
 }

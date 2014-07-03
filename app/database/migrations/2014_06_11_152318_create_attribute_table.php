@@ -12,7 +12,7 @@ class CreatePropertyAttributeTable extends Migration {
 	 */
 	public function up()
 	{
-		Schema::create('property_attributes', function(Blueprint $table)
+		Schema::create('attributes', function(Blueprint $table)
 		{
 			$table->increments('id');
 			$table->integer('property_id')->unsigned()->default(0);
@@ -31,7 +31,7 @@ class CreatePropertyAttributeTable extends Migration {
 	 */
 	public function down()
 	{
-		Schema::drop('property_attributes');
+		Schema::drop('attributes');
 	}
 
 }
