@@ -40,7 +40,7 @@ angular.module('cateredTo')
         }
 
         delete args.amenities;
-        if (amenties.length) {
+        if (amenities.length) {
             args.amenities = amenities.join(',');
         }
 
