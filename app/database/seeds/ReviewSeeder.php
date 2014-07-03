@@ -18,7 +18,7 @@ class ReviewSeeder extends Seeder
             ));
 
             $relation = new stdClass();
-            $relation->arrPropertyReviews = $reviews;
+            $relation->arrReviews = $reviews;
             $traverser->processRelations($p, $relation);
         }
     }

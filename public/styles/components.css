@@ -1,15 +1,6 @@
 @import url(../components/bootstrap/dist/css/bootstrap.css);
 @import url(../components/angular-ui/build/angular-ui.css);
 @import url(style.css);
-.side-arrow, .feed .previous-arrow, .feed .next-arrow {
-  position: absolute;
-  height: 100%;
-  top: 0; }
-  .side-arrow .icon, .feed .previous-arrow .icon, .feed .next-arrow .icon {
-    position: absolute;
-    top: 50%;
-    margin-top: -8px; }
-
 .feed {
   position: relative;
   padding-top: 10px;
@@ -36,15 +27,126 @@
     .feed .next-arrow .icon {
       right: -8px; }
 
-.content-container .img-container {
-  overflow: hidden;
-  width: 190px;
-  height: 130px; }
-  .content-container .img-container img {
-    width: 100%; }
-    .content-container .img-container img.wide {
-      width: auto;
-      height: 100%; }
+.monthpane {
+  padding: 5px;
+  border: 1px solid black;
+  display: inline-block; }
+  .monthpane .month-header {
+    border-bottom: 2px solid #ec6c49;
+    position: relative; }
+    .monthpane .month-header .month-name {
+      font-size: 0.7em;
+      line-height: 16px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: bold; }
+    .monthpane .month-header .year {
+      position: absolute;
+      right: 5px;
+      bottom: 0;
+      font-size: 0.5em;
+      line-height: 13px; }
+  .monthpane .daypane {
+    width: 182px;
+    height: 140px; }
+
+.day {
+  position: relative;
+  width: 24px;
+  height: 18px;
+  background-color: #b9bbbf;
+  float: left;
+  margin: 1px;
+  text-align: center;
+  cursor: pointer; }
+  .day.day-header {
+    background-color: transparent;
+    color: #ec6c49;
+    cursor: default; }
+  .day.empty {
+    background-color: transparent;
+    border: none;
+    cursor: default; }
+  .day.disabled {
+    background-color: transparent;
+    opacity: 0.5;
+    cursor: default; }
+  .day .bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-style: solid;
+    border-color: transparent;
+    border-width: 9px 12px; }
+  .day .txt {
+    position: absolute;
+    width: 100%;
+    height: 100%; }
+
+ul.block-controls {
+  list-style: none;
+  padding-top: 5px; }
+  ul.block-controls li {
+    float: left;
+    display: inline-block;
+    width: 50%;
+    height: 2.4em;
+    margin-bottom: 5px; }
+    ul.block-controls li.wide {
+      width: 100%; }
+    ul.block-controls li a {
+      position: relative;
+      display: block;
+      height: 100%;
+      text-transform: uppercase;
+      border: 1px solid #b9bbbf;
+      padding: 5px;
+      color: black;
+      background-color: white; }
+      ul.block-controls li a:hover {
+        background-color: #e9e9ea; }
+      ul.block-controls li a.left {
+        margin-right: 3px; }
+      ul.block-controls li a.right {
+        margin-left: 3px; }
+      ul.block-controls li a tiny {
+        position: absolute;
+        bottom: 0;
+        left: 15px;
+        font-size: 0.6em; }
+      ul.block-controls li a .arrow-down-right {
+        position: absolute;
+        right: 5px;
+        top: 9px; }
+
+.side-arrow, .feed .previous-arrow, .feed .next-arrow {
+  position: absolute;
+  height: 100%;
+  top: 0; }
+  .side-arrow .icon, .feed .previous-arrow .icon, .feed .next-arrow .icon {
+    position: absolute;
+    top: 50%;
+    margin-top: -8px; }
+
+.content-container {
+  padding: 7px !important;
+  background-color: #fff;
+  border: 1px solid #ACACAC;
+  -webkit-box-shadow: 3px 3px 4px 0px #c2c2c2;
+  -moz-box-shadow: 3px 3px 4px 0px #c2c2c2;
+  box-shadow: 3px 3px 4px 0px #c2c2c2;
+  float: left; }
+  .content-container .img-container {
+    overflow: hidden;
+    width: 190px;
+    height: 130px; }
+    .content-container .img-container img {
+      width: 100%; }
+      .content-container .img-container img.wide {
+        width: auto;
+        height: 100%; }
+      .content-container .img-container img:hover {
+        opacity: 0.7; }
 
 .description {
   white-space: pre-line; }
@@ -123,107 +225,16 @@ ul.datepicker-legend {
   ul.datepicker-legend li {
     display: table-cell; }
 
-.monthpane {
-  padding: 5px;
-  border: 1px solid black;
-  display: inline-block; }
-  .monthpane .month-header {
-    border-bottom: 2px solid #ec6c49;
-    position: relative; }
-    .monthpane .month-header .month-name {
-      font-size: 0.7em;
-      line-height: 16px;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-weight: bold; }
-    .monthpane .month-header .year {
-      position: absolute;
-      right: 5px;
-      bottom: 0;
-      font-size: 0.5em;
-      line-height: 13px; }
-  .monthpane .daypane {
-    width: 182px;
-    height: 140px; }
-
-.day {
-  position: relative;
-  width: 24px;
-  height: 18px;
-  background-color: #b9bbbf;
-  float: left;
-  margin: 1px;
-  text-align: center;
-  cursor: pointer; }
-  .day.day-header {
-    background-color: transparent;
-    color: #ec6c49;
-    cursor: default; }
-  .day.empty {
-    background-color: transparent;
-    border: none;
-    cursor: default; }
-  .day.selected {
-    background-color: green; }
-  .day.reserved {
-    background-color: #ec6c49; }
-  .day.checkout .bg {
-    border-left-color: #ec6c49;
-    border-top-color: #ec6c49; }
-  .day.checkin .bg {
-    border-bottom-color: #ec6c49;
-    border-right-color: #ec6c49; }
-  .day.disabled {
-    background-color: transparent;
-    opacity: 0.5;
-    cursor: default; }
-  .day .bg {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    border-style: solid;
-    border-color: transparent;
-    border-width: 9px 12px; }
-  .day .txt {
-    position: absolute;
-    width: 100%;
-    height: 100%; }
-
-ul.block-controls {
-  list-style: none;
-  padding-top: 5px; }
-  ul.block-controls li {
-    float: left;
-    display: inline-block;
-    width: 50%;
-    height: 2.4em;
-    margin-bottom: 5px; }
-    ul.block-controls li.wide {
-      width: 100%; }
-    ul.block-controls li a {
-      position: relative;
-      display: block;
-      height: 100%;
-      text-transform: uppercase;
-      border: 1px solid #b9bbbf;
-      padding: 5px;
-      color: black;
-      background-color: white; }
-      ul.block-controls li a:hover {
-        background-color: #e9e9ea; }
-      ul.block-controls li a.left {
-        margin-right: 3px; }
-      ul.block-controls li a.right {
-        margin-left: 3px; }
-      ul.block-controls li a tiny {
-        position: absolute;
-        bottom: 0;
-        left: 15px;
-        font-size: 0.6em; }
-      ul.block-controls li a .arrow-down-right {
-        position: absolute;
-        right: 5px;
-        top: 9px; }
+.day.selected {
+  background-color: green; }
+.day.reserved {
+  background-color: #ec6c49; }
+.day.checkout .bg {
+  border-left-color: #ec6c49;
+  border-top-color: #ec6c49; }
+.day.checkin .bg {
+  border-bottom-color: #ec6c49;
+  border-right-color: #ec6c49; }
 
 .block-title {
   text-transform: uppercase;
@@ -254,6 +265,24 @@ ul.search-nav {
       ul.search-nav li a .glyphicon {
         color: #ec6c49;
         margin-top: 4px; }
+
+.review {
+  border: 1px solid #b9bbbf;
+  -webkit-box-shadow: 3px 3px 4px 0px #c2c2c2;
+  -moz-box-shadow: 3px 3px 4px 0px #c2c2c2;
+  box-shadow: 3px 3px 4px 0px #c2c2c2;
+  margin-bottom: 20px;
+  font-size: 0.8em;
+  padding: 8px 15px; }
+  .review .txt {
+    white-space: pre-line; }
+  .review .tiny-hr {
+    width: 30px;
+    margin: 10px auto 5px;
+    border-top: 2px solid #ec6c49; }
+  .review .author {
+    text-align: center;
+    color: #ec6c49; }
 
 .section-container, .feed {
   padding-left: 16px;
