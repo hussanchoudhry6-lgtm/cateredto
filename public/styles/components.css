@@ -274,6 +274,7 @@ ul.search-nav {
         margin-top: 4px; }
 
 .review {
+  position: relative;
   border: 1px solid #b9bbbf;
   -webkit-box-shadow: 3px 3px 4px 0px #c2c2c2;
   -moz-box-shadow: 3px 3px 4px 0px #c2c2c2;
@@ -290,6 +291,10 @@ ul.search-nav {
   .review .author {
     text-align: center;
     color: #ec6c49; }
+  .review .provider {
+    position: absolute;
+    bottom: 8px;
+    right: 15px; }
 
 .section-container, .feed {
   padding-left: 16px;
