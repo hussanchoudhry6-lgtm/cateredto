@@ -5,7 +5,7 @@ ul.block-controls {
     list-style: none;
     padding-top: 5px;
 
-    li {
+    > li {
         float: left;
         display: inline-block;
         width: 50%;
@@ -16,7 +16,15 @@ ul.block-controls {
             width: 100%;
         }
 
-        a {
+        &.left > a {
+            margin-right: 3px;
+        }
+
+        &.right > a {
+            margin-left: 3px;
+        }
+
+        > a {
             position: relative;
             display: block;
             height: 100%;
@@ -28,14 +36,6 @@ ul.block-controls {
 
             &:hover {
                 background-color: $lightgrey;
-            }
-
-            &.left {
-                margin-right: 3px;
-            }
-
-            &.right {
-                margin-left: 3px;
             }
 
             tiny {

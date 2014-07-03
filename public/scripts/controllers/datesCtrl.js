@@ -132,11 +132,13 @@ function($scope,   $filter)
         for (var idx = 0; idx < booked.length; idx++) {
 
             var booking = booked[idx];
-            if (new Date(booking.dtFromDate) >= d.checkin && new Date(booking.dtFromDate) <= d.checkout) {
+            var from = new Date(booking.dtFromDate);
+            var to = new Date(booking.dtToDate);
+            if (from >= d.checkin && from < d.checkout) {
                 return true;
             }
 
-            if (new Date(booking.dtToDate) >= d.checkin && new Date(booking.dtToDate) <= d.checkout) {
+            if (to > d.checkin && to <= d.checkout) {
                 return true;
             }
         }

@@ -87,8 +87,7 @@ function ($stateProvider,   $urlRouterProvider) {
     })
     .state('villa.availability', {
         url: '/availability',
-        templateUrl: 'views/villa/availability.html',
-        controller: 'DatesCtrl'
+        templateUrl: 'views/villa/availability.html'
     });
 
 
