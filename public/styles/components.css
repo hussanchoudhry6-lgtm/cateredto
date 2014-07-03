@@ -128,13 +128,13 @@ ul.block-controls {
   letter-spacing: 0;
   padding-right: 3px; }
   .amenity label {
+    cursor: pointer;
     margin-bottom: 0; }
     .amenity label:hover .check::after {
       -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=30)";
       filter: alpha(opacity=30);
       opacity: 0.5; }
   .amenity .check {
-    cursor: pointer;
     position: absolute;
     width: 17px;
     height: 17px;
@@ -174,8 +174,7 @@ ul.block-controls {
   .amenity .txt {
     padding-left: 20px;
     line-height: 1.2em;
-    height: 2.5em;
-    vertical-align: center; }
+    height: 2.5em; }
   .amenity input[type=checkbox] {
     display: none; }
 
