@@ -4,46 +4,49 @@
 <div class="row">
     <div class="col-md-12">
 
-        <!-- LHS column -->
+    <!-- LHS column -->
     <div id="refine-search" class="pull-left">
-        <h2 class="alt">Refine your search</h2>
+
+        <div class="block-title">Refine your search</div>
+
         <div class="orange-border-left orange-border-right">
-            <ul id="search-filters" class="list-unstyled clearfix">
-                <li>
-                    <a data-toggle="dropdown" id="arrive" class="white-background icon-dropdown" href="#">Arrive</a>
-                    <ul class="dropdown-menu" role="menu" aria-labelledby="arrive">
-                        <li><a href="#">Date picker</a></li>
+            <ul class="block-controls search-controls clearfix">
+
+                <li class="left" dropdown is-open="isopen.arrive">
+                    <a class="dropdown-toggle">Arrive</a>
+                    <div class="dropdown-menu" role="menu" aria-labelledby="arrive">
+                        <datepicker ng-model="search.checkin"></datepicker>
+                    </div>
+                </li>
+
+                <li class="right" dropdown is-open="isopen.depart">
+                    <a class="dropdown-toggle">Depart</a>
+                    <div class="dropdown-menu" role="menu" aria-labelledby="depart">
+                        <datepicker ng-model="search.checkin"></datepicker>
+                    </div>
+                </li>
+
+                <li class="left" dropdown is-open="isopen.beds">
+                    <a class="dropdown-toggle">{{ search.beds }} Beds</a>
+                    <ul class="dropdown-menu" role="menu" aria-label="number of bedrooms">
+                        <li><a ng-click="search.beds = '#'; isopen.beds = false;"></a></li>
+                        <li ng-repeat="n in [] | range : 1 : 5">
+                            <a ng-click="search.beds = n; isopen.beds = false;">{{ n }}</a>
+                        </li>
                     </ul>
                 </li>
 
-                <li>
-                    <a id="depart" data-toggle="dropdown" class="white-background icon-dropdown" href="#">Depart</a>
-                    <ul class="dropdown-menu" role="menu" aria-labelledby="depart">
-                        <li><a href="#">Date picker</a></li>
+                <li class="right" dropdown is-open="isopen.baths">
+                    <a class="dropdown-toggle">{{ search.baths }} Baths</a>
+                    <ul class="dropdown-menu" role="menu" aria-label="number of bathrooms">
+                        <li><a ng-click="search.baths = '#'; isopen.baths = false;"></a></li>
+                        <li ng-repeat="n in [] | range : 1 : 5">
+                            <a ng-click="search.baths = n; isopen.baths = false;">{{ n }}</a>
+                        </li>
                     </ul>
                 </li>
 
-                <li>
-                    <a data-toggle="dropdown" id="no-of-bedrooms" class="white-background icon-dropdown" href="#"># Bedrooms</a>
-                    <ul class="dropdown-menu" role="menu" aria-labelledby="no-of-bedrooms">
-                        <li><a href="#">1</a></li>
-                        <li><a href="#">2</a></li>
-                        <li><a href="#">3</a></li>
-                        <li><a href="#">4</a></li>
-                    </ul>
-                </li>
-
-                <li>
-                    <a id="villa-name" data-toggle="dropdown" class="white-background icon-dropdown" href="#">Villa Name</a>
-                    <ul class="dropdown-menu" role="menu" aria-labelledby="villa-name">
-                        <li><a href="#">{Villa name}</a></li>
-                        <li><a href="#">{Villa name}</a></li>
-                        <li><a href="#">{Villa name}</a></li>
-                        <li><a href="#">{Villa name}</a></li>
-                    </ul>
-                </li>
-
-                <li>
+                <!-- <li>
                     <a id="no-of-adults" data-toggle="dropdown" class="white-background icon-dropdown" href="#">#Adults</a>
                     <ul class="dropdown-menu" role="menu" aria-labelledby="no-of-adults">
                         <li><a href="#">1</a></li>
@@ -81,80 +84,18 @@
                         <li><a href="#">Location 3</a></li>
                         <li><a href="#">Location 4</a></li>
                     </ul>
-                </li>
+                </li> -->
             </ul>
 
             <h2>Select Amenities</h2>
 
             <form id="amenities-form" class="form-horizontal push-bottom">
-                <div class="amenity">
-                    <input type="checkbox" value="None" id="pool" name="check">Pool</input>
-                    <label for="pool"></label>
-                </div>
-
-                <div class="amenity">
-                    <input type="checkbox" value="None" id="outdoorShower" name="check">Outdoor shower</input>
-                    <label for="outdoorShower"></label>
-                </div>
-
-                <div class="amenity">
-                    <input type="checkbox" value="None" id="hotTub" name="check">Hot Tub</input>
-                    <label for="hotTub"></label>
-                </div>
-
-                <div class="amenity">
-                    <input type="checkbox" value="None" id="walkToBeach" name="check">Walk to beach</input>
-                    <label for="walkToBeach"></label>
-                </div>
-
-                <div class="amenity">
-                    <input type="checkbox" value="None" id="acBedrooms" name="check">AC bedrooms</input>
-                    <label for="acBedrooms"></label>
-                </div>
-
-                <div class="amenity">
-                    <input type="checkbox" value="None" id="walkToTown" name="check">Walk to town</input>
-                    <label for="walkToTown"></label>
-                </div>
-
-                <div class="amenity">
-                    <input type="checkbox" value="None" id="acFullHouse" name="check">AC full house</input>
-                    <label for="acFullHouse"></label>
-                </div>
-
-                <div class="amenity">
-                    <input type="checkbox" value="None" id="sunriseViews" name="check">Sunrise views</input>
-                    <label for="sunriseViews"></label>
-                </div>
-
-                <div class="amenity">
-                    <input type="checkbox" value="None" id="waterfront" name="check">Waterfront</input>
-                    <label for="waterfront"></label>
-                </div>
-
-                <div class="amenity">
-                    <input type="checkbox" value="None" id="outdoorGrill" name="check">Outdoor grill</input>
-                    <label for="outdoorGrill"></label>
-                </div>
-
-                <div class="amenity">
-                    <input type="checkbox" value="None" id="childrenWelcome" name="check">Children welcome</input>
-                    <label for="childrenWelcome"></label>
-                </div>
-
-                <div class="amenity">
-                    <input type="checkbox" value="None" id="walkingTrails" name="check">Walking trails</input>
-                    <label for="walkingTrails"></label>
-                </div>
-
-                <div class="amenity">
-                    <input type="checkbox" value="None" id="heatedPool" name="check">Heated pool</input>
-                    <label for="heatedPool"></label>
-                </div>
-
-                <div class="amenity">
-                    <input type="checkbox" value="None" id="stereo" name="check">Stereo</input>
-                    <label for="stereo"></label>
+                <div class="amenity" ng-repeat="a in amenities">
+                    <label>
+                        <input type="checkbox" ng-model="search.amenities[a.strName]" ng-true-value="1" ng-false-value="0">
+                        <span class="check"></span>
+                        <div class="txt">{{ a.strName }}</div>
+                    </label>
                 </div>
             </form>
 

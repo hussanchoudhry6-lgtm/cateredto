@@ -38,3 +38,11 @@ angular.module('cateredTo')
         {id: '@id'}
     );
 }]);
+
+angular.module('cateredTo')
+.factory('Amenity', ['restfulResource', function($resource) {
+    return $resource(
+        '/amenities/:id',
+        {id: '@id'}
+    );
+}]);

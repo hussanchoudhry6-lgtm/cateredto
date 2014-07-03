@@ -39,6 +39,11 @@ function ($stateProvider,   $urlRouterProvider) {
                 return Property.query().$promise.then(function(data) {
                     return data;
                 });
+            },
+            amenities: function(Amenity) {
+                return Amenity.query().$promise.then(function(data) {
+                    return data;
+                });
             }
         }
     });
@@ -47,7 +52,7 @@ function ($stateProvider,   $urlRouterProvider) {
     $stateProvider
     .state('villa', {
         abstract: true,
-        url: '/villa/{strId}',
+        url: '/{strId}',
         templateUrl: 'views/villa/villa.html',
         controller: 'VillaCtrl',
         data: {

@@ -83,6 +83,7 @@
 
         <div class="component border-left border-right">
             <ul class="block-controls reserve-controls clearfix">
+
                 <li class="left" dropdown is-open="isopen.checkin">
                     <a class="left dropdown-toggle">
                         <span class="glyphicon glyphicon-calendar"></span> Arrive
@@ -92,6 +93,7 @@
                         <monthpane ahead="1" classify="classifyDay"></monthpane>
                     </div>
                 </li>
+
                 <li class="right" dropdown is-open="isopen.checkout">
                     <a class="dropdown-toggle">
                         <span class="glyphicon glyphicon-calendar"></span> Depart
@@ -101,6 +103,7 @@
                         <monthpane ahead="1" classify="classifyDay"></monthpane>
                     </div>
                 </li>
+
                 <li class="left" dropdown is-open="isopen.intAdults">
                     <a class="left dropdown-toggle">{{ details.intAdults }} Adults
                         <span class="arrow-down-right"></span>
@@ -111,6 +114,7 @@
                         </li>
                     </ul>
                 </li>
+
                 <li class="right" dropdown is-open="isopen.intChildren">
                     <a class="right dropdown-toggle" ng-click="">{{ details.intChildren }} Children
                         <tiny>12 and under</tiny>
@@ -122,9 +126,11 @@
                         </li>
                     </ul>
                 </li>
+
                 <li class="wide">
                     <a class="reserve-now" ng-click="bookNow()" ng-disabled="!isValidBooking()">Reserve now</a>
                 </li>
+
             </ul>
         </div>
 

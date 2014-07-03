@@ -36,7 +36,7 @@ class PropertyController extends ResourceController
         $model = Property::where('strPropId', $id)
                 ->with(
                     'picList',
-                    'stayUSAAttributes',
+                    'propertyAmenities',
                     'nonAvailDates',
                     'seasonRates',
                     'minNightsInfo',

@@ -25,6 +25,9 @@ Route::resource('bookings', 'BookingController', array(
 Route::resource('cards', 'CreditCardController', array(
     'only' => array('store'),
 ));
+Route::resource('amenities', 'AmenityController', array(
+    'only' => array('index'),
+));
 
 Route::get('test/env', 'TestController@env');
 Route::get('test/schema', 'TestController@schema');
