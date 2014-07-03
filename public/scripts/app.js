@@ -50,7 +50,7 @@ function ($stateProvider,   $urlRouterProvider) {
 
 
     $stateProvider
-    .state('villas.villa', {
+    .state('villa', {
         abstract: true,
         url: '/{strId}',
         templateUrl: 'views/villa/villa.html',
@@ -66,27 +66,27 @@ function ($stateProvider,   $urlRouterProvider) {
             }
         }
     })
-    .state('villas.villa.description', {
+    .state('villa.description', {
         url: '',
         templateUrl: 'views/villa/description.html'
     })
-    .state('villas.villa.map', {
+    .state('villa.map', {
         url: '/map',
         templateUrl: 'views/villa/map.html'
     })
-    .state('villas.villa.floorplans', {
+    .state('villa.floorplans', {
         url: '/floorplans',
         templateUrl: 'views/villa/floorplans.html'
     })
-    .state('villas.villa.amenities', {
+    .state('villa.amenities', {
         url: '/amenities',
         templateUrl: 'views/villa/amenities.html'
     })
-    .state('villas.villa.reviews', {
+    .state('villa.reviews', {
         url: '/reviews',
         templateUrl: 'views/villa/reviews.html'
     })
-    .state('villas.villa.rates', {
+    .state('villa.rates', {
         url: '/rates',
         templateUrl: 'views/villa/rates.html'
     })
