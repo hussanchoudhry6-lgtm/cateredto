@@ -28,6 +28,9 @@ class CreateSpecialsTable extends Migration {
 			$table->integer('intBaths');
 			$table->integer('intOccu');
 			$table->timestamps();
+
+			$table->index('strPropId', 'dtExpDate');
+			$table->index('dtExpDate');
 		});
 	}
 

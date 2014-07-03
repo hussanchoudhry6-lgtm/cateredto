@@ -3,7 +3,7 @@
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreatePropertyReviewsTable extends Migration {
+class CreateReviewsTable extends Migration {
 
 	/**
 	 * Run the migrations.
@@ -55,6 +55,9 @@ class CreatePropertyReviewsTable extends Migration {
 			$table->string('strRecommendToFamilyWithTeenagers', 1);
 			$table->string('strGuestRecommendation');
 			$table->timestamps();
+
+
+			$table->index(array('property_id', 'dtReviewDate'));
 		});
 	}
 

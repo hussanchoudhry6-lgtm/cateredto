@@ -3,7 +3,7 @@
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreatePropertyAttributeTable extends Migration {
+class CreateAmenitiesTable extends Migration {
 
 	/**
 	 * Run the migrations.
@@ -12,15 +12,18 @@ class CreatePropertyAttributeTable extends Migration {
 	 */
 	public function up()
 	{
-		Schema::create('attributes', function(Blueprint $table)
+		Schema::create('amenities', function(Blueprint $table)
 		{
 			$table->increments('id');
 			$table->integer('property_id')->unsigned()->default(0);
-			$table->string('strAttributeName', 50);
-			$table->string('strAttributeValue', 50);
+			$table->string("strName");
+			$table->string("strValue");
+			$table->string("strCategoryName");
+			$table->boolean("blnIsHomeAwayType");
+			$table->boolean("blnIsStayUSAType");
 			$table->timestamps();
 
-			$table->index(array('property_id', 'strAttributeName'));
+			$table->index(array('property_id', 'strName'));
 		});
 	}
 
@@ -31,7 +34,7 @@ class CreatePropertyAttributeTable extends Migration {
 	 */
 	public function down()
 	{
-		Schema::drop('attributes');
+		Schema::drop('amenities');
 	}
 
 }
