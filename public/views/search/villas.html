@@ -29,8 +29,8 @@
                 <li class="left" dropdown is-open="isopen.beds">
                     <a class="dropdown-toggle">{{ search.beds }} Beds</a>
                     <ul class="dropdown-menu" role="menu" aria-label="number of bedrooms">
-                        <li><a ng-click="search.beds = '#'; isopen.beds = false;"></a></li>
-                        <li ng-repeat="n in [] | range : 1 : 5">
+                        <li><a ng-click="search.beds = null; isopen.beds = false;"></a></li>
+                        <li ng-repeat="n in [] | range : 1 : 6">
                             <a ng-click="search.beds = n; isopen.beds = false;">{{ n }}</a>
                         </li>
                     </ul>
@@ -39,34 +39,34 @@
                 <li class="right" dropdown is-open="isopen.baths">
                     <a class="dropdown-toggle">{{ search.baths }} Baths</a>
                     <ul class="dropdown-menu" role="menu" aria-label="number of bathrooms">
-                        <li><a ng-click="search.baths = '#'; isopen.baths = false;"></a></li>
-                        <li ng-repeat="n in [] | range : 1 : 5">
+                        <li><a ng-click="search.baths = null; isopen.baths = false;"></a></li>
+                        <li ng-repeat="n in [] | range : 1 : 7">
                             <a ng-click="search.baths = n; isopen.baths = false;">{{ n }}</a>
                         </li>
                     </ul>
                 </li>
 
-                <!-- <li>
-                    <a id="no-of-adults" data-toggle="dropdown" class="white-background icon-dropdown" href="#">#Adults</a>
-                    <ul class="dropdown-menu" role="menu" aria-labelledby="no-of-adults">
-                        <li><a href="#">1</a></li>
-                        <li><a href="#">2</a></li>
-                        <li><a href="#">3</a></li>
-                        <li><a href="#">4</a></li>
+                <li class="left" dropdown is-open="isopen.adults">
+                    <a class="dropdown-toggle">{{ search.adults }} Adults</a>
+                    <ul class="dropdown-menu" role="menu" aria-label="number of adults">
+                        <li><a ng-click="search.adults = null; isopen.adults = false;"></a></li>
+                        <li ng-repeat="n in [] | range : 1 : 16">
+                            <a ng-click="search.adults = n; isopen.adults = false;">{{ n }}</a>
+                        </li>
                     </ul>
                 </li>
 
-                <li>
-                    <a id="no-of-children" data-toggle="dropdown" class="white-background icon-dropdown" href="#">#Children</a>
-                    <ul class="dropdown-menu" role="menu" aria-labelledby="no-of-children">
-                        <li><a href="#">1</a></li>
-                        <li><a href="#">2</a></li>
-                        <li><a href="#">3</a></li>
-                        <li><a href="#">4</a></li>
+                <li class="right" dropdown is-open="isopen.children">
+                    <a class="dropdown-toggle">{{ search.children }} Children</a>
+                    <ul class="dropdown-menu" role="menu" aria-label="number of bathrooms">
+                        <li><a ng-click="search.children = '#'; isopen.children = false;"></a></li>
+                        <li ng-repeat="n in [] | range : 0 : 16">
+                            <a ng-click="search.children = n; isopen.children = false;">{{ n }}</a>
+                        </li>
                     </ul>
                 </li>
 
-                <li>
+                <!-- li>
                     <a data-toggle="dropdown" id="type" class="white-background icon-dropdown" href="#">Type</a>
                     <ul class="dropdown-menu" role="menu" aria-labelledby="type">
                         <li><a href="#">Type 1</a></li>
@@ -99,7 +99,7 @@
                 </div>
             </form>
 
-            <button class="full-width">Update Results</button>
+            <button class="full-width" ng-click="updateResults()">Update Results</button>
         </div>
     </div>
         <!-- LHS column ends -->
