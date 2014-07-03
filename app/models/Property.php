@@ -59,4 +59,9 @@ class Property extends Eloquent
     {
         return $this->hasMany('TurnDay');
     }
+
+    public function propertyReviews()
+    {
+        return $this->hasMany('PropertyReview');
+    }
 }
