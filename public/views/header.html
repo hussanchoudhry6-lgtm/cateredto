@@ -5,43 +5,43 @@
             <div class="col-sm-5 col-xs-12 no-right-padding mobile-hide">
                 <p id="header-strapline" class="pull-left">On island experts since 1989</p>
             </div>
-                    <nav class="col-sm-7 col-xs-12 no-left-padding">
-                        <ul id="header-navigation" class="list-unstyled list-inline">
-                            <li dropdown>
-                                <a class="dropdown-toggle">Villas</a>
-                                <ul class="dropdown-menu" role="menu" aria-labelledby="menu1">
-                                    <li><a ui-sref="villas">Villas</a></li>
-                                    <li><a>Advanced Search</a></li>
-                                    <li><a>Map Search</a></li>
-                                    <li><a>Amenities</a></li>
-                                </ul>
-                            </li>
-                            <li dropdown>
-                                <a id="menu2" data-toggle="dropdown">Specials</a>
-                                <ul class="dropdown-menu" role="menu" aria-labelledby="menu2">
-                                    <li><a>Special dd 1</a></li>
-                                    <li><a>Special dd 2</a></li>
-                                    <li><a>Special dd 3</a></li>
-                                </ul>
-                            </li>
-                            <li dropdown>
-                                <a class="dropdown-toggle">About</a>
-                                <ul class="dropdown-menu" role="menu" aria-labelledby="menu3">
-                                    <li><a>About dd 1</a></li>
-                                    <li><a>About dd 2</a></li>
-                                    <li><a>About dd 3</a></li>
-                                </ul>
-                            </li>
-                            <li dropdown class="no-right-margin">
-                                <a class="dropdown-toggle">Contact</a>
-                                <ul class="dropdown-menu" role="menu" aria-labelledby="menu4">
-                                    <li><a>Contact dd 1</a></li>
-                                    <li><a>Contact dd 2</a></li>
-                                    <li><a>Contact dd 3</a></li>
-                                </ul>
-                            </li>
+            <nav class="col-sm-7 col-xs-12 no-left-padding">
+                <ul id="header-navigation" class="list-unstyled list-inline">
+                    <li dropdown>
+                        <a class="dropdown-toggle">Villas</a>
+                        <ul class="dropdown-menu" role="menu" aria-labelledby="menu1">
+                            <li><a ui-sref="villas">Villas</a></li>
+                            <li><a>Advanced Search</a></li>
+                            <li><a>Map Search</a></li>
+                            <li><a>Amenities</a></li>
                         </ul>
-                    </nav>
+                    </li>
+                    <li dropdown>
+                        <a id="menu2" data-toggle="dropdown">Specials</a>
+                        <ul class="dropdown-menu" role="menu" aria-labelledby="menu2">
+                            <li><a>Special dd 1</a></li>
+                            <li><a>Special dd 2</a></li>
+                            <li><a>Special dd 3</a></li>
+                        </ul>
+                    </li>
+                    <li dropdown>
+                        <a class="dropdown-toggle">About</a>
+                        <ul class="dropdown-menu" role="menu" aria-labelledby="menu3">
+                            <li><a>About dd 1</a></li>
+                            <li><a>About dd 2</a></li>
+                            <li><a>About dd 3</a></li>
+                        </ul>
+                    </li>
+                    <li dropdown class="no-right-margin">
+                        <a class="dropdown-toggle">Contact</a>
+                        <ul class="dropdown-menu" role="menu" aria-labelledby="menu4">
+                            <li><a>Contact dd 1</a></li>
+                            <li><a>Contact dd 2</a></li>
+                            <li><a>Contact dd 3</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
         </div>
     </header>
 </div>
@@ -63,20 +63,22 @@
             <!-- pull-right -->
             <div id="details" class="pull-right _col-sm-4 col-xs-12">
 
-                    <h2 class="lg">VACATION VILLAS of <span class="nowrap">ST. JOHN</span>, USVI</h2>
+                <h2 class="lg">VACATION VILLAS of <span class="nowrap">ST. JOHN</span>, USVI</h2>
 
                 <!-- row -->
-                <div class="unit">
-                    <div id="weather" class="component orange-border-left">
-                        <p id="temperature">92<sup>&deg;</sup></p>
-                        <p class="small">Clear skies<br>with sun</p>
+                <div class="unit row">
+                    <div id="weather" class="component orange-border-left col-sm-7">
+                        <span class="">
+                            <p id="temperature">92<sup>&deg;</sup></p>
+                            <p class="small">Clear skies<br>with sun</p>
+                        </span>
+                        <span id="contacts">
+                            <p>800-424-6641</p>
+                            <p>340-776-6641</p>
+                            <a href="mailto:info@cateredto.com">info@cateredto.c</a>
+                        </span>
                     </div>
-                    <div id="contacts" class="component">
-                        <p>800-424-6641</p>
-                        <p>340-776-6641</p>
-                        <a href="mailto:info@cateredto.com">info@cateredto.com</a>
-                    </div>
-                    <div id="social" class="component no-right-margin orange-border-left pull-right">
+                    <div id="social" class="component no-right-margin orange-border-left col-sm-5">
                         <p id="share" class="small">SHARE</p>
                         <div class="full-width">
                             <div class="icon icon-twitter icon-twitter-dims"></div>
@@ -101,7 +103,7 @@
                     <!-- row end -->
 
                     <!-- row -->
-                    <div id="quick-search" class="_row unit">
+                    <div id="quick-search" class="">
                         <div id="search-block" class="component orange-border-left">
                             <ul id="search-filters" class="list-unstyled">
                                 <li><a class="white-background" href="#">Arrive</a></li>
