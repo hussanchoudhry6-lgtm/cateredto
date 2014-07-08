@@ -16,6 +16,7 @@ class CreatePictureInfoTable extends Migration {
 		{
 			$table->increments('id');
 			$table->integer('property_id')->unsigned()->default(0);
+			$table->string('strImageName');
 			$table->string('strURL');
 			$table->string('thumbURL')->nullable();
 			$table->string('largeURL')->nullable();
