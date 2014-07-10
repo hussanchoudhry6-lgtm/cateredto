@@ -1,16 +1,14 @@
 .special {
     margin: 20px 0;
 
-    .content-container {
+    .thumbnail {
         margin-right: 20px;
+        width: 190px;
+        height: 130px;
     }
 
-    .banner {
-        position: absolute;
-        top: 0;
-        left: 15px;
-        width: 33px;
-        height: 47px;
-        background-image: url('/images/special_banner.png');
+    > span {
+        display: inline-block;
     }
+
 }

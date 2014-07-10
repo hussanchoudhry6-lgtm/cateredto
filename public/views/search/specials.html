@@ -2,22 +2,21 @@
 
 <div class="special clearfix" ng-repeat="s in specials">
 
-    <div class="content-container">
-        <span class="banner"></span>
+    <span class="thumbnail has-special">
         <a ui-sref="villa.description({strId: s.strPropId})">
-            <div class="img-container">
-                <img ng-src="{{s.property.pic_list[0].thumbURL}}" ng-class="s.property.pic_list[0].classes" />
-            </div>
+            <img ng-src="{{s.property.pic_list[0].thumbURL}}"  />
         </a>
-    </div>
+    </span>
 
-    <div class="title">
-        <span class="name">{{s.property.strName}}</span>
-        <span class="stats">{{ s.property.dblBeds }} BED | {{ s.property.dblBaths }} BATH | SLEEPS {{ s.property.intOccu }}</span>
-    </div>
+    <span>
+        <div class="title">
+            <span class="name">{{s.property.strName}}</span>
+            <span class="stats">{{ s.property.dblBeds }} BED | {{ s.property.dblBaths }} BATH | SLEEPS {{ s.property.intOccu }}</span>
+        </div>
 
-    <div class="txt">
-        {{s.strDesc}}
-    </div>
+        <div class="txt">
+            {{s.strDesc}}
+        </div>
+    </span>
 
 </div>
