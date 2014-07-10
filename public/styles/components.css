@@ -477,13 +477,6 @@ ul.datepicker-legend {
   font-weight: bold;
   font-size: 0.9em; }
 
-.reserve-controls .left .dropdown-menu {
-  right: 3px; }
-.reserve-controls .dropdown-menu {
-  right: 0;
-  left: auto;
-  min-width: 50px; }
-
 ul.search-nav {
   display: table;
   list-style: none;
