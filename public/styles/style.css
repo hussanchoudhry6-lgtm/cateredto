@@ -1,5 +1,8 @@
 
 
+#search-filters li:nth-child(even) { margin-right: 0; }
+
+.loading { position: fixed; z-index: 1; top: 50%; left: 50%; margin-top: -64px; margin-left: -52px; }
 
 .expirey { width: 50px; display: inline-block; }
 .tiny-control { width: 80px; }
@@ -147,31 +150,6 @@ h4 {
     letter-spacing: 1px;
 }
 
-.orange-border-left {
-    border-left: 2px solid #EC6C49;
-    padding-left: 10px;
-}
-
-.orange-border-right {
-    border-right: 2px solid #EC6C49;
-    padding-right: 10px;
-}
-
-.orange-border-left.previous-arrow {
-    border-left: 2px solid #EC6C49;
-    padding-left: 20px;
-}
-
-.orange-border-right.next-arrow {
-    border-right: 2px solid #EC6C49;
-    padding-right: 20px;
-}
-
-/*#masthead .unit {
-    line-height: 1;
-    font-size: 14px;
-    float: left;
-}*/
 
 #masthead .small {
     font-size: 12px !important;
@@ -197,6 +175,15 @@ h4 {
 #temperature span {
     line-height: 1;
     font-size: 12px;
+}
+
+a {
+    color: #EC6C49;
+}
+
+a:hover {
+    text-decoration: none;
+    color: #e1342b;
 }
 
 /* ******************** Main styles ********************** */
@@ -428,19 +415,9 @@ nav > ul > li > a:hover {
     margin-top: -143px;
 }
 
-#gradient {
-    height: 190px;
-    width: 100%;
-    background: -moz-linear-gradient(top,  rgba(255,255,255,0) 0%, rgba(255,255,255,1) 100%); /* FF3.6+ */
-    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(255,255,255,0)), color-stop(100%,rgba(255,255,255,1))); /* Chrome,Safari4+ */
-    background: -webkit-linear-gradient(top,  rgba(255,255,255,0) 0%,rgba(255,255,255,1) 100%); /* Chrome10+,Safari5.1+ */
-    background: -o-linear-gradient(top,  rgba(255,255,255,0) 0%,rgba(255,255,255,1) 100%); /* Opera 11.10+ */
-    background: -ms-linear-gradient(top,  rgba(255,255,255,0) 0%,rgba(255,255,255,1) 100%); /* IE10+ */
-    background: linear-gradient(to bottom,  rgba(255,255,255,0) 0%,rgba(255,255,255,1) 100%); /* W3C */
-    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#00ffffff', endColorstr='#ffffff',GradientType=0 ); /* IE6-9 */
-}
 
-#content {
+
+/*#content {
     -webkit-box-shadow: 0px 0px 38px 5px rgba(163,162,161,0.9);
     -moz-box-shadow: 0px 0px 38px 5px rgba(163,162,161,0.9);
     box-shadow: 0px 0px 38px 5px rgba(163,162,161,0.9);
@@ -450,33 +427,14 @@ nav > ul > li > a:hover {
     background-color: #fff;
     background-repeat: no-repeat;
     background-size: contain;
-}
+}*/
 
 .transition {
     -webkit-transition: all 0.4s;
     transition: all 0.4s;
 }
 
-#details .component {
-    float: left;
-    min-height: 70px;
-    padding-top: 5px;
-}
 
-#masthead {
-    position: relative;
-}
-
-/*button {
-    text-transform: uppercase;
-    background-color: #EC6C49;
-    border: 0px;
-    color: #fff;
-    padding: 10px 5px 7px 5px !important;
-    text-transform: uppercase;
-    font-size: 17px;
-    letter-spacing: 2px;
-}*/
 
 button:hover {
     background-color: #e1342b;
@@ -486,32 +444,7 @@ button:focus {
     outline: 0;
 }
 
-#masthead-strapline {
-    width: 380px;
-    margin-top: 85px;
-}
 
-#masthead-strapline q {
-    display: block;
-    font-size: 28px;
-    letter-spacing: 3px;
-    line-height: 1.1;
-}
-
-#masthead q::before, #masthead q::after {
-    content: none;
-}
-
-#masthead-strapline small {
-    text-transform: uppercase;
-    font-size: 12px;
-    margin-top: 10px;
-}
-
-#quick-search {
-    text-transform: uppercase;
-    height: 96px;
-}
 
 #search {
     margin-right: 0 !important;
@@ -555,31 +488,7 @@ button:focus {
     color: #fff !important;
 }
 
-/*#search-filters li a {
-    letter-spacing: 0;
-    padding: 12px 8px;
-    float: left;
-    width: 100%;
-    text-transform: uppercase;
-    background-position:right 8px center;
-    border: 1px solid #ccc;
-}*/
 
-/*.list-inline > li {
-    padding: 0;
-}*/
-
-/*#search-filters a {
-    color: #3C3C3B;
-}
-
-#search-filters a:hover {
-    color: #e1342b;
-}
-
-#search-filters a:hover {
-    color: #fff;
-}*/
 
 #search {
     width: 110px;
@@ -685,6 +594,62 @@ button:focus {
     margin-bottom: 3px;
 }
 
+.villa-listings-page #villa-feed li {
+    margin-bottom: 17px;
+    margin-right: 14px;
+}
+
+#villas .previous-arrow, #villas .next-arrow{
+    height: 157px;
+    width: 15px;
+}
+
+
+.villa-listings-page #villa-feed li:nth-child(3n) {
+    margin-right: 0;
+}
+
+.home-page #villa-feed li:nth-child(4n) {
+    margin-right: 0;
+}
+
+#villa-feed li .img-container {
+    width: 190px;
+    height: 130px;
+    overflow: hidden;
+}
+
+#villa-feed li .img-container img {
+    width: 100%;
+}
+
+#villa-feed li .img-container img.wide {
+    width: auto;
+    height: 100%;
+}
+
+#villa-feed .villa-name {
+    max-height: 16px;
+    overflow: hidden;
+}
+
+#villa-feed .villa-name a {
+    text-overflow:ellipsis;
+}
+
+#villas h3 {
+    margin: 6px 0;
+    line-height:1;
+    float: left;
+    width: 100%;
+}
+
+#villa-header {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0;
+}
+
 .villa-icon {
     margin-right: 20px;
 }
@@ -692,6 +657,7 @@ button:focus {
 .villa-icon a {
     margin: 3px 0 0 10px;
 }
+
 
 .col-xs-1, .col-sm-1, .col-md-1, .col-lg-1, .col-xs-2, .col-sm-2, .col-md-2, .col-lg-2, .col-xs-3, .col-sm-3, .col-md-3, .col-lg-3, .col-xs-4, .col-sm-4, .col-md-4, .col-lg-4, .col-xs-5, .col-sm-5, .col-md-5, .col-lg-5, .col-xs-6, .col-sm-6, .col-md-6, .col-lg-6, .col-xs-7, .col-sm-7, .col-md-7, .col-lg-7, .col-xs-8, .col-sm-8, .col-md-8, .col-lg-8, .col-xs-9, .col-sm-9, .col-md-9, .col-lg-9, .col-xs-10, .col-sm-10, .col-md-10, .col-lg-10, .col-xs-11, .col-sm-11, .col-md-11, .col-lg-11, .col-xs-12, .col-sm-12, .col-md-12, .col-lg-12 {
     padding-left: 30px;
@@ -947,21 +913,7 @@ button:focus {
 /* mobile styles end */
 
 @media (min-width: 768px) {
-    #masthead-strapline {
-        padding-left: 10px;
-        padding-right: 0px;
-        }
 
-/*    #details {
-        width: 393px;
-        padding: 0;
-        margin-right: 30px;
-    }*/
-
-/*    #details .row {
-        margin-left: 0;
-        margin-right: 0;
-    }*/
 
     #footer-strapline {
         padding: 0;
