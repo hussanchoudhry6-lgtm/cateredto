@@ -64,18 +64,19 @@
 
                 <!-- row -->
                 <div class="unit clearfix">
-                    <div id="weather" class="component orange-border-left">
-                        <span class="">
+                    <div class="orange-border left top-wrap" >
+                        <div id="weather">
                             <p id="temperature">92<sup>&deg;</sup></p>
                             <p class="small">Clear skies<br>with sun</p>
-                        </span>
-                        <span id="contacts">
-                            <p>800-424-6641</p>
-                            <p>340-776-6641</p>
+                        </div>
+                        <div id="contacts">
+                            <p class="tel">800-424-6641</p>
+                            <p class="tel">340-776-6641</p>
                             <a href="mailto:info@cateredto.com">info@cateredto.c</a>
-                        </span>
+                        </div>
                     </div>
-                    <div id="social" class="component orange-border-left">
+
+                    <div id="social" class="component orange-border left">
                         <p id="share" class="small">SHARE</p>
                         <div class="full-width">
                             <div class="icon icon-twitter icon-twitter-dims"></div>
@@ -92,35 +93,30 @@
                 </div>
 
                 <!-- only in home state -->
-                <div ng-show="isHome" class="">
+                <div ng-show="isHome" class="search-block">
                     <!-- row -->
                     <h2 class="alt">SEARCH OUR VACATION VILLAS</h2>
                     <!-- row end -->
 
                     <!-- row -->
-                    <div id="quick-search" class="">
-                        <div id="search-block" class="component orange-border-left">
-                            <ul id="search-filters" class="list-unstyled">
-                                <li><a class="button arrow white" href="#">Arrive</a></li>
-                                <li><a class="button arrow white" href="#">Depart</a></li>
-                                <li><a class="button arrow white" href="#"># Bedrooms</a></li>
-                                <li><a class="button arrow white" href="#">Villa Name</a></li>
-                            </ul>
-                        </div>
+                    <div id="quick-search" class="orange-border left">
+                        <ul id="search-filters" class="list-unstyled">
+                            <li><a class="button arrow white" href="#">Arrive</a></li>
+                            <li><a class="button arrow white" href="#">Depart</a></li>
+                            <li><a class="button arrow white" href="#"># Bedrooms</a></li>
+                            <li><a class="button arrow white" href="#">Villa Name</a></li>
+                        </ul>
                         <div id="search" class="component">
                             <button class="button orange">Search</button>
                             <a class="black" href="#">ADV. Search </a>
                             <a class="black" href="#">MAP Search </a>
                         </div>
                     </div>
+                </div>
                     <!-- row end -->
 
                     <!-- row -->
-                    <div class="">
-                        <div id="masthead-strapline" class="">
-                            <q>Whatever your Holiday desires, we cater to you. <small class="text-right pull-right nowrap">&ndash; Our Promise</small></q>
-                        </div>
-                    </div>
+                <q id="masthead-strapline" ng-show="isHome">Whatever your Holiday desires, we cater to you. <small>&ndash; Our Promise</small> </q>
                     <!-- row end -->
                 </div>
                 <!-- only in home state end -->
