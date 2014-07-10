@@ -1,7 +1,9 @@
 <!-- header -->
 <div class="row">
     <header class="col-md-12">
+
         <div class="row">
+
             <div class="col-sm-5 col-xs-12 no-right-padding mobile-hide">
                 <p id="header-strapline" class="pull-left">On island experts since 1989</p>
             </div>
@@ -53,21 +55,21 @@
         <!-- row -->
         <div class="row">
             <!-- fl -->
-            <div class="fl col-sm-4">
+            <div class="logo">
                 <a ui-sref="home">
-                    <div class="icon icon-catered-to-logo icon-catered-to-logo-dims"></div>
+                    <h1 class="icon icon-catered-to-logo icon-catered-to-logo-dims">Catered to, st.John</h1>
                 </a>
             </div>
             <!-- fl end -->
 
             <!-- pull-right -->
-            <div id="details" class="pull-right _col-sm-4 col-xs-12">
+            <div id="details" class="col-sm-6 col-sm-offset-6">
 
                 <h2 class="lg">VACATION VILLAS of <span class="nowrap">ST. JOHN</span>, USVI</h2>
 
                 <!-- row -->
-                <div class="unit row">
-                    <div id="weather" class="component orange-border-left col-sm-7">
+                <div class="unit clearfix">
+                    <div id="weather" class="component orange-border-left">
                         <span class="">
                             <p id="temperature">92<sup>&deg;</sup></p>
                             <p class="small">Clear skies<br>with sun</p>
@@ -78,7 +80,7 @@
                             <a href="mailto:info@cateredto.com">info@cateredto.c</a>
                         </span>
                     </div>
-                    <div id="social" class="component no-right-margin orange-border-left col-sm-5">
+                    <div id="social" class="component orange-border-left">
                         <p id="share" class="small">SHARE</p>
                         <div class="full-width">
                             <div class="icon icon-twitter icon-twitter-dims"></div>
@@ -95,25 +97,23 @@
                 </div>
 
                 <!-- only in home state -->
-                <div ng-show="isHome" class="full-width pull-left">
+                <div ng-show="isHome" class="">
                     <!-- row -->
-                    <div class="full-width unit" >
-                        <h2 class="alt">SEARCH OUR VACATION VILLAS</h2>
-                    </div>
+                    <h2 class="alt">SEARCH OUR VACATION VILLAS</h2>
                     <!-- row end -->
 
                     <!-- row -->
                     <div id="quick-search" class="">
                         <div id="search-block" class="component orange-border-left">
                             <ul id="search-filters" class="list-unstyled">
-                                <li><a class="white-background" href="#">Arrive</a></li>
-                                <li><a class="white-background" href="#">Depart</a></li>
-                                <li><a class="white-background" href="#"># Bedrooms</a></li>
-                                <li><a class="white-background" href="#">Villa Name</a></li>
+                                <li><a class="button arrow white" href="#">Arrive</a></li>
+                                <li><a class="button arrow white" href="#">Depart</a></li>
+                                <li><a class="button arrow white" href="#"># Bedrooms</a></li>
+                                <li><a class="button arrow white" href="#">Villa Name</a></li>
                             </ul>
                         </div>
-                        <div id="search" class="component no-right-margin pull-right">
-                            <button class="full-width">Search</button>
+                        <div id="search" class="component">
+                            <button class="button orange">Search</button>
                             <a class="black" href="#">ADV. Search </a>
                             <a class="black" href="#">MAP Search </a>
                         </div>
@@ -121,8 +121,8 @@
                     <!-- row end -->
 
                     <!-- row -->
-                    <div class="row pull-left">
-                        <div id="masthead-strapline" class="col-xs-12">
+                    <div class="">
+                        <div id="masthead-strapline" class="">
                             <q>Whatever your Holiday desires, we cater to you. <small class="text-right pull-right nowrap">&ndash; Our Promise</small></q>
                         </div>
                     </div>
