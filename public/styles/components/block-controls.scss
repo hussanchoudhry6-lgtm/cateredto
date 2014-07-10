@@ -3,6 +3,8 @@
 
 ul.block-controls {
     list-style: none;
+    margin-left: -3px;
+    margin-right: -3px;
     padding-top: 5px;
 
     > li {
@@ -11,17 +13,11 @@ ul.block-controls {
         width: 50%;
         height: 2.4em;
         margin-bottom: 5px;
+        padding-left: 3px;
+        padding-right: 3px;
 
         &.wide {
             width: 100%;
-        }
-
-        &.left > a {
-            margin-right: 3px;
-        }
-
-        &.right > a {
-            margin-left: 3px;
         }
 
         > a {
