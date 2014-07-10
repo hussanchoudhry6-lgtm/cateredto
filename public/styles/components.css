@@ -93,7 +93,7 @@ ul.block-controls {
     display: inline-block;
     width: 50%;
     height: 2.4em;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
     padding-left: 3px;
     padding-right: 3px; }
     ul.block-controls > li.wide {
@@ -119,15 +119,13 @@ ul.block-controls {
         right: 5px;
         top: 9px; }
 
-.advanced-search {
-  padding: 0 7px; }
-  .advanced-search h2 {
-    font-weight: bold;
-    margin-top: 10px; }
-  .advanced-search #amenities-form {
-    margin-bottom: 10px; }
-  .advanced-search #update-results {
-    letter-spacing: 3px; }
+.advanced-search h2 {
+  font-weight: bold;
+  margin-top: 15px; }
+.advanced-search #amenities-form {
+  margin-bottom: 15px; }
+.advanced-search #update-results {
+  letter-spacing: 3px; }
 
 .amenity {
   width: 50%;

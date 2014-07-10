@@ -6,7 +6,7 @@
 
         <div class="block-title">Refine your search</div>
 
-        <div class="advanced-search clearfix border-left border-right">
+        <div class="advanced-search component clearfix border-left border-right">
 
             <ul class="block-controls search-controls clearfix">
 
@@ -68,7 +68,7 @@
 
             <h2>Select Amenities</h2>
 
-            <form id="amenities-form" class="form-horizontal push-bottom">
+            <form id="amenities-form" class="clearfix">
                 <div class="amenity" ng-repeat="a in amenities">
                     <label>
                         <input type="checkbox" ng-model="search.amenities[a.strName]" ng-true-value="1" ng-false-value="0">
