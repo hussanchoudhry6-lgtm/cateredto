@@ -1,52 +1,629 @@
-/*
-Syntax error: Invalid CSS after "$body : font": expected selector or at-rule, was ":"
-        on line 18 of /Users/jkrohn/Documents/Catered-to/public/styles/components.scss
+@import url(../components/bootstrap/dist/css/bootstrap.css);
+@import url(../components/angular-ui/build/angular-ui.css);
+@import url(style.css);
+.feed {
+  position: relative;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  margin: 10px 0;
+  height: 130px; }
+  .feed .feed-container {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 100%; }
+    .feed .feed-container .feed-item {
+      position: absolute;
+      -moz-transition: left 1s ease;
+      -o-transition: left 1s ease;
+      -webkit-transition: left 1s ease;
+      transition: left 1s ease; }
+  .feed .previous-arrow {
+    left: 0; }
+    .feed .previous-arrow .icon {
+      left: -8px; }
+  .feed .next-arrow {
+    right: 0; }
+    .feed .next-arrow .icon {
+      right: -8px; }
 
-Backtrace:
-/Users/jkrohn/Documents/Catered-to/public/styles/components.scss:18
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/sass-3.2.1/lib/sass/scss/parser.rb:1129:in `expected'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/sass-3.2.1/lib/sass/scss/parser.rb:1066:in `expected'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/sass-3.2.1/lib/sass/scss/parser.rb:28:in `parse'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/sass-3.2.1/lib/sass/engine.rb:342:in `_to_tree'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/sass-3.2.1/lib/sass/engine.rb:315:in `_render'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/sass-3.2.1/lib/sass/engine.rb:262:in `render'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/compass-0.12.2/lib/compass/compiler.rb:140:in `compile'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/compass-0.12.2/lib/compass/compiler.rb:126:in `timed'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/compass-0.12.2/lib/compass/compiler.rb:139:in `compile'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/compass-0.12.2/lib/compass/logger.rb:45:in `red'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/compass-0.12.2/lib/compass/compiler.rb:138:in `compile'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/compass-0.12.2/lib/compass/compiler.rb:118:in `compile_if_required'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/compass-0.12.2/lib/compass/compiler.rb:103:in `run'
-org/jruby/RubyArray.java:1603:in `each'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/compass-0.12.2/lib/compass/compiler.rb:101:in `run'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/compass-0.12.2/lib/compass/compiler.rb:126:in `timed'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/compass-0.12.2/lib/compass/compiler.rb:100:in `run'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/compass-0.12.2/lib/compass/commands/watch_project.rb:147:in `recompile'
-org/jruby/RubyMethod.java:133:in `call'
-org/jruby/RubyProc.java:268:in `call'
-org/jruby/RubyProc.java:228:in `call'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/fssm-0.2.9/lib/fssm/path.rb:73:in `run_callback'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/fssm-0.2.9/lib/fssm/path.rb:55:in `callback_action'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/fssm-0.2.9/lib/fssm/path.rb:35:in `update'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/fssm-0.2.9/lib/fssm/state/directory.rb:39:in `modified'
-org/jruby/RubyArray.java:1603:in `each'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/fssm-0.2.9/lib/fssm/state/directory.rb:37:in `modified'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/fssm-0.2.9/lib/fssm/state/directory.rb:18:in `refresh'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/fssm-0.2.9/lib/fssm/backends/polling.rb:17:in `run'
-org/jruby/RubyArray.java:1603:in `each'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/fssm-0.2.9/lib/fssm/backends/polling.rb:17:in `run'
-org/jruby/RubyKernel.java:1419:in `loop'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/fssm-0.2.9/lib/fssm/backends/polling.rb:15:in `run'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/fssm-0.2.9/lib/fssm/monitor.rb:26:in `run'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/fssm-0.2.9/lib/fssm.rb:70:in `monitor'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/compass-0.12.2/lib/compass/commands/watch_project.rb:87:in `perform'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/compass-0.12.2/lib/compass/commands/base.rb:18:in `execute'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/compass-0.12.2/lib/compass/commands/project_base.rb:19:in `execute'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/compass-0.12.2/lib/compass/exec/sub_command_ui.rb:43:in `perform!'
-/Applications/Scout.app/Contents/Resources/vendor/gems/gems/compass-0.12.2/lib/compass/exec/sub_command_ui.rb:15:in `run!'
-/Applications/Scout.app/Contents/Resources/bin/compass:12:in `(root)'
-*/
-body:before {
-  white-space: pre;
-  font-family: monospace;
-  content: "Syntax error: Invalid CSS after \"$body : font\": expected selector or at-rule, was \":\"\A         on line 18 of /Users/jkrohn/Documents/Catered-to/public/styles/components.scss"; }
+.monthpane {
+  padding: 5px;
+  border: 1px solid black;
+  display: inline-block; }
+  .monthpane .month-header {
+    border-bottom: 2px solid #ec6c49;
+    position: relative; }
+    .monthpane .month-header .month-name {
+      font-size: 0.7em;
+      line-height: 16px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: bold; }
+    .monthpane .month-header .year {
+      position: absolute;
+      right: 5px;
+      bottom: 0;
+      font-size: 0.5em;
+      line-height: 13px; }
+  .monthpane .daypane {
+    width: 182px;
+    height: 140px; }
+
+.day {
+  position: relative;
+  width: 24px;
+  height: 18px;
+  background-color: #b9bbbf;
+  float: left;
+  margin: 1px;
+  text-align: center;
+  cursor: pointer; }
+  .day.day-header {
+    background-color: transparent;
+    color: #ec6c49;
+    cursor: default; }
+  .day.empty {
+    background-color: transparent;
+    border: none;
+    cursor: default; }
+  .day.disabled {
+    background-color: transparent;
+    opacity: 0.5;
+    cursor: default; }
+  .day .bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-style: solid;
+    border-color: transparent;
+    border-width: 9px 12px; }
+  .day .txt {
+    position: absolute;
+    width: 100%;
+    height: 100%; }
+
+.primary-controls {
+  padding-left: 8px;
+  padding-right: 8px; }
+
+ul.block-controls {
+  list-style: none;
+  margin-left: -3px;
+  margin-right: -3px;
+  padding-top: 5px; }
+  ul.block-controls > li {
+    float: left;
+    display: inline-block;
+    width: 50%;
+    height: 2.4em;
+    margin-bottom: 6px;
+    padding-left: 3px;
+    padding-right: 3px; }
+    ul.block-controls > li.wide {
+      width: 100%; }
+    ul.block-controls > li > a {
+      position: relative;
+      display: block;
+      height: 100%;
+      text-transform: uppercase;
+      border: 1px solid #b9bbbf;
+      padding: 5px;
+      color: black;
+      background-color: white; }
+      ul.block-controls > li > a:hover {
+        background-color: #e9e9ea; }
+      ul.block-controls > li > a tiny {
+        position: absolute;
+        bottom: 0;
+        left: 15px;
+        font-size: 0.6em; }
+      ul.block-controls > li > a .arrow-down-right {
+        position: absolute;
+        right: 5px;
+        top: 9px; }
+
+#advanced-search h2 {
+  font-weight: bold;
+  margin-top: 15px; }
+#advanced-search #amenities-form {
+  margin-bottom: 15px; }
+#advanced-search #update-results {
+  letter-spacing: 3px; }
+
+.amenity {
+  width: 50%;
+  margin: 0 0 3px 0;
+  position: relative;
+  float: left;
+  font-size: 0.7em;
+  letter-spacing: 0;
+  padding-right: 3px; }
+  .amenity label {
+    cursor: pointer;
+    margin-bottom: 0; }
+    .amenity label:hover .check::after {
+      -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=30)";
+      filter: alpha(opacity=30);
+      opacity: 0.5; }
+  .amenity .check {
+    position: absolute;
+    width: 17px;
+    height: 17px;
+    top: 0;
+    margin: 0;
+    left: 0;
+    -moz-box-shadow: inset 0px 1px 1px white, 0px 1px 3px rgba(0, 0, 0, 0.5);
+    background: #eaebec;
+    background: -moz-linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
+    background: -o-linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
+    background: -ms-linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
+    background: linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#fcfff4', endColorstr='#b3bead',GradientType=0 ); }
+    .amenity .check:after {
+      -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
+      filter: alpha(opacity=0);
+      opacity: 0;
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 6px;
+      background: transparent;
+      top: 2px;
+      left: 3px;
+      border: 3px solid #EC6C49;
+      border-top: none;
+      border-right: none;
+      -webkit-transform: rotate(-45deg);
+      -moz-transform: rotate(-45deg);
+      -o-transform: rotate(-45deg);
+      -ms-transform: rotate(-45deg);
+      transform: rotate(-45deg); }
+  .amenity input[type=checkbox]:checked + .check:after {
+    -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
+    filter: alpha(opacity=100);
+    opacity: 1; }
+  .amenity .txt {
+    padding-left: 20px;
+    line-height: 1.2em;
+    height: 2.5em; }
+  .amenity input[type=checkbox] {
+    display: none; }
+
+.villa-grid .col-xs-6, .villa-grid .col-sm-4 {
+  padding-left: 8px;
+  padding-right: 8px; }
+.villa-grid .thumbnail {
+  display: block;
+  width: 190px;
+  height: 130px;
+  margin: 0 auto; }
+@media (max-width: 1200) {
+  .villa-grid .thumbnail {
+    width: 150px;
+    height: 105px; } }
+@media (max-width: 922) {
+  .villa-grid .thumbnail {
+    width: 130px;
+    height: 90px; } }
+
+.special {
+  margin: 20px 0; }
+  .special .thumbnail {
+    margin-right: 20px;
+    width: 190px;
+    height: 130px; }
+  .special > span {
+    display: inline-block; }
+
+a {
+  color: #EC6C49;
+  cursor: pointer; }
+  a:hover {
+    text-decoration: none;
+    color: #e1342b; }
+  a:focus {
+    outline-offset: 0;
+    text-decoration: none;
+    outline: 0; }
+
+.clipper {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden; }
+
+.loading {
+  position: fixed;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  margin-top: -64px;
+  margin-left: -52px; }
+
+sup {
+  top: -.2em;
+  font-size: 80%; }
+
+#content {
+  position: relative;
+  border-bottom: solid 2px #EC6C49;
+  margin-bottom: 200px;
+  background: url("../images/masthead.jpg");
+  background-color: #FFF;
+  background-repeat: no-repeat;
+  background-size: contain;
+  -webkit-box-shadow: 0px 0px 38px 5px rgba(163, 162, 161, 0.9);
+  -moz-box-shadow: 0px 0px 38px 5px rgba(163, 162, 161, 0.9);
+  box-shadow: 0px 0px 38px 5px rgba(163, 162, 161, 0.9); }
+  #content #body-content-container {
+    position: relative; }
+    #content #body-content-container #gradient {
+      position: absolute;
+      height: 190px;
+      width: 100%;
+      background: -moz-linear-gradient(top, rgba(255, 255, 255, 0) 0%, white 100%);
+      /* FF3.6+ */
+      background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, rgba(255, 255, 255, 0)), color-stop(100%, white));
+      /* Chrome,Safari4+ */
+      background: -webkit-linear-gradient(top, rgba(255, 255, 255, 0) 0%, white 100%);
+      /* Chrome10+,Safari5.1+ */
+      background: -o-linear-gradient(top, rgba(255, 255, 255, 0) 0%, white 100%);
+      /* Opera 11.10+ */
+      background: -ms-linear-gradient(top, rgba(255, 255, 255, 0) 0%, white 100%);
+      /* IE10+ */
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, white 100%);
+      /* W3C */
+      filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#00ffffff', endColorstr='#ffffff',GradientType=0 );
+      /* IE6-9 */ }
+    #content #body-content-container #body-background {
+      position: absolute;
+      top: 190px;
+      width: 100%;
+      height: 100%;
+      background-color: white; }
+    #content #body-content-container > .container {
+      padding-top: 20px; }
+
+.picture-feed-component {
+  position: relative; }
+  .picture-feed-component .icon-previous-arrow {
+    left: 22px;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20id%3D%22carousel-previous-Layer_1%22%20xml%3Aspace%3D%22preserve%22%20height%3D%2217%22%20viewBox%3D%220%200%2017.465%2017.467%22%20width%3D%2217%22%20version%3D%221.1%22%20y%3D%220px%22%20x%3D%220px%22%20enable-background%3D%22new%200%200%2017.465%2017.467%22%3E%09%3Ccircle%20cy%3D%228.732%22%20cx%3D%228.733%22%20r%3D%228.732%22%20fill%3D%22%23EC6C49%22%2F%3E%09%3Cpath%20d%3D%22m12.454%203.563c-0.802%201.091-1.779%202.093-2.932%203.009-1.151%200.918-2.377%201.642-3.673%202.177%201.296%200.514%202.523%201.225%203.673%202.129%201.153%200.904%202.131%201.914%202.932%203.025l-1.358%201.173c-1.194-1.399-2.484-2.547-3.873-3.442s-3.011-1.558-4.862-1.991v-1.82c1.851-0.433%203.473-1.096%204.862-1.991s2.679-2.043%203.873-3.442l1.358%201.173z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat; }
+  .picture-feed-component .icon-next-arrow {
+    right: 22px;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20id%3D%22carousel-next-Layer_1%22%20xml%3Aspace%3D%22preserve%22%20height%3D%2217%22%20viewBox%3D%220%200%2017.465%2017.467%22%20width%3D%2217%22%20version%3D%221.1%22%20y%3D%220px%22%20x%3D%220px%22%20enable-background%3D%22new%200%200%2017.465%2017.467%22%3E%09%3Ccircle%20cy%3D%228.734%22%20cx%3D%228.733%22%20r%3D%228.732%22%20fill%3D%22%23EC6C49%22%2F%3E%09%3Cpath%20d%3D%22m5.011%2013.903c0.802-1.091%201.779-2.093%202.932-3.009%201.15-0.917%202.376-1.641%203.673-2.176-1.296-0.514-2.522-1.225-3.672-2.129-1.153-0.905-2.131-1.914-2.933-3.025l1.358-1.173c1.194%201.399%202.484%202.547%203.873%203.442s3.011%201.558%204.862%201.991v1.82c-1.851%200.433-3.473%201.096-4.862%201.991s-2.679%202.043-3.873%203.442l-1.358-1.174z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat; }
+  .picture-feed-component .icon-previous-arrow, .picture-feed-component .icon-next-arrow {
+    position: absolute;
+    top: 50%;
+    width: 17px;
+    height: 17px;
+    z-index: 900; }
+  .picture-feed-component > ul {
+    padding: 5px 0;
+    border-left: 2px solid #ec6c49;
+    border-right: 2px solid #ec6c49;
+    overflow: hidden; }
+    .picture-feed-component > ul li {
+      width: 208px;
+      margin: 0 10px; }
+
+.thumbnail {
+  margin-bottom: 5px;
+  padding: 7px;
+  background-color: #FFF;
+  border: 1px solid #ACACAC;
+  display: inline-block;
+  vertical-align: top;
+  -webkit-box-shadow: 3px 3px 4px 0 #C2C2C2;
+  -moz-box-shadow: 3px 3px 4px 0 #c2c2c2;
+  box-shadow: 3px 3px 4px 0 #C2C2C2; }
+  .thumbnail img {
+    width: 100%; }
+
+.thumbnail-villa {
+  margin-bottom: 10px; }
+  .thumbnail-villa h3 {
+    text-align: center;
+    margin: 5px 0; }
+    .thumbnail-villa h3 a {
+      color: black; }
+  .thumbnail-villa p {
+    width: 100%;
+    margin-bottom: 0;
+    font-size: 0.7em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center; }
+
+.thumbnail-blog {
+  word-spacing: -4px; }
+  .thumbnail-blog .thumbnail {
+    width: 50%; }
+  .thumbnail-blog .wrap {
+    width: 50%;
+    padding: 10px 0 0 12px;
+    display: inline-block; }
+    .thumbnail-blog .wrap .date {
+      line-height: 1; }
+
+.side-arrow, .feed .previous-arrow, .feed .next-arrow {
+  position: absolute;
+  height: 100%;
+  top: 0; }
+  .side-arrow .icon, .feed .previous-arrow .icon, .feed .next-arrow .icon {
+    position: absolute;
+    top: 50%;
+    margin-top: -8px; }
+
+.description {
+  white-space: pre-line; }
+
+.villa-details-page .villa-name {
+  font-size: 2.2em; }
+.villa-details-page .villa-stats {
+  font-size: 1.2em;
+  letter-spacing: 0.1em;
+  margin-left: 10px; }
+.villa-details-page .content-container.main {
+  width: 100%;
+  height: 400px;
+  padding: 14px !important; }
+  .villa-details-page .content-container.main .img-container {
+    width: 100%;
+    height: 100%; }
+    .villa-details-page .content-container.main .img-container img:hover {
+      opacity: 1; }
+.villa-details-page ul.villa-nav {
+  list-style: none;
+  background-color: #ec6c49;
+  margin-bottom: 20px;
+  width: 100%;
+  display: table; }
+  .villa-details-page ul.villa-nav li {
+    display: table-cell; }
+    .villa-details-page ul.villa-nav li a {
+      display: block;
+      height: 100%;
+      color: white;
+      padding: 0 10px;
+      font-size: 0.85em;
+      line-height: 1.8em;
+      text-transform: uppercase;
+      text-align: center;
+      border-color: transparent;
+      border-style: solid;
+      border-width: 0 1px; }
+      .villa-details-page ul.villa-nav li a.active {
+        background-color: #e4331a;
+        border-color: white; }
+.villa-details-page .villa-info {
+  min-height: 300px;
+  padding-bottom: 20px; }
+.villa-details-page .section-title {
+  font-size: 1.8em;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-style: italic;
+  color: #ec6c49;
+  margin-bottom: 10px; }
+.villa-details-page .reserve-now {
+  background-color: #e4331a;
+  color: white;
+  text-align: center; }
+  .villa-details-page .reserve-now:hover {
+    background-color: #ec6c49; }
+.villa-details-page .actions .block-controls {
+  margin: 10px 0; }
+.villa-details-page .actions a {
+  background-color: #e9e9ea;
+  font-size: 1.2em;
+  letter-spacing: 0.1em; }
+  .villa-details-page .actions a .glyphicon {
+    color: #ec6c49; }
+
+ul.datepicker-legend {
+  display: table;
+  width: 100%;
+  list-style: none;
+  margin: 10px 20px; }
+  ul.datepicker-legend li {
+    display: table-cell; }
+
+.day.selected {
+  background-color: green; }
+.day.reserved {
+  background-color: #ec6c49; }
+.day.checkout .bg {
+  border-left-color: #ec6c49;
+  border-top-color: #ec6c49; }
+.day.checkin .bg {
+  border-bottom-color: #ec6c49;
+  border-right-color: #ec6c49; }
+
+.block-title {
+  text-transform: uppercase;
+  margin: 20px 0 10px 5px;
+  font-weight: bold;
+  font-size: 0.9em; }
+
+.reserve-controls .left .dropdown-menu {
+  right: 3px; }
+.reserve-controls .dropdown-menu {
+  right: 0;
+  left: auto;
+  min-width: 50px; }
+
+ul.search-nav {
+  display: table;
+  list-style: none;
+  width: 100%;
+  margin: 10px 0; }
+  ul.search-nav li {
+    display: table-cell; }
+    ul.search-nav li a {
+      display: block;
+      text-transform: uppercase;
+      border: 1px solid #b9bbbf;
+      font-size: 0.7em;
+      line-height: 1.8;
+      background-color: #e9e9ea;
+      color: black;
+      padding: 0 5px; }
+      ul.search-nav li a:hover {
+        background-color: #b9bbbf; }
+      ul.search-nav li a.middle {
+        margin: 0 1px 0 3px; }
+      ul.search-nav li a .glyphicon {
+        color: #ec6c49;
+        margin-top: 4px; }
+
+.button {
+  display: block;
+  height: 100%;
+  text-transform: uppercase;
+  padding: 8px 5px; }
+  .button.white {
+    position: relative;
+    border: 1px solid #B9BBBF;
+    background-color: #FFF;
+    color: #000; }
+    .button.white.arrow::after {
+      content: '';
+      position: absolute;
+      right: 5px;
+      top: 50%;
+      margin-top: -5px;
+      border: 5px solid transparent;
+      border-right-color: #ec6c49;
+      border-bottom-color: #ec6c49; }
+  .button.orange {
+    background-color: #ec6c49;
+    color: white;
+    border: 0;
+    text-align: center; }
+    .button.orange:hover {
+      background-color: #E1342B; }
+  .button.grey {
+    background-color: #b9bbbf;
+    color: black;
+    border: 0; }
+    .button.grey.glyphicon span {
+      margin-right: 5px; }
+
+.orange-border {
+  border-color: #ec6c49;
+  border-style: solid;
+  border-width: 0;
+  padding: 5px; }
+  .orange-border.left {
+    padding-left: 10px;
+    border-left-width: 2px; }
+  .orange-border.right {
+    padding-right: 10px;
+    border-right-width: 2px; }
+
+#masthead {
+  position: relative; }
+  #masthead .logo {
+    position: absolute;
+    top: 0;
+    left: 0; }
+  #masthead #details .lg {
+    margin: 32px 0 28px 0;
+    font-size: 20px;
+    letter-spacing: 1.4px;
+    text-transform: none; }
+    #masthead #details .lg span {
+      white-space: nowrap; }
+  #masthead #details .unit .top-wrap {
+    float: left;
+    width: 60%; }
+    #masthead #details .unit .top-wrap #weather {
+      width: 33%;
+      display: inline-block; }
+    #masthead #details .unit .top-wrap #contacts {
+      position: relative;
+      width: 60%;
+      height: 100%;
+      display: inline-block;
+      vertical-align: top; }
+      #masthead #details .unit .top-wrap #contacts p {
+        margin: 0;
+        line-height: 16px; }
+      #masthead #details .unit .top-wrap #contacts a {
+        margin-top: 14px; }
+  #masthead #details .unit #social {
+    float: left;
+    width: 40%; }
+  #masthead #details #quick-search #search-filters {
+    width: 65%;
+    margin-bottom: -15px;
+    display: inline-block; }
+  #masthead #details #quick-search #search {
+    width: 34%;
+    display: inline-block;
+    vertical-align: top; }
+    #masthead #details #quick-search #search button, #masthead #details #quick-search #search a {
+      display: block;
+      width: 100%; }
+  #masthead #details #masthead-strapline {
+    margin-top: 65px;
+    display: block;
+    font-size: 28px;
+    letter-spacing: 3px;
+    line-height: 1.1; }
+    #masthead #details #masthead-strapline small {
+      text-transform: uppercase;
+      font-size: 12px;
+      margin-top: 10px;
+      display: block;
+      text-align: right; }
+    #masthead #details #masthead-strapline::before, #masthead #details #masthead-strapline::after {
+      content: ''; }
+
+.review {
+  border: 1px solid #b9bbbf;
+  margin-bottom: 0;
+  font-size: 0.8em;
+  padding: 8px 30px;
+  font-family: "Proxima Nova Regular", 'Helvetica Neue', Arial, Helvetica, sans-serif;
+  font-style: normal;
+  letter-spacing: 1.2px;
+  text-align: center;
+  -webkit-box-shadow: 3px 3px 4px 0px #c2c2c2;
+  -moz-box-shadow: 3px 3px 4px 0px #c2c2c2;
+  box-shadow: 3px 3px 4px 0px #c2c2c2; }
+  .review p {
+    font-size: 11px;
+    line-height: 12px;
+    margin: 0; }
+  .review hr {
+    width: 30px;
+    margin: 10px auto 5px;
+    border-top: 2px solid #ec6c49; }
+  .review cite {
+    font-size: 10px;
+    color: #ec6c49;
+    text-align: center;
+    display: block; }
+
+.section-container, .feed {
+  padding-left: 16px;
+  padding-right: 16px; }
+
+.right-align {
+  text-align: right; }
+
+.border-left, .feed .previous-arrow, .primary-controls {
+  border-left: 2px solid #ec6c49; }
+
+.border-right, .feed .next-arrow, .primary-controls {
+  border-right: 2px solid #ec6c49; }
+
+.arrow-down-right {
+  border: 5px solid transparent;
+  border-right-color: #ec6c49;
+  border-bottom-color: #ec6c49; }

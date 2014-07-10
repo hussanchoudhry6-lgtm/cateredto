@@ -81,33 +81,29 @@
 
         <div class="block-title">Book your stay</div>
 
-        <div class="component border-left border-right">
+        <div id="reserve-now">
             <ul class="block-controls reserve-controls clearfix">
 
-                <li class="left" dropdown is-open="isopen.checkin">
-                    <a class="left dropdown-toggle">
+                <li dropdown is-open="isopen.checkin">
+                    <a class="dropdown-toggle button arrow white">
                         <span class="glyphicon glyphicon-calendar"></span> Arrive
-                        <span class="arrow-down-right"></span>
                     </a>
                     <div class="dropdown-menu">
-                        <monthpane ahead="1" classify="classifyDay"></monthpane>
+
                     </div>
                 </li>
 
-                <li class="right" dropdown is-open="isopen.checkout">
-                    <a class="dropdown-toggle">
+                <li dropdown is-open="isopen.checkout">
+                    <a class="dropdown-toggle button arrow white">
                         <span class="glyphicon glyphicon-calendar"></span> Depart
-                        <span class="arrow-down-right"></span>
                     </a>
                     <div class="dropdown-menu">
-                        <monthpane ahead="1" classify="classifyDay"></monthpane>
+
                     </div>
                 </li>
 
-                <li class="left" dropdown is-open="isopen.intAdults">
-                    <a class="left dropdown-toggle">{{ details.intAdults }} Adults
-                        <span class="arrow-down-right"></span>
-                    </a>
+                <li dropdown is-open="isopen.intAdults">
+                    <a class="dropdown-toggle button arrow white">{{ details.intAdults }} Adults</a>
                     <ul class="dropdown-menu">
                         <li ng-repeat="n in [] | range : 1 : villa.intOccu">
                             <a ng-click="details.intAdults = n; isopen.intAdults = false;">{{n}}</a>
@@ -115,10 +111,9 @@
                     </ul>
                 </li>
 
-                <li class="right" dropdown is-open="isopen.intChildren">
-                    <a class="right dropdown-toggle" ng-click="">{{ details.intChildren }} Children
-                        <tiny>12 and under</tiny>
-                        <span class="arrow-down-right"></span>
+                <li dropdown is-open="isopen.intChildren">
+                    <a class="right dropdown-toggle" ng-click="">
+                        {{ details.intChildren }} Children<tiny>12 and under</tiny>
                     </a>
                     <ul class="dropdown-menu">
                         <li ng-repeat="n in [] | range : 0 : villa.intOccu - details.intAdults">
@@ -128,7 +123,7 @@
                 </li>
 
                 <li class="wide">
-                    <a class="reserve-now" ng-click="bookNow()" ng-disabled="!isValidBooking()">Reserve now</a>
+                    <a class="button orange" ng-click="bookNow()" ng-disabled="!isValidBooking()">Reserve now</a>
                 </li>
 
             </ul>

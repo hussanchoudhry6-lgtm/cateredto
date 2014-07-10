@@ -64,6 +64,7 @@ class HomeAwayAPI
         catch (SoapFault $ex) {
             CircuitBreaker::trigger($serviceName, $ex);
 
+            $this->log("XML:\n" . $this->client->__getLastRequest() . "\n");
             $msg = preg_replace('/^Error:\s*/', '', $ex->getMessage());
             $this->log("Error:\n" . $msg);
             throw new AlertException($msg);

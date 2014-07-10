@@ -1,5 +1,11 @@
 
-// controls at the side that
+// controls at the side of villa details and villa search
+
+.primary-controls {
+    @extend .border-left, .border-right;
+    padding-left: 8px;
+    padding-right: 8px;
+}
 
 ul.block-controls {
     list-style: none;
