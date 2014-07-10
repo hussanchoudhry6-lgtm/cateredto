@@ -137,23 +137,24 @@ class HomeAwayAPI
             throw new AlertException('Sorry, we are unable to place your booking at this time.', 101);
         }
 
-        $addr = array();
-        $addr['strAddress1'] = $booking->strAddress1;
-        $addr['strAddress2'] = $booking->strAddress2;
-        $addr['strCity'] = $booking->strCity;
-        $addr['strState'] = $booking->strState;
-        $addr['strProvince'] = $booking->strProvince;
-        $addr['strZip'] = $booking->strZIP;
-        $addr['strCountry'] = $booking->strCountry;
-        $addr['strHomePhone'] = $booking->strHPhone;
-        $addr['strWorkPhone'] = $booking->strWPhone;
+        $addr = array(
+            'strAddress1'   => $booking->strAddress1,
+            'strAddress2'   => $booking->strAddress2,
+            'strCity'       => $booking->strCity,
+            'strState'      => $booking->strState,
+            'strProvince'   => $booking->strProvince,
+            'strZip'        => $booking->strZIP,
+            'strCountry'    => $booking->strCountry,
+            'strHomePhone'  => $booking->strHPhone,
+            'strWorkPhone'  => $booking->strWPhone,
+        );
 
         $data = $card->toArray();
         $data = array_only($data, array('strToken', 'strName', 'strCCType', 'intExpMonth', 'intExpYear', 'strEmail'));
         $data['objBillingAddress'] = $addr;
 
         $auth = array(
-            'strUserID' => $this->user,
+            'strUserID'   => $this->user,
             'strPassword' => $this->pass,
         );
         $header = new SoapHeader(Config::get('homeaway.soap.namespace'), 'clsPartnerAuthentication', $auth);
@@ -189,6 +190,17 @@ class HomeAwayAPI
                 ),
             ),
         ));
+    }
+
+    public function getChangeLog($args)
+    {
+        $args['strCoId'] = $this->strCOID;
+        $args['strChangeLogOption'] = 'ALL';
+        if (empty($args['intMinutes'])) {
+            $args['intMinutes'] = 60;
+        }
+
+        return $this->getChangeLogInfo($args);
     }
 
     public function isConnected()
