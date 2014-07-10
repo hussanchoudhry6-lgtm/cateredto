@@ -46,6 +46,18 @@ function ($stateProvider,   $urlRouterProvider) {
                 });
             }
         }
+    })
+    .state('specials', {
+        url: '/specials',
+        templateUrl: 'views/search/specials.html',
+        controller: 'SpecialsCtrl',
+        resolve: {
+            specials: function(Special) {
+                return Special.query().$promise.then(function(data) {
+                    return data;
+                });
+            },
+        }
     });
 
 

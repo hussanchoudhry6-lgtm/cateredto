@@ -72,6 +72,6 @@ class Property extends Eloquent
 
     public function specials()
     {
-        return $this->hasMany('SpecialsInfo');
+        return $this->hasMany('SpecialsInfo', 'strPropId', 'strPropId');
     }
 }

@@ -46,3 +46,11 @@ angular.module('cateredTo')
         {id: '@id'}
     );
 }]);
+
+angular.module('cateredTo')
+.factory('Special', ['restfulResource', function($resource) {
+    return $resource(
+        '/specials/:id',
+        {id: '@id'}
+    );
+}]);

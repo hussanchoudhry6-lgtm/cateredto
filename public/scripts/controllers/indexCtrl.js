@@ -17,6 +17,6 @@ function($rootScope,   Loading)
     $rootScope.$on('$stateChangeSuccess',
     function(event, toState, toParams, fromState, fromParams){
         $rootScope.isHome = toState.name == 'home';
-        $rootScope.pageClass = toState.data.pageClass ? toState.data.pageClass : '';
+        $rootScope.pageClass = toState.data && toState.data.pageClass ? toState.data.pageClass : '';
     });
 }]);

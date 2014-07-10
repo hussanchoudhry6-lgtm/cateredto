@@ -17,16 +17,8 @@ class CreateSpecialsTable extends Migration {
 			$table->increments('id');
 			$table->string('strPropId', 3);
 			$table->integer('intSplId');
-			$table->string('strPropName');
-			$table->string('strCity');
-			$table->string('strArea');
-			$table->string('strType');
 			$table->text('strDesc');
-			$table->boolean('hasSpecial');
 			$table->datetime('dtExpDate');
-			$table->integer('intBeds');
-			$table->integer('intBaths');
-			$table->integer('intOccu');
 			$table->timestamps();
 
 			$table->index('strPropId', 'dtExpDate');

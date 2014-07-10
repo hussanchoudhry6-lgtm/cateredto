@@ -17,6 +17,8 @@ $green: green;
 @import 'components/monthpane.scss';
 @import 'components/block-controls.scss';
 @import 'components/search.scss';
+@import 'components/specials.scss';
+
 
 .picture-feed-component {
     position: relative;
@@ -117,6 +119,7 @@ $green: green;
 }
 
 .content-container {
+    position: relative;
     padding: 7px !important;
     background-color: #fff;
     border: 1px solid #ACACAC;
