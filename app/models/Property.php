@@ -74,4 +74,16 @@ class Property extends Eloquent
     {
         return $this->hasMany('SpecialsInfo', 'strPropId', 'strPropId');
     }
+
+    public function specialsCount()
+    {
+        return $this->hasOne('SpecialsInfo', 'strPropId', 'strPropId')
+                ->selectRaw('strPropId, count(*) as count')
+                ->groupBy('strPropId');
+    }
+
+    public function getHasSpecialAttribute()
+    {
+        return $this->countSpecialsRelation->count > 0;
+    }
 }

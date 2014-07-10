@@ -22,6 +22,9 @@ class PropertyController extends ResourceController
                     'picList' => function($query) {
                         $query->select('property_id', 'thumbURL', 'intWidth', 'intHeight')
                                 ->groupBy('property_id');
+                    },
+                    'specialsCount' => function($query) {
+
                     }
                 ))
                 ->select('id', 'strPropId', 'strName', 'dblBeds', 'dblBaths', 'intOccu')
@@ -43,7 +46,8 @@ class PropertyController extends ResourceController
                     'seasonRates',
                     'minNightsInfo',
                     'turnDayInfo',
-                    'reviews'
+                    'reviews',
+                    'specials'
                 )->firstOrFail();
 
         return Response::json($model);
