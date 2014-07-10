@@ -1,8 +1,9 @@
 @import '../components/bootstrap/dist/css/bootstrap.css';
 @import '../components/angular-ui/build/angular-ui.css';
 @import 'style.css';
-@import 'mixins.scss';
+@import '_mixins.scss';
 
+//------ colour vars ----------------//
 
 $primary: #ec6c49;
 $primary-dark: #e4331a;
@@ -12,18 +13,29 @@ $lightgrey: #e9e9ea;
 $black: #000000;
 $green: green;
 
+//------ font vars ----------------//
+
+$body : font:
+$h1 : 20
+$h2 :
+$h3 :
+$h4 :
+$h5 :
+
+
+
+
 
 $screen-sm-min: 768;
 $screen-md-min: 922;
 $screen-lg-min: 1200;
 
 
-@import 'components/feed.scss';
-@import 'components/monthpane.scss';
-@import 'components/block-controls.scss';
-@import 'components/search.scss';
-@import 'components/specials.scss';
-
+@import 'components/_feed.scss';
+@import 'components/_monthpane.scss';
+@import 'components/_block-controls.scss';
+@import 'components/_search.scss';
+@import 'components/_specials.scss';
 
 a {
     color: #EC6C49;
