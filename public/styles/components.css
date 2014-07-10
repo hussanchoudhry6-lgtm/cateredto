@@ -216,6 +216,18 @@ ul.block-controls {
   .special > span {
     display: inline-block; }
 
+h2 {
+  line-height: 15px;
+  font-size: 15px;
+  font-weight: bold;
+  font-family: "Farnham Display", Helvetica, Arial, sans-serif;
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: uppercase; }
+
+ul {
+  padding-left: 0; }
+
 a {
   color: #EC6C49;
   cursor: pointer; }
@@ -329,13 +341,23 @@ sup {
     text-align: center;
     margin: 5px 0; }
     .thumbnail-villa h3 a {
-      color: black; }
+      line-height: 16px;
+      font-size: 16px;
+      font-weight: 500;
+      font-family: "Farnham Display", Helvetica, Arial, sans-serif;
+      font-style: normal;
+      letter-spacing: 0;
+      text-transform: normal; }
   .thumbnail-villa p {
+    line-height: 16px;
+    font-size: 16px;
+    font-weight: 500;
+    font-family: "Farnham Display", Helvetica, Arial, sans-serif;
+    font-style: normal;
+    letter-spacing: 0;
+    text-transform: uppercase;
     width: 100%;
     margin-bottom: 0;
-    font-size: 0.7em;
-    text-transform: uppercase;
-    letter-spacing: 1px;
     text-align: center; }
 
 .thumbnail-blog {
@@ -347,7 +369,13 @@ sup {
     padding: 10px 0 0 12px;
     display: inline-block; }
     .thumbnail-blog .wrap .date {
-      line-height: 1; }
+      line-height: 14px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: "whitney", Helvetica, Arial, sans-serif;
+      font-style: normal;
+      letter-spacing: 0;
+      text-transform: normal; }
 
 .side-arrow, .feed .previous-arrow, .feed .next-arrow {
   position: absolute;
@@ -597,15 +625,26 @@ ul.search-nav {
   -moz-box-shadow: 3px 3px 4px 0px #c2c2c2;
   box-shadow: 3px 3px 4px 0px #c2c2c2; }
   .review p {
+    line-height: 14pt;
     font-size: 11px;
-    line-height: 12px;
+    font-weight: 500;
+    font-family: "Farnham Display", Helvetica, Arial, sans-serif;
+    font-style: normal;
+    letter-spacing: 0;
+    text-transform: normal;
     margin: 0; }
   .review hr {
     width: 30px;
     margin: 10px auto 5px;
     border-top: 2px solid #ec6c49; }
   .review cite {
-    font-size: 10px;
+    line-height: 16px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: "Farnham Display", Helvetica, Arial, sans-serif;
+    font-style: normal;
+    letter-spacing: 0;
+    text-transform: normal;
     color: #ec6c49;
     text-align: center;
     display: block; }
