@@ -141,7 +141,7 @@ class HomeAwayAPI
             'strAddress1'   => $booking->strAddress1,
             'strAddress2'   => $booking->strAddress2,
             'strCity'       => $booking->strCity,
-            'strState'      => $booking->strState,
+            'strState'      => empty($booking->strState) ? 'na' : $booking->strState,
             'strProvince'   => $booking->strProvince,
             'strZip'        => $booking->strZIP,
             'strCountry'    => $booking->strCountry,
