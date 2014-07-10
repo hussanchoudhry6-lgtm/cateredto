@@ -28,6 +28,7 @@ class HomeAwayAPI
         ini_set("default_socket_timeout", self::TIMEOUT);
         $this->client = new SoapClient($this->wsdl, array(
             'connection_timeout' => self::TIMEOUT,
+            'trace' => 1,
         ));
     }
 
@@ -56,6 +57,7 @@ class HomeAwayAPI
         try {
             $this->log("API Call: $name\n" . print_r($params, true) . "\n");
             $response = $this->client->$name($params);
+            $this->log("XML:\n" . $this->client->__getLastRequest() . "\n");
             $this->log("Response:\n" . print_r($response, true) . "\n");
             return $response;
         }
