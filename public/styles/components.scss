@@ -24,13 +24,13 @@ $green: green;
     position: relative;
 
     .icon-previous-arrow {
-        left: -8.5px;
+        left: 22px;
         background-image: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20id%3D%22carousel-previous-Layer_1%22%20xml%3Aspace%3D%22preserve%22%20height%3D%2217%22%20viewBox%3D%220%200%2017.465%2017.467%22%20width%3D%2217%22%20version%3D%221.1%22%20y%3D%220px%22%20x%3D%220px%22%20enable-background%3D%22new%200%200%2017.465%2017.467%22%3E%09%3Ccircle%20cy%3D%228.732%22%20cx%3D%228.733%22%20r%3D%228.732%22%20fill%3D%22%23EC6C49%22%2F%3E%09%3Cpath%20d%3D%22m12.454%203.563c-0.802%201.091-1.779%202.093-2.932%203.009-1.151%200.918-2.377%201.642-3.673%202.177%201.296%200.514%202.523%201.225%203.673%202.129%201.153%200.904%202.131%201.914%202.932%203.025l-1.358%201.173c-1.194-1.399-2.484-2.547-3.873-3.442s-3.011-1.558-4.862-1.991v-1.82c1.851-0.433%203.473-1.096%204.862-1.991s2.679-2.043%203.873-3.442l1.358%201.173z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E');
         background-repeat: no-repeat;
     }
 
     .icon-next-arrow {
-        right: -8.5px;
+        right: 22px;
         background-image: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20id%3D%22carousel-next-Layer_1%22%20xml%3Aspace%3D%22preserve%22%20height%3D%2217%22%20viewBox%3D%220%200%2017.465%2017.467%22%20width%3D%2217%22%20version%3D%221.1%22%20y%3D%220px%22%20x%3D%220px%22%20enable-background%3D%22new%200%200%2017.465%2017.467%22%3E%09%3Ccircle%20cy%3D%228.734%22%20cx%3D%228.733%22%20r%3D%228.732%22%20fill%3D%22%23EC6C49%22%2F%3E%09%3Cpath%20d%3D%22m5.011%2013.903c0.802-1.091%201.779-2.093%202.932-3.009%201.15-0.917%202.376-1.641%203.673-2.176-1.296-0.514-2.522-1.225-3.672-2.129-1.153-0.905-2.131-1.914-2.933-3.025l1.358-1.173c1.194%201.399%202.484%202.547%203.873%203.442s3.011%201.558%204.862%201.991v1.82c-1.851%200.433-3.473%201.096-4.862%201.991s-2.679%202.043-3.873%203.442l-1.358-1.174z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E');
         background-repeat: no-repeat;
     }
@@ -50,30 +50,34 @@ $green: green;
         overflow: hidden;
 
         li {
-            width: 200px;
+            width: 208px;
             margin: 0 10px;
         }
     }
 }
 
-.thumbnail-txt-bottom {
-    div {
-        margin-bottom: 5px;
-        padding: 7px;
-        background-color: #FFF;
-        border: 1px solid #ACACAC;
+.thumbnail {
+    margin-bottom: 5px;
+    padding: 7px;
+    background-color: #FFF;
+    border: 1px solid #ACACAC;
+    display: inline-block;
+    vertical-align: top;
 
-        -webkit-box-shadow: 3px 3px 4px 0 #C2C2C2;
-           -moz-box-shadow: 3px 3px 4px 0 #c2c2c2;
-               box-shadow: 3px 3px 4px 0 #C2C2C2;
+    -webkit-box-shadow: 3px 3px 4px 0 #C2C2C2;
+       -moz-box-shadow: 3px 3px 4px 0 #c2c2c2;
+           box-shadow: 3px 3px 4px 0 #C2C2C2;
 
-        img {
-            width: 100%;
-        }
-
+    img {
+        width: 100%;
     }
 
+}
+
+.thumbnail-villa {
+
     h3 {
+        color: $black;
         text-align: center;
     }
 
@@ -87,6 +91,30 @@ $green: green;
         text-align: center;
     }
 }
+
+.thumbnail-blog {
+    word-spacing: -4px;
+
+    .thumbnail {
+        width: 50%;
+    }
+    .wrap {
+        width: 50%;
+        padding: 10px 0 0 12px;
+        display: inline-block;
+
+        .date {
+            line-height: 1;
+        }
+
+        .h4 {
+        }
+
+        .description {
+        }
+    }
+}
+
 
 #details {
 
@@ -342,37 +370,134 @@ ul.search-nav {
     }
 }
 
+.button {
+    display: block;
+    height: 100%;
+    text-transform: uppercase;
+    padding: 8px 5px;
 
-.review {
-    position: relative;
-    border: 1px solid $grey;
-    -webkit-box-shadow: 3px 3px 4px 0px rgba(194, 194, 194, 1);
-    -moz-box-shadow: 3px 3px 4px 0px rgba(194, 194, 194, 1);
-    box-shadow: 3px 3px 4px 0px rgba(194, 194, 194, 1);
-    margin-bottom: 20px;
-    font-size: 0.8em;
-    padding: 8px 15px;
+    &.white {
+        position: relative;
+        border: 1px solid #B9BBBF;
+        background-color: #FFF;
+        color: #000;
 
-    .txt {
-        white-space: pre-line;
+
+        &.arrow::after {
+            content: '';
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            margin-top: -5px;
+            border: 5px solid transparent;
+            border-right-color: $primary;
+            border-bottom-color: $primary
+        }
     }
 
-    .tiny-hr {
+    &.orange {
+        background-color: $primary;
+        color: $white;
+        border: 0;
+        text-align: center;
+
+        &:hover {
+            background-color: #E1342B;
+        }
+    }
+
+    &.grey {
+        background-color: $grey;
+        color: $black;
+        border: 0;
+
+        &.glyphicon span {
+            margin-right: 5px;
+        }
+    }
+
+    &.glyphicon {
+
+    }
+}
+
+
+#masthead {
+    position: relative;
+    height: 480px;
+
+    .logo {
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+
+    #details {
+
+        .lg {
+            margin: 32px 0 28px 0;
+            font-size: 20px;
+            letter-spacing: 1.4px;
+            text-transform: none;
+
+            span {
+                white-space: nowrap;
+            }
+        }
+
+        .unit {
+            .weather {
+                width: 60%;
+            }
+
+            #social {
+                width: 40%;
+            }
+        }
+
+        .search {
+
+        }
+    }
+}
+
+
+
+.review {
+    border: 1px solid $grey;
+    margin-bottom: 0;
+    font-size: 0.8em;
+    padding: 8px 30px;
+
+    font-family: "Proxima Nova Regular", 'Helvetica Neue', Arial, Helvetica, sans-serif;
+    font-style: normal;
+    letter-spacing: 1.2px;
+    text-align: center;
+
+    -webkit-box-shadow: 3px 3px 4px 0px rgba(194, 194, 194, 1);
+       -moz-box-shadow: 3px 3px 4px 0px rgba(194, 194, 194, 1);
+            box-shadow: 3px 3px 4px 0px rgba(194, 194, 194, 1);
+
+    p {
+        font-size: 11px;
+        line-height: 12px;
+        margin: 0;
+    }
+
+    hr {
         width: 30px;
         margin: 10px auto 5px;
         border-top: 2px solid $primary;
     }
 
-    .author {
-        text-align: center;
+    cite {
+        font-size: 10px;
         color: $primary;
-    }
-
-    .provider {
-        position: absolute;
-        bottom: 8px; right: 15px;
+        text-align: center;
+        display: block;
     }
 }
+
 
 .section-container {
     padding-left: 16px;
