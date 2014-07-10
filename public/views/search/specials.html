@@ -3,7 +3,7 @@
 <div class="special clearfix" ng-repeat="s in specials">
 
     <span class="thumbnail has-special">
-        <a ui-sref="villa.description({strId: s.strPropId})">
+        <a class="clipper" ui-sref="villa.description({strId: s.strPropId})">
             <img ng-src="{{s.property.pic_list[0].thumbURL}}"  />
         </a>
     </span>

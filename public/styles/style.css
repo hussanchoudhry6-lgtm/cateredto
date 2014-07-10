@@ -1,8 +1,5 @@
 
 
-#search-filters li:nth-child(even) { margin-right: 0; }
-
-.loading { position: fixed; z-index: 1; top: 50%; left: 50%; margin-top: -64px; margin-left: -52px; }
 
 .expirey { width: 50px; display: inline-block; }
 .tiny-control { width: 80px; }
@@ -200,15 +197,6 @@ h4 {
 #temperature span {
     line-height: 1;
     font-size: 12px;
-}
-
-a {
-    color: #EC6C49;
-}
-
-a:hover {
-    text-decoration: none;
-    color: #e1342b;
 }
 
 /* ******************** Main styles ********************** */
@@ -697,77 +685,6 @@ button:focus {
     margin-bottom: 3px;
 }
 
-.villa-listings-page #villa-feed li {
-    margin-bottom: 17px;
-    margin-right: 14px;
-}
-
-#villas .previous-arrow, #villas .next-arrow{
-    height: 157px;
-    width: 15px;
-}
-
-/*#villa-feed {
-    padding-top: 5px;
-    max-width: 946px;
-}*/
-
-/*#villa-feed li {
-    margin-right: 20px;
-    padding: 0;
-    width: 206px;
-    float: left;
-}*/
-
-/*#villa-feed img {
-    width: 100%;
-}*/
-
-.villa-listings-page #villa-feed li:nth-child(3n) {
-    margin-right: 0;
-}
-
-.home-page #villa-feed li:nth-child(4n) {
-    margin-right: 0;
-}
-
-#villa-feed li .img-container {
-    width: 190px;
-    height: 130px;
-    overflow: hidden;
-}
-
-#villa-feed li .img-container img {
-    width: 100%;
-}
-
-#villa-feed li .img-container img.wide {
-    width: auto;
-    height: 100%;
-}
-
-#villa-feed .villa-name {
-    max-height: 16px;
-    overflow: hidden;
-}
-
-#villa-feed .villa-name a {
-    text-overflow:ellipsis;
-}
-
-#villas h3 {
-    margin: 6px 0;
-    line-height:1;
-    float: left;
-    width: 100%;
-}
-
-#villa-header {
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0;
-}
-
 .villa-icon {
     margin-right: 20px;
 }
@@ -775,7 +692,6 @@ button:focus {
 .villa-icon a {
     margin: 3px 0 0 10px;
 }
-
 
 .col-xs-1, .col-sm-1, .col-md-1, .col-lg-1, .col-xs-2, .col-sm-2, .col-md-2, .col-lg-2, .col-xs-3, .col-sm-3, .col-md-3, .col-lg-3, .col-xs-4, .col-sm-4, .col-md-4, .col-lg-4, .col-xs-5, .col-sm-5, .col-md-5, .col-lg-5, .col-xs-6, .col-sm-6, .col-md-6, .col-lg-6, .col-xs-7, .col-sm-7, .col-md-7, .col-lg-7, .col-xs-8, .col-sm-8, .col-md-8, .col-lg-8, .col-xs-9, .col-sm-9, .col-md-9, .col-lg-9, .col-xs-10, .col-sm-10, .col-md-10, .col-lg-10, .col-xs-11, .col-sm-11, .col-md-11, .col-lg-11, .col-xs-12, .col-sm-12, .col-md-12, .col-lg-12 {
     padding-left: 30px;

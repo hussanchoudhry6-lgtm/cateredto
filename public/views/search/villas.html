@@ -1,32 +1,30 @@
 
 
-<!-- ******************** page specific content begins ******************** -->
 <div class="row">
-    <div class="col-md-12">
 
-    <!-- LHS column -->
-    <div id="refine-search" class="pull-left">
+    <div class="col-md-4 col-sm-5">
 
         <div class="block-title">Refine your search</div>
 
         <div class="orange-border-left orange-border-right">
+
             <ul class="block-controls search-controls clearfix">
 
-                <li class="left" dropdown is-open="isopen.arrive">
+                <li dropdown is-open="isopen.arrive">
                     <a class="dropdown-toggle">Arrive</a>
                     <div class="dropdown-menu" role="menu" aria-labelledby="arrive">
                         <datepicker ng-model="search.checkin"></datepicker>
                     </div>
                 </li>
 
-                <li class="right" dropdown is-open="isopen.depart">
+                <li dropdown is-open="isopen.depart">
                     <a class="dropdown-toggle">Depart</a>
                     <div class="dropdown-menu" role="menu" aria-labelledby="depart">
                         <datepicker ng-model="search.checkin"></datepicker>
                     </div>
                 </li>
 
-                <li class="left" dropdown is-open="isopen.beds">
+                <li dropdown is-open="isopen.beds">
                     <a class="dropdown-toggle">{{ search.beds }} Beds</a>
                     <ul class="dropdown-menu" role="menu" aria-label="number of bedrooms">
                         <li><a ng-click="search.beds = null; isopen.beds = false;"></a></li>
@@ -36,7 +34,7 @@
                     </ul>
                 </li>
 
-                <li class="right" dropdown is-open="isopen.baths">
+                <li dropdown is-open="isopen.baths">
                     <a class="dropdown-toggle">{{ search.baths }} Baths</a>
                     <ul class="dropdown-menu" role="menu" aria-label="number of bathrooms">
                         <li><a ng-click="search.baths = null; isopen.baths = false;"></a></li>
@@ -46,7 +44,7 @@
                     </ul>
                 </li>
 
-                <li class="left" dropdown is-open="isopen.adults">
+                <li dropdown is-open="isopen.adults">
                     <a class="dropdown-toggle">{{ search.adults }} Adults</a>
                     <ul class="dropdown-menu" role="menu" aria-label="number of adults">
                         <li><a ng-click="search.adults = null; isopen.adults = false;"></a></li>
@@ -56,7 +54,7 @@
                     </ul>
                 </li>
 
-                <li class="right" dropdown is-open="isopen.children">
+                <li dropdown is-open="isopen.children">
                     <a class="dropdown-toggle">{{ search.children }} Children</a>
                     <ul class="dropdown-menu" role="menu" aria-label="number of bathrooms">
                         <li><a ng-click="search.children = '#'; isopen.children = false;"></a></li>
@@ -66,25 +64,6 @@
                     </ul>
                 </li>
 
-                <!-- li>
-                    <a data-toggle="dropdown" id="type" class="white-background icon-dropdown" href="#">Type</a>
-                    <ul class="dropdown-menu" role="menu" aria-labelledby="type">
-                        <li><a href="#">Type 1</a></li>
-                        <li><a href="#">Type 2</a></li>
-                        <li><a href="#">Type 3</a></li>
-                        <li><a href="#">Type 4</a></li>
-                    </ul>
-                </li>
-
-                <li>
-                    <a data-toggle="dropdown" id="location" class="white-background icon-dropdown" href="#">Location</a>
-                    <ul class="dropdown-menu" role="menu" aria-labelledby="location">
-                        <li><a href="#">Location 1</a></li>
-                        <li><a href="#">Location 2</a></li>
-                        <li><a href="#">Location 3</a></li>
-                        <li><a href="#">Location 4</a></li>
-                    </ul>
-                </li> -->
             </ul>
 
             <h2>Select Amenities</h2>
@@ -102,64 +81,50 @@
             <button class="full-width" ng-click="updateResults()">Update Results</button>
         </div>
     </div>
-        <!-- LHS column ends -->
 
+    <div class="col-md-8 col-sm-7" id="villa-selection">
+        <div id="villa-header" class="pull-left full-width">
+            <h2>YOUR VILLA SELECTION</h2>
+            <div id="sort-by">
+                <p class="pull-left">SORT BY</p>
+                <div style="position:relative;">
+                    <div id="sort-by-drop-down">
+                        <a data-toggle="dropdown" class="white-background icon-dropdown" href="#">Price: Highest</a>
+                        <ul class="dropdown-menu" role="menu" aria-labelledby="sort-by-drop-down">
+                            <li><a href="#">Price: Lowest</a></li>
+                            <li><a href="#">Availability</a></li>
+                            <li><a href="#"># Bedrooms</a></li>
+                            <li><a href="#"># Bathrooms</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
 
-
-        <!-- RHS column -->
-        <!-- row -->
-        <div id="villa-selection" class="pull-left">
-            <div id="villas" class="feed">
-                <div id="villa-header" class="pull-left full-width">
-                    <h2>YOUR VILLA SELECTION</h2>
-                        <div id="sort-by">
-                            <p class="pull-left">SORT BY</p>
-                            <div style="position:relative;">
-                                <div id="sort-by-drop-down">
-                                    <a data-toggle="dropdown" class="white-background icon-dropdown" href="#">Price: Highest</a>
-                                    <ul class="dropdown-menu" role="menu" aria-labelledby="sort-by-drop-down">
-                                        <li><a href="#">Price: Lowest</a></li>
-                                        <li><a href="#">Availability</a></li>
-                                        <li><a href="#"># Bedrooms</a></li>
-                                        <li><a href="#"># Bathrooms</a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="pull-right">
-                            <div class="pull-left villa-icon">
-                                <div class="icon icon-grid-view icon-grid-view-dims pull-left"></div>
-                                <a href="#" class="pull-left black">Grid view</a>
-                            </div>
-
-                            <div class="pull-left villa-icon no-right-margin">
-                                <div class="icon icon-map-view icon-map-view-dims pull-left"></div>
-                                <a href="#" class="pull-left black">Map view</a>
-                            </div>
-                        </div>
+            <div class="pull-right">
+                <div class="pull-left villa-icon">
+                    <div class="icon icon-grid-view icon-grid-view-dims pull-left"></div>
+                    <a href="#" class="pull-left black">Grid view</a>
                 </div>
 
-
-                <ul id="villa-feed" class="list-unstyled list-inline pull-left">
-                    <li ng-repeat="villa in properties">
-                        <div class="content-container">
-                            <a ui-sref="villa.description({strId: villa.strPropId})">
-                                <div class="img-container">
-                                    <img ng-src="{{villa.pic_list[0].thumbURL}}" ng-class="villa.pic_list[0].classes" />
-                                </div>
-                            </a>
-                        </div>
-                        <h3 class="text-center villa-name">
-                            <a class="black" ui-sref="villa.description({strId: villa.strPropId})" title="{{villa.strName}}">{{villa.strName}}</a>
-                        </h3>
-                        <p class='amenities text-center'>{{villa.dblBeds}} bed | {{villa.dblBaths}} bath | sleeps {{villa.intOccu}}</p>
-                    </li>
-                </ul>
+                <div class="pull-left villa-icon no-right-margin">
+                    <div class="icon icon-map-view icon-map-view-dims pull-left"></div>
+                    <a href="#" class="pull-left black">Map view</a>
+                </div>
             </div>
         </div>
-        <!-- row end -->
-        <!-- RHS column ends -->
 
+        <div class="row villa-grid">
+            <div class="col-md-4 col-xs-6 thumbnail-villa" ng-repeat="villa in properties">
+                <span class="thumbnail has-special">
+                    <a class="clipper" ui-sref="villa.description({strId: villa.strPropId})">
+                        <img ng-src="{{villa.pic_list[0].thumbURL}}"  />
+                    </a>
+                </span>
+                <h3>
+                    <a ui-sref="villa.description({strId: villa.strPropId})" title="{{villa.strName}}">{{villa.strName}}</a>
+                </h3>
+                <p>{{villa.dblBeds}} bed | {{villa.dblBaths}} bath | sleeps {{villa.intOccu}}</p>
+            </div>
+        </div>
     </div>
 </div>
