@@ -140,22 +140,8 @@ class HomeAwayAPI
             throw new AlertException('Sorry, we are unable to place your booking at this time.', 101);
         }
 
-        $addr = array(
-            'strAddress1'   => $booking->strAddress1,
-            'strAddress2'   => $booking->strAddress2,
-            'strCity'       => $booking->strCity,
-            'strState'      => empty($booking->strState) ? 'na' : $booking->strState,
-            'strProvince'   => $booking->strProvince,
-            'strZip'        => $booking->strZIP,
-            'strCountry'    => $booking->strCountry,
-            'strHomePhone'  => $booking->strHPhone,
-            'strWorkPhone'  => $booking->strWPhone,
-        );
-
-        $data = $card->toArray();
-        $data = array_only($data, array('strToken', 'strName', 'strCCType', 'intExpMonth', 'intExpYear', 'strEmail'));
-        $data['objBillingAddress'] = $addr;
-
+        ////
+        // SET AUTH HEADER
         $auth = array(
             'strUserID'   => $this->user,
             'strPassword' => $this->pass,
@@ -163,6 +149,24 @@ class HomeAwayAPI
         $header = new SoapHeader(Config::get('homeaway.soap.namespace'), 'clsPartnerAuthentication', $auth);
         $this->client->__setSoapHeaders($header);
 
+        ////
+        // BUILD CREDIT CARD DATA
+        $data = $card->toArray();
+        $data = array_only($data, array('strToken', 'strName', 'strCCType', 'intExpMonth', 'intExpYear', 'strEmail'));
+        $data['objBillingAddress'] = array(
+            'strAddress1'   => $booking->strAddress1,
+            'strAddress2'   => $booking->strAddress2,
+            'strCity'       => $booking->strCity,
+            'strState'      => $booking->strState,
+            'strProvince'   => $booking->strProvince,
+            'strZip'        => $booking->strZIP,
+            'strCountry'    => $booking->strCountry,
+            'strHomePhone'  => $booking->strHPhone,
+            'strWorkPhone'  => $booking->strWPhone,
+        );
+
+        ////
+        // BUILD REQUEST
         $checkIn = DateTime::createFromFormat('m/d/Y', $booking->strCheckIn);
         if (!$checkIn) {
             throw new AlertException(print_r(DateTime::getLastErrors(), true));
@@ -189,7 +193,17 @@ class HomeAwayAPI
                     'strMiddleInitial'  => '',
                     'strLastName'       => $booking->strLName,
                     'strEmail'          => $booking->strEmail,
-                    'objAddress'        => $addr,
+                    'objAddress'        => array(
+                        'strAddress1'   => $booking->strAddress1,
+                        'strAddress2'   => $booking->strAddress2,
+                        'strCity'       => $booking->strCity,
+                        'strState'      => $booking->strState,
+                        'strProvince'   => $booking->strProvince,
+                        'strZip'        => $booking->strZIP,
+                        'strCountry'    => $booking->strCountry,
+                        'strHomePhone'  => $booking->strHPhone,
+                        'strWorkPhone'  => $booking->strWPhone,
+                    ),
                 ),
             ),
         ));
