@@ -3,9 +3,6 @@
 .tiny-control { width: 80px; }
 
 /* Main site styles */
-
-
-
 p.amenities {
     font-size: 11px;
     text-transform: uppercase;
@@ -239,48 +236,6 @@ header {
 }
 
 /* Footer */
-footer .unit {
-    max-width: 300px;
-}
-
-footer {
-    background: url('../images/footer.jpg');
-    background-repeat: no-repeat;
-    background-position: left bottom;
-    padding-top: 113px;
-    margin-top: -105px;
-    min-height: 232px;
-    float: left;
-    width: 100%;
-}
-
-footer ul {
-    overflow: auto;
-}
-
-footer ul li {
-    float: left;
-    display: inline;
-    height: 25px;
-    border-left: 1px solid #EC663B;
-    padding: 3px 10px 0px 10px !important;
-    font-size: 12px;
-}
-
-footer small {
-    color: #EC6C49;
-    font-size: 10px;
-    margin-top: 12px;
-}
-
-footer h5 {
-    font-size: 15px;
-    padding: 4px 0 0 0;
-    margin: 0;
-    text-transform: uppercase;
-    line-height: 1.2;
-    letter-spacing: 0.9px;
-}
 
 #footer-strapline {
     margin-left: 196px;

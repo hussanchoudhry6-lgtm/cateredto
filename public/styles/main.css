@@ -12,21 +12,31 @@ h2 {
   text-transform: uppercase; }
 
 /* line 5, _misc.scss */
+ul {
+  padding-left: 0; }
+
+/* line 9, _misc.scss */
 a {
-  color: #EC6C49; }
-  /* line 8, _misc.scss */
+  color: #EC6C49;
+  cursor: pointer; }
+  /* line 13, _misc.scss */
   a:hover {
     text-decoration: none;
     color: #e1342b; }
+  /* line 18, _misc.scss */
+  a:focus {
+    outline-offset: 0;
+    text-decoration: none;
+    outline: 0; }
 
-/* line 14, _misc.scss */
+/* line 26, _misc.scss */
 .clipper {
   display: block;
   width: 100%;
   height: 100%;
   overflow: hidden; }
 
-/* line 21, _misc.scss */
+/* line 33, _misc.scss */
 .loading {
   position: fixed;
   z-index: 1;
@@ -35,10 +45,108 @@ a {
   margin-top: -64px;
   margin-left: -52px; }
 
-/* line 30, _misc.scss */
+/* line 42, _misc.scss */
+.side-arrow, .feed .previous-arrow, .feed .next-arrow {
+  position: absolute;
+  height: 100%;
+  top: 0; }
+  /* line 47, _misc.scss */
+  .side-arrow .icon, .feed .previous-arrow .icon, .feed .next-arrow .icon {
+    position: absolute;
+    top: 50%;
+    margin-top: -8px; }
+
+/* line 84, _misc.scss */
+.description {
+  white-space: pre-line; }
+
+/* line 89, _misc.scss */
+sup {
+  top: -0.2em;
+  font-size: 80%; }
+
+/* line 95, _misc.scss */
+ul.datepicker-legend {
+  display: table;
+  width: 100%;
+  list-style: none;
+  margin: 10px 20px; }
+  /* line 101, _misc.scss */
+  ul.datepicker-legend li {
+    display: table-cell; }
+
+/* line 108, _misc.scss */
+.day.selected {
+  background-color: green; }
+/* line 112, _misc.scss */
+.day.reserved {
+  background-color: #ec6c49; }
+/* line 116, _misc.scss */
+.day.checkout .bg {
+  border-left-color: #ec6c49;
+  border-top-color: #ec6c49; }
+/* line 121, _misc.scss */
+.day.checkin .bg {
+  border-bottom-color: #ec6c49;
+  border-right-color: #ec6c49; }
+
+/* line 127, _misc.scss */
+.block-title {
+  text-transform: uppercase;
+  margin: 20px 0 10px 5px;
+  font-weight: bold;
+  font-size: 0.9em; }
+
+/* line 134, _misc.scss */
+.orange-border {
+  border-color: #ec6c49;
+  border-style: solid;
+  border-width: 0;
+  padding: 5px; }
+  /* line 140, _misc.scss */
+  .orange-border.left {
+    padding-left: 10px;
+    border-left-width: 2px; }
+  /* line 145, _misc.scss */
+  .orange-border.right {
+    padding-right: 10px;
+    border-right-width: 2px; }
+
+/* line 152, _misc.scss */
+.section-container, .feed {
+  padding-left: 16px;
+  padding-right: 16px; }
+
+/* line 157, _misc.scss */
+.right-align {
+  text-align: right; }
+
+/* line 161, _misc.scss */
+.border-left, .feed .previous-arrow, .primary-controls {
+  border-left: 2px solid #ec6c49; }
+
+/* line 165, _misc.scss */
+.border-right, .feed .next-arrow, .primary-controls {
+  border-right: 2px solid #ec6c49; }
+
+/* line 169, _misc.scss */
+.arrow-down-right {
+  border: 5px solid transparent;
+  border-right-color: #ec6c49;
+  border-bottom-color: #ec6c49; }
+
+/* line 1, components/_body.scss */
+body {
+  background: url("../images/bground.jpg");
+  font-family: Helvetica, Arial, sans-serif;
+  color: white; }
+
+/* line 1, components/_content.scss */
 #content {
-  border-bottom: solid 2px #EC6C49;
+  position: relative;
   margin-bottom: 200px;
+  padding: 0 30px;
+  border-bottom: solid 2px #EC6C49;
   background: url("../images/masthead.jpg");
   background-color: #FFF;
   background-repeat: no-repeat;
@@ -46,144 +154,39 @@ a {
   -webkit-box-shadow: 0px 0px 38px 5px rgba(163, 162, 161, 0.9);
   -moz-box-shadow: 0px 0px 38px 5px rgba(163, 162, 161, 0.9);
   box-shadow: 0px 0px 38px 5px rgba(163, 162, 161, 0.9); }
-  /* line 42, _misc.scss */
-  #content #gradient {
-    height: 190px;
-    width: 100%;
-    background: -moz-linear-gradient(top, rgba(255, 255, 255, 0) 0%, white 100%);
-    /* FF3.6+ */
-    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, rgba(255, 255, 255, 0)), color-stop(100%, white));
-    /* Chrome,Safari4+ */
-    background: -webkit-linear-gradient(top, rgba(255, 255, 255, 0) 0%, white 100%);
-    /* Chrome10+,Safari5.1+ */
-    background: -o-linear-gradient(top, rgba(255, 255, 255, 0) 0%, white 100%);
-    /* Opera 11.10+ */
-    background: -ms-linear-gradient(top, rgba(255, 255, 255, 0) 0%, white 100%);
-    /* IE10+ */
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #ffffff 100%);
-    /* W3C */
-    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#00ffffff', endColorstr='#ffffff',GradientType=0 );
-    /* IE6-9 */ }
-
-/* line 56, _misc.scss */
-.side-arrow, .feed .previous-arrow, .feed .next-arrow {
-  position: absolute;
-  height: 100%;
-  top: 0; }
-  /* line 61, _misc.scss */
-  .side-arrow .icon, .feed .previous-arrow .icon, .feed .next-arrow .icon {
-    position: absolute;
-    top: 50%;
-    margin-top: -8px; }
-
-/* line 68, _misc.scss */
-.content-container {
-  position: relative;
-  padding: 7px !important;
-  background-color: #fff;
-  border: 1px solid #ACACAC;
-  -webkit-box-shadow: 3px 3px 4px 0px #c2c2c2;
-  -moz-box-shadow: 3px 3px 4px 0px #c2c2c2;
-  box-shadow: 3px 3px 4px 0px #c2c2c2;
-  float: left; }
-  /* line 78, _misc.scss */
-  .content-container .img-container {
-    overflow: hidden;
-    width: 190px;
-    height: 130px; }
-    /* line 83, _misc.scss */
-    .content-container .img-container img {
-      width: 100%; }
-      /* line 86, _misc.scss */
-      .content-container .img-container img.wide {
-        width: auto;
-        height: 100%; }
-      /* line 91, _misc.scss */
-      .content-container .img-container img:hover {
-        opacity: 0.7; }
-
-/* line 98, _misc.scss */
-.description {
-  white-space: pre-line; }
-
-/* line 104, _misc.scss */
-ul.datepicker-legend {
-  display: table;
-  width: 100%;
-  list-style: none;
-  margin: 10px 20px; }
-  /* line 110, _misc.scss */
-  ul.datepicker-legend li {
-    display: table-cell; }
-
-/* line 117, _misc.scss */
-.day.selected {
-  background-color: green; }
-/* line 121, _misc.scss */
-.day.reserved {
-  background-color: #ec6c49; }
-/* line 125, _misc.scss */
-.day.checkout .bg {
-  border-left-color: #ec6c49;
-  border-top-color: #ec6c49; }
-/* line 130, _misc.scss */
-.day.checkin .bg {
-  border-bottom-color: #ec6c49;
-  border-right-color: #ec6c49; }
-
-/* line 136, _misc.scss */
-.block-title {
-  text-transform: uppercase;
-  margin: 20px 0 10px 5px;
-  font-weight: bold;
-  font-size: 0.9em; }
-
-/* line 145, _misc.scss */
-.reserve-controls .left .dropdown-menu {
-  right: 3px; }
-/* line 149, _misc.scss */
-.reserve-controls .dropdown-menu {
-  right: 0;
-  left: auto;
-  min-width: 50px; }
-
-/* line 156, _misc.scss */
-.orange-border {
-  border-color: #ec6c49;
-  border-style: solid;
-  border-width: 0;
-  padding: 5px; }
-  /* line 162, _misc.scss */
-  .orange-border.left {
-    padding-left: 10px;
-    border-left-width: 2px; }
-  /* line 167, _misc.scss */
-  .orange-border.right {
-    padding-right: 10px;
-    border-right-width: 2px; }
-
-/* line 174, _misc.scss */
-.section-container, .feed {
-  padding-left: 16px;
-  padding-right: 16px; }
-
-/* line 179, _misc.scss */
-.right-align {
-  text-align: right; }
-
-/* line 183, _misc.scss */
-.border-left, .feed .previous-arrow, .primary-controls {
-  border-left: 2px solid #ec6c49; }
-
-/* line 187, _misc.scss */
-.border-right, .feed .next-arrow, .primary-controls {
-  border-right: 2px solid #ec6c49; }
-
-/* line 191, _misc.scss */
-.arrow-down-right {
-  border: 5px solid transparent;
-  border-right-color: #ec6c49;
-  border-bottom-color: #ec6c49; }
+  /* line 15, components/_content.scss */
+  #content #body-content-container {
+    position: relative;
+    overflow: hidden; }
+    /* line 19, components/_content.scss */
+    #content #body-content-container #gradient {
+      position: absolute;
+      height: 190px;
+      width: 100%;
+      background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, rgba(255, 255, 255, 0)), color-stop(100%, white));
+      /* Chrome,Safari4+ */
+      background: -webkit-linear-gradient(top, rgba(255, 255, 255, 0) 0%, white 100%);
+      /* Chrome10+,Safari5.1+ */
+      background: -moz-linear-gradient(top, rgba(255, 255, 255, 0) 0%, white 100%);
+      /* FF3.6+ */
+      background: -o-linear-gradient(top, rgba(255, 255, 255, 0) 0%, white 100%);
+      /* Opera 11.10+ */
+      background: -ms-linear-gradient(top, rgba(255, 255, 255, 0) 0%, white 100%);
+      /* IE10+ */
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #ffffff 100%);
+      /* W3C */
+      filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#00ffffff', endColorstr='#ffffff',GradientType=0 );
+      /* IE6-9 */ }
+    /* line 32, components/_content.scss */
+    #content #body-content-container #body-background {
+      position: absolute;
+      top: 190px;
+      width: 100%;
+      height: 100%;
+      background-color: white; }
+    /* line 40, components/_content.scss */
+    #content #body-content-container > .container {
+      padding-top: 20px; }
 
 /* line 4, components/_feed.scss */
 .feed {
@@ -940,3 +943,41 @@ ul.search-nav {
       ul.search-nav li a .glyphicon {
         color: #ec6c49;
         margin-top: 4px; }
+
+/* line 1, components/_footer.scss */
+footer {
+  background: url("../images/footer.jpg");
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  padding-top: 113px;
+  margin-top: -105px;
+  min-height: 232px;
+  float: left;
+  width: 100%; }
+  /* line 11, components/_footer.scss */
+  footer ul {
+    overflow: auto; }
+    /* line 14, components/_footer.scss */
+    footer ul li {
+      float: left;
+      display: inline;
+      height: 25px;
+      border-left: 1px solid #EC663B;
+      padding: 3px 10px 0px 10px !important;
+      font-size: 12px; }
+  /* line 24, components/_footer.scss */
+  footer .unit {
+    max-width: 300px; }
+  /* line 28, components/_footer.scss */
+  footer small {
+    color: #EC6C49;
+    font-size: 10px;
+    margin-top: 12px; }
+  /* line 34, components/_footer.scss */
+  footer h5 {
+    font-size: 15px;
+    padding: 4px 0 0 0;
+    margin: 0;
+    text-transform: uppercase;
+    line-height: 1.2;
+    letter-spacing: 0.9px; }
