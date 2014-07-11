@@ -116,3 +116,38 @@
         }
     }
 }
+
+ul.search-nav {
+    display: table;
+    list-style: none;
+    width: 100%;
+    margin: 10px 0;
+
+    li {
+        display: table-cell;
+
+        a {
+            display: block;
+            text-transform: uppercase;
+            border: 1px solid $grey;
+            font-size: 0.7em;
+            line-height: 1.8;
+            background-color: $lightgrey;
+            color: $black;
+            padding: 0 5px;
+
+            &:hover {
+                background-color: $grey;
+            }
+
+            &.middle {
+                margin: 0 1px 0 3px;
+            }
+
+            .glyphicon {
+                color: $primary;
+                margin-top: 4px;
+            }
+        }
+    }
+}

@@ -29,7 +29,13 @@
     @include fonts($size:15px, $upper:true, $weight:bold, $i:italic);
 }
 
-@mixin font-button {
+@mixin font-button-white {
+    @include fonts($size:15px, $upper:true);
+}
+@mixin font-button-grey {
+    @include fonts($size:18px, $upper:true, $font:'Farnham Display Light');
+}
+@mixin font-button-orange {
     @include fonts($size:15px, $upper:true);
 }
 
@@ -43,7 +49,7 @@
 
 
 @mixin font-blog-date {
-    @include fonts($size:14px, $font:'whitney');
+    @include fonts($size:14px, $font:'Farnham Display Light');
 }
 @mixin font-blog-heading {
     @include fonts($size:26px);
