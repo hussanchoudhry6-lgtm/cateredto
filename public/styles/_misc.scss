@@ -2,6 +2,10 @@ h2 {
     @include font-sub-headings;
 }
 
+ul {
+    padding-left: 0;
+}
+
 a {
     color: #EC6C49;
 
@@ -138,19 +142,6 @@ ul.datepicker-legend {
     margin: 20px 0 10px 5px;
     font-weight: bold;
     font-size: 0.9em;
-}
-
-.reserve-controls {
-
-    .left .dropdown-menu {
-        right: 3px;
-    }
-
-    .dropdown-menu {
-        right: 0;
-        left: auto;
-        min-width: 50px;
-    }
 }
 
 .orange-border {
