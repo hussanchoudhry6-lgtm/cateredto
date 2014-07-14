@@ -1,12 +1,11 @@
 footer {
-    background: url('../images/footer.jpg');
-    background-repeat: no-repeat;
-    background-position: left bottom;
-    padding-top: 113px;
-    margin-top: -105px;
-    min-height: 232px;
-    float: left;
+    position: relative;
     width: 100%;
+    margin-top: 20px;
+
+    #footer-strapline {
+        padding: 20px 250px 20px 160px;
+    }
 
     ul {
         overflow: auto;
@@ -22,6 +21,9 @@ footer {
     }
 
     .unit {
+        position: absolute;
+        right: 0;
+        bottom: 0;
         max-width: 300px;
     }
 

@@ -7,7 +7,6 @@ angular.module('cateredTo')
 function($rootScope,   Loading)
 {
     $rootScope.isHome = false;
-    $rootScope.pageClass = '';
     $rootScope.loading = Loading;
     $rootScope.details = {
         intAdults: 2,
@@ -17,6 +16,5 @@ function($rootScope,   Loading)
     $rootScope.$on('$stateChangeSuccess',
     function(event, toState, toParams, fromState, fromParams){
         $rootScope.isHome = toState.name == 'home';
-        $rootScope.pageClass = toState.data && toState.data.pageClass ? toState.data.pageClass : '';
     });
 }]);

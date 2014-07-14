@@ -25,15 +25,16 @@
         <!-- header content footer -->
         <section id="content" class="container transition">
 
-            <div ng-include="'views/header.html'"></div>
+            <div class="view-container" ng-include="'views/header.html'"></div>
 
             <img ng-show="loading()" class="loading" src="images/loading.gif" />
 
             <!-- main content -->
-            <div id="body-content-container" class="row" ng-class="pageClass">
+            <div id="body-content-container">
                 <div id="gradient"></div>
                 <div id="body-background"></div>
-                <div class="container">
+                <div id="footer-background"></div>
+                <div class="view-container">
                     <div ui-view></div>
                 </div>
                 <div ng-include="'views/footer.html'"></div>

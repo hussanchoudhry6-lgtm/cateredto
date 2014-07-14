@@ -51,7 +51,7 @@ function($scope,   ErrorHandler,   $state,   villa,   Booking,   $filter) {
     $scope.feedStyle = function(index)
     {
         return {
-            left: (index * 164 - $scope.selected.offset * 164) + 'px'
+            left: (index * 25 - $scope.selected.offset * 25) + '%'
         }
     }
 

@@ -11,19 +11,13 @@ function ($stateProvider,   $urlRouterProvider) {
     $stateProvider
     .state('home', {
         url: '/',
-        templateUrl: 'views/home/home.html',
-        data: {
-            pageClass: 'home-page'
-        }
+        templateUrl: 'views/home/home.html'
     });
 
     $stateProvider
     .state('blog', {
         url: '/blog',
-        templateUrl: 'views/blog/blog-listing.html',
-        data: {
-            pageClass: 'blog-page'
-        }
+        templateUrl: 'views/blog/blog-listing.html'
     });
 
     $stateProvider
@@ -31,9 +25,6 @@ function ($stateProvider,   $urlRouterProvider) {
         url: '/villas',
         templateUrl: 'views/search/villas.html',
         controller: 'SearchCtrl',
-        data: {
-            pageClass: 'villa-listings-page'
-        },
         resolve: {
             properties: function(Property) {
                 return Property.query().$promise.then(function(data) {
@@ -67,9 +58,6 @@ function ($stateProvider,   $urlRouterProvider) {
         url: '/{strId}',
         templateUrl: 'views/villa/villa.html',
         controller: 'VillaCtrl',
-        data: {
-            pageClass: 'villa-details-page'
-        },
         resolve: {
             villa: function(Property, $stateParams) {
                 return Property.get({id: $stateParams.strId}).$promise.then(function(data) {
@@ -114,9 +102,6 @@ function ($stateProvider,   $urlRouterProvider) {
         url: '/booking/{id}',
         template: '<div ui-view />',
         controller: 'BookingCtrl',
-        data: {
-            pageClass: ''
-        },
         resolve: {
             booking: function(Booking, $stateParams) {
                 return Booking.get({id: $stateParams.id}).$promise.then(function(data) {

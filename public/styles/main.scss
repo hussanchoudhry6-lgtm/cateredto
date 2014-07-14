@@ -1,14 +1,15 @@
 @import '../components/bootstrap/dist/css/bootstrap.css';
 @import '../components/angular-ui/build/angular-ui.css';
-@import 'style.css';
+//@import 'style.css';
 
 @import '_mixins.scss';
 @import '_variables.scss';
 
 @import '_misc.scss';
 @import 'components/_body.scss';
-@import 'components/_content.scss';
-@import 'components/_feed.scss';
+@import 'components/_header.scss';
+@import 'components/_footer.scss';
+
 @import 'components/_monthpane.scss';
 @import 'components/_block-controls.scss';
 @import 'components/_search.scss';
@@ -20,5 +21,4 @@
 @import 'components/_masthead.scss';
 @import 'components/_buttons.scss';
 @import 'components/_search.scss';
-@import 'components/_footer.scss';
 

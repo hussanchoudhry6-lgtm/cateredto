@@ -1,6 +1,6 @@
-<div class="row">
+<div class="villa-details-page row">
 
-    <div class="col-md-8 no-right-padding">
+    <div class="col-md-8">
 
         <!-- villa title -->
         <div>
@@ -9,39 +9,27 @@
         </div>
 
         <!-- main villa picture -->
-        <div class="row">
-            <div class="col-md-12">
-                <div class="content-container main clearfix">
-                    <div class="img-container">
-                        <img ng-src="{{selected.picture.largeURL}}" />
-                    </div>
-                </div>
+        <div class="thumbnail main">
+            <div class="clipper">
+                <img ng-src="{{selected.picture.largeURL}}" />
             </div>
         </div>
 
         <!-- picture browser -->
-        <div class="feed picture-feed">
-            <div class="previous-arrow">
-                <a class="icon icon-carousel-previous icon-carousel-previous-dims" ng-click="previous()"></a>
-            </div>
+        <div class="picture-feed-component villa-detail clearfix">
+            <a class="icon-previous-arrow" ng-click="previous()"></a>
 
-            <div class="feed-container">
-                <div ng-repeat="p in villa.pic_list"
-                        class="feed-item" ng-style="feedStyle($index)">
-
-                    <div class="content-container">
-                        <div class="img-container">
-                            <a ng-mouseover="selected.picture = p">
-                                <img ng-src="{{p.thumbURL}}" ng-class="p.classes" />
-                            </a>
+            <ul>
+                <li ng-repeat="p in villa.pic_list" ng-style="feedStyle($index)">
+                    <div class="thumbnail">
+                        <div class="clipper">
+                            <img ng-src="{{p.thumbURL}}" ng-class="p.classes" ng-mouseover="selected.picture = p" />
                         </div>
                     </div>
-                </div>
-            </div>
+                </li>
+            </ul>
 
-            <div class="next-arrow">
-                <a class="icon icon-carousel-next icon-carousel-next-dims" ng-click="next()"></a>
-            </div>
+            <a class="icon-next-arrow" ng-click="next()"></a>
         </div>
 
         <!-- navigation -->
