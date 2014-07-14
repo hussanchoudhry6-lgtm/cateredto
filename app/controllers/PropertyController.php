@@ -19,7 +19,7 @@ class PropertyController extends ResourceController
     public function index()
     {
         $query = Property::with(array(
-                    'picList' => function($query) {
+                    'pictures' => function($query) {
                         $query->select('property_id', 'thumbURL', 'intWidth', 'intHeight')
                                 ->groupBy('property_id');
                     },
@@ -40,7 +40,8 @@ class PropertyController extends ResourceController
     {
         $model = Property::where('strPropId', $id)
                 ->with(
-                    'picList',
+                    'pictures',
+                    'floorplan',
                     'propertyAmenities',
                     'nonAvailDates',
                     'seasonRates',

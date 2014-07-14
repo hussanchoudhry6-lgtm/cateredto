@@ -20,7 +20,7 @@
             <a class="icon-previous-arrow" ng-click="previous()"></a>
 
             <ul>
-                <li ng-repeat="p in villa.pic_list" ng-style="feedStyle($index)">
+                <li ng-repeat="p in villa.pictures" ng-style="feedStyle($index)">
                     <div class="thumbnail">
                         <div class="clipper">
                             <img ng-src="{{p.thumbURL}}" ng-class="p.classes" ng-mouseover="selected.picture = p" />

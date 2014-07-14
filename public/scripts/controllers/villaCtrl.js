@@ -10,7 +10,7 @@ function($scope,   ErrorHandler,   $state,   villa,   Booking,   $filter) {
 
     $scope.villa = villa;
     $scope.selected = {
-        picture: villa.pic_list[0],
+        picture: villa.pictures[0],
         offset: 0
     };
 
@@ -58,8 +58,8 @@ function($scope,   ErrorHandler,   $state,   villa,   Booking,   $filter) {
     $scope.next = function()
     {
         $scope.selected.offset += 4;
-        if ($scope.selected.offset >= $scope.villa.pic_list.length) {
-            $scope.selected.offset = $scope.villa.pic_list.length - 1;
+        if ($scope.selected.offset >= $scope.villa.pictures.length) {
+            $scope.selected.offset = $scope.villa.pictures.length - 1;
         }
     }
 
