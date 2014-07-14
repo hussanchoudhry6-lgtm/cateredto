@@ -1,10 +1,11 @@
 <?php
 
-class SpecialsInfo extends Eloquent
+class SpecialsInfo extends UniqueRefModel
 {
     protected $table = 'specials';
     protected $guarded = array('id');
     protected $hidden = array();
+    protected $uniqueKey = array('intSplId');
 
 
     public function property()

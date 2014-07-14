@@ -25,7 +25,6 @@ class CreateCreditCardsTable extends Migration {
 			$table->string('strEmail', 100);
 			$table->timestamps();
 
-
 			$table->index('booking_id');
 		});
 	}

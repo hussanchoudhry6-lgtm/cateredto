@@ -58,6 +58,7 @@ class CreateReviewsTable extends Migration {
 
 
 			$table->index(array('property_id', 'dtReviewDate'));
+			$table->unique('intReviewID', 'ref');
 		});
 	}
 

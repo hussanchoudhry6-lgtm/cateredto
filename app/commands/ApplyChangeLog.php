@@ -37,13 +37,76 @@ class ApplyChangeLog extends Command {
 	 */
 	public function fire()
 	{
-		$changes = HA::getChangeLog(array(
-			'intMinutes' => 60,
+		$response = HA::getChangeLog(array(
+			'intMinutes' => 720,
 		));
 
-		foreach ($changes as $change) {
-
+		if (!isset($response->anyType)) {
+			$this->log("No changes");
+			return;
 		}
+
+		$changes = $response->anyType;
+		if (!is_array($changes)) {
+			$changes = array($changes);
+		}
+
+		$this->log('Changes: ' . print_r($changes, true));
+		foreach ($changes as $c) {
+
+			$c->enc_value->strChangeLog = strtoupper($c->enc_value->strChangeLog);
+			switch ($c->enc_value->strChangeLog) {
+
+				case 'PROPERTY':
+				case 'AVAILABILITY':
+				case 'PRICING':
+					if ($c->enc_value->strPropId == 'ALL PROPERTIES') {
+						//$this->refreshAllProperties();
+					} else {
+						$this->refreshProperty($c->enc_value->strPropId);
+					}
+					break;
+
+				case 'REVIEW':
+					break;
+
+				default:
+					break;
+			}
+			break;
+		}
+
+		$this->log('Query Log: ' . print_r(DB::getQueryLog(), true));
+	}
+
+	protected function log($msg)
+	{
+		echo $msg . PHP_EOL;
+	}
+
+	protected function refreshProperty($strPropId)
+	{
+		$response = HA::getPropertyDesc(array(
+            'strPropId' => $strPropId,
+            'blnSendNonAvail' => true,
+        ));
+
+		$this->updateProperty($response->clsProperty);
+	}
+
+	protected function updateProperty(stdClass $data)
+	{
+		$this->log('Property: ' . $data->strPropId);
+		$prop = Property::where('strPropId', $data->strPropId)->first();
+		if ($prop == null) {
+			return;
+		}
+
+		$traverser = App::make('HATraverser');
+		$traverser->processData($prop, $data);
+		$prop->save();
+
+		$traverser->updateRelations($prop, $data);
 	}
 
 	/**
@@ -54,7 +117,7 @@ class ApplyChangeLog extends Command {
 	protected function getArguments()
 	{
 		return array(
-			array('example', InputArgument::REQUIRED, 'An example argument.'),
+
 		);
 	}
 
@@ -66,7 +129,7 @@ class ApplyChangeLog extends Command {
 	protected function getOptions()
 	{
 		return array(
-			array('example', null, InputOption::VALUE_OPTIONAL, 'An example option.', null),
+
 		);
 	}
 

@@ -23,6 +23,7 @@ class CreateSpecialsTable extends Migration {
 
 			$table->index('strPropId', 'dtExpDate');
 			$table->index('dtExpDate');
+			$table->unique('intSplId', 'ref');
 		});
 	}
 

@@ -23,6 +23,7 @@ class CreateNonAvailDatesTable extends Migration {
 			$table->timestamps();
 
 			$table->index(array('property_id', 'dtFromDate'));
+			$table->unique(array('property_id', 'dtFromDate', 'dtToDate'), 'ref');
 		});
 	}
 

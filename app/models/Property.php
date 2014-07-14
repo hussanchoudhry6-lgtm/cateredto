@@ -1,11 +1,12 @@
 <?php
 
-class Property extends Eloquent
+class Property extends UniqueRefModel
 {
     protected $table = 'properties';
     protected $guarded = array('id', 'links');
     protected $hidden = array();
     protected $appends = array('links');
+    protected $uniqueKey = array('strPropId');
 
 
     public function getLinksAttribute()
@@ -15,34 +16,29 @@ class Property extends Eloquent
         );
     }
 
-    public function getDblBedsAttribute()
-    {
-        return rtrim($this->attributes['dblBeds'], '.0');
-    }
+    // public function getDblBedsAttribute()
+    // {
+    //     return floatval($this->attributes['dblBeds']);
+    // }
 
-    public function getDblBathsAttribute()
-    {
-        return rtrim($this->attributes['dblBaths'], '.0');
-    }
+    // public function getDblBathsAttribute()
+    // {
+    //     return floatval($this->attributes['dblBaths']);
+    // }
 
     public function picList()
     {
         return $this->hasMany('PictureInfo');
     }
 
-    public function stayUSAAttributes()
-    {
-        return $this->hasMany('PropertyAttribute');
-    }
-
-    public function attributes()
-    {
-        return $this->stayUSAAttributes();
-    }
-
     public function seasonRates()
     {
         return $this->hasMany('SeasonRates');
+    }
+
+    public function seasonAddons()
+    {
+        return $this->hasMany('SeasonAddons');
     }
 
     public function nonAvailDates()

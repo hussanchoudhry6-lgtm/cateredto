@@ -28,6 +28,7 @@ class CreatePictureInfoTable extends Migration {
 			$table->softDeletes();
 
 			$table->index('property_id');
+			$table->unique(array('property_id', 'strURL'), 'ref');
 		});
 	}
 

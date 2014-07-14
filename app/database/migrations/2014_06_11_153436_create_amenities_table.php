@@ -24,6 +24,7 @@ class CreateAmenitiesTable extends Migration {
 			$table->timestamps();
 
 			$table->index(array('property_id', 'strName'));
+			$table->unique(array('property_id', 'strName'), 'ref');
 		});
 	}
 
