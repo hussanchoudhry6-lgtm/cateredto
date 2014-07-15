@@ -11,7 +11,15 @@ function ($stateProvider,   $urlRouterProvider) {
     $stateProvider
     .state('home', {
         url: '/',
-        templateUrl: 'views/home/home.html'
+        templateUrl: 'views/home/home.html',
+        controller: 'HomeCtrl',
+        resolve: {
+            properties: function(Property) {
+                return Property.query().$promise.then(function(data) {
+                    return data;
+                });
+            },
+        }
     });
 
     $stateProvider

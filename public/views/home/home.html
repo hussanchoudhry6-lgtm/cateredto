@@ -3,38 +3,21 @@
 <h2 class="alt">OUR VILLA COLLECTION</h2>
 <div class="row push-bottom">
 
-    <div class="col-sm-12 picture-feed-component">
+    <div class="col-sm-12 picture-feed-component home-page">
         <a class="icon-previous-arrow" ng-click="previous()"></a>
         <a class="icon-next-arrow" ng-click="next()"></a>
 
-        <ul id="villa-feed" class="list-unstyled list-inline">
-            <li class="thumbnail-villa">
-                <div class="thumbnail">
-                    <a href=""><img src="http://www.placehold.it/190x130" /></a>
-                </div>
-                <h3><a href="#">Villa Altavista</a></h3>
-                <p >2 bed | 2 bath | sleeps 5</p>
-            </li>
-            <li class="thumbnail-villa">
-                <div class="thumbnail">
-                    <a href=""><img src="http://www.placehold.it/190x130" /></a>
-                </div>
-                <h3><a href="#">Villa Altavista</a></h3>
-                <p >2 bed | 2 bath | sleeps 5</p>
-            </li>
-            <li class="thumbnail-villa">
-                <div class="thumbnail">
-                    <a href=""><img src="http://www.placehold.it/190x130" /></a>
-                </div>
-                <h3><a href="#">Villa Altavista</a></h3>
-                <p >2 bed | 2 bath | sleeps 5</p>
-            </li>
-            <li class="thumbnail-villa">
-                <div class="thumbnail">
-                    <a href=""><img src="http://www.placehold.it/190x130" /></a>
-                </div>
-                <h3><a href="#">Villa Altavista</a></h3>
-                <p >2 bed | 2 bath | sleeps 5</p>
+        <ul>
+            <li class="thumbnail-villa" ng-repeat="villa in properties">
+                <span class="thumbnail has-special">
+                    <a class="clipper" ui-sref="villa.description({strId: villa.strPropId})">
+                        <img ng-src="{{villa.pictures[0].thumbURL}}"  />
+                    </a>
+                </span>
+                <h3>
+                    <a ui-sref="villa.description({strId: villa.strPropId})" title="{{villa.strName}}">{{villa.strName}}</a>
+                </h3>
+                <p>{{villa.dblBeds}} bed | {{villa.dblBaths}} bath | sleeps {{villa.intOccu}}</p>
             </li>
         </ul>
     </div>

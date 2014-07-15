@@ -23,6 +23,58 @@ a {
     text-decoration: none;
     outline: 0; }
 
+h2 {
+  font-size: 15px;
+  letter-spacing: 3.1px;
+  margin: 0 0 7px 0;
+  padding: 0;
+  text-transform: uppercase;
+  line-height: 1; }
+  h2.alt {
+    margin-bottom: 3px; }
+  h2.lg {
+    font-size: 20px;
+    letter-spacing: 1.4px;
+    text-transform: none; }
+
+#masthead h2.alt {
+  margin-top: 30px; }
+
+#masthead h2.lg {
+  margin: 32px 0 28px 0; }
+
+h3 {
+  font-size: 16px;
+  margin: 0; }
+
+h4 {
+  color: #EC6C49;
+  font-size: 26px;
+  margin: 0 0 3px 0;
+  line-height: 1.1;
+  letter-spacing: 1px; }
+
+#masthead .small {
+  font-size: 12px !important; }
+
+#weather .small {
+  letter-spacing: 0;
+  line-height: 0.9; }
+
+#temperature {
+  font-size: 50px !important;
+  line-height: 0.9;
+  margin-top: -4px !important;
+  margin-bottom: 2px !important; }
+
+#weather p {
+  margin: 0;
+  padding: 0; }
+
+#temperature span {
+  line-height: 1;
+  font-size: 12px; }
+
 .clipper {
   display: block;
   width: 100%;
@@ -61,17 +113,6 @@ ul.datepicker-legend {
   ul.datepicker-legend li {
     display: table-cell; }
 
-.day.selected {
-  background-color: green; }
-.day.reserved {
-  background-color: #ec6c49; }
-.day.checkout .bg {
-  border-left-color: #ec6c49;
-  border-top-color: #ec6c49; }
-.day.checkin .bg {
-  border-bottom-color: #ec6c49;
-  border-right-color: #ec6c49; }
-
 .block-title {
   text-transform: uppercase;
   margin: 20px 0 10px 5px;
@@ -96,12 +137,6 @@ ul.datepicker-legend {
 
 .right-align {
   text-align: right; }
-
-.border-left, .primary-controls {
-  border-left: 2px solid #ec6c49; }
-
-.border-right, .primary-controls {
-  border-right: 2px solid #ec6c49; }
 
 .arrow-down-right {
   border: 5px solid transparent;
@@ -147,7 +182,7 @@ body {
         width: 100%;
         position: absolute;
         top: 190px;
-        height: 190px;
+        height: 250px;
         background-color: white; }
       body #content #body-content-container #footer-background {
         position: absolute;
@@ -286,7 +321,8 @@ footer {
   float: left;
   margin: 1px;
   text-align: center;
-  cursor: pointer; }
+  cursor: pointer;
+  /* custom classes */ }
   .day.day-header {
     background-color: transparent;
     color: #ec6c49;
@@ -310,8 +346,20 @@ footer {
     position: absolute;
     width: 100%;
     height: 100%; }
+  .day.selected {
+    background-color: green; }
+  .day.reserved {
+    background-color: #ec6c49; }
+  .day.checkout .bg {
+    border-left-color: #ec6c49;
+    border-top-color: #ec6c49; }
+  .day.checkin .bg {
+    border-bottom-color: #ec6c49;
+    border-right-color: #ec6c49; }
 
 .primary-controls {
+  border-left: 1px solid #ec6c49;
+  border-right: 1px solid #ec6c49;
   padding-left: 8px;
   padding-right: 8px; }
 
@@ -529,7 +577,9 @@ ul.search-nav {
 .picture-feed-component {
   position: relative;
   border-left: 2px solid #ec6c49;
-  border-right: 2px solid #ec6c49; }
+  border-right: 2px solid #ec6c49;
+  padding: 10px 10px 0;
+  margin-bottom: 15px; }
   .picture-feed-component .icon-previous-arrow {
     left: -8px;
     background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20id%3D%22carousel-previous-Layer_1%22%20xml%3Aspace%3D%22preserve%22%20height%3D%2217%22%20viewBox%3D%220%200%2017.465%2017.467%22%20width%3D%2217%22%20version%3D%221.1%22%20y%3D%220px%22%20x%3D%220px%22%20enable-background%3D%22new%200%200%2017.465%2017.467%22%3E%09%3Ccircle%20cy%3D%228.732%22%20cx%3D%228.733%22%20r%3D%228.732%22%20fill%3D%22%23EC6C49%22%2F%3E%09%3Cpath%20d%3D%22m12.454%203.563c-0.802%201.091-1.779%202.093-2.932%203.009-1.151%200.918-2.377%201.642-3.673%202.177%201.296%200.514%202.523%201.225%203.673%202.129%201.153%200.904%202.131%201.914%202.932%203.025l-1.358%201.173c-1.194-1.399-2.484-2.547-3.873-3.442s-3.011-1.558-4.862-1.991v-1.82c1.851-0.433%203.473-1.096%204.862-1.991s2.679-2.043%203.873-3.442l1.358%201.173z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E");
@@ -545,24 +595,18 @@ ul.search-nav {
     width: 17px;
     height: 17px;
     z-index: 900; }
-  .picture-feed-component > ul {
+  .picture-feed-component ul {
     position: relative;
     list-style: none;
     overflow: hidden; }
-    .picture-feed-component > ul li {
-      width: 208px;
-      margin: 0 10px; }
-  .picture-feed-component.villa-detail {
-    padding: 10px 10px 0;
-    margin-bottom: 15px; }
-    .picture-feed-component.villa-detail ul {
+    .picture-feed-component ul ul {
       height: 100px;
       margin: 0; }
-      .picture-feed-component.villa-detail ul li {
+      .picture-feed-component ul ul li {
         position: absolute;
         width: 25%;
         margin: 0; }
-        .picture-feed-component.villa-detail ul li .thumbnail {
+        .picture-feed-component ul ul li .thumbnail {
           display: block;
           margin: 0 auto;
           padding: 3px;

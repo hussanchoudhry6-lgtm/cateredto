@@ -2,7 +2,8 @@
 // controls at the side of villa details and villa search
 
 .primary-controls {
-    @extend .border-left, .border-right;
+    border-left: 1px solid $primary;
+    border-right: 1px solid $primary;
     padding-left: 8px;
     padding-right: 8px;
 }

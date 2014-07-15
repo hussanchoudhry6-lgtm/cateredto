@@ -2,6 +2,8 @@
     position: relative;
     border-left: 2px solid $primary;
     border-right: 2px solid $primary;
+    padding: 10px 10px 0;
+    margin-bottom: 15px;
 
     .icon-previous-arrow {
         left: -8px;
@@ -24,20 +26,10 @@
         z-index: 900;
     }
 
-    > ul {
+    ul {
         position: relative;
         list-style: none;
         overflow: hidden;
-
-        li {
-            width: 208px;
-            margin: 0 10px;
-        }
-    }
-
-    &.villa-detail {
-        padding: 10px 10px 0;
-        margin-bottom: 15px;
 
         ul {
             height: 100px;
@@ -57,5 +49,9 @@
                 }
             }
         }
+    }
+
+    &.home-page {
+
     }
 }
