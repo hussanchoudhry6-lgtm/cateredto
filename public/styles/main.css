@@ -23,6 +23,35 @@ a {
     text-decoration: none;
     outline: 0; }
 
+#social {
+  margin-right: 0px !important; }
+  #social .full-width {
+    margin: 5px 0;
+    overflow: auto; }
+    #social .full-width div {
+      float: left;
+      margin-right: 2px; }
+  #social #subscribe {
+    width: 100%;
+    background-color: #fff;
+    border: 1px solid #3C3C3B;
+    font-size: 12px !important;
+    float: left;
+    padding: 5px 3px 3px 5px;
+    line-height: 0.9;
+    background-position: right 2px center;
+    position: relative; }
+    #social #subscribe:hover {
+      color: #fff;
+      background-color: #EC6C49; }
+    #social #subscribe .icon-crosshair-dims {
+      position: absolute;
+      right: 3px;
+      top: 3px; }
+
+.icon-social-count {
+  margin-right: 5px !important; }
+
 h2 {
   font-size: 15px;
   letter-spacing: 3.1px;

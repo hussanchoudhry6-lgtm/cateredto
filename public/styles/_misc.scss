@@ -22,6 +22,47 @@ a {
     }
 }
 
+#social {
+    margin-right: 0px !important;
+
+    .full-width {
+        margin: 5px 0;
+        overflow: auto;
+
+        div {
+            float: left;
+            margin-right: 2px;
+        }
+    }
+
+    #subscribe {
+        width: 100%;
+        background-color: #fff;
+        border: 1px solid #3C3C3B;
+        font-size: 12px !important;
+        float: left;
+        padding: 5px 3px 3px 5px;
+        line-height: 0.9;
+        background-position: right 2px center;
+        position: relative;
+
+        &:hover {
+            color: #fff;
+            background-color: #EC6C49;
+        }
+
+        .icon-crosshair-dims {
+            position: absolute;
+            right: 3px;
+            top: 3px;
+        }
+    }
+}
+
+.icon-social-count {
+    margin-right: 5px !important;
+}
+
 h2 {
     font-size: 15px;
     letter-spacing: 3.1px;
