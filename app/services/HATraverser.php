@@ -89,11 +89,12 @@ class HATraverser
                         // find the relation and set the foreign key on the child
                         $rel = $parent->$relation();
                         $obj->setAttribute($rel->getPlainForeignKey(), $rel->getParentKey());
-                        $ref = $obj->getUniqueRef();
+                        $ref = is_subclass_of($obj, 'UniqueRefModel') ? $obj->getUniqueRef() : null;
 
                         if (isset($existing[$ref])) {
-                            $changed = false;
                             $existingObj = $existing[$ref];
+
+                            $changed = false;
                             $keep[$ref] = true;
                             foreach ($obj->toArray() as $field => $value) {
                                 if ($existingObj->$field != $value) {
@@ -106,11 +107,9 @@ class HATraverser
                                 $existingObj->save();
                             }
                         } else {
-                            //$this->log("Creating new class [$class] ref [$ref]");
                             $rel->save($obj);
                         }
                     } else {
-                        //$this->log("Adding solo class [$class] ref [$ref]");
                         $obj->save();
                     }
                 }
