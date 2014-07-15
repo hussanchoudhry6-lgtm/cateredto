@@ -51,114 +51,9 @@ p.amenities {
     letter-spacing: 1.2px;
 }
 
-h2 {
-    font-size: 15px;
-    letter-spacing: 3.1px;
-    margin:0 0 7px 0;
-    padding: 0;
-    text-transform: uppercase;
-    line-height: 1;
-}
 
-h2.alt {
-    margin-bottom: 3px;
-}
-
-#masthead h2.alt {
-    margin-top: 30px;
-}
-
-h2.lg {
-    font-size: 20px;
-    letter-spacing: 1.4px;
-    text-transform: none;
-}
-
-#masthead h2.lg {
-    margin: 32px 0 28px 0;
-}
-
-h3 {
-    font-size: 16px;
-    margin: 0;
-}
-
-h4 {
-    color: #EC6C49;
-    font-size: 26px;
-    margin: 0 0 3px 0;
-    line-height: 1.1;
-    letter-spacing: 1px;
-}
-
-
-#masthead .small {
-    font-size: 12px !important;
-}
-
-#weather .small {
-    letter-spacing: 0;
-    line-height: 0.9;
-}
-
-#temperature {
-    font-size: 50px !important;
-    line-height: 0.9;
-    margin-top: -4px !important;
-    margin-bottom: 2px !important;
-}
-
-#weather p {
-    margin: 0;
-    padding: 0;
-}
-
-#temperature span {
-    line-height: 1;
-    font-size: 12px;
-}
-
-a {
-    color: #EC6C49;
-}
-
-a:hover {
-    text-decoration: none;
-    color: #e1342b;
-}
 
 /* ******************** Main styles ********************** */
-
-#sort-by {
-    text-transform: uppercase;
-    font-size: 12px;
-    letter-spacing: 0;
-    float: left;
-    width: 300px;
-}
-
-#sort-by p {
-    margin-right: 14px;
-    margin-bottom: 0;
-}
-
-#sort-by ul {
-    overflow: auto;
-}
-
-#sort-by-drop-down {
-    position: relative;
-}
-
-#sort-by-drop-down .dropdown-menu {
-    left: 65px;
-}
-
-#sort-by-drop-down a {
-    padding: 2px 16px 2px 2px;
-    background-position: right 3px center;
-    position: relative;
-}
 
 #refine-search {
     width: 273px;
@@ -479,12 +374,6 @@ button:focus {
     line-height:1;
     float: left;
     width: 100%;
-}
-
-#villa-header {
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0;
 }
 
 .villa-icon {
