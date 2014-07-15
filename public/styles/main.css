@@ -658,20 +658,25 @@ ul.search-nav {
   .picture-feed-component ul {
     position: relative;
     list-style: none;
-    overflow: hidden; }
-    .picture-feed-component ul ul {
-      height: 100px;
-      margin: 0; }
-      .picture-feed-component ul ul li {
-        position: absolute;
-        width: 25%;
-        margin: 0; }
-        .picture-feed-component ul ul li .thumbnail {
-          display: block;
-          margin: 0 auto;
-          padding: 3px;
-          width: 140px;
-          height: 100px; }
+    overflow: hidden;
+    height: 100px;
+    margin: 0; }
+    .picture-feed-component ul li {
+      position: absolute;
+      width: 25%;
+      margin: 0;
+      left: 0; }
+      .picture-feed-component ul li .thumbnail {
+        display: block;
+        margin: 0 auto;
+        padding: 3px;
+        width: 140px;
+        height: 100px; }
+  .picture-feed-component.home-page ul {
+    height: 180px; }
+    .picture-feed-component.home-page ul li .thumbnail {
+      width: 190px;
+      height: 150px; }
 
 .villa-details-page .villa-name {
   font-size: 2.2em; }
