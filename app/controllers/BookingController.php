@@ -25,6 +25,9 @@ class BookingController extends ResourceController
         $except = array_merge(Booking::$quoteFields);
         $input = array_except(Input::all(), $except);
 
+		$user = new User(Input::all());
+		$user->save();
+
         $booking = $this->updateEntity($id, $input);
         Session::set('booking_id', $id);
 

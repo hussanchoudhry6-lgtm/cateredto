@@ -5,6 +5,23 @@ use Illuminate\Auth\Reminders\RemindableInterface;
 
 class User extends Eloquent implements UserInterface, RemindableInterface {
 
+	protected $fillable = [
+		'strAddress1',
+		'strAddress2',
+		'strCity',
+		'strProvince',
+		'strState',
+		'strCountry',
+		'strEmail',
+		'strFName',
+		'strLName',
+		'strHPhone',
+		'strWPhone',
+		'strZIP',
+		'created_at',
+		'updated_at'
+	];
+
 	/**
 	 * The database table used by the model.
 	 *
