@@ -106,11 +106,11 @@ class HATraverser
                                 $existingObj->save();
                             }
                         } else {
-                            $this->log("Creating new class [$class] ref [$ref]");
+                            //$this->log("Creating new class [$class] ref [$ref]");
                             $rel->save($obj);
                         }
                     } else {
-                        $this->log("Adding solo class [$class] ref [$ref]");
+                        //$this->log("Adding solo class [$class] ref [$ref]");
                         $obj->save();
                     }
                 }
