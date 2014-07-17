@@ -19,7 +19,7 @@ class HATraverser
             call_user_func($this->logCallback, $msg);
         }
         else {
-            echo $msg . PHP_EOL;
+            //echo $msg . PHP_EOL;
         }
     }
 
