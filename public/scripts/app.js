@@ -73,7 +73,7 @@ function ($stateProvider,   $urlRouterProvider) {
         }
     })
     .state('favorites-show',{
-        url: '/{id}',
+        url: '/favorites/{id}',
         templateUrl: 'views/favorites/index.html',
         controller: 'FavoriteCtrl',
         resolve: {

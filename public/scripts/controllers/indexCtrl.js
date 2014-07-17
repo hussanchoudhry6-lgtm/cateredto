@@ -14,7 +14,14 @@ function($rootScope,   Loading)
     };
 
     $rootScope.$on('$stateChangeSuccess',
-    function(event, toState, toParams, fromState, fromParams){
+    function(event, toState, toParams, fromState, fromParams)
+    {
         $rootScope.isHome = toState.name == 'home';
+    });
+
+    $rootScope.$on('$stateChangeError',
+    function(event, toState, toParams, fromState, fromParams, error)
+    {
+        if (console) console.log('Error changing state', toState, toParams, fromState, fromParams, error);
     });
 }]);

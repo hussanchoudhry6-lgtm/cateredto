@@ -4,10 +4,10 @@ class Favorite extends Eloquent {
 
 	protected $fillable = ['id', 'property_id'];
 
-	public function isSaved($property_id)
+	public function isSaved($property_id, $session_id)
 	{
 		return $this->where('property_id', $property_id)
-					->where('id', Session::get('session_id'))
+					->where('id', $session_id)
 					->count();
 	}
 

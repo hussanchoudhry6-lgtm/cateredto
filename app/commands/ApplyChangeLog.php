@@ -76,12 +76,12 @@ class ApplyChangeLog extends Command {
 			break;
 		}
 
-		$this->log('Query Log: ' . print_r(DB::getQueryLog(), true));
+		// $this->log('Query Log: ' . print_r(DB::getQueryLog(), true));
 	}
 
 	protected function log($msg)
 	{
-		echo $msg . PHP_EOL;
+		File::append(storage_path('logs/changelog.log'), $msg . PHP_EOL);
 	}
 
 	protected function refreshProperty($strPropId)
@@ -103,6 +103,9 @@ class ApplyChangeLog extends Command {
 		}
 
 		$traverser = App::make('HATraverser');
+		$traverser->setLog(function($msg) {
+			$this->log($msg);
+		});
 		$traverser->processData($prop, $data);
 		$prop->save();
 

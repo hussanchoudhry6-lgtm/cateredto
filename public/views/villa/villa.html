@@ -37,7 +37,7 @@
             <ul class="villa-nav">
                 <li><a ui-sref=".description" ui-sref-active="active">Description</a></li>
                 <li><a ui-sref=".map" ui-sref-active="active">Map</a></li>
-                <li><a ui-sref=".floorplans" ui-sref-active="active">Floorplans</a></li>
+                <li ng-if="villa.floorplan"><a ui-sref=".floorplans" ui-sref-active="active">Floorplans</a></li>
                 <li><a ui-sref=".amenities" ui-sref-active="active">Amenities</a></li>
                 <li><a ui-sref=".reviews" ui-sref-active="active">Reviews</a></li>
                 <li><a ui-sref=".rates" ui-sref-active="active">Rates</a></li>
