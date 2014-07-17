@@ -76,6 +76,7 @@ class ApplyChangeLog extends Command {
 			break;
 		}
 
+		$this->call('db:seed', array('--class' => 'ImageFileSeeder'));
 		// $this->log('Query Log: ' . print_r(DB::getQueryLog(), true));
 	}
 
