@@ -8,7 +8,7 @@
         <a class="icon-next-arrow" ng-click="next()"></a>
 
         <ul>
-            <li class="thumbnail-villa" ng-repeat="villa in properties">
+            <li class="thumbnail-villa" ng-repeat="villa in properties" ng-style="feedStyle($index)">
                 <span class="thumbnail has-special">
                     <a class="clipper" ui-sref="villa.description({strId: villa.strPropId})">
                         <img ng-src="{{villa.pictures[0].thumbURL}}"  />
