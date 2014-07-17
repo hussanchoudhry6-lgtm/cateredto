@@ -4,12 +4,13 @@ angular.module('cateredTo')
     .controller('FavoriteCtrl', [
 
                 '$scope', 'favorites',
-        function($scope,   favorites) {
+                'Alert',
+        function($scope,   favorites, Alert) {
 
         $scope.favorites = favorites;
 
         $scope.shareFavorites = function() {
-            alert('hello');
+            Alert('Your share link is - http://catered-to/#/favorites/' + $scope.favorites[0].favorite_id);
         }
 
 }]);

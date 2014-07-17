@@ -18,6 +18,14 @@ class Favorite extends Eloquent {
 			->join('pictures', 'favorites.property_id', '=', 'pictures.property_id')
 			->where('favorites.id', $id)
 			->groupBy('favorites.property_id')
+			->select(
+				'favorites.id as favorite_id',
+				'properties.strPropId',
+				'properties.dblBeds',
+				'properties.dblBaths',
+				'properties.strName',
+				'pictures.thumbURL'
+			)
 			->get();
 	}
 } 
