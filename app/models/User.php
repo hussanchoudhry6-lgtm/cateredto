@@ -5,6 +5,23 @@ use Illuminate\Auth\Reminders\RemindableInterface;
 
 class User extends Eloquent implements UserInterface, RemindableInterface {
 
+	protected $fillable = [
+		'strAddress1',
+		'strAddress2',
+		'strCity',
+		'strProvince',
+		'strState',
+		'strCountry',
+		'strEmail',
+		'strFName',
+		'strLName',
+		'strHPhone',
+		'strWPhone',
+		'strZIP',
+		'created_at',
+		'updated_at'
+	];
+
 	/**
 	 * The database table used by the model.
 	 *
@@ -80,4 +97,23 @@ class User extends Eloquent implements UserInterface, RemindableInterface {
 		return $this->email;
 	}
 
+	public function bookings()
+	{
+		$this->belongsToMany('Booking');
+	}
+
+	public function favorites()
+	{
+		$this->belongsToMany('User');
+	}
+
+	public function getFavorites()
+	{
+		return DB::table('properties')
+			->join('favorites', 'properties.id', '=', 'favorites.property_id')
+			->join('pictures', 'favorites.property_id', '=', 'pictures.property_id')
+			->where('favorites.user_id', Auth::user()->id)
+			->groupBy('favorites.property_id')
+			->get();
+	}
 }

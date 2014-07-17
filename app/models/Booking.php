@@ -68,4 +68,9 @@ class Booking extends Eloquent
         $this->dblCSAAmount = null;
         $this->save();
     }
+
+	public function users()
+	{
+		$this->belongsToMany('Booking');
+	}
 }

@@ -31,7 +31,9 @@ Route::resource('amenities', 'AmenityController', array(
 Route::resource('specials', 'SpecialController', array(
     'only' => array('index'),
 ));
+Route::resource('favorites', 'FavoriteController');
 
+Route::post('share', 'ShareController@send');
 Route::get('test/env', 'TestController@env');
 Route::get('test/schema', 'TestController@schema');
 Route::get('test/seed', 'TestController@seed');

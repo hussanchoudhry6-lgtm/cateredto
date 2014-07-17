@@ -54,3 +54,11 @@ angular.module('cateredTo')
         {id: '@id'}
     );
 }]);
+
+angular.module('cateredTo')
+    .factory('Favorite', ['restfulResource', function($resource) {
+    return $resource(
+        '/favorites/:id',
+        {id: '@id'}
+    );
+}]);
