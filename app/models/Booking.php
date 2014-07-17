@@ -28,6 +28,7 @@ class Booking extends Eloquent
         'intNights',
         'intAdults',
         'intChildren',
+        'strPromotionCode',
     );
 
     public static $quoteFields = array(
@@ -67,4 +68,9 @@ class Booking extends Eloquent
         $this->dblCSAAmount = null;
         $this->save();
     }
+
+	public function users()
+	{
+		$this->belongsToMany('Booking');
+	}
 }

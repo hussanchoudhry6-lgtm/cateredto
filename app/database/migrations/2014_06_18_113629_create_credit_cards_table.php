@@ -15,7 +15,7 @@ class CreateCreditCardsTable extends Migration {
 		Schema::create('credit_cards', function(Blueprint $table)
 		{
 			$table->increments('id');
-			$table->integer('booking_id')->unsigned();
+			$table->integer('booking_id')->unsigned()->nullable();
 			$table->string('strToken', 50);
 			$table->string('maskedValue', 30);
 			$table->string('strName', 50);
@@ -24,7 +24,6 @@ class CreateCreditCardsTable extends Migration {
 			$table->tinyInteger('intExpYear')->unsigned();
 			$table->string('strEmail', 100);
 			$table->timestamps();
-
 
 			$table->index('booking_id');
 		});

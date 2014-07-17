@@ -1,0 +1,64 @@
+'use strict';
+
+angular.module('restfulResource', ['ngResource'])
+.factory('restfulResource', function($resource) {
+    return function(url, params, actions) {
+        var defaultActions = {
+            update: {method: 'PUT', isArray: false},
+            create: {method: 'POST'}
+        };
+
+        actions = angular.extend(defaultActions, actions);
+
+        var resource = $resource(url, params, actions);
+        return resource;
+    };
+});
+
+angular.module('cateredTo')
+.factory('Property', ['restfulResource', function($resource) {
+    return $resource(
+        '/properties/:id',
+        {id: '@strId'}
+    );
+}]);
+
+angular.module('cateredTo')
+.factory('Booking', ['restfulResource', function($resource) {
+    return $resource(
+        '/bookings/:id',
+        {id: '@id'}
+    );
+}]);
+
+angular.module('cateredTo')
+.factory('Card', ['restfulResource', function($resource) {
+    return $resource(
+        '/cards/:id',
+        {id: '@id'}
+    );
+}]);
+
+angular.module('cateredTo')
+.factory('Amenity', ['restfulResource', function($resource) {
+    return $resource(
+        '/amenities/:id',
+        {id: '@id'}
+    );
+}]);
+
+angular.module('cateredTo')
+.factory('Special', ['restfulResource', function($resource) {
+    return $resource(
+        '/specials/:id',
+        {id: '@id'}
+    );
+}]);
+
+angular.module('cateredTo')
+    .factory('Favorite', ['restfulResource', function($resource) {
+    return $resource(
+        '/favorites/:id',
+        {id: '@id'}
+    );
+}]);

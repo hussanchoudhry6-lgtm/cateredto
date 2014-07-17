@@ -12,6 +12,11 @@ class CreditCardController extends ResourceController
 
     public function store()
     {
+        $bookingId = Session::get('booking_id');
+        if (!$bookingId || !$booking = Booking::find($bookingId)) {
+            throw new AlertException('You must choose one of your existing bookings.');
+        }
+
         $input = Input::all();
         $rules = array(
             'card' => array(
@@ -27,7 +32,10 @@ class CreditCardController extends ResourceController
         $pay = App::make('PaymentAPI');
         $data = $pay->tokenize($input['card']);
 
-        $card = $this->createEntity($data, array('strToken', 'strCCType', 'maskedValue'));
+        $data = array_merge($input, $data);
+
+        $card = $this->createEntity($data, array('strToken', 'strCCType', 'maskedValue', 'intExpMonth', 'intExpYear', 'strName', 'strEmail'));
+        HA::createBooking($card, $booking);
 
         return Response::json($card);
     }

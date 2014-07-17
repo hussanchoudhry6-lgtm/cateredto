@@ -1,0 +1,18 @@
+<div class="section-title">Rates</div>
+
+<table class="table table-striped table-bordered table-condensed">
+    <thead>
+        <th>Start Date</th>
+        <th>End Date</th>
+        <th>Charge Basis</th>
+        <th>Rate</th>
+    </thead>
+    <tbody>
+        <tr class="season-rate" ng-repeat="r in villa.season_rates">
+            <td>{{ strToDate(r.dtBeginDate) | date : 'fullDate' }}</td>
+            <td>{{ strToDate(r.dtEndDate) | date : 'fullDate' }}</td>
+            <td>{{ r.strChargeBasis }}</td>
+            <td>$ {{ r.dblRate }}</td>
+        </tr>
+    </tbody>
+</table>

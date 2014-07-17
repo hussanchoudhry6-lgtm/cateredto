@@ -1,0 +1,98 @@
+#masthead {
+    position: relative;
+
+    .logo {
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+
+    #details {
+
+        .lg {
+            margin: 32px 0 28px 0;
+            font-size: 20px;
+            letter-spacing: 1.4px;
+            text-transform: none;
+
+            span {
+                white-space: nowrap;
+            }
+        }
+
+        .unit {
+            .top-wrap {
+                float: left;
+                width: 60%;
+
+                #weather {
+                    width: 33%;
+                    display: inline-block;
+                }
+
+                #contacts {
+                    position: relative;
+                    width: 60%;
+                    height: 100%;
+                    display: inline-block;
+                    vertical-align: top;
+
+                    p {
+                        margin: 0;
+                        line-height: 16px;
+                    }
+
+                    a {
+                        margin-top: 14px;
+                    }
+                }
+            }
+
+            #social {
+                float: left;
+                width: 40%;
+            }
+        }
+
+        #quick-search {
+
+            #search-filters {
+                width: 65%;
+                margin-bottom: -15px;
+                display: inline-block;
+            }
+
+            #search {
+                width: 34%;
+                display: inline-block;
+                vertical-align: top;
+
+                button, a {
+                    display: block;
+                    width: 100%;
+                }
+            }
+
+        }
+
+        #masthead-strapline {
+            margin-top: 65px;
+            display: block;
+            font-size: 28px;
+            letter-spacing: 3px;
+            line-height: 1.1;
+
+            small {
+                text-transform: uppercase;
+                font-size: 12px;
+                margin-top: 10px;
+                display: block;
+                text-align: right;
+            }
+
+            &::before, &::after {
+                content: '';
+            }
+        }
+    }
+}

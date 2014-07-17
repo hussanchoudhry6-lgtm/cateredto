@@ -23,6 +23,7 @@ class CreateSeasonRatesTable extends Migration {
 			$table->timestamps();
 
 			$table->index(array('property_id', 'dtBeginDate'));
+			$table->unique(array('property_id', 'strChargeBasis', 'dtBeginDate', 'dtEndDate'), 'ref');
 		});
 	}
 

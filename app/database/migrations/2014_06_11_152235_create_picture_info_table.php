@@ -16,7 +16,10 @@ class CreatePictureInfoTable extends Migration {
 		{
 			$table->increments('id');
 			$table->integer('property_id')->unsigned()->default(0);
+			$table->string('strImageName')->nullable();
 			$table->string('strURL');
+			$table->string('thumbURL')->nullable();
+			$table->string('largeURL')->nullable();
 			$table->integer('intWidth');
 			$table->integer('intHeight');
 			$table->boolean('blnHasLargeImage');
@@ -24,7 +27,9 @@ class CreatePictureInfoTable extends Migration {
 			$table->timestamps();
 			$table->softDeletes();
 
-			$table->index('property_id');
+			$table->index(array('property_id', 'strImageName'));
+			$table->unique(array('property_id', 'strURL'), 'ref');
+			$table->index('strImageName');
 		});
 	}
 

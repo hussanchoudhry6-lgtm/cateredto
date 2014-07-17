@@ -1,0 +1,67 @@
+@mixin transition($transition...) {
+    -moz-transition:    $transition;
+    -o-transition:      $transition;
+    -webkit-transition: $transition;
+    transition:         $transition;
+}
+
+//------ font mixins ----------------//
+
+@mixin fonts ($font: "Farnham Display", $size:16px, $line:$size, $weight:500, $upper:false, $i:normal, $ls:0){
+    line-height: $line;
+    font-size: $size;
+    font-weight: $weight;
+    font-family: $font, Helvetica, Arial, sans-serif;
+    font-style: $i;
+    letter-spacing: $ls;
+    @if $upper {
+        text-transform: uppercase;
+    } @else {
+        text-transform: normal;
+    }
+}
+
+@mixin h1 {
+    @include fonts($size:20px);
+}
+
+@mixin font-sub-headings {
+    @include fonts($size:15px, $upper:true, $weight:bold, $i:italic);
+}
+
+@mixin font-button-white {
+    @include fonts($size:15px, $upper:true);
+}
+@mixin font-button-grey {
+    @include fonts($size:18px, $upper:true, $font:'Farnham Display Light');
+}
+@mixin font-button-orange {
+    @include fonts($size:15px, $upper:true);
+}
+
+
+@mixin font-thumb-title {
+    @include fonts($size:16px);
+}
+@mixin font-thumb-spec {
+    @include fonts($size:16px, $upper:true);
+}
+
+
+@mixin font-blog-date {
+    @include fonts($size:14px, $font:'Farnham Display Light');
+}
+@mixin font-blog-heading {
+    @include fonts($size:26px);
+}
+@mixin font-blog-body {
+    @include fonts($size:13px, $line:16px);
+}
+
+
+@mixin font-review {
+    @include fonts($size:11px, $line:14pt);
+}
+@mixin font-review-footer {
+    @include fonts($size:14px, $line:16px);
+}

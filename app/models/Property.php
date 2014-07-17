@@ -1,11 +1,12 @@
 <?php
 
-class Property extends Eloquent
+class Property extends UniqueRefModel
 {
     protected $table = 'properties';
     protected $guarded = array('id', 'links');
     protected $hidden = array();
     protected $appends = array('links');
+    protected $uniqueKey = array('strPropId');
 
 
     public function getLinksAttribute()
@@ -15,29 +16,39 @@ class Property extends Eloquent
         );
     }
 
-    public function getDblBedsAttribute()
-    {
-        return rtrim($this->attributes['dblBeds'], '.0');
-    }
+    // public function getDblBedsAttribute()
+    // {
+    //     return floatval($this->attributes['dblBeds']);
+    // }
 
-    public function getDblBathsAttribute()
-    {
-        return rtrim($this->attributes['dblBaths'], '.0');
-    }
+    // public function getDblBathsAttribute()
+    // {
+    //     return floatval($this->attributes['dblBaths']);
+    // }
 
     public function picList()
     {
         return $this->hasMany('PictureInfo');
     }
 
-    public function stayUSAAttributes()
+    public function pictures()
     {
-        return $this->hasMany('PropertyAttribute');
+        return $this->picList()->where('strImageName', 'not like', 'P|Floorplan');
+    }
+
+    public function floorplan()
+    {
+        return $this->hasOne('PictureInfo')->where('strImageName', 'like', 'P|Floorplan');
     }
 
     public function seasonRates()
     {
         return $this->hasMany('SeasonRates');
+    }
+
+    public function seasonAddons()
+    {
+        return $this->hasMany('SeasonAddons');
     }
 
     public function nonAvailDates()
@@ -58,5 +69,27 @@ class Property extends Eloquent
     public function turnDayInfo()
     {
         return $this->hasMany('TurnDay');
+    }
+
+    public function reviews()
+    {
+        return $this->hasMany('PropertyReview');
+    }
+
+    public function specials()
+    {
+        return $this->hasMany('SpecialsInfo', 'strPropId', 'strPropId');
+    }
+
+    public function specialsCount()
+    {
+        return $this->hasOne('SpecialsInfo', 'strPropId', 'strPropId')
+                ->selectRaw('strPropId, count(*) as count')
+                ->groupBy('strPropId');
+    }
+
+    public function getHasSpecialAttribute()
+    {
+        return $this->countSpecialsRelation->count > 0;
     }
 }

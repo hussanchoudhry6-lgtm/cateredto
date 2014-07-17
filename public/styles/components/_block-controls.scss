@@ -1,0 +1,58 @@
+
+// controls at the side of villa details and villa search
+
+.primary-controls {
+    border-left: 1px solid $primary;
+    border-right: 1px solid $primary;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+ul.block-controls {
+    list-style: none;
+    margin-left: -3px;
+    margin-right: -3px;
+    padding-top: 5px;
+
+    > li {
+        float: left;
+        display: inline-block;
+        width: 50%;
+        height: 2.4em;
+        margin-bottom: 6px;
+        padding-left: 3px;
+        padding-right: 3px;
+
+        &.wide {
+            width: 100%;
+        }
+
+        > a {
+            position: relative;
+            display: block;
+            height: 100%;
+            text-transform: uppercase;
+            border: 1px solid $grey;
+            padding: 5px;
+            color: $black;
+            background-color: $white;
+
+            &:hover {
+                background-color: $lightgrey;
+            }
+
+            tiny {
+                position: absolute;
+                bottom: 0;
+                left: 15px;
+                font-size: 0.6em;
+            }
+
+            .arrow-down-right {
+                position: absolute;
+                right: 5px;
+                top: 9px;
+            }
+        }
+    }
+}

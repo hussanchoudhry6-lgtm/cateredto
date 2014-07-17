@@ -4,7 +4,7 @@ class TestController extends BaseController
 {
     public function test($method)
     {
-        $response = HA::$method();
+        $response = HA::$method(Input::all());
         return var_dump($response);
     }
 

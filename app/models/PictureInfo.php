@@ -1,12 +1,12 @@
 <?php
 
-class PictureInfo extends Eloquent
+class PictureInfo extends UniqueRefModel
 {
-    public $softDeletes = true;
     protected $table = 'pictures';
     protected $guarded = array('id', 'classes');
     protected $hidden = array();
     protected $appends = array('classes');
+    protected $uniqueKey = array('property_id', 'strURL');
 
 
     public function property()

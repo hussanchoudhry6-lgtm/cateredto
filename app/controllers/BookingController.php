@@ -22,12 +22,37 @@ class BookingController extends ResourceController
 
     public function update($id)
     {
-        $except = array_merge(Booking::$quoteFields, Booking::$basicFields);
+        $except = array_merge(Booking::$quoteFields);
         $input = array_except(Input::all(), $except);
 
-        $booking = $this->updateEntity($id, $input);
+		// check if user exists
+		$user = User::where('strEmail',Input::get('strEmail'))->first();
 
-        return $this->show($booking->id);
+		if($user){
+			Auth::login($user);
+		}
+
+		// create new user and session
+		if(!$user){
+			$user = new User(Input::all());
+			$user->save();
+			Auth::login($user);
+		}
+
+		// retrieve and update booking
+		$booking = Booking::find($id);
+
+		if($booking){
+			$user_booking = new UsersBookings();
+			$user_booking->user_id = Auth::user()->id;
+			$user_booking->booking_id = $booking->id;
+			$user_booking->save();
+
+			$booking = $this->updateEntity($id, $input);
+			Session::set('booking_id', $id);
+
+			return $this->show($id);
+		}
     }
 
     protected function saveQuote(Booking $booking, stdClass $quote)

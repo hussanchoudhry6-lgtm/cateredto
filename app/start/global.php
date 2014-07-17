@@ -31,7 +31,7 @@ ClassLoader::addDirectories(array(
 |
 */
 
-Log::useDailyFiles(storage_path() . '/logs/laravel.log', 0, Config::get('app.log_level'));
+Log::useDailyFiles(storage_path() . '/logs/laravel.log', 7, Config::get('app.log_level'));
 
 /*
 |--------------------------------------------------------------------------

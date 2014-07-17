@@ -1,0 +1,134 @@
+
+
+<div class="row">
+
+    <div class="col-md-4 col-sm-5">
+
+        <div class="block-title">Refine your search</div>
+
+        <div id="advanced-search" class="clearfix">
+
+            <ul class="block-controls search-controls clearfix">
+
+                <li dropdown is-open="isopen.arrive">
+                    <a class="dropdown-toggle button arrow white">Arrive</a>
+                    <div class="dropdown-menu" role="menu" aria-labelledby="arrive">
+                        <datepicker ng-model="search.checkin"></datepicker>
+                    </div>
+                </li>
+
+                <li dropdown is-open="isopen.depart">
+                    <a class="dropdown-toggle button arrow white">Depart</a>
+                    <div class="dropdown-menu" role="menu" aria-labelledby="depart">
+                        <datepicker ng-model="search.checkin"></datepicker>
+                    </div>
+                </li>
+
+                <li dropdown is-open="isopen.beds">
+                    <a class="dropdown-toggle button arrow white">{{ search.beds }} Beds</a>
+                    <ul class="dropdown-menu" role="menu" aria-label="number of bedrooms">
+                        <li><a ng-click="search.beds = null; isopen.beds = false;"></a></li>
+                        <li ng-repeat="n in [] | range : 1 : 6">
+                            <a ng-click="search.beds = n; isopen.beds = false;">{{ n }}</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li dropdown is-open="isopen.baths">
+                    <a class="dropdown-toggle button arrow white">{{ search.baths }} Baths</a>
+                    <ul class="dropdown-menu" role="menu" aria-label="number of bathrooms">
+                        <li><a ng-click="search.baths = null; isopen.baths = false;"></a></li>
+                        <li ng-repeat="n in [] | range : 1 : 7">
+                            <a ng-click="search.baths = n; isopen.baths = false;">{{ n }}</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li dropdown is-open="isopen.adults">
+                    <a class="dropdown-toggle button arrow white">{{ search.adults }} Adults</a>
+                    <ul class="dropdown-menu" role="menu" aria-label="number of adults">
+                        <li><a ng-click="search.adults = null; isopen.adults = false;"></a></li>
+                        <li ng-repeat="n in [] | range : 1 : 16">
+                            <a ng-click="search.adults = n; isopen.adults = false;">{{ n }}</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li dropdown is-open="isopen.children">
+                    <a class="dropdown-toggle button arrow white">{{ search.children }} Children</a>
+                    <ul class="dropdown-menu" role="menu" aria-label="number of bathrooms">
+                        <li><a ng-click="search.children = '#'; isopen.children = false;"></a></li>
+                        <li ng-repeat="n in [] | range : 0 : 16">
+                            <a ng-click="search.children = n; isopen.children = false;">{{ n }}</a>
+                        </li>
+                    </ul>
+                </li>
+
+            </ul>
+
+            <h2>Select Amenities</h2>
+
+            <form id="amenities-form" class="clearfix">
+                <div class="amenity" ng-repeat="a in amenities">
+                    <label>
+                        <input type="checkbox" ng-model="search.amenities[a.strName]" ng-true-value="1" ng-false-value="0">
+                        <span class="check"></span>
+                        <div class="txt">{{ a.strName }}</div>
+                    </label>
+                </div>
+            </form>
+
+            <ul class="block-controls">
+                <li class="wide">
+                    <a id="update-results" class="button orange" ng-click="updateResults()">Update Results</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-md-8 col-sm-7" id="villa-selection">
+        <div id="villa-header" class="row">
+            <h2>YOUR VILLA SELECTION</h2>
+            <div id="sort-by">
+                <p class="pull-left">SORT BY</p>
+                <div style="position:relative;">
+                    <div id="sort-by-drop-down">
+                        <a data-toggle="dropdown" class="white-background icon-dropdown" href="#">Price: Highest</a>
+                        <ul class="dropdown-menu" role="menu" aria-labelledby="sort-by-drop-down">
+                            <li><a href="#">Price: Lowest</a></li>
+                            <li><a href="#">Availability</a></li>
+                            <li><a href="#"># Bedrooms</a></li>
+                            <li><a href="#"># Bathrooms</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pull-right">
+                <div class="pull-left villa-icon">
+                    <div class="icon icon-grid-view icon-grid-view-dims pull-left"></div>
+                    <a href="#" class="pull-left black">Grid view</a>
+                </div>
+
+                <div class="pull-left villa-icon no-right-margin">
+                    <div class="icon icon-map-view icon-map-view-dims pull-left"></div>
+                    <a href="#" class="pull-left black">Map view</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row villa-grid">
+            <div class="col-md-4 col-xs-6 thumbnail-villa" ng-repeat="villa in properties">
+                <span class="thumbnail has-special">
+                    <a class="clipper" ui-sref="villa.description({strId: villa.strPropId})">
+                        <img ng-src="{{villa.pictures[0].thumbURL}}"  />
+                    </a>
+                </span>
+                <h3>
+                    <a ui-sref="villa.description({strId: villa.strPropId})" title="{{villa.strName}}">{{villa.strName}}</a>
+                </h3>
+                <p>{{villa.dblBeds}} bed | {{villa.dblBaths}} bath | sleeps {{villa.intOccu}}</p>
+            </div>
+        </div>
+    </div>
+</div>

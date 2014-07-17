@@ -1,0 +1,178 @@
+<div class="villa-details-page row">
+
+    <div class="col-md-8">
+
+        <!-- villa title -->
+        <div>
+            <span class="villa-name">Villa {{villa.strName}}</span>
+            <span class="villa-stats">{{ villa.dblBeds }} BED | {{ villa.dblBaths }} BATH | SLEEPS {{ villa.intOccu }}</span>
+        </div>
+
+        <!-- main villa picture -->
+        <div class="thumbnail main">
+            <div class="clipper">
+                <img ng-src="{{selected.picture.largeURL}}" />
+            </div>
+        </div>
+
+        <!-- picture browser -->
+        <div class="picture-feed-component villa-detail clearfix">
+            <a class="icon-previous-arrow" ng-click="previous()"></a>
+
+            <ul>
+                <li ng-repeat="p in villa.pictures" ng-style="feedStyle($index)">
+                    <div class="thumbnail">
+                        <div class="clipper">
+                            <img ng-src="{{p.thumbURL}}" ng-class="p.classes" ng-mouseover="selected.picture = p" />
+                        </div>
+                    </div>
+                </li>
+            </ul>
+
+            <a class="icon-next-arrow" ng-click="next()"></a>
+        </div>
+
+        <!-- navigation -->
+        <div class="section-container">
+            <ul class="villa-nav">
+                <li><a ui-sref=".description" ui-sref-active="active">Description</a></li>
+                <li><a ui-sref=".map" ui-sref-active="active">Map</a></li>
+                <li ng-if="villa.floorplan"><a ui-sref=".floorplans" ui-sref-active="active">Floorplans</a></li>
+                <li><a ui-sref=".amenities" ui-sref-active="active">Amenities</a></li>
+                <li><a ui-sref=".reviews" ui-sref-active="active">Reviews</a></li>
+                <li><a ui-sref=".rates" ui-sref-active="active">Rates</a></li>
+                <li><a ui-sref=".availability" ui-sref-active="active">Availability</a></li>
+            </ul>
+        </div>
+
+        <!-- nested view -->
+        <div class="section-container">
+            <div ui-view class="villa-info"></div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="component">
+            <ul class="search-nav">
+                <li>
+                    <a ui-sref="^"><span class="glyphicon glyphicon-search"></span> Back to results</a>
+                </li>
+                <li>
+                    <a ng-click="search.prev()" class="middle"><span class="glyphicon glyphicon-arrow-left"></span> Prev.</a>
+                </li>
+                <li>
+                    <a ng-click="search.next()" class="right-align">Next <span class="glyphicon glyphicon-arrow-right"></span></a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="block-title">Book your stay</div>
+
+        <div id="reserve-now">
+            <ul class="block-controls reserve-controls clearfix">
+
+                <li dropdown is-open="isopen.checkin">
+                    <a class="dropdown-toggle button arrow white">
+                        <span class="glyphicon glyphicon-calendar"></span> Arrive
+                    </a>
+                    <div class="dropdown-menu">
+
+                    </div>
+                </li>
+
+                <li dropdown is-open="isopen.checkout">
+                    <a class="dropdown-toggle button arrow white">
+                        <span class="glyphicon glyphicon-calendar"></span> Depart
+                    </a>
+                    <div class="dropdown-menu">
+
+                    </div>
+                </li>
+
+                <li dropdown is-open="isopen.intAdults">
+                    <a class="dropdown-toggle button arrow white">{{ details.intAdults }} Adults</a>
+                    <ul class="dropdown-menu">
+                        <li ng-repeat="n in [] | range : 1 : villa.intOccu">
+                            <a ng-click="details.intAdults = n; isopen.intAdults = false;">{{n}}</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li dropdown is-open="isopen.intChildren">
+                    <a class="right dropdown-toggle" ng-click="">
+                        {{ details.intChildren }} Children<tiny>12 and under</tiny>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li ng-repeat="n in [] | range : 0 : villa.intOccu - details.intAdults">
+                            <a ng-click="details.intChildren = n; isopen.intChildren = false;">{{n}}</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="wide">
+                    <a class="button orange" ng-click="bookNow()" ng-disabled="!isValidBooking()">Reserve now</a>
+                </li>
+
+            </ul>
+        </div>
+
+        <div class="component actions">
+            <ul class="block-controls clearfix">
+                <li class="wide"><a ng-click="saveFavorite()">
+                    <span class="glyphicon glyphicon-heart"></span><span>
+                    Save property
+                </a></li>
+                <li class="wide"><a ui-sref="favorites">
+                    <span class="glyphicon glyphicon-th-list"></span><span>
+                    View all saved
+                </a></li>
+            </ul>
+
+            <ul class="block-controls clearfix">
+                <li class="wide"><a>
+                    <span class="glyphicon glyphicon-envelope"></span><span>
+                    Send an email
+                </a></li>
+                <li class="wide"><a>
+                    <span class="glyphicon"></span><span>
+                    Share property
+                </a></li>
+            </ul>
+        </div>
+
+        <div>Checkin: {{ details.checkin | date : 'fullDate' }}</div>
+        <div>Nights: {{ details.intNights }}</div>
+
+        <div form-group="strPromotionCode">
+            <label class="control-label">Coupon</label>
+            <div>
+                <input class="form-control" ng-model="details.strPromotionCode" />
+            </div>
+        </div>
+
+        <a ng-click="getQuote()" class="btn btn-default" ng-disabled="!isValidBooking()">Get Quote</a>
+
+        <table class="table table-bordered table-striped table-condensed">
+            <caption>Summary</caption>
+            <thead>
+                <tr>
+                    <th>Goods</th>
+                    <th>Tax</th>
+                    <th>Total</th>
+                    <th>Due Now</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{ booking.dblTotalGoods }}</td>
+                    <td>{{ booking.dblTotalTax }}</td>
+                    <td>{{ booking.dblTotalCost }}</td>
+                    <td>{{ booking.dblDues }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+

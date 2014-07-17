@@ -1,0 +1,160 @@
+'use strict';
+
+angular.module('cateredTo', ['ui.router', 'restfulResource', 'ui.bootstrap', 'dw-ng-commons'])
+.config([
+
+         '$stateProvider', '$urlRouterProvider',
+function ($stateProvider,   $urlRouterProvider) {
+
+    $urlRouterProvider.otherwise('/');
+
+    $stateProvider
+    .state('home', {
+        url: '/',
+        templateUrl: 'views/home/home.html',
+        controller: 'HomeCtrl',
+        resolve: {
+            properties: function(Property) {
+                return Property.query().$promise.then(function(data) {
+                    return data;
+                });
+            },
+        }
+    });
+
+    $stateProvider
+    .state('blog', {
+        url: '/blog',
+        templateUrl: 'views/blog/blog-listing.html'
+    });
+
+    $stateProvider
+    .state('villas', {
+        url: '/villas',
+        templateUrl: 'views/search/villas.html',
+        controller: 'SearchCtrl',
+        resolve: {
+            properties: function(Property) {
+                return Property.query().$promise.then(function(data) {
+                    return data;
+                });
+            },
+            amenities: function(Amenity) {
+                return Amenity.query().$promise.then(function(data) {
+                    return data;
+                });
+            }
+        }
+    })
+    .state('specials', {
+        url: '/specials',
+        templateUrl: 'views/search/specials.html',
+        controller: 'SpecialsCtrl',
+        resolve: {
+            specials: function(Special) {
+                return Special.query().$promise.then(function(data) {
+                    return data;
+                });
+            }
+        }
+    });
+
+    $stateProvider
+    .state('favorites',{
+        url: '/favorites',
+        templateUrl: 'views/favorites/index.html',
+        controller: 'FavoriteCtrl',
+        resolve: {
+            favorites: function(Favorite) {
+                return Favorite.query().$promise.then(function(data) {
+                    return data;
+                });
+            }
+        }
+    })
+    .state('favorites-show',{
+        url: '/favorites/{id}',
+        templateUrl: 'views/favorites/index.html',
+        controller: 'FavoriteCtrl',
+        resolve: {
+            favorites: function(Favorite, $stateParams) {
+                return Favorite.query({id: $stateParams.id}).$promise.then(function(data) {
+                    return data;
+                });
+            }
+        }
+    });
+
+    $stateProvider
+    .state('villa', {
+        abstract: true,
+        url: '/{strId}',
+        templateUrl: 'views/villa/villa.html',
+        controller: 'VillaCtrl',
+        resolve: {
+            villa: function(Property, $stateParams) {
+                return Property.get({id: $stateParams.strId}).$promise.then(function(data) {
+                    return data;
+                });
+            }
+        }
+    })
+    .state('villa.description', {
+        url: '',
+        templateUrl: 'views/villa/description.html'
+    })
+    .state('villa.map', {
+        url: '/map',
+        templateUrl: 'views/villa/map.html'
+    })
+    .state('villa.floorplans', {
+        url: '/floorplans',
+        templateUrl: 'views/villa/floorplans.html'
+    })
+    .state('villa.amenities', {
+        url: '/amenities',
+        templateUrl: 'views/villa/amenities.html'
+    })
+    .state('villa.reviews', {
+        url: '/reviews',
+        templateUrl: 'views/villa/reviews.html'
+    })
+    .state('villa.rates', {
+        url: '/rates',
+        templateUrl: 'views/villa/rates.html'
+    })
+    .state('villa.availability', {
+        url: '/availability',
+        templateUrl: 'views/villa/availability.html'
+    });
+
+
+    $stateProvider
+    .state('booking', {
+        abstract: true,
+        url: '/booking/{id}',
+        template: '<div ui-view />',
+        controller: 'BookingCtrl',
+        resolve: {
+            booking: function(Booking, $stateParams) {
+                return Booking.get({id: $stateParams.id}).$promise.then(function(data) {
+                    return data;
+                });
+            }
+        }
+    })
+    .state('booking.details', {
+        url: '/details',
+        templateUrl: 'views/booking/details.html',
+        controller: 'DetailsCtrl'
+    })
+    .state('booking.charges', {
+        url: '/charges',
+        templateUrl: 'views/booking/charges.html'
+    })
+    .state('booking.payment', {
+        url: '/payment',
+        templateUrl: 'views/booking/payment.html',
+    });
+
+}]);

@@ -1,0 +1,218 @@
+h2 {
+    @include font-sub-headings;
+}
+
+ul {
+    padding-left: 0;
+}
+
+a {
+    color: #EC6C49;
+    cursor: pointer;
+
+    &:hover {
+        text-decoration: none;
+        color: #e1342b;
+    }
+
+    &:focus {
+        outline-offset: 0;
+        text-decoration: none;
+        outline: 0;
+    }
+}
+
+#social {
+    margin-right: 0px !important;
+
+    .full-width {
+        margin: 5px 0;
+        overflow: auto;
+
+        div {
+            float: left;
+            margin-right: 2px;
+        }
+    }
+
+    #subscribe {
+        width: 100%;
+        background-color: #fff;
+        border: 1px solid #3C3C3B;
+        font-size: 12px !important;
+        float: left;
+        padding: 5px 3px 3px 5px;
+        line-height: 0.9;
+        background-position: right 2px center;
+        position: relative;
+
+        &:hover {
+            color: #fff;
+            background-color: #EC6C49;
+        }
+
+        .icon-crosshair-dims {
+            position: absolute;
+            right: 3px;
+            top: 3px;
+        }
+    }
+}
+
+.icon-social-count {
+    margin-right: 5px !important;
+}
+
+h2 {
+    font-size: 15px;
+    letter-spacing: 3.1px;
+    margin:0 0 7px 0;
+    padding: 0;
+    text-transform: uppercase;
+    line-height: 1;
+
+    &.alt {
+        margin-bottom: 3px;
+    }
+
+    &.lg {
+        font-size: 20px;
+        letter-spacing: 1.4px;
+        text-transform: none;
+    }
+}
+
+#masthead h2.alt {
+    margin-top: 30px;
+}
+
+#masthead h2.lg {
+    margin: 32px 0 28px 0;
+}
+
+h3 {
+    font-size: 16px;
+    margin: 0;
+}
+
+h4 {
+    color: #EC6C49;
+    font-size: 26px;
+    margin: 0 0 3px 0;
+    line-height: 1.1;
+    letter-spacing: 1px;
+}
+
+#masthead .small {
+    font-size: 12px !important;
+}
+
+#weather .small {
+    letter-spacing: 0;
+    line-height: 0.9;
+}
+
+#temperature {
+    font-size: 50px !important;
+    line-height: 0.9;
+    margin-top: -4px !important;
+    margin-bottom: 2px !important;
+}
+
+#weather p {
+    margin: 0;
+    padding: 0;
+}
+
+#temperature span {
+    line-height: 1;
+    font-size: 12px;
+}
+
+// mainly wraps images inside a fixed size container that has padding to stop overflow
+.clipper {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.loading {
+    position: fixed;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    margin-top: -64px;
+    margin-left: -52px;
+}
+
+.side-arrow {
+    position: absolute;
+    height: 100%;
+    top: 0;
+
+    .icon {
+        position: absolute;
+        top: 50%;
+        margin-top: -8px;
+    }
+}
+
+.description {
+    white-space: pre-line;
+}
+
+sup {
+    top: -.2em;
+    font-size: 80%;
+}
+
+ul.datepicker-legend {
+    display: table;
+    width: 100%;
+    list-style: none;
+    margin: 10px 20px;
+
+    li {
+        display: table-cell;
+    }
+}
+
+.block-title {
+    text-transform: uppercase;
+    margin: 20px 0 10px 5px;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+.orange-border {
+    border-color: $primary;
+    border-style: solid;
+    border-width: 0;
+    padding: 5px;
+
+    &.left {
+        padding-left: 10px;
+        border-left-width: 2px;
+    }
+
+    &.right {
+        padding-right: 10px;
+        border-right-width: 2px;
+    }
+}
+
+.section-container {
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.right-align {
+    text-align: right;
+}
+
+.arrow-down-right {
+    border: 5px solid transparent;
+    border-right-color: $primary;
+    border-bottom-color: $primary;
+}

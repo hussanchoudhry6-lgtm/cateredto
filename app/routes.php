@@ -13,7 +13,7 @@
 
 Route::get('/', function()
 {
-    return Redirect::to('app');
+    return file_get_contents(public_path('index.html'));
 });
 
 Route::resource('properties', 'PropertyController', array(
@@ -25,7 +25,15 @@ Route::resource('bookings', 'BookingController', array(
 Route::resource('cards', 'CreditCardController', array(
     'only' => array('store'),
 ));
+Route::resource('amenities', 'AmenityController', array(
+    'only' => array('index'),
+));
+Route::resource('specials', 'SpecialController', array(
+    'only' => array('index'),
+));
+Route::resource('favorites', 'FavoriteController');
 
+Route::post('share', 'ShareController@send');
 Route::get('test/env', 'TestController@env');
 Route::get('test/schema', 'TestController@schema');
 Route::get('test/seed', 'TestController@seed');

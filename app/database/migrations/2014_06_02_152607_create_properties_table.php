@@ -50,7 +50,7 @@ class CreatePropertiesTable extends Migration {
 			$table->timestamps();
 
 
-			$table->unique('strPropId');
+			$table->unique('strPropId', 'ref');
 		});
 	}
 

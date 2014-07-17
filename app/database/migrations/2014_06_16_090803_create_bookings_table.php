@@ -36,6 +36,8 @@ class CreateBookingsTable extends Migration {
 			$table->string('strZIP', 30)->nullable();
 			$table->timestamps();
 
+			$table->string('strPromotionCode', 20)->nullable();
+
 			$table->decimal('dblTotalGoods', 10, 2)->nullable();
 			$table->decimal('dblTotalTax', 10, 2)->nullable();
 			$table->decimal('dblTotalCost', 10, 2)->nullable();
@@ -45,6 +47,7 @@ class CreateBookingsTable extends Migration {
 
 
 			$table->index(array('strProperty', 'strCheckin'));
+			$table->index('strCheckin');
 			$table->index('strFName');
 			$table->index('strLName');
 			$table->index('strHPhone');

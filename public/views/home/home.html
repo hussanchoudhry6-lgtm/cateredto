@@ -1,0 +1,82 @@
+
+<!-- row -->
+<h2 class="alt">OUR VILLA COLLECTION</h2>
+<div class="row push-bottom">
+
+    <div class="col-sm-12 picture-feed-component home-page">
+        <a class="icon-previous-arrow" ng-click="previous()"></a>
+        <a class="icon-next-arrow" ng-click="next()"></a>
+
+        <ul>
+            <li class="thumbnail-villa" ng-repeat="villa in properties">
+                <span class="thumbnail has-special">
+                    <a class="clipper" ui-sref="villa.description({strId: villa.strPropId})">
+                        <img ng-src="{{villa.pictures[0].thumbURL}}"  />
+                    </a>
+                </span>
+                <h3>
+                    <a ui-sref="villa.description({strId: villa.strPropId})" title="{{villa.strName}}">{{villa.strName}}</a>
+                </h3>
+                <p>{{villa.dblBeds}} bed | {{villa.dblBaths}} bath | sleeps {{villa.intOccu}}</p>
+            </li>
+        </ul>
+    </div>
+</div>
+<!-- row end -->
+
+<!-- row -->
+    <h2>BLOG ON ST.JOHN</h2>
+<div class="row push-bottom">
+
+    <div class="col-sm-4 thumbnail-blog">
+        <div class="thumbnail">
+            <a href="#"><img src="http://www.placehold.it/130x170" /></a>
+        </div>
+        <div class="wrap">
+            <time class="date">24.05.2014</time>
+            <h4>Party on St.John</h4>
+            <p class="description">Maecenas euis sodales lacinia. Suspendisse at vel ut. Cras molestie mi ac justo.</p>
+        </div>
+    </div>
+    <div class="col-sm-4 thumbnail-blog">
+        <div class="thumbnail">
+            <a href="#"><img src="http://www.placehold.it/130x170" /></a>
+        </div>
+        <div class="wrap">
+            <time class="date">02.12.2014</time>
+            <h4>I do. I really do</h4>
+            <p class="description">Maecenas euis sodales lacinia. Suspendisse at vel ut. Cras molestie mi ac justo.</p>
+        </div>
+    </div>
+    <div class="col-sm-4 thumbnail-blog">
+        <div class="thumbnail">
+            <a href="#"><img src="http://www.placehold.it/130x170" /></a>
+        </div>
+        <div class="wrap">
+            <time class="date">01.04.2014</time>
+            <h4>OH BOYS' NIGHT!</h4>
+            <p class="description">Maecenas euis sodales lacinia. Suspendisse at vel ut. Cras molestie mi ac justo.</p>
+        </div>
+    </div>
+</div>
+<!-- row end -->
+
+<!-- row -->
+<h2>Reviews</h2>
+<div class="row push-bottom">
+    <div class="col-sm-6">
+        <blockquote class="review">
+            <p>"Halvah chupa chups jujubes marshmallow tart dessert chocolate. Unerdwear.com brownie pastry jelly-o candy canes macaroon. Jelly beans cheesecake powder brownie pastry bear claw."</p>
+            <hr />
+            <cite >Jennifer L. &ndash; Baltimore , MD</cite>
+        </blockquote>
+    </div>
+    <div class="col-sm-6">
+        <blockquote class="review">
+            <p>"Halvah chupa chups jujubes marshmallow tart dessert chocolate. Unerdwear.com brownie pastry jelly-o candy canes macaroon. Jelly beans cheesecake powder brownie pastry bear claw."</p>
+            <hr />
+            <cite >Jennifer L. &ndash; Baltimore , MD</cite>
+        </blockquote>
+    </div>
+</div>
+<!-- row end -->
