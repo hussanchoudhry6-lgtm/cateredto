@@ -594,6 +594,8 @@ ul.search-nav {
 
 .thumbnail-villa {
   margin-bottom: 10px; }
+  .thumbnail-villa .selected {
+    border: 2px solid red; }
   .thumbnail-villa h3 {
     text-align: center;
     margin: 5px 0; }

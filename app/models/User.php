@@ -102,4 +102,18 @@ class User extends Eloquent implements UserInterface, RemindableInterface {
 		$this->belongsToMany('Booking');
 	}
 
+	public function favorites()
+	{
+		$this->belongsToMany('User');
+	}
+
+	public function getFavorites()
+	{
+		return DB::table('properties')
+			->join('favorites', 'properties.id', '=', 'favorites.property_id')
+			->join('pictures', 'favorites.property_id', '=', 'pictures.property_id')
+			->where('favorites.user_id', Auth::user()->id)
+			->groupBy('favorites.property_id')
+			->get();
+	}
 }

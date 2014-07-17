@@ -31,8 +31,8 @@ Route::resource('amenities', 'AmenityController', array(
 Route::resource('specials', 'SpecialController', array(
     'only' => array('index'),
 ));
-Route::resource('favorites', 'SpecialController', array(
-	'only' => array('index'),
+Route::resource('favorites', 'FavoriteController', array(
+	'only' => array('index', 'store', 'destroy', 'show'),
 ));
 
 Route::get('test/env', 'TestController@env');

@@ -55,10 +55,35 @@ function ($stateProvider,   $urlRouterProvider) {
                 return Special.query().$promise.then(function(data) {
                     return data;
                 });
-            },
+            }
         }
     });
 
+    $stateProvider
+    .state('favorites',{
+        url: '/favorites',
+        templateUrl: 'views/favorites/index.html',
+        controller: 'FavoriteCtrl',
+        resolve: {
+            favorites: function(Favorite) {
+                return Favorite.query().$promise.then(function(data) {
+                    return data;
+                });
+            }
+        }
+    })
+    .state('favorites-show',{
+        url: '/{id}',
+        templateUrl: 'views/favorites/index.html',
+        controller: 'FavoriteCtrl',
+        resolve: {
+            favorites: function(Favorite, $stateParams) {
+                return Favorite.query({id: $stateParams.id}).$promise.then(function(data) {
+                    return data;
+                });
+            }
+        }
+    });
 
     $stateProvider
     .state('villa', {
