@@ -10,7 +10,7 @@ angular.module('cateredTo')
         $scope.favorites = favorites;
 
         $scope.shareFavorites = function() {
-            Alert('Your share link is - http://catered-to/#/favorites/' + $scope.favorites[0].favorite_id);
+            Alert('Your share link is - ' + location.href +'/' + $scope.favorites[0].favorite_id);
         }
 
 }]);
