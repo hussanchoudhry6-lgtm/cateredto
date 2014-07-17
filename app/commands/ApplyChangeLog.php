@@ -81,7 +81,7 @@ class ApplyChangeLog extends Command {
 
 	protected function log($msg)
 	{
-		echo $msg . PHP_EOL;
+		File::append(storage_path('logs/changelog.log'), $msg . PHP_EOL);
 	}
 
 	protected function refreshProperty($strPropId)
