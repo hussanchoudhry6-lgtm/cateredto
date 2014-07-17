@@ -5,11 +5,22 @@ use Illuminate\Database\Eloquent\Collection;
 class HATraverser
 {
     protected $schema = array();
+    protected $logCallback;
 
+
+    public function setLog(callable $callback)
+    {
+        $this->logCallback = $callback;
+    }
 
     protected function log($msg)
     {
-        echo $msg . PHP_EOL;
+        if ($this->logCallback) {
+            call_user_func($this->logCallback, $msg);
+        }
+        else {
+            echo $msg . PHP_EOL;
+        }
     }
 
     public function schema()
@@ -72,7 +83,7 @@ class HATraverser
 
             $keep = array();
             if (!empty($existing)) {
-                $this->log('Existing: ' . print_r(array_keys($existing), true));
+                // $this->log('Existing: ' . print_r(array_keys($existing), true));
             }
 
             if (!is_array($list)) {
@@ -107,9 +118,11 @@ class HATraverser
                                 $existingObj->save();
                             }
                         } else {
+                            $this->log("Creating related object of class [$class]");
                             $rel->save($obj);
                         }
                     } else {
+                        $this->log("Creating solo object of class [$class]");
                         $obj->save();
                     }
                 }
@@ -160,11 +173,11 @@ class HATraverser
                 $name = lcfirst(substr($field, 3));
 
                 if (!method_exists($obj, $name)) {
-                    $this->log("Relation doesn't exist [" . get_class($obj) . "->$name]");
+                    // $this->log("Relation doesn't exist [" . get_class($obj) . "->$name]");
                     continue;
                 }
 
-                $this->log("Relation [" . get_class($obj) . "->$name]");
+                // $this->log("Relation [" . get_class($obj) . "->$name]");
                 $existing = $obj->$name;
                 if (!empty($existing)) {
                     $existing = $this->indexedList($existing);

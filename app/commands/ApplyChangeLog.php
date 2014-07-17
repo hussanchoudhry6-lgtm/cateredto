@@ -76,7 +76,7 @@ class ApplyChangeLog extends Command {
 			break;
 		}
 
-		$this->log('Query Log: ' . print_r(DB::getQueryLog(), true));
+		// $this->log('Query Log: ' . print_r(DB::getQueryLog(), true));
 	}
 
 	protected function log($msg)
@@ -103,6 +103,9 @@ class ApplyChangeLog extends Command {
 		}
 
 		$traverser = App::make('HATraverser');
+		$traverser->setLog(function($msg) {
+			$this->log($msg);
+		});
 		$traverser->processData($prop, $data);
 		$prop->save();
 
