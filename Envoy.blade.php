@@ -8,6 +8,7 @@
     sudo su -
     cd /var/www/cateredto.dev
     git pull origin develop
+    chown -R www-data:www-data app/storage
     php artisan migrate --env=dev
 @endtask
 
