@@ -1,4 +1,4 @@
-@servers(['dev' => 'dw-app-dv-01'])
+@servers(['dev' => 'dw-app-dv-01.designwerk.co.uk'])
 
 @setup
     $project = 'Catered To';
