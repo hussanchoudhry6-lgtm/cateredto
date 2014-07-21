@@ -1,0 +1,17 @@
+@servers(['dev' => 'dw-app-dv-01.designwerk.co.uk'])
+
+@setup
+    $project = 'Catered To';
+@endsetup
+
+@task('deploy-dev', ['on' => 'dev'])
+    sudo su -
+    cd /var/www/cateredto.dev
+    git pull origin develop
+    chown -R www-data:www-data app/storage
+    php artisan migrate --env=dev
+@endtask
+
+@after
+    @hipchat('1000e04fe10bab3a30bd04d668d131', 'Remote Tasks', 'Envoy', "[$task] ran for project [$project]")
+@endafter
