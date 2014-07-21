@@ -9,13 +9,14 @@ class FavoriteController extends \BaseController {
 	 */
 	public function index()
 	{
-		$favorites = new Favorite();
-		return $favorites->getFavorites(Session::get('session_id'));
+		$favorites = Favorite::find(Session::get('session_id'));
+		if($favorites){
+			return $favorites->properties()->with('pictures')->get();
+		}
 	}
 
 	public function store()
 	{
-
 		if(!Session::get('session_id')){
 			$session_id = Session::put('session_id', str_random(16));
 		}else{
@@ -25,24 +26,24 @@ class FavoriteController extends \BaseController {
 		$favorite = new Favorite();
 		$property = Property::find(Input::get('property_id'));
 
-		if($property && $favorite->isSaved($property->id, $session_id)){
-			return Response::json(['message' => 'Property already saved.']);
-		}
-
 		if($property){
-			$favorite->id = $session_id ;
-			$favorite->property_id = $property->id;
-			$favorite->save();
-		}
+			if($favorite->isSaved($property->id, $session_id)){
+				return Response::json(['message' => 'Property already saved.']);
+			}else{
+				$favorite->id = $session_id;
+				$favorite->property_id = $property->id;
+				$favorite->save();
 
-		return $favorite;
+				return $favorite;
+			}
+		}
 	}
 
 	public function show($id)
 	{
-		$favorite = new Favorite();
+		$favorite = Favorite::find($id);
 
-		return $favorite->getFavorites($id);
+		return $favorite->properties()->with('pictures')->get();
 	}
 
 	public function destroy($id)

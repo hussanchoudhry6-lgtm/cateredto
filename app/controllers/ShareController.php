@@ -4,10 +4,16 @@ class ShareController extends BaseController {
 
 	public function send()
 	{
-		Mail::send('favorites.email', [], function($message)
-		{
-			$message->to('chrisijoyah@gmail.com', 'Chris Ijoyah')->subject('Welcome!');
-		});
+		$emails = Input::get('email');
+
+		$favorite_id = Input::get('favorite_id');
+
+		foreach($emails as $email){
+			Mail::send('favorites.email', ['favorite_id' => $favorite_id], function ($message) use ($email)
+			{
+				$message->to($email)->subject('Catered To Favorites');
+			});
+		}
 
 		return Response::json(['message' => 'Favorites sent.']);
 	}

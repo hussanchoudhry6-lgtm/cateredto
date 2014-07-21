@@ -14,7 +14,8 @@
 		"designwerk/laravel-commons": "1.0.*"
 	},
     "require-dev": {
-        "itsgoingd/clockwork": "dev-master"
+        "itsgoingd/clockwork": "dev-master",
+        "guzzlehttp/guzzle": "~4.0"
     },
 	"autoload": {
 		"classmap": [

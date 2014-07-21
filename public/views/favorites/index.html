@@ -35,7 +35,7 @@
 
                 <span class="thumbnail has-special" ng-class="{selected: isSelected(villa)}">
                     <a class="clipper" ng-click="toggleSelected(villa)">
-                        <img ng-src="{{villa.thumbURL}}"  />
+                        <img ng-src="{{villa.pictures[0].thumbURL}}"  />
                     </a>
                 </span>
                 <h3>
@@ -45,6 +45,6 @@
             </div>
         </div>
 
-          <button ng-click="shareFavorites()">Share Selection</button>
+          <button ng-click="shareFavorites()" class="btn btn-primary">Share Selection</button>
     </div>
 </div>

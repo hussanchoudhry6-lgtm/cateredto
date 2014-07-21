@@ -1,0 +1,15 @@
+<div class="modal-header">
+    <h3 class="modal-title">Share via email</h3>
+</div>
+<div class="modal-body">
+    <div>To:<tags-input ng-model="emails" placeholder="Enter email address" /></div>
+    <div>From: <input type="text" /></div>
+    <div>Subject: <input type="text" /></div>
+    <div>Message:<textarea></textarea></div>
+    <br />
+    <div>URL: <a href="{{ shareUrl }}" target="_blank">{{ shareUrl }}</a></div>
+</div>
+<div class="modal-footer">
+    <button class="btn btn-primary" ng-click="ok()">Send</button>
+    <button class="btn btn-warning" ng-click="cancel()">Cancel</button>
+</div>
