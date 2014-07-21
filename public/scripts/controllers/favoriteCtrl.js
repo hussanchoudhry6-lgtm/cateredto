@@ -20,6 +20,9 @@ angular.module('cateredTo')
                     },
                     http: function(){
                         return $http;
+                    },
+                    favorite: function(){
+                        return  $scope.favorites[0].pivot.id;
                     }
                 }
             });
@@ -27,20 +30,31 @@ angular.module('cateredTo')
 }]);
 
 
-var ModalInstanceCtrl = function ($scope, $modalInstance, shareUrl, http) {
+var ModalInstanceCtrl = function ($scope, $modalInstance, shareUrl, http, favorite) {
 
     $scope.shareUrl = shareUrl;
-    $scope.http = http;
 
-    $scope.ok = function () {
-        //$modalInstance.close();
+    $scope.send = function(){
 
-        console.log($scope);
+        $scope.http = http;
+        $scope.favorite = favorite;
 
-//        http.post('/share', data).success(function(){
-//
-//        });
+        var from = this.from;
+        var subject = this.subject;
+        var message = this.message;
+        var emails = [];
+
+        angular.forEach(this.emails, function(value){
+            emails.push(value.text);
+        });
+
+        var data = {emails: emails,favorite_id: $scope.favorite, subject: subject, message: message, from: from};
+
+        $scope.http.post("/share", data).success(function(){
+            alert('Message sent/')
+        });
     };
+
 
     $scope.cancel = function () {
         $modalInstance.dismiss('cancel');

@@ -3,13 +3,13 @@
 </div>
 <div class="modal-body">
     <div>To:<tags-input ng-model="emails" placeholder="Enter email address" /></div>
-    <div>From: <input type="text" /></div>
-    <div>Subject: <input type="text" /></div>
-    <div>Message:<textarea></textarea></div>
+    <div>From: <input type="text" ng-model="from" ></div>
+    <div>Subject: <input type="text" ng-model="subject" ></div>
+    <div>Message:<textarea ng-model="message"></textarea></div>
     <br />
     <div>URL: <a href="{{ shareUrl }}" target="_blank">{{ shareUrl }}</a></div>
 </div>
 <div class="modal-footer">
-    <button class="btn btn-primary" ng-click="ok()">Send</button>
+    <button class="btn btn-primary" ng-click="send()">Send</button>
     <button class="btn btn-warning" ng-click="cancel()">Cancel</button>
 </div>
