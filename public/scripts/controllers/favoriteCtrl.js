@@ -51,7 +51,7 @@ var ModalInstanceCtrl = function ($scope, $modalInstance, shareUrl, http, favori
         var data = {emails: emails,favorite_id: $scope.favorite, subject: subject, message: message, from: from};
 
         $scope.http.post("/share", data).success(function(){
-            alert('Message sent/')
+            $scope.sent = true;
         });
     };
 

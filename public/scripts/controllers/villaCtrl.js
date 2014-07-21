@@ -14,10 +14,15 @@ function($scope,   ErrorHandler,   $state,   villa,   Booking,   $filter,   Favo
         offset: 0
     };
 
+
+    $scope.saved = false;
+
     $scope.saveFavorite = function() {
         var favorite = new Favorite();
         favorite.property_id = $scope.villa.id;
-        favorite.$save();
+        favorite.$save(function(){
+            $scope.saved = true;
+        });
     }
 
     $scope.getQuote = function()
