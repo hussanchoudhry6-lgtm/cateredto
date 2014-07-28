@@ -398,6 +398,7 @@ ul.block-controls {
   margin-right: -3px;
   padding-top: 5px; }
   ul.block-controls > li {
+    position: relative;
     float: left;
     display: inline-block;
     width: 50%;
