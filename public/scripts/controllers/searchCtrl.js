@@ -66,11 +66,11 @@ function($scope,   properties,   amenities,   Property,   $filter) {
         }
 
         if (args.checkin) {
-            args.checkin = $filter('date')(d.checkin, "yyyy-MM-dd");
+            args.checkin = $filter('date')(args.checkin, "yyyy-MM-dd");
         }
 
         if (args.checkout) {
-            args.checkout = $filter('date')(d.checkout, "yyyy-MM-dd");
+            args.checkout = $filter('date')(args.checkout, "yyyy-MM-dd");
         }
 
         Property.query(args).$promise.then(function(data) {
