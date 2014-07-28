@@ -3,8 +3,8 @@
 angular.module('cateredTo')
 .controller('IndexCtrl', [
 
-        '$rootScope', 'Loading',
-function($rootScope,   Loading)
+        '$rootScope', 'Loading', 'Alert', 'ErrorHandler',
+function($rootScope,   Loading,   Alert,   ErrorHandler)
 {
     $rootScope.isHome = false;
     $rootScope.loading = Loading;
@@ -23,5 +23,15 @@ function($rootScope,   Loading)
     function(event, toState, toParams, fromState, fromParams, error)
     {
         if (console) console.log('Error changing state', toState, toParams, fromState, fromParams, error);
+    });
+
+    $rootScope.$on('alert', function(event, msg)
+    {
+        Alert(msg);
+    });
+
+    $rootScope.$on('validation', function(event, messages)
+    {
+        ErrorHandler.setValidationMessages(messages);
     });
 }]);

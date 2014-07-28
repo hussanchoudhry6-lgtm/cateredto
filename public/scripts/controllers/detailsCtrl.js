@@ -3,8 +3,8 @@
 angular.module('cateredTo')
 .controller('DetailsCtrl', [
 
-        '$scope', 'ErrorHandler', '$state', 'UsStates', 'Countries', 'Alert',
-function($scope,   ErrorHandler,   $state,   UsStates,   Countries,   Alert)
+        '$scope', '$state', 'UsStates', 'Countries',
+function($scope,   $state,   UsStates,   Countries)
 {
     $scope.UsStates = UsStates;
     $scope.Countries = Countries;
@@ -31,10 +31,8 @@ function($scope,   ErrorHandler,   $state,   UsStates,   Countries,   Alert)
         $scope.booking.$update(
             function()
             {
-                $scope.loading(false);
                 $state.go('^.charges');
-            },
-            ErrorHandler.response
+            }
         );
     }
 }]);

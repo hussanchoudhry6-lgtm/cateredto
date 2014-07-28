@@ -4,7 +4,7 @@ angular.module('cateredTo')
     .controller('FavoriteCtrl', [
 
                 '$scope', 'favorites', '$modal', '$http',
-        function($scope,   favorites, $modal, $http) {
+        function($scope,   favorites,   $modal,   $http) {
 
         $scope.favorites = favorites;
 

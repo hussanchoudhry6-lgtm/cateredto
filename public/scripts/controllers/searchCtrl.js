@@ -78,6 +78,13 @@ function($scope,   properties,   amenities,   Property,   $filter) {
         });
     }
 
+    $scope.$watch('search.checkin', function(newValue, oldValue)
+    {
+        if (newValue !== oldValue && !$scope.search.checkout) {
+            $scope.search.checkout = newValue;
+        }
+    });
+
     function tomorrow()
     {
         var d = new Date();
