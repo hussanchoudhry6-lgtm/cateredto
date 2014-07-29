@@ -1,6 +1,6 @@
 'use strict';
 
-angular.module('cateredTo', ['ui.router', 'restfulResource', 'ui.bootstrap', 'dw-ng-commons', 'ngTagsInput'])
+angular.module('cateredTo', ['ui.router', 'restfulResource', 'ui.bootstrap', 'dw-ng-commons', 'ngTagsInput', 'google-maps'])
 .config([
 
          '$stateProvider', '$urlRouterProvider', '$httpProvider',
@@ -47,7 +47,13 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider) {
                 });
             }
         }
-    })
+    }).state('villas.map', {
+        url: '/map',
+        templateUrl: 'views/search/map.html',
+        controller: 'MapCtrl'
+    });
+
+    $stateProvider
     .state('specials', {
         url: '/specials',
         templateUrl: 'views/search/specials.html',

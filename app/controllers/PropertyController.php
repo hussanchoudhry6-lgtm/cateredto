@@ -21,7 +21,7 @@ class PropertyController extends ResourceController
     {
         $query = Property::with(array(
                     'pictures' => function($query) {
-                        $query->select('property_id', 'thumbURL', 'intWidth', 'intHeight')
+                        $query->select('property_id', 'thumbURL')
                                 ->orderBy('id', 'desc')
                                 ->groupBy('property_id');
                     },
@@ -29,7 +29,7 @@ class PropertyController extends ResourceController
 
                     }
                 ))
-                ->select('id', 'strPropId', 'strName', 'dblBeds', 'dblBaths', 'intOccu')
+                ->select('id', 'strPropId', 'strName', 'dblBeds', 'dblBaths', 'intOccu', 'dblLongitude', 'dblLatitude')
                 ->orderBy('strName');
 
         $this->filter($query, Input::all());

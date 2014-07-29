@@ -354,6 +354,9 @@ ul.block-controls {
         right: 5px;
         top: 9px; }
 
+.angular-google-map-container {
+  height: 400px; }
+
 #advanced-search h2 {
   font-weight: bold;
   margin-top: 15px; }
@@ -801,7 +804,8 @@ ul.search-nav {
 
 #masthead {
   position: relative;
-  padding: 0 30px; }
+  padding: 0 30px;
+  margin-bottom: 20px; }
   #masthead .logo {
     position: absolute;
     top: 0;
@@ -960,6 +964,9 @@ ul.search-nav {
     border: 0; }
     .button.grey.glyphicon span {
       margin-right: 5px; }
+
+.angular-google-map-container {
+  height: 400px; }
 
 #advanced-search h2 {
   font-weight: bold;

@@ -4,8 +4,8 @@ class Property extends UniqueRefModel
 {
     protected $table = 'properties';
     protected $guarded = array('id', 'links');
-    protected $hidden = array();
-    protected $appends = array('links');
+    protected $hidden = array('dblLongitude', 'dblLatitude');
+    protected $appends = array('coords');
     protected $uniqueKey = array('strPropId');
 
 
@@ -13,6 +13,14 @@ class Property extends UniqueRefModel
     {
         return array(
             'show' => URL::route('properties.show', array('strId' => $this->attributes['strPropId'])),
+        );
+    }
+
+    public function getCoordsAttribute()
+    {
+        return array(
+            'latitude'  => $this->attributes['dblLatitude'],
+            'longitude' => $this->attributes['dblLongitude'],
         );
     }
 

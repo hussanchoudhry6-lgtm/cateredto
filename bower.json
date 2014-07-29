@@ -8,7 +8,7 @@
     "bootstrap": "*",
     "angular-bootstrap": "*",
     "dw-ng-commons": "git@bitbucket.org:designwerk/angular-commons.git#1.*",
-    "ng-tags-input": "*"
-
+    "ng-tags-input": "*",
+    "angular-google-maps": "~1.1.11"
   }
 }
