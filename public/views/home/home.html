@@ -6,6 +6,8 @@
     <div class="col-sm-12 picture-feed-component home-page">
         <a class="icon-previous-arrow" ng-click="previous()"></a>
         <a class="icon-next-arrow" ng-click="next()"></a>
+        <div class="left-nav" ng-click="previous()"></div>
+        <div class="right-nav" ng-click="next()"></div>
 
         <ul>
             <li class="thumbnail-villa" ng-repeat="villa in properties" ng-style="feedStyle($index)">
