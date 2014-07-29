@@ -108,8 +108,7 @@
 }
 
 
-
-@mixin font-grid-icon {
+@mixin font-small {
     @include fonts($font:'Proxima Nova Regular', $upper:true, $size:12px);
 }
 
