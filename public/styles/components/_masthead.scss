@@ -1,5 +1,6 @@
 #masthead {
     position: relative;
+    padding: 0 30px;
 
     .logo {
         position: absolute;
@@ -25,9 +26,27 @@
                 float: left;
                 width: 60%;
 
+                #temperature {
+                    @include temperature;
+                    margin-top: -4px !important;
+                    margin-bottom: 2px !important;
+
+                        span {
+                            line-height: 1;
+                            font-size: 12px;
+                        }
+                    }
+
                 #weather {
                     width: 33%;
                     display: inline-block;
+                    padding: 0;
+                    margin: 0;
+
+                    .small {
+                        letter-spacing: 0;
+                        line-height: 0.9;
+                    }
                 }
 
                 #contacts {
@@ -51,6 +70,44 @@
             #social {
                 float: left;
                 width: 40%;
+                margin-right: 0px !important;
+
+                .full-width {
+                    margin: 5px 0;
+                    overflow: auto;
+
+                    div {
+                        float: left;
+                        margin-right: 2px;
+                    }
+                }
+
+                #subscribe {
+                    width: 100%;
+                    background-color: #fff;
+                    border: 1px solid #3C3C3B;
+                    font-size: 12px !important;
+                    float: left;
+                    padding: 5px 3px 3px 5px;
+                    line-height: 0.9;
+                    background-position: right 2px center;
+                    position: relative;
+
+                    &:hover {
+                        color: #fff;
+                        background-color: #EC6C49;
+                    }
+
+                    .icon-crosshair-dims {
+                        position: absolute;
+                        right: 3px;
+                        top: 3px;
+                    }
+
+                    .icon-social-count {
+                        margin-right: 5px !important;
+                    }
+                }
             }
         }
 
@@ -58,8 +115,16 @@
 
             #search-filters {
                 width: 65%;
-                margin-bottom: -15px;
+                margin-bottom: -5px;
                 display: inline-block;
+                word-spacing: -5px;
+
+                li {
+                    display: inline-block;
+                    width: 49.9%;
+                    padding-right: 10px;
+                    padding-bottom: 10px;
+                }
             }
 
             #search {
@@ -76,15 +141,12 @@
         }
 
         #masthead-strapline {
-            margin-top: 65px;
+            @include strapline;
+            margin-top: 140px;
             display: block;
-            font-size: 28px;
-            letter-spacing: 3px;
-            line-height: 1.1;
 
             small {
-                text-transform: uppercase;
-                font-size: 12px;
+                @include strapline-small;
                 margin-top: 10px;
                 display: block;
                 text-align: right;
