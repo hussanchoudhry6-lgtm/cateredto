@@ -103,6 +103,19 @@
 }
 
 
+@mixin font-amenities {
+    @include fonts($font:'Proxima Nova Regular', $size:12px, $line:16px);
+}
+
+
+
+@mixin font-grid-icon {
+    @include fonts($font:'Proxima Nova Regular', $upper:true, $size:12px);
+}
+
+
+
+
 // .farnhamdisplaylight, #temperature, h2.lg, h3, p.amenities, body, .review small {
 //   font-family: "Farnham Display Light";
 //   font-style: normal;

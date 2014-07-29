@@ -1,14 +1,43 @@
 
+<div class="row">
+    <div id="villa-header" class="col-md-offset-4 col-md-4">
+        <h2 >YOUR VILLA SELECTION</h2>
+        <div id="sort-by">
+            <p class="pull-left">SORT BY</p>
+            <div style="position:relative;">
+                <div id="sort-by-drop-down">
+                    <a data-toggle="dropdown" class="white-background icon-dropdown" href="#">Price: Highest</a>
+                    <ul class="dropdown-menu" role="menu" aria-labelledby="sort-by-drop-down">
+                        <li><a href="#">Price: Lowest</a></li>
+                        <li><a href="#">Availability</a></li>
+                        <li><a href="#"># Bedrooms</a></li>
+                        <li><a href="#"># Bathrooms</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="villa-icon pull-right">
+            <div class="icon icon-map-view icon-map-view-dims pull-left"></div>
+            <a ui-sref="villas.map" class="black">Map view</a>
+        </div>
+
+        <div class="villa-icon pull-right">
+            <div class="icon icon-grid-view icon-grid-view-dims pull-left"></div>
+            <a ui-sref="villas" class="black">Grid view</a>
+        </div>
+    </div>
+</div>
+
+<!-- Google map -->
 <div ui-view></div>
 
 <div class="row">
-
     <div class="col-md-4 col-sm-5">
-
-        <div class="block-title">Refine your search</div>
-
-        <div id="advanced-search" class="clearfix">
-
+        <h2>Refine your search</h2>
+        <div id="advanced-search" class="orange-border left right clearfix">
             <ul class="block-controls search-controls clearfix">
 
                 <li>
@@ -75,61 +104,25 @@
             <h2>Select Amenities</h2>
 
             <form id="amenities-form" class="clearfix">
-                <div class="amenity" ng-repeat="a in amenities">
-                    <label>
-                        <input type="checkbox" ng-model="search.amenities[a.strName]" ng-true-value="1" ng-false-value="0">
-                        <span class="check"></span>
-                        <div class="txt">{{ a.strName }}</div>
-                    </label>
-                </div>
+                <label class="amenity" ng-repeat="a in amenities">
+                    <input type="checkbox" ng-model="search.amenities[a.strName]" ng-true-value="1" ng-false-value="0">
+                    <span class="check"></span>
+                    <p class="txt">{{ a.strName }}</p>
+                </label>
             </form>
+            <button id="update-results" class="button orange" ng-click="updateResults()">Update Results</button>
 
-            <ul class="block-controls">
-                <li class="wide">
-                    <a id="update-results" class="button orange" ng-click="updateResults()">Update Results</a>
-                </li>
-            </ul>
         </div>
     </div>
 
     <div class="col-md-8 col-sm-7" id="villa-selection">
-        <div id="villa-header" class="row">
-            <h2>YOUR VILLA SELECTION</h2>
-            <div id="sort-by">
-                <p class="pull-left">SORT BY</p>
-                <div style="position:relative;">
-                    <div id="sort-by-drop-down">
-                        <a data-toggle="dropdown" class="white-background icon-dropdown" href="#">Price: Highest</a>
-                        <ul class="dropdown-menu" role="menu" aria-labelledby="sort-by-drop-down">
-                            <li><a href="#">Price: Lowest</a></li>
-                            <li><a href="#">Availability</a></li>
-                            <li><a href="#"># Bedrooms</a></li>
-                            <li><a href="#"># Bathrooms</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="pull-right">
-                <div class="pull-left villa-icon">
-                    <div class="icon icon-grid-view icon-grid-view-dims pull-left"></div>
-                    <a ui-sref="villas" class="pull-left black">Grid view</a>
-                </div>
-
-                <div class="pull-left villa-icon no-right-margin">
-                    <div class="icon icon-map-view icon-map-view-dims pull-left"></div>
-                    <a ui-sref="villas.map" class="pull-left black">Map view</a>
-                </div>
-            </div>
-        </div>
-
         <div class="row villa-grid">
             <div class="col-md-4 col-xs-6 thumbnail-villa" ng-repeat="villa in properties">
                 <picture info="villa.pictures[0]" has-special="villa.specials_count" ui-sref="villa.description({strId: villa.strPropId})"></picture>
                 <h3>
                     <a ui-sref="villa.description({strId: villa.strPropId})" title="{{villa.strName}}">{{villa.strName}}</a>
                 </h3>
-                <p>{{villa.dblBeds}} bed | {{villa.dblBaths}} bath | sleeps {{villa.intOccu}}</p>
+                <p><span>{{villa.dblBeds}} bed</span><span>{{villa.dblBaths}} bath</span><span>sleeps {{villa.intOccu}}</span></p>
             </div>
         </div>
     </div>
