@@ -5,6 +5,15 @@
     transition:         $transition;
 }
 
+@mixin vertical-align-center {
+    position: relative;
+      top: 50%;
+
+      -webkit-transform: translateY(-50%);
+          -ms-transform: translateY(-50%);
+              transform: translateY(-50%);
+}
+
 //------ font mixins ----------------//
 
 @mixin fonts ($font: "Farnham Display Light", $size:16px, $line:$size, $weight:500, $upper:false, $i:normal, $ls:0){
@@ -22,8 +31,16 @@
     }
 }
 
+@mixin nav-menu {
+    @include fonts($font:'Proxima Nova Regular', $size:13px, $upper:true, $ls:2px);
+}
+
+@mixin header-strapline {
+    @include fonts($size:15px, $ls:1.6px, $i:italic);
+    color: $white;
+}
 @mixin strapline {
-    @include fonts($size:29px, $weight:bold, $line:100%, $ls:3px);
+    @include fonts($size:29px, $weight:bold, $line:100%, $i:italic);
 }
 
 @mixin strapline-small {
@@ -43,13 +60,17 @@
 }
 
 @mixin font-button-white {
-    @include fonts($size:15px, $upper:true);
+    @include fonts($font:'Proxima Nova Regular', $size:15px, $upper:true);
 }
 @mixin font-button-grey {
-    @include fonts($size:18px, $upper:true);
+    @include fonts($font:'Proxima Nova Regular', $size:18px, $upper:true);
 }
 @mixin font-button-orange {
-    @include fonts($size:15px, $upper:true);
+    @include fonts($font:'Proxima Nova Semibold', $size:18px, $upper:true, $ls:4px);
+}
+@mixin font-black-underline {
+    @include fonts($font:'Proxima Nova Semibold', $size:15px, $upper:true, $ls:4px);
+    color: $black;
 }
 
 
@@ -63,10 +84,10 @@
 
 
 @mixin font-blog-date {
-    @include fonts($size:14px);
+    @include fonts($font:'Proxima Nova Regular', $size:14px);
 }
 @mixin font-blog-heading {
-    @include fonts($size:26px);
+    @include fonts($size:26px, $i:italic, $ls:2px, $weight:bold);
     color: $primary;
 }
 @mixin font-blog-body {

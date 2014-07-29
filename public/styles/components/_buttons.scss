@@ -1,10 +1,10 @@
 .button {
-    @include font-button-white;
     display: block;
     height: 100%;
     padding: 8px 5px;
 
     &.white {
+        @include font-button-white;
         position: relative;
         border: 1px solid #B9BBBF;
         background-color: #FFF;
@@ -24,6 +24,7 @@
     }
 
     &.orange {
+        @include font-button-orange;
         background-color: $primary;
         color: $white;
         border: 0;
@@ -35,6 +36,7 @@
     }
 
     &.grey {
+        @include font-button-grey;
         background-color: $grey;
         color: $black;
         border: 0;

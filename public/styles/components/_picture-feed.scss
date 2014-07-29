@@ -2,7 +2,7 @@
     position: relative;
     border-left: 2px solid $primary;
     border-right: 2px solid $primary;
-    padding: 10px 10px 0;
+    padding: 10px;
 
     .icon-previous-arrow {
         left: -8px;
@@ -57,7 +57,7 @@
             .thumbnail {
                 display: block;
                 margin: 0 auto;
-                padding: 3px;
+                padding: 7px;
                 width: 140px;
                 height: 100px;
             }
@@ -66,13 +66,13 @@
 
     &.home-page {
         ul {
-            height: 180px;
+            height: 208px;
 
             li {
 
                 .thumbnail {
-                    width: 180px;
-                    height: 130px;
+                    width: 90%;
+                    height: 160px;
                 }
             }
         }

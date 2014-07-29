@@ -133,9 +133,18 @@
                 display: inline-block;
                 vertical-align: top;
 
-                button, a {
+                button {
                     display: block;
                     width: 100%;
+                }
+
+                a {
+                    @include font-black-underline ;
+                    display: block;
+                    width: 100%;
+                    padding-bottom: 2px;
+                    border-bottom: 2px solid $black;
+                    margin-top: 5px;
                 }
             }
 
@@ -144,6 +153,7 @@
         #masthead-strapline {
             @include strapline;
             margin-top: 140px;
+            margin-bottom: 45px;
             display: block;
 
             small {
