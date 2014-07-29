@@ -9,38 +9,39 @@ h2 {
   font-style: italic;
   letter-spacing: 0;
   word-spacing: 0;
-  text-transform: uppercase; }
+  text-transform: uppercase;
+  margin: 0; }
 
-/* line 5, _misc.scss */
+/* line 6, _misc.scss */
 ul {
   padding-left: 0; }
 
-/* line 9, _misc.scss */
+/* line 10, _misc.scss */
 a, button {
   color: #EC6C49;
   cursor: pointer; }
-  /* line 13, _misc.scss */
+  /* line 14, _misc.scss */
   a:hover, button:hover {
     text-decoration: none;
     color: #e1342b; }
-  /* line 18, _misc.scss */
+  /* line 19, _misc.scss */
   a:focus, button:focus {
     outline-offset: 0;
     text-decoration: none;
     outline: 0; }
 
-/* line 25, _misc.scss */
+/* line 26, _misc.scss */
 .push-bottom {
-  margin-bottom: 30px; }
+  margin-bottom: 3rem; }
 
-/* line 70, _misc.scss */
+/* line 71, _misc.scss */
 .clipper {
   display: block;
   width: 100%;
   height: 100%;
   overflow: hidden; }
 
-/* line 77, _misc.scss */
+/* line 78, _misc.scss */
 .loading {
   position: fixed;
   z-index: 1;
@@ -49,68 +50,68 @@ a, button {
   margin-top: -64px;
   margin-left: -52px; }
 
-/* line 86, _misc.scss */
+/* line 87, _misc.scss */
 .side-arrow {
   position: absolute;
   height: 100%;
   top: 0; }
-  /* line 91, _misc.scss */
+  /* line 92, _misc.scss */
   .side-arrow .icon {
     position: absolute;
     top: 50%;
-    margin-top: -8px; }
+    margin-top: -0.8rem; }
 
-/* line 98, _misc.scss */
+/* line 99, _misc.scss */
 .description {
   white-space: pre-line; }
 
-/* line 102, _misc.scss */
+/* line 103, _misc.scss */
 sup {
   top: -0.2em;
   font-size: 80%; }
 
-/* line 107, _misc.scss */
+/* line 108, _misc.scss */
 ul.datepicker-legend {
   display: table;
   width: 100%;
   list-style: none;
   margin: 10px 20px; }
-  /* line 113, _misc.scss */
+  /* line 114, _misc.scss */
   ul.datepicker-legend li {
     display: table-cell; }
 
-/* line 118, _misc.scss */
+/* line 119, _misc.scss */
 .block-title {
   text-transform: uppercase;
   margin: 20px 0 10px 5px;
   font-weight: bold;
   font-size: 0.9em; }
 
-/* line 125, _misc.scss */
+/* line 126, _misc.scss */
 .orange-border {
   border-color: #ec6c49;
   border-style: solid;
   border-width: 0;
-  padding: 5px; }
-  /* line 131, _misc.scss */
+  padding: .5rem; }
+  /* line 132, _misc.scss */
   .orange-border.left {
-    padding-left: 10px;
+    padding-left: 2%;
     border-left-width: 2px; }
-  /* line 136, _misc.scss */
+  /* line 137, _misc.scss */
   .orange-border.right {
-    padding-right: 10px;
+    padding-right: 2%;
     border-right-width: 2px; }
 
-/* line 142, _misc.scss */
+/* line 143, _misc.scss */
 .section-container {
   padding-left: 16px;
   padding-right: 16px; }
 
-/* line 147, _misc.scss */
+/* line 148, _misc.scss */
 .right-align {
   text-align: right; }
 
-/* line 151, _misc.scss */
+/* line 152, _misc.scss */
 .arrow-down-right {
   border: 5px solid transparent;
   border-right-color: #ec6c49;
@@ -406,23 +407,24 @@ footer {
 /* line 11, components/_block-controls.scss */
 ul.block-controls {
   list-style: none;
-  margin-left: -3px;
-  margin-right: -3px;
-  padding-top: 5px; }
-  /* line 17, components/_block-controls.scss */
+  margin-left: -1.5%;
+  margin-right: -1.5%;
+  padding-top: .5rem;
+  margin-bottom: 1.5rem; }
+  /* line 18, components/_block-controls.scss */
   ul.block-controls > li {
     position: relative;
     float: left;
     display: inline-block;
     width: 50%;
     height: 2.4em;
-    margin-bottom: 6px;
-    padding-left: 3px;
-    padding-right: 3px; }
-    /* line 27, components/_block-controls.scss */
+    margin-bottom: .6rem;
+    padding-left: 1.5%;
+    padding-right: 1.5%; }
+    /* line 28, components/_block-controls.scss */
     ul.block-controls > li.wide {
       width: 100%; }
-    /* line 31, components/_block-controls.scss */
+    /* line 32, components/_block-controls.scss */
     ul.block-controls > li > a {
       position: relative;
       display: block;
@@ -432,16 +434,16 @@ ul.block-controls {
       padding: 5px;
       color: black;
       background-color: white; }
-      /* line 41, components/_block-controls.scss */
+      /* line 42, components/_block-controls.scss */
       ul.block-controls > li > a:hover {
         background-color: #e9e9ea; }
-      /* line 45, components/_block-controls.scss */
+      /* line 46, components/_block-controls.scss */
       ul.block-controls > li > a tiny {
         position: absolute;
         bottom: 0;
         left: 15px;
         font-size: 0.6em; }
-      /* line 52, components/_block-controls.scss */
+      /* line 53, components/_block-controls.scss */
       ul.block-controls > li > a .arrow-down-right {
         position: absolute;
         right: 5px;
@@ -468,76 +470,76 @@ ul.block-controls {
     position: relative; }
 
 /* line 27, components/_search.scss */
-.amenity {
-  position: relative;
-  width: 50%;
-  margin: 0 0 3px 0;
-  padding-right: 3px;
-  float: left; }
-  /* line 34, components/_search.scss */
-  .amenity label {
-    cursor: pointer;
-    margin-bottom: 0; }
+#amenities-form {
+  margin-bottom: 2rem; }
+  /* line 30, components/_search.scss */
+  #amenities-form label {
+    position: relative;
+    width: 50%;
+    margin: 0 0 .5rem 0;
+    padding-right: 2%;
+    float: left;
+    cursor: pointer; }
     /* line 38, components/_search.scss */
-    .amenity label:hover .check::after {
+    #amenities-form label:hover .check::after {
       -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=30)";
       filter: alpha(opacity=30);
       opacity: 0.5; }
-  /* line 45, components/_search.scss */
-  .amenity .check {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 17px;
-    height: 17px;
-    margin: 0;
-    -moz-box-shadow: inset 0px 1px 1px white, 0px 1px 3px rgba(0, 0, 0, 0.5);
-    background: #eaebec;
-    background: -moz-linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
-    background: -o-linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
-    background: -ms-linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
-    background: linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
-    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#fcfff4', endColorstr='#b3bead',GradientType=0 ); }
-    /* line 60, components/_search.scss */
-    .amenity .check:after {
-      -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
-      filter: alpha(opacity=0);
-      opacity: 0;
-      content: '';
+    /* line 44, components/_search.scss */
+    #amenities-form label .check {
       position: absolute;
-      width: 20px;
-      height: 6px;
-      background: transparent;
-      top: 2px;
-      left: 3px;
-      border: 3px solid #EC6C49;
-      border-top: none;
-      border-right: none;
-      -webkit-transform: rotate(-45deg);
-      -moz-transform: rotate(-45deg);
-      -o-transform: rotate(-45deg);
-      -ms-transform: rotate(-45deg);
-      transform: rotate(-45deg); }
-  /* line 82, components/_search.scss */
-  .amenity input[type=checkbox]:checked + .check:after {
-    -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
-    filter: alpha(opacity=100);
-    opacity: 1; }
-  /* line 88, components/_search.scss */
-  .amenity .txt {
-    line-height: 16px;
-    font-size: 12px;
-    font-weight: 500;
-    font-family: "Proxima Nova Regular", Helvetica, Arial, sans-serif;
-    font-style: normal;
-    letter-spacing: 0;
-    word-spacing: 0;
-    text-transform: initial;
-    padding-left: 20px;
-    margin-bottom: 5px; }
-  /* line 94, components/_search.scss */
-  .amenity input[type=checkbox] {
-    display: none; }
+      top: 0;
+      left: 0;
+      width: 17px;
+      height: 17px;
+      margin: 0;
+      -moz-box-shadow: inset 0px 1px 1px white, 0px 1px 3px rgba(0, 0, 0, 0.5);
+      background: #eaebec;
+      background: -moz-linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
+      background: -o-linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
+      background: -ms-linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
+      background: linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
+      filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#fcfff4', endColorstr='#b3bead',GradientType=0 ); }
+      /* line 59, components/_search.scss */
+      #amenities-form label .check:after {
+        -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
+        filter: alpha(opacity=0);
+        opacity: 0;
+        content: '';
+        position: absolute;
+        width: 20px;
+        height: 6px;
+        background: transparent;
+        top: 2px;
+        left: 3px;
+        border: 3px solid #EC6C49;
+        border-top: none;
+        border-right: none;
+        -webkit-transform: rotate(-45deg);
+        -moz-transform: rotate(-45deg);
+        -o-transform: rotate(-45deg);
+        -ms-transform: rotate(-45deg);
+        transform: rotate(-45deg); }
+    /* line 81, components/_search.scss */
+    #amenities-form label input[type=checkbox]:checked + .check:after {
+      -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
+      filter: alpha(opacity=100);
+      opacity: 1; }
+    /* line 87, components/_search.scss */
+    #amenities-form label .txt {
+      line-height: 16px;
+      font-size: 12px;
+      font-weight: 500;
+      font-family: "Proxima Nova Regular", Helvetica, Arial, sans-serif;
+      font-style: normal;
+      letter-spacing: 0;
+      word-spacing: 0;
+      text-transform: initial;
+      padding-left: 15%;
+      margin-bottom: .2rem; }
+    /* line 93, components/_search.scss */
+    #amenities-form label input[type=checkbox] {
+      display: none; }
 
 /* line 99, components/_search.scss */
 ul.search-nav {
@@ -584,8 +586,8 @@ ul.search-nav {
 /* line 1, components/_thumbnails.scss */
 .thumbnail {
   position: relative;
-  margin-bottom: 5px;
-  padding: 7px;
+  margin-bottom: 0;
+  padding: .7rem 2.5%;
   background-color: #FFF;
   border: 1px solid #ACACAC;
   display: inline-block;
@@ -608,7 +610,7 @@ ul.search-nav {
   .thumbnail.has-special:after {
     position: absolute;
     top: -1px;
-    left: 15px;
+    left: 7%;
     content: '';
     width: 33px;
     height: 47px;
@@ -660,11 +662,11 @@ ul.search-nav {
 
 /* line 88, components/_thumbnails.scss */
 .thumbnail-villa {
-  margin-bottom: 10px; }
+  margin-bottom: 1rem; }
   /* line 91, components/_thumbnails.scss */
   .thumbnail-villa h3 {
     text-align: center;
-    margin: 5px 0; }
+    margin: .5rem 0; }
     /* line 95, components/_thumbnails.scss */
     .thumbnail-villa h3 a {
       line-height: 16px;
@@ -691,7 +693,7 @@ ul.search-nav {
     text-align: center; }
     /* line 106, components/_thumbnails.scss */
     .thumbnail-villa p span {
-      padding: 0 8px;
+      padding: 0 3%;
       border-left: 1px solid black; }
       /* line 110, components/_thumbnails.scss */
       .thumbnail-villa p span:first-child {
@@ -706,7 +708,7 @@ ul.search-nav {
   /* line 124, components/_thumbnails.scss */
   .thumbnail-blog .wrap {
     width: 50%;
-    padding: 10px 0 0 12px;
+    padding: 1rem 0 0 4%;
     display: inline-block; }
     /* line 129, components/_thumbnails.scss */
     .thumbnail-blog .wrap .date {
@@ -949,16 +951,11 @@ ul.search-nav {
 .review {
   border: 1px solid #b9bbbf;
   margin-bottom: 0;
-  font-size: 0.8em;
-  padding: 8px 30px;
-  font-family: "Proxima Nova Regular", 'Helvetica Neue', Arial, Helvetica, sans-serif;
-  font-style: normal;
-  letter-spacing: 1.2px;
-  text-align: center;
+  padding: 1rem 10%;
   -webkit-box-shadow: 3px 3px 4px 0px #c2c2c2;
   -moz-box-shadow: 3px 3px 4px 0px #c2c2c2;
   box-shadow: 3px 3px 4px 0px #c2c2c2; }
-  /* line 16, components/_reviews.scss */
+  /* line 10, components/_reviews.scss */
   .review p {
     line-height: 14pt;
     font-size: 11px;
@@ -968,13 +965,14 @@ ul.search-nav {
     letter-spacing: 0;
     word-spacing: 0;
     text-transform: initial;
-    margin: 0; }
-  /* line 21, components/_reviews.scss */
+    margin: 0;
+    text-align: center; }
+  /* line 16, components/_reviews.scss */
   .review hr {
-    width: 30px;
-    margin: 10px auto 5px;
+    width: 10%;
+    margin: 1rem auto;
     border-top: 2px solid #ec6c49; }
-  /* line 27, components/_reviews.scss */
+  /* line 22, components/_reviews.scss */
   .review cite {
     line-height: 16px;
     font-size: 14px;
