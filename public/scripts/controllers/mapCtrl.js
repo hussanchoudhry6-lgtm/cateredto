@@ -6,6 +6,7 @@ angular.module('cateredTo')
         '$scope',
 function($scope)
 {
+    $scope.selection = null;
     $scope.map = {
         center: {
             latitude: 18.339367,
@@ -22,8 +23,7 @@ function($scope)
         },
         options: {
             scrollwheel: false,
-            panControl: false,
-            minZoom: 8
+            minZoom: 11
         }
     };
 
@@ -33,5 +33,17 @@ function($scope)
             longitude: villa.dblLongitude,
             latitude: villa.dblLatitude
         }
+    }
+
+    $scope.onMarkerClick = function($markerModel)
+    {
+        $markerModel.onClicked();
+        $scope.$apply();
+    }
+
+    $scope.onCloseClick = function($markerModel)
+    {
+        $markerModel.closeClick();
+        $scope.$apply();
     }
 }]);

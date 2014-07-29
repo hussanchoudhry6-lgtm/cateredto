@@ -17,10 +17,24 @@ angular.module('restfulResource', ['ngResource'])
 
 angular.module('cateredTo')
 .factory('Property', ['restfulResource', function($resource) {
-    return $resource(
+    var model = $resource(
         '/properties/:id',
         {id: '@strId'}
     );
+
+    // model.prototype.showWindow = false;
+    model.prototype.templateUrl = 'views/search/mapWindow.html';
+    model.prototype.onClicked = function()
+    {
+        this.showWindow = true;
+    }
+
+    model.prototype.closeClick = function()
+    {
+        this.showWindow = false;
+    }
+
+    return model;
 }]);
 
 angular.module('cateredTo')

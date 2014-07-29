@@ -1,7 +1,26 @@
-<google-map center="map.center" zoom="map.zoom" bound="map.bounds" options="map.options">
+<google-map center="map.center" zoom="map.zoom" bounds="map.bounds" options="map.options">
 
     <marker ng-repeat="villa in properties"
-            coords="villa.coords">
+        coords="villa.coords"
+        click="onMarkerClick">
+
+        <window show="villa.showWindow"
+            coords="villa.coords"
+            closeClick="onCloseClick"
+            templateParameter="villa"
+            isIconVisibleOnClick="false"
+            ng-cloak>
+
+            <div class="thumbnail-villa">
+                <picture info="villa.pictures[0]" has-special="villa.specials_count"></picture>
+                <h3>
+                    <a title="{{villa.strName}}">{{villa.strName}}</a>
+                </h3>
+                <p>{{villa.dblBeds}} bed | {{villa.dblBaths}} bath | sleeps {{villa.intOccu}}</p>
+            </div>
+
+        </window>
+
     </marker>
 
 </google-map>
