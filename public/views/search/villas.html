@@ -10,24 +10,29 @@
 
             <ul class="block-controls search-controls clearfix">
 
-                <li dropdown is-open="isopen.arrive">
-                    <a class="dropdown-toggle button arrow white">Arrive</a>
-                    <div class="dropdown-menu" role="menu" aria-labelledby="arrive">
-                        <datepicker ng-model="search.checkin"></datepicker>
-                    </div>
+                <li>
+                    <a ng-click="open($event, 'checkin')" class="button arrow white"
+                            datepicker-popup="dd-MMMM-yyyy" ng-model="search.checkin"
+                            is-open="isopen.checkin" datepicker-options="dateOptions" min-date="tomorrow" close-text="Close">
+
+                        <i class="glyphicon glyphicon-calendar"></i> Arrive
+                        <tiny>{{search.checkin | date : 'dd-MMMM-yyyy'}}</tiny>
+                    </a>
                 </li>
 
-                <li dropdown is-open="isopen.depart">
-                    <a class="dropdown-toggle button arrow white">Depart</a>
-                    <div class="dropdown-menu" role="menu" aria-labelledby="depart">
-                        <datepicker ng-model="search.checkin"></datepicker>
-                    </div>
+                <li>
+                    <a ng-click="open($event, 'checkout')" class="button arrow white"
+                            datepicker-popup="dd-MMMM-yyyy" ng-model="search.checkout"
+                            is-open="isopen.checkout" datepicker-options="dateOptions" min-date="tomorrow" close-text="Close">
+                        <i class="glyphicon glyphicon-calendar"></i> Depart
+                        <tiny>{{search.checkout | date : 'dd-MMMM-yyyy'}}</tiny>
+                    </a>
                 </li>
 
                 <li dropdown is-open="isopen.beds">
                     <a class="dropdown-toggle button arrow white">{{ search.beds }} Beds</a>
                     <ul class="dropdown-menu" role="menu" aria-label="number of bedrooms">
-                        <li><a ng-click="search.beds = null; isopen.beds = false;"></a></li>
+                        <li><a ng-click="search.beds = null; isopen.beds = false;">#</a></li>
                         <li ng-repeat="n in [] | range : 1 : 6">
                             <a ng-click="search.beds = n; isopen.beds = false;">{{ n }}</a>
                         </li>
@@ -37,7 +42,7 @@
                 <li dropdown is-open="isopen.baths">
                     <a class="dropdown-toggle button arrow white">{{ search.baths }} Baths</a>
                     <ul class="dropdown-menu" role="menu" aria-label="number of bathrooms">
-                        <li><a ng-click="search.baths = null; isopen.baths = false;"></a></li>
+                        <li><a ng-click="search.baths = null; isopen.baths = false;">#</a></li>
                         <li ng-repeat="n in [] | range : 1 : 7">
                             <a ng-click="search.baths = n; isopen.baths = false;">{{ n }}</a>
                         </li>
@@ -47,7 +52,7 @@
                 <li dropdown is-open="isopen.adults">
                     <a class="dropdown-toggle button arrow white">{{ search.adults }} Adults</a>
                     <ul class="dropdown-menu" role="menu" aria-label="number of adults">
-                        <li><a ng-click="search.adults = null; isopen.adults = false;"></a></li>
+                        <li><a ng-click="search.adults = null; isopen.adults = false;">#</a></li>
                         <li ng-repeat="n in [] | range : 1 : 16">
                             <a ng-click="search.adults = n; isopen.adults = false;">{{ n }}</a>
                         </li>
@@ -57,7 +62,7 @@
                 <li dropdown is-open="isopen.children">
                     <a class="dropdown-toggle button arrow white">{{ search.children }} Children</a>
                     <ul class="dropdown-menu" role="menu" aria-label="number of bathrooms">
-                        <li><a ng-click="search.children = '#'; isopen.children = false;"></a></li>
+                        <li><a ng-click="search.children = '#'; isopen.children = false;">#</a></li>
                         <li ng-repeat="n in [] | range : 0 : 16">
                             <a ng-click="search.children = n; isopen.children = false;">{{ n }}</a>
                         </li>
@@ -119,11 +124,7 @@
 
         <div class="row villa-grid">
             <div class="col-md-4 col-xs-6 thumbnail-villa" ng-repeat="villa in properties">
-                <span class="thumbnail has-special">
-                    <a class="clipper" ui-sref="villa.description({strId: villa.strPropId})">
-                        <img ng-src="{{villa.pictures[0].thumbURL}}"  />
-                    </a>
-                </span>
+                <picture info="villa.pictures[0]" has-special="villa.specials_count" ui-sref="villa.description({strId: villa.strPropId})"></picture>
                 <h3>
                     <a ui-sref="villa.description({strId: villa.strPropId})" title="{{villa.strName}}">{{villa.strName}}</a>
                 </h3>

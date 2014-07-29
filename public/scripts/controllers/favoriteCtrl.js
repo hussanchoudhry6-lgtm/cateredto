@@ -4,9 +4,24 @@ angular.module('cateredTo')
     .controller('FavoriteCtrl', [
 
                 '$scope', 'favorites', '$modal', '$http',
-        function($scope,   favorites, $modal, $http) {
+        function($scope,   favorites,   $modal,   $http) {
 
         $scope.favorites = favorites;
+        $scope.selected = {};
+
+        $scope.isSelected = function(villa)
+        {
+            return $scope.selected[villa.strPropId] != undefined;
+        }
+
+        $scope.toggleSelected = function(villa)
+        {
+            if ($scope.selected[villa.strPropId]) {
+                delete $scope.selected[villa.strPropId];
+            } else {
+                $scope.selected[villa.strPropId] = true;
+            }
+        }
 
         $scope.shareUrl = 'http://' + location.host + '/#/favorites/' + $scope.favorites[0].pivot.id;
 

@@ -55,7 +55,7 @@ App::error(function(Designwerk\Common\AlertException $ex, $code)
 {
     return Response::json(array(
         'alert' => $ex->getMessage(),
-    ), 500);
+    ), 400);
 });
 
 App::error(function(Designwerk\Common\ValidationException $ex, $code)

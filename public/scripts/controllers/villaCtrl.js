@@ -3,8 +3,8 @@
 angular.module('cateredTo')
 .controller('VillaCtrl', [
 
-        '$scope', 'ErrorHandler', '$state', 'villa', 'Booking', '$filter', 'Favorite', '$http',
-function($scope,   ErrorHandler,   $state,   villa,   Booking,   $filter,   Favorite, $http) {
+        '$scope', '$state', 'villa', 'Booking', '$filter', 'Favorite',
+function($scope,   $state,   villa,   Booking,   $filter,   Favorite) {
 
     console.log(villa);
 
@@ -43,10 +43,8 @@ function($scope,   ErrorHandler,   $state,   villa,   Booking,   $filter,   Favo
         return booking.$create(
             function()
             {
-                $scope.loading(false);
                 $scope.booking = booking;
-            },
-            ErrorHandler.response
+            }
         );
     }
 

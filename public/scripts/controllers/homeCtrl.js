@@ -22,8 +22,8 @@ function($scope,   properties)
     $scope.next = function()
     {
         $scope.selected.offset += 4;
-        if ($scope.selected.offset >= $scope.villa.pictures.length) {
-            $scope.selected.offset = $scope.villa.pictures.length - 1;
+        if ($scope.selected.offset >= $scope.properties.length) {
+            $scope.selected.offset = $scope.properties.length - 1;
         }
     }
 

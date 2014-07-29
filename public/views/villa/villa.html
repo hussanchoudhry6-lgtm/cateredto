@@ -21,11 +21,7 @@
 
             <ul>
                 <li ng-repeat="p in villa.pictures" ng-style="feedStyle($index)">
-                    <div class="thumbnail">
-                        <div class="clipper">
-                            <img ng-src="{{p.thumbURL}}" ng-class="p.classes" ng-mouseover="selected.picture = p" />
-                        </div>
-                    </div>
+                    <picture info="p" ng-mouseover="selected.picture = p"></picture>
                 </li>
             </ul>
 

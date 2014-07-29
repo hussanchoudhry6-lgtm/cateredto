@@ -3,8 +3,8 @@
 angular.module('cateredTo')
 .controller('BookingCtrl', [
 
-        '$scope', 'ErrorHandler', 'Alert', 'booking', 'Card',
-function($scope,   ErrorHandler,   Alert,   booking,   Card)
+        '$scope', 'booking', 'Card',
+function($scope,   booking,   Card)
 {
     $scope.booking = booking;
     $scope.card = new Card();
@@ -23,13 +23,7 @@ function($scope,   ErrorHandler,   Alert,   booking,   Card)
     $scope.pay = function()
     {
         $scope.loading(true);
-        $scope.card.$create(
-            function()
-            {
-                $scope.loading(false);
-            },
-            ErrorHandler.response
-        );
+        $scope.card.$create();
     }
 
     $scope.resetCard = function()

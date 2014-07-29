@@ -1,6 +1,7 @@
 <?php
 
 use Designwerk\Common\ResourceController;
+use Designwerk\Common\AlertException;
 
 class PropertyController extends ResourceController
 {
@@ -81,6 +82,53 @@ class PropertyController extends ResourceController
                 });
             }
         }
+
+        $hasCheckin  = $this->isDate($input['checkin']);
+        $hasCheckout = $this->isDate($input['checkout']);
+        if ($hasCheckin || $hasCheckout) {
+
+            if (!$hasCheckin || !$hasCheckout) {
+                throw new AlertException('You must choose both arrival and departure dates to filter by availability.');
+            }
+
+            if ($input['checkin'] >= $input['checkout']) {
+                throw new AlertException('Departure date must be after arrival date.');
+            }
+
+            $this->filterByAvailableDates($query, $input['checkin'], $input['checkout']);
+        }
+    }
+
+    protected function isDate(& $val)
+    {
+        return isset($val) && preg_match('/^\d\d\d\d\-\d\d\-\d\d$/', $val);
+    }
+
+    protected function filterByAvailableDates($query, $checkin, $checkout)
+    {
+        $query->has('nonAvailDates', '=', 0, 'and', function($query) use ($checkin, $checkout)
+        {
+            $query->whereNested(function($query) use ($checkin, $checkout)
+            {
+                $query->whereNested(function($query) use ($checkin, $checkout)
+                {
+                    $query->where('dtFromDate', '>=', $checkin)
+                            ->where('dtFromDate', '<', $checkout);
+                });
+
+                $query->whereNested(function($query) use ($checkin, $checkout)
+                {
+                    $query->where('dtToDate', '>', $checkin)
+                            ->where('dtToDate', '<=', $checkout);
+                }, 'or');
+
+                $query->whereNested(function($query) use ($checkin, $checkout)
+                {
+                    $query->where('dtFromDate', '<=', $checkin)
+                            ->where('dtToDate', '>=', $checkout);
+                }, 'or');
+            });
+        });
     }
 
 }
