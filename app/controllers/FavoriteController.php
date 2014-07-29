@@ -54,4 +54,17 @@ class FavoriteController extends \BaseController {
 			return Response::json(['message' => 'Favorite deleted.']);
 		}
 	}
+
+	public function status()
+	{
+		$favorite_id = Input::get('favorite_id');
+		$property_id = Input::get('property_id');
+		$favorite = new Favorite();
+
+		if($favorite->isSaved($property_id, $favorite_id)){
+			return Response::json(['true']);
+		}else{
+			return Response::json(['false']);
+		}
+	}
 }

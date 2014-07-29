@@ -11,7 +11,10 @@
 	],
 	"require": {
 		"laravel/framework": "4.*",
-		"designwerk/laravel-commons": "1.0.*"
+		"designwerk/laravel-commons": "1.0.*",
+        "fbf/laravel-blog": "dev-master",
+        "thujohn/rss": "dev-master",
+        "frozennode/administrator": "dev-master"
 	},
     "require-dev": {
         "itsgoingd/clockwork": "dev-master",

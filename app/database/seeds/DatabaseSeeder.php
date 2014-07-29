@@ -16,8 +16,6 @@ class DatabaseSeeder extends Seeder {
 		$this->call('ImageFileSeeder');
 		$this->call('ReviewSeeder');
 		$this->call('SpecialSeeder');
-		$this->call('UserSeeder');
-		$this->call('FavoriteSeeder');
 	}
 
 }

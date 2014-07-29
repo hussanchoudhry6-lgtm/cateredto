@@ -32,7 +32,10 @@ Route::resource('specials', 'SpecialController', array(
     'only' => array('index'),
 ));
 Route::resource('favorites', 'FavoriteController');
-
+Route::resource('users', 'UserController', array(
+	'only' => array('index')
+));
+Route::post('favorite-status', 'FavoriteController@status');
 Route::post('share', 'ShareController@send');
 Route::get('test/env', 'TestController@env');
 Route::get('test/schema', 'TestController@schema');

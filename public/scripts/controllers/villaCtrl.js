@@ -3,8 +3,8 @@
 angular.module('cateredTo')
 .controller('VillaCtrl', [
 
-        '$scope', 'ErrorHandler', '$state', 'villa', 'Booking', '$filter', 'Favorite',
-function($scope,   ErrorHandler,   $state,   villa,   Booking,   $filter,   Favorite) {
+        '$scope', 'ErrorHandler', '$state', 'villa', 'Booking', '$filter', 'Favorite', '$http',
+function($scope,   ErrorHandler,   $state,   villa,   Booking,   $filter,   Favorite, $http) {
 
     console.log(villa);
 
@@ -13,6 +13,8 @@ function($scope,   ErrorHandler,   $state,   villa,   Booking,   $filter,   Favo
         picture: villa.pictures[0],
         offset: 0
     };
+
+
 
 
     $scope.saved = false;
@@ -24,6 +26,7 @@ function($scope,   ErrorHandler,   $state,   villa,   Booking,   $filter,   Favo
             $scope.saved = true;
         });
     }
+
 
     $scope.getQuote = function()
     {
