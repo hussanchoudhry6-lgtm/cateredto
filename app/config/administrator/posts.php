@@ -21,7 +21,7 @@ return array(
      *
      * @type string
      */
-    'model' => 'Fbf\LaravelBlog\Post',
+    'model' => 'Post',
 
     /**
      * The columns array

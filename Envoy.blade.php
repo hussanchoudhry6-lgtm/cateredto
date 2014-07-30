@@ -7,12 +7,18 @@
 @task('deploy-dev', ['on' => 'dev'])
     sudo su -
     cd /var/www/cateredto.dev
+
+    git fetch
     git checkout origin/develop
-    composer dumpautoload
     chown -R www-data:www-data app/storage
-    composer update
-    bower update --allow-root
+    chown -R www-data:www-data public/uploads
+
     composer dumpautoload
+    composer update
+    composer dumpautoload
+
+    bower update --allow-root
+
     php artisan migrate --env=dev
 @endtask
 
