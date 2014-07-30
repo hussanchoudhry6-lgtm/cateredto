@@ -1,7 +1,25 @@
+html {
+
+    @media screen and (max-width: $screen-lg-min) {
+        font-size: 9.5px;
+    }
+
+    @media screen and (max-width: $screen-md-min) {
+        font-size: 9px;
+    }
+
+    @media screen and (max-width: $screen-sm-min) {
+        font-size: 8.5px;
+    }
+}
+
 body {
-  background: url('../images/bground.jpg');
-  font-family: Helvetica, Arial, sans-serif;
-  color: $black;
+    background: url('../images/bground.jpg');
+
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 1.4rem;
+    line-height: 1.4rem;
+    color: $black;
 
     #content {
         position: relative;

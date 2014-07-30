@@ -116,15 +116,15 @@
 
             #search-filters {
                 width: 65%;
-                margin-bottom: -5px;
+                margin-bottom: -1rem;
                 display: inline-block;
                 word-spacing: -5px;
 
                 li {
                     display: inline-block;
                     width: 49.9%;
-                    padding-right: 10px;
-                    padding-bottom: 10px;
+                    padding-right: 2.5%;
+                    padding-bottom: 1rem;
                 }
             }
 
@@ -152,9 +152,13 @@
 
         #masthead-strapline {
             @include strapline;
-            margin-top: 140px;
-            margin-bottom: 45px;
+            margin-top: 14rem;
+            margin-bottom: 4.5rem;
             display: block;
+
+            @media screen and (max-width: $screen-md-min) {
+                margin-top: 8rem;
+            }
 
             small {
                 @include strapline-small;

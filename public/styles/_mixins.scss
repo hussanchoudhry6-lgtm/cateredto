@@ -32,7 +32,7 @@
 }
 
 @mixin nav-menu {
-    @include fonts($font:'Proxima Nova Regular', $size:13px, $upper:true, $ls:2px);
+    @include fonts($font:'Proxima Nova Regular', $size:1.3rem, $upper:true, $ls:2px);
 }
 
 @mixin header-strapline {
@@ -40,7 +40,7 @@
     color: $white;
 }
 @mixin strapline {
-    @include fonts($size:2.9rem, $weight:bold, $line:100%, $i:italic);
+    @include fonts($size:2.9rem, $weight:bold, $line:2.6rem, $i:italic);
 }
 
 @mixin strapline-small {
@@ -48,7 +48,7 @@
 }
 
 @mixin temperature {
-    @include fonts($size:5rem, $line:0.9rem);
+    @include fonts($size:5rem);
 }
 
 @mixin h1 {

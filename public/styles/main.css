@@ -10,38 +10,41 @@ h2 {
   letter-spacing: 0;
   word-spacing: 0;
   text-transform: uppercase;
-  margin: 0; }
+  margin: 0;
+  margin-bottom: 5px; }
+  /* line 6, _misc.scss */
+  h2.sub-heading {
+    margin-top: 15px; }
+  /* line 10, _misc.scss */
+  h2.orange {
+    color: #ec6c49; }
 
-/* line 6, _misc.scss */
+/* line 16, _misc.scss */
 ul {
   padding-left: 0; }
 
-/* line 10, _misc.scss */
-a, button {
-  color: #EC6C49;
-  cursor: pointer; }
-  /* line 14, _misc.scss */
-  a:hover, button:hover {
-    text-decoration: none;
-    color: #e1342b; }
-  /* line 19, _misc.scss */
-  a:focus, button:focus {
-    outline-offset: 0;
-    text-decoration: none;
-    outline: 0; }
+/* line 20, _misc.scss */
+ul.datepicker-legend {
+  display: table;
+  width: 100%;
+  list-style: none;
+  margin: 10px 20px; }
+  /* line 26, _misc.scss */
+  ul.datepicker-legend li {
+    display: table-cell; }
 
-/* line 26, _misc.scss */
+/* line 32, _misc.scss */
 .push-bottom {
   margin-bottom: 3rem; }
 
-/* line 71, _misc.scss */
+/* line 36, _misc.scss */
 .clipper {
   display: block;
   width: 100%;
   height: 100%;
   overflow: hidden; }
 
-/* line 78, _misc.scss */
+/* line 43, _misc.scss */
 .loading {
   position: fixed;
   z-index: 1;
@@ -50,79 +53,78 @@ a, button {
   margin-top: -64px;
   margin-left: -52px; }
 
-/* line 87, _misc.scss */
+/* line 52, _misc.scss */
 .side-arrow {
   position: absolute;
   height: 100%;
   top: 0; }
-  /* line 92, _misc.scss */
+  /* line 57, _misc.scss */
   .side-arrow .icon {
     position: absolute;
     top: 50%;
     margin-top: -0.8rem; }
 
-/* line 99, _misc.scss */
+/* line 64, _misc.scss */
 .description {
   white-space: pre-line; }
 
-/* line 103, _misc.scss */
+/* line 68, _misc.scss */
 sup {
   top: -0.2em;
   font-size: 80%; }
 
-/* line 108, _misc.scss */
-ul.datepicker-legend {
-  display: table;
-  width: 100%;
-  list-style: none;
-  margin: 10px 20px; }
-  /* line 114, _misc.scss */
-  ul.datepicker-legend li {
-    display: table-cell; }
-
-/* line 119, _misc.scss */
+/* line 75, _misc.scss */
 .block-title {
   text-transform: uppercase;
   margin: 20px 0 10px 5px;
   font-weight: bold;
   font-size: 0.9em; }
 
-/* line 126, _misc.scss */
+/* line 82, _misc.scss */
 .orange-border {
   border-color: #ec6c49;
   border-style: solid;
   border-width: 0;
   padding: .5rem; }
-  /* line 132, _misc.scss */
+  /* line 88, _misc.scss */
   .orange-border.left {
     padding-left: 2%;
     border-left-width: 2px; }
-  /* line 137, _misc.scss */
+  /* line 93, _misc.scss */
   .orange-border.right {
     padding-right: 2%;
     border-right-width: 2px; }
 
-/* line 143, _misc.scss */
+/* line 99, _misc.scss */
 .section-container {
   padding-left: 16px;
   padding-right: 16px; }
 
-/* line 148, _misc.scss */
+/* line 104, _misc.scss */
 .right-align {
   text-align: right; }
 
-/* line 152, _misc.scss */
-.arrow-down-right {
-  border: 5px solid transparent;
-  border-right-color: #ec6c49;
-  border-bottom-color: #ec6c49; }
+@media screen and (max-width: 1200px) {
+  /* line 1, components/_body.scss */
+  html {
+    font-size: 9.5px; } }
+@media screen and (max-width: 922px) {
+  /* line 1, components/_body.scss */
+  html {
+    font-size: 9px; } }
+@media screen and (max-width: 768px) {
+  /* line 1, components/_body.scss */
+  html {
+    font-size: 8.5px; } }
 
-/* line 1, components/_body.scss */
+/* line 16, components/_body.scss */
 body {
   background: url("../images/bground.jpg");
   font-family: Helvetica, Arial, sans-serif;
+  font-size: 1.4rem;
+  line-height: 1.4rem;
   color: black; }
-  /* line 6, components/_body.scss */
+  /* line 24, components/_body.scss */
   body #content {
     position: relative;
     margin-bottom: 200px;
@@ -134,10 +136,10 @@ body {
     -webkit-box-shadow: 0px 0px 38px 5px rgba(163, 162, 161, 0.9);
     -moz-box-shadow: 0px 0px 38px 5px rgba(163, 162, 161, 0.9);
     box-shadow: 0px 0px 38px 5px rgba(163, 162, 161, 0.9); }
-    /* line 19, components/_body.scss */
+    /* line 37, components/_body.scss */
     body #content #body-content-container {
       position: relative; }
-      /* line 22, components/_body.scss */
+      /* line 40, components/_body.scss */
       body #content #body-content-container #gradient {
         position: absolute;
         top: 0;
@@ -157,14 +159,14 @@ body {
         /* W3C */
         filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#00ffffff', endColorstr='#ffffff',GradientType=0 );
         /* IE6-9 */ }
-      /* line 36, components/_body.scss */
+      /* line 54, components/_body.scss */
       body #content #body-content-container #body-background {
         position: absolute;
         top: 190px;
         width: 100%;
         height: 250px;
         background-color: #FFF; }
-      /* line 44, components/_body.scss */
+      /* line 62, components/_body.scss */
       body #content #body-content-container #footer-background {
         position: absolute;
         bottom: 0;
@@ -173,7 +175,7 @@ body {
         background: url("../images/footer.jpg");
         background-repeat: no-repeat;
         background-position: left bottom; }
-      /* line 54, components/_body.scss */
+      /* line 72, components/_body.scss */
       body #content #body-content-container .view-container {
         position: relative;
         padding: 0 30px; }
@@ -232,8 +234,8 @@ header {
           background-color: #e1342b; }
         /* line 41, components/_header.scss */
         header nav #header-navigation > li a {
-          line-height: 13px;
-          font-size: 13px;
+          line-height: 1.3rem;
+          font-size: 1.3rem;
           font-weight: 500;
           font-family: "Proxima Nova Regular", Helvetica, Arial, sans-serif;
           font-style: normal;
@@ -410,7 +412,7 @@ ul.block-controls {
   margin-left: -1.5%;
   margin-right: -1.5%;
   padding-top: .5rem;
-  margin-bottom: 1.5rem; }
+  margin-bottom: 0; }
   /* line 18, components/_block-controls.scss */
   ul.block-controls > li {
     position: relative;
@@ -587,7 +589,7 @@ ul.search-nav {
 .thumbnail {
   position: relative;
   margin-bottom: 0;
-  padding: .7rem 2.5%;
+  padding: 1rem;
   background-color: #FFF;
   border: 1px solid #ACACAC;
   display: inline-block;
@@ -598,15 +600,17 @@ ul.search-nav {
   box-shadow: 3px 3px 4px 0 #C2C2C2; }
   /* line 15, components/_thumbnails.scss */
   .thumbnail.main {
-    height: 400px; }
-  /* line 19, components/_thumbnails.scss */
+    width: 100%;
+    height: 50rem;
+    margin-bottom: 1.5rem; }
+  /* line 21, components/_thumbnails.scss */
   .thumbnail img {
     width: 100%; }
-  /* line 23, components/_thumbnails.scss */
+  /* line 25, components/_thumbnails.scss */
   .thumbnail.fit-height img {
     height: 100%;
     width: auto; }
-  /* line 28, components/_thumbnails.scss */
+  /* line 30, components/_thumbnails.scss */
   .thumbnail.has-special:after {
     position: absolute;
     top: -1px;
@@ -615,12 +619,12 @@ ul.search-nav {
     width: 33px;
     height: 47px;
     background-image: url("/images/special_banner.png"); }
-  /* line 38, components/_thumbnails.scss */
+  /* line 40, components/_thumbnails.scss */
   .thumbnail:hover .selectable:after {
     -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=30)";
     filter: alpha(opacity=30);
     opacity: 0.5; }
-  /* line 44, components/_thumbnails.scss */
+  /* line 46, components/_thumbnails.scss */
   .thumbnail .selectable {
     position: absolute;
     width: 17px;
@@ -634,7 +638,7 @@ ul.search-nav {
     background: -ms-linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
     background: linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
     filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#fcfff4', endColorstr='#b3bead',GradientType=0 ); }
-    /* line 58, components/_thumbnails.scss */
+    /* line 60, components/_thumbnails.scss */
     .thumbnail .selectable:after {
       -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
       filter: alpha(opacity=0);
@@ -654,20 +658,20 @@ ul.search-nav {
       -o-transform: rotate(-45deg);
       -ms-transform: rotate(-45deg);
       transform: rotate(-45deg); }
-  /* line 80, components/_thumbnails.scss */
+  /* line 82, components/_thumbnails.scss */
   .thumbnail.selected .selectable:after {
     -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
     filter: alpha(opacity=100);
     opacity: 1; }
 
-/* line 88, components/_thumbnails.scss */
+/* line 90, components/_thumbnails.scss */
 .thumbnail-villa {
   margin-bottom: 1rem; }
-  /* line 91, components/_thumbnails.scss */
+  /* line 93, components/_thumbnails.scss */
   .thumbnail-villa h3 {
     text-align: center;
     margin: .5rem 0; }
-    /* line 95, components/_thumbnails.scss */
+    /* line 97, components/_thumbnails.scss */
     .thumbnail-villa h3 a {
       line-height: 1.6rem;
       font-size: 1.6rem;
@@ -678,7 +682,7 @@ ul.search-nav {
       word-spacing: 0;
       text-transform: initial;
       color: black; }
-  /* line 100, components/_thumbnails.scss */
+  /* line 102, components/_thumbnails.scss */
   .thumbnail-villa p {
     line-height: 1.2rem;
     font-size: 1.2rem;
@@ -691,26 +695,26 @@ ul.search-nav {
     width: 100%;
     margin-bottom: 0;
     text-align: center; }
-    /* line 106, components/_thumbnails.scss */
+    /* line 108, components/_thumbnails.scss */
     .thumbnail-villa p span {
       padding: 0 3%;
       border-left: 1px solid black; }
-      /* line 110, components/_thumbnails.scss */
+      /* line 112, components/_thumbnails.scss */
       .thumbnail-villa p span:first-child {
         border-left: 0; }
 
-/* line 117, components/_thumbnails.scss */
+/* line 119, components/_thumbnails.scss */
 .thumbnail-blog {
   word-spacing: -4px; }
-  /* line 120, components/_thumbnails.scss */
+  /* line 122, components/_thumbnails.scss */
   .thumbnail-blog .thumbnail {
     width: 50%; }
-  /* line 124, components/_thumbnails.scss */
+  /* line 126, components/_thumbnails.scss */
   .thumbnail-blog .wrap {
     width: 50%;
     padding: 1rem 0 0 4%;
     display: inline-block; }
-    /* line 129, components/_thumbnails.scss */
+    /* line 131, components/_thumbnails.scss */
     .thumbnail-blog .wrap .date {
       line-height: 1.4rem;
       font-size: 1.4rem;
@@ -720,7 +724,7 @@ ul.search-nav {
       letter-spacing: 0;
       word-spacing: 0;
       text-transform: initial; }
-    /* line 133, components/_thumbnails.scss */
+    /* line 135, components/_thumbnails.scss */
     .thumbnail-blog .wrap h4 {
       line-height: 2.6rem;
       font-size: 2.6rem;
@@ -732,7 +736,7 @@ ul.search-nav {
       text-transform: initial;
       color: #ec6c49;
       margin-top: 0; }
-    /* line 138, components/_thumbnails.scss */
+    /* line 140, components/_thumbnails.scss */
     .thumbnail-blog .wrap .description {
       line-height: 1.6rem;
       font-size: 1.3rem;
@@ -748,7 +752,7 @@ ul.search-nav {
   position: relative;
   border-left: 2px solid #ec6c49;
   border-right: 2px solid #ec6c49;
-  padding: 10px; }
+  padding: 1rem; }
   /* line 7, components/_picture-feed.scss */
   .picture-feed-component .icon-previous-arrow {
     left: -8px;
@@ -800,8 +804,8 @@ ul.search-nav {
       .picture-feed-component ul li .thumbnail {
         display: block;
         margin: 0 auto;
-        padding: 7px;
-        width: 140px;
+        padding: 0.5rem;
+        width: 90%;
         height: 100px; }
   /* line 68, components/_picture-feed.scss */
   .picture-feed-component.home-page ul {
@@ -817,11 +821,11 @@ ul.search-nav {
   width: 100%;
   height: 160px;
   margin: 0 auto; }
-@media (max-width: 1200) {
+@media (max-width: 1200px) {
   /* line 11, components/_villa-details-page.scss */
   .villa-grid .thumbnail {
     height: 105px; } }
-@media (max-width: 922) {
+@media (max-width: 922px) {
   /* line 17, components/_villa-details-page.scss */
   .villa-grid .thumbnail {
     height: 90px; } }
@@ -920,30 +924,22 @@ ul.search-nav {
   min-height: 300px;
   padding-bottom: 20px; }
 /* line 122, components/_villa-details-page.scss */
-.villa-details-page .section-title {
-  font-size: 1.8em;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  font-style: italic;
-  color: #ec6c49;
-  margin-bottom: 10px; }
-/* line 131, components/_villa-details-page.scss */
 .villa-details-page .reserve-now {
   background-color: #e4331a;
   color: white;
   text-align: center; }
-  /* line 136, components/_villa-details-page.scss */
+  /* line 127, components/_villa-details-page.scss */
   .villa-details-page .reserve-now:hover {
     background-color: #ec6c49; }
-/* line 143, components/_villa-details-page.scss */
+/* line 134, components/_villa-details-page.scss */
 .villa-details-page .actions .block-controls {
   margin: 10px 0; }
-/* line 147, components/_villa-details-page.scss */
+/* line 138, components/_villa-details-page.scss */
 .villa-details-page .actions a {
   background-color: #e9e9ea;
   font-size: 1.2em;
   letter-spacing: 0.1em; }
-  /* line 152, components/_villa-details-page.scss */
+  /* line 143, components/_villa-details-page.scss */
   .villa-details-page .actions a .glyphicon {
     color: #ec6c49; }
 
@@ -1011,7 +1007,7 @@ ul.search-nav {
     width: 60%; }
     /* line 30, components/_masthead.scss */
     #masthead #details .unit .top-wrap #temperature {
-      line-height: 0.9rem;
+      line-height: 5rem;
       font-size: 5rem;
       font-weight: 500;
       font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
@@ -1088,15 +1084,15 @@ ul.search-nav {
   /* line 117, components/_masthead.scss */
   #masthead #details #quick-search #search-filters {
     width: 65%;
-    margin-bottom: -5px;
+    margin-bottom: -1rem;
     display: inline-block;
     word-spacing: -5px; }
     /* line 123, components/_masthead.scss */
     #masthead #details #quick-search #search-filters li {
       display: inline-block;
       width: 49.9%;
-      padding-right: 10px;
-      padding-bottom: 10px; }
+      padding-right: 2.5%;
+      padding-bottom: 1rem; }
   /* line 131, components/_masthead.scss */
   #masthead #details #quick-search #search {
     width: 34%;
@@ -1124,7 +1120,7 @@ ul.search-nav {
       margin-top: 5px; }
   /* line 153, components/_masthead.scss */
   #masthead #details #masthead-strapline {
-    line-height: 100%;
+    line-height: 2.6rem;
     font-size: 2.9rem;
     font-weight: bold;
     font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
@@ -1132,10 +1128,14 @@ ul.search-nav {
     letter-spacing: 0;
     word-spacing: 0;
     text-transform: initial;
-    margin-top: 140px;
-    margin-bottom: 45px;
+    margin-top: 14rem;
+    margin-bottom: 4.5rem;
     display: block; }
-    /* line 159, components/_masthead.scss */
+    @media screen and (max-width: 922px) {
+      /* line 153, components/_masthead.scss */
+      #masthead #details #masthead-strapline {
+        margin-top: 8rem; } }
+    /* line 163, components/_masthead.scss */
     #masthead #details #masthead-strapline small {
       line-height: 1.4rem;
       font-size: 1.4rem;
@@ -1148,17 +1148,32 @@ ul.search-nav {
       margin-top: 10px;
       display: block;
       text-align: right; }
-    /* line 166, components/_masthead.scss */
+    /* line 170, components/_masthead.scss */
     #masthead #details #masthead-strapline::before, #masthead #details #masthead-strapline::after {
       content: ''; }
 
 /* line 1, components/_buttons.scss */
+a, button {
+  color: #EC6C49;
+  cursor: pointer; }
+  /* line 5, components/_buttons.scss */
+  a:hover, button:hover {
+    text-decoration: none;
+    color: #e1342b; }
+  /* line 10, components/_buttons.scss */
+  a:focus, button:focus {
+    outline-offset: 0;
+    text-decoration: none;
+    outline: 0; }
+
+/* line 17, components/_buttons.scss */
 .button {
   display: block;
   width: 100%;
   height: 100%;
-  padding: 8px 5px; }
-  /* line 7, components/_buttons.scss */
+  padding: 8px 5px;
+  cursor: pointer; }
+  /* line 24, components/_buttons.scss */
   .button.white {
     line-height: 1.5rem;
     font-size: 1.5rem;
@@ -1172,7 +1187,7 @@ ul.search-nav {
     border: 1px solid #B9BBBF;
     background-color: #FFF;
     color: #000; }
-    /* line 15, components/_buttons.scss */
+    /* line 32, components/_buttons.scss */
     .button.white.arrow::after {
       content: '';
       position: absolute;
@@ -1182,7 +1197,7 @@ ul.search-nav {
       border: 5px solid transparent;
       border-right-color: #ec6c49;
       border-bottom-color: #ec6c49; }
-  /* line 27, components/_buttons.scss */
+  /* line 44, components/_buttons.scss */
   .button.orange {
     line-height: 1.8rem;
     font-size: 1.8rem;
@@ -1196,10 +1211,10 @@ ul.search-nav {
     color: white;
     border: 0;
     text-align: center; }
-    /* line 34, components/_buttons.scss */
+    /* line 51, components/_buttons.scss */
     .button.orange:hover {
       background-color: #E1342B; }
-  /* line 39, components/_buttons.scss */
+  /* line 56, components/_buttons.scss */
   .button.grey {
     line-height: 1.8rem;
     font-size: 1.8rem;
@@ -1212,7 +1227,7 @@ ul.search-nav {
     background-color: #b9bbbf;
     color: black;
     border: 0; }
-    /* line 45, components/_buttons.scss */
+    /* line 62, components/_buttons.scss */
     .button.grey.glyphicon span {
       margin-right: 5px; }
 

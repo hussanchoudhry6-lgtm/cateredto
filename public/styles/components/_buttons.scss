@@ -1,8 +1,25 @@
+a, button {
+    color: #EC6C49;
+    cursor: pointer;
+
+    &:hover {
+        text-decoration: none;
+        color: #e1342b;
+    }
+
+    &:focus {
+        outline-offset: 0;
+        text-decoration: none;
+        outline: 0;
+    }
+}
+
 .button {
     display: block;
     width: 100%;
     height: 100%;
     padding: 8px 5px;
+    cursor: pointer;
 
     &.white {
         @include font-button-white;

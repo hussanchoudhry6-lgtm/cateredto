@@ -2,7 +2,7 @@
     position: relative;
     border-left: 2px solid $primary;
     border-right: 2px solid $primary;
-    padding: 10px;
+    padding: 1rem;
 
     .icon-previous-arrow {
         left: -8px;
@@ -57,8 +57,8 @@
             .thumbnail {
                 display: block;
                 margin: 0 auto;
-                padding: 7px;
-                width: 140px;
+                padding: 0.5rem;
+                width: 90%;
                 height: 100px;
             }
         }
