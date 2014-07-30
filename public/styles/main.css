@@ -871,77 +871,80 @@ ul.search-nav {
   text-transform: uppercase;
   color: #4d4d4d; }
 
-/* line 57, components/_villa-details-page.scss */
-.villa-details-page .villa-name {
-  font-size: 2.2em; }
-/* line 61, components/_villa-details-page.scss */
-.villa-details-page .villa-stats {
-  font-size: 1.2em;
-  letter-spacing: 0.1em;
-  margin-left: 10px;
-  display: inline-block; }
-/* line 68, components/_villa-details-page.scss */
-.villa-details-page .content-container.main {
-  width: 100%;
-  height: 400px;
-  padding: 14px !important; }
-  /* line 73, components/_villa-details-page.scss */
-  .villa-details-page .content-container.main .img-container {
+/* line 55, components/_villa-details-page.scss */
+.villa-details-page {
+  margin-top: 5rem; }
+  /* line 58, components/_villa-details-page.scss */
+  .villa-details-page .villa-name {
+    font-size: 2.2em; }
+  /* line 62, components/_villa-details-page.scss */
+  .villa-details-page .villa-stats {
+    font-size: 1.2em;
+    letter-spacing: 0.1em;
+    margin-left: 10px;
+    display: inline-block; }
+  /* line 69, components/_villa-details-page.scss */
+  .villa-details-page .content-container.main {
     width: 100%;
-    height: 100%; }
-    /* line 77, components/_villa-details-page.scss */
-    .villa-details-page .content-container.main .img-container img:hover {
-      opacity: 1; }
-/* line 84, components/_villa-details-page.scss */
-.villa-details-page ul.villa-nav {
-  list-style: none;
-  background-color: #ec6c49;
-  margin-bottom: 20px;
-  width: 100%;
-  display: table; }
-  /* line 91, components/_villa-details-page.scss */
-  .villa-details-page ul.villa-nav li {
-    display: table-cell; }
-    /* line 94, components/_villa-details-page.scss */
-    .villa-details-page ul.villa-nav li a {
-      display: block;
-      height: 100%;
-      color: white;
-      padding: 0 10px;
-      font-size: 0.85em;
-      line-height: 1.8em;
-      text-transform: uppercase;
-      text-align: center;
-      border-color: transparent;
-      border-style: solid;
-      border-width: 0 1px; }
-      /* line 109, components/_villa-details-page.scss */
-      .villa-details-page ul.villa-nav li a.active {
-        background-color: #e4331a;
-        border-color: white; }
-/* line 117, components/_villa-details-page.scss */
-.villa-details-page .villa-info {
-  min-height: 300px;
-  padding-bottom: 20px; }
-/* line 122, components/_villa-details-page.scss */
-.villa-details-page .reserve-now {
-  background-color: #e4331a;
-  color: white;
-  text-align: center; }
-  /* line 127, components/_villa-details-page.scss */
-  .villa-details-page .reserve-now:hover {
-    background-color: #ec6c49; }
-/* line 134, components/_villa-details-page.scss */
-.villa-details-page .actions .block-controls {
-  margin: 10px 0; }
-/* line 138, components/_villa-details-page.scss */
-.villa-details-page .actions a {
-  background-color: #e9e9ea;
-  font-size: 1.2em;
-  letter-spacing: 0.1em; }
-  /* line 143, components/_villa-details-page.scss */
-  .villa-details-page .actions a .glyphicon {
-    color: #ec6c49; }
+    height: 400px;
+    padding: 14px !important; }
+    /* line 74, components/_villa-details-page.scss */
+    .villa-details-page .content-container.main .img-container {
+      width: 100%;
+      height: 100%; }
+      /* line 78, components/_villa-details-page.scss */
+      .villa-details-page .content-container.main .img-container img:hover {
+        opacity: 1; }
+  /* line 85, components/_villa-details-page.scss */
+  .villa-details-page ul.villa-nav {
+    list-style: none;
+    background-color: #ec6c49;
+    margin-bottom: 20px;
+    width: 100%;
+    display: table; }
+    /* line 92, components/_villa-details-page.scss */
+    .villa-details-page ul.villa-nav li {
+      display: table-cell; }
+      /* line 95, components/_villa-details-page.scss */
+      .villa-details-page ul.villa-nav li a {
+        display: block;
+        height: 100%;
+        color: white;
+        padding: 0 10px;
+        font-size: 0.85em;
+        line-height: 1.8em;
+        text-transform: uppercase;
+        text-align: center;
+        border-color: transparent;
+        border-style: solid;
+        border-width: 0 1px; }
+        /* line 110, components/_villa-details-page.scss */
+        .villa-details-page ul.villa-nav li a.active {
+          background-color: #e4331a;
+          border-color: white; }
+  /* line 118, components/_villa-details-page.scss */
+  .villa-details-page .villa-info {
+    min-height: 300px;
+    padding-bottom: 20px; }
+  /* line 123, components/_villa-details-page.scss */
+  .villa-details-page .reserve-now {
+    background-color: #e4331a;
+    color: white;
+    text-align: center; }
+    /* line 128, components/_villa-details-page.scss */
+    .villa-details-page .reserve-now:hover {
+      background-color: #ec6c49; }
+  /* line 135, components/_villa-details-page.scss */
+  .villa-details-page .actions .block-controls {
+    margin: 10px 0; }
+  /* line 139, components/_villa-details-page.scss */
+  .villa-details-page .actions a {
+    background-color: #e9e9ea;
+    font-size: 1.2em;
+    letter-spacing: 0.1em; }
+    /* line 144, components/_villa-details-page.scss */
+    .villa-details-page .actions a .glyphicon {
+      color: #ec6c49; }
 
 /* line 1, components/_reviews.scss */
 .review {
