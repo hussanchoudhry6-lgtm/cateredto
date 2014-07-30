@@ -12,17 +12,22 @@ function()
             info: '=',
             hasSpecial: '=',
             selectable: '@',
-            selected: '='
+            selected: '=',
+            srcProp: '@'
         },
         replace: true,
         template: '<span class="thumbnail" ng-class="classify()">'
                     + '<a class="clipper">'
-                        + '<img ng-src="{{info.thumbURL}}"  />'
+                        + '<img ng-src="{{info[srcProp]}}"  />'
                     + '</a>'
                     + '<span ng-if="selectable" class="selectable"></span>'
                 + '</span>',
         controller: function($scope)
         {
+            if (!$scope.srcProp) {
+                $scope.srcProp = 'thumbURL';
+            }
+
             $scope.classify = function()
             {
                 return {
