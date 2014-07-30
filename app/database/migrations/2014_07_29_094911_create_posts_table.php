@@ -31,6 +31,7 @@ class CreatePostsTable extends Migration {
             $table->enum('status', array('DRAFT', 'APPROVED'))->default('DRAFT');
 	        $table->dateTime('published_date')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
 	}
 

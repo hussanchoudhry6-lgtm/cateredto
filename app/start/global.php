@@ -20,6 +20,10 @@ ClassLoader::addDirectories(array(
 
 ));
 
+App::bind('Fbf\LaravelBlog\PostsController', function() {
+    return new Fbf\LaravelBlog\PostsController(new Post);
+});
+
 /*
 |--------------------------------------------------------------------------
 | Application Error Logger
