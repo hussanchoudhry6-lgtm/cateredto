@@ -22,8 +22,8 @@ angular.module('cateredTo')
         {id: '@strId'}
     );
 
-    // model.prototype.showWindow = false;
     model.prototype.templateUrl = 'views/search/mapWindow.html';
+
     model.prototype.onClicked = function()
     {
         this.showWindow = true;
@@ -70,9 +70,17 @@ angular.module('cateredTo')
 }]);
 
 angular.module('cateredTo')
-    .factory('Favorite', ['restfulResource', function($resource) {
+.factory('Favorite', ['restfulResource', function($resource) {
     return $resource(
         '/favorites/:id',
+        {id: '@id'}
+    );
+}]);
+
+angular.module('cateredTo')
+.factory('Post', ['restfulResource', function($resource) {
+    return $resource(
+        '/posts/:id',
         {id: '@id'}
     );
 }]);

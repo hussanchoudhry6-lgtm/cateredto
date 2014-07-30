@@ -3,21 +3,18 @@
 class Property extends UniqueRefModel
 {
     protected $table = 'properties';
-    protected $guarded = array('id', 'links');
+    protected $guarded = array('id');
     protected $hidden = array('dblLongitude', 'dblLatitude');
     protected $appends = array('coords');
     protected $uniqueKey = array('strPropId');
 
 
-    public function getLinksAttribute()
-    {
-        return array(
-            'show' => URL::route('properties.show', array('strId' => $this->attributes['strPropId'])),
-        );
-    }
-
     public function getCoordsAttribute()
     {
+        if (!isset($this->attributes['dblLatitude']) || !isset($this->attributes['dblLongitude'])) {
+            return null;
+        }
+
         return array(
             'latitude'  => $this->attributes['dblLatitude'],
             'longitude' => $this->attributes['dblLongitude'],

@@ -24,36 +24,14 @@
 <h2 class="sub-heading">BLOG ON ST.JOHN</h2>
 <div class="row push-bottom">
 
-    <div class="col-sm-4 thumbnail-blog">
+    <div class="col-sm-4 thumbnail-blog" ng-repeat="post in posts">
         <div class="thumbnail">
-            <a href="#"><img src="http://www.placehold.it/130x170" /></a>
+            <a><img ng-src="{{post.links.thumb}}" /></a>
         </div>
         <div class="wrap">
-            <time class="date">24.05.2014</time>
-            <h4>Party on St.John</h4>
-            <p class="description">Maecenas euis sodales lacinia. Suspendisse at vel ut. Cras molestie mi ac justo.</p>
-        </div>
-    </div>
-
-    <div class="col-sm-4 thumbnail-blog">
-        <div class="thumbnail">
-            <a href="#"><img src="http://www.placehold.it/130x170" /></a>
-        </div>
-        <div class="wrap">
-            <time class="date">02.12.2014</time>
-            <h4>I do. I really do</h4>
-            <p class="description">Maecenas euis sodales lacinia. Suspendisse at vel ut. Cras molestie mi ac justo.</p>
-        </div>
-    </div>
-
-    <div class="col-sm-4 thumbnail-blog">
-        <div class="thumbnail">
-            <a href="#"><img src="http://www.placehold.it/130x170" /></a>
-        </div>
-        <div class="wrap">
-            <time class="date">01.04.2014</time>
-            <h4>OH BOYS' NIGHT!</h4>
-            <p class="description">Maecenas euis sodales lacinia. Suspendisse at vel ut. Cras molestie mi ac justo.</p>
+            <time class="date">{{post.published_date}}</time>
+            <h4>{{post.title}}</h4>
+            <p class="description">{{post.summary}}</p>
         </div>
     </div>
 

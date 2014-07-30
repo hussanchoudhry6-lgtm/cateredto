@@ -21,6 +21,11 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider) {
                     return data;
                 });
             },
+            posts: function(Post) {
+                return Post.query({scope: 'home'}).$promise.then(function(data) {
+                    return data;
+                });
+            }
         }
     });
 

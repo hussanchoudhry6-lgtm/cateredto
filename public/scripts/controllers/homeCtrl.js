@@ -3,10 +3,12 @@
 angular.module('cateredTo')
 .controller('HomeCtrl', [
 
-        '$scope', 'properties',
-function($scope,   properties)
+        '$scope', 'properties', 'posts',
+function($scope,   properties,   posts)
 {
     $scope.properties = properties;
+    $scope.posts = posts;
+
     $scope.selected = {
         offset: 0
     };
