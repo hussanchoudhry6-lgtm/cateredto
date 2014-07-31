@@ -1,22 +1,22 @@
 
 <div class="row">
-    <div id="villa-header" class="col-md-offset-4 col-md-4">
+    <div id="villa-header" class="col-md-offset-4 col-md-5">
         <h2 >YOUR VILLA SELECTION</h2>
         <div id="sort-by">
             <p class="pull-left">SORT BY</p>
-            <div id="sort-by-drop-down" class="pull-left">
-                <a data-toggle="dropdown" class="button white arrow" href="#">Price: Highest</a>
-                <ul class="dropdown-menu" role="menu" aria-labelledby="sort-by-drop-down">
-                    <li><a href="#">Price: Lowest</a></li>
-                    <li><a href="#">Availability</a></li>
-                    <li><a href="#"># Bedrooms</a></li>
-                    <li><a href="#"># Bathrooms</a></li>
+            <div id="sort-by-drop-down" dropdown is-open="isopen.sort" class="pull-left">
+                <a class="dropdown-toggle button white arrow">{{search.sort.label}}</a>
+                <ul class="dropdown-menu" role="menu" aria-label="sort by">
+                    <li ng-repeat="s in sortable">
+                        <a ng-click="sortBy(s)">{{s.label}}</a>
+                    </li>
                 </ul>
             </div>
+            <a class="button white pull-left" ng-click="flipSortDirection()">{{search.sortDirection}}ending</a>
         </div>
     </div>
 
-    <div class="col-md-4">
+    <div class="col-md-3">
         <div class="villa-icon pull-right">
             <div class="icon icon-map-view icon-map-view-dims pull-left"></div>
             <a ui-sref="villas.map" class="black">Map view</a>

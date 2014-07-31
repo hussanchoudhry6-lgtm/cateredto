@@ -29,15 +29,19 @@ a, button {
         color: #000;
 
 
-        &.arrow::after {
-            content: '';
-            position: absolute;
-            right: 5px;
-            top: 50%;
-            margin-top: -5px;
-            border: 5px solid transparent;
-            border-right-color: $primary;
-            border-bottom-color: $primary
+        &.arrow {
+            padding-right: 16px !important;
+
+            &::after {
+                content: '';
+                position: absolute;
+                right: 5px;
+                top: 50%;
+                margin-top: -5px;
+                border: 5px solid transparent;
+                border-right-color: $primary;
+                border-bottom-color: $primary
+            }
         }
     }
 

@@ -9,8 +9,17 @@ function($scope,   properties,   amenities,   Property,   $filter) {
     $scope.properties = properties;
     $scope.amenities = amenities;
 
+    $scope.sortable = [
+        {field: 'strName', label: 'Name'},
+        {field: 'dblBeds', label: '# Bedrooms'},
+        {field: 'dblBaths', label: '# Bathrooms'},
+        {field: 'intOccu', label: '# Occupants'}
+    ];
+
     $scope.search = {
-        amenities: {}
+        amenities: {},
+        sort: $scope.sortable[0],
+        sortDirection: 'asc'
     };
 
     $scope.results = {
@@ -30,6 +39,7 @@ function($scope,   properties,   amenities,   Property,   $filter) {
             return $scope.properties[idx].strPropId;
         }
     };
+
 
     $scope.open = function($event, name)
     {
@@ -73,9 +83,26 @@ function($scope,   properties,   amenities,   Property,   $filter) {
             args.checkout = $filter('date')(args.checkout, "yyyy-MM-dd");
         }
 
+        if (args.sort) {
+            args.sort = args.sort.field + ' ' + args.sortDirection;
+        }
+
         Property.query(args).$promise.then(function(data) {
             $scope.properties = data;
         });
+    }
+
+    $scope.sortBy = function(sort)
+    {
+        $scope.search.sort = sort;
+        $scope.isopen.sort = false;
+        $scope.updateResults();
+    }
+
+    $scope.flipSortDirection = function()
+    {
+        $scope.search.sortDirection = $scope.search.sortDirection == 'asc' ? 'desc' : 'asc';
+        $scope.updateResults();
     }
 
     $scope.$watch('search.checkin', function(newValue, oldValue)
