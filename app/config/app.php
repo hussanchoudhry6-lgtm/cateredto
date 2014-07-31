@@ -120,8 +120,10 @@ return array(
 		'Illuminate\Validation\ValidationServiceProvider',
 		'Illuminate\View\ViewServiceProvider',
 		'Illuminate\Workbench\WorkbenchServiceProvider',
+
 		'Fbf\LaravelBlog\LaravelBlogServiceProvider',
 		'Frozennode\Administrator\AdministratorServiceProvider',
+
 		'HomeAwayServiceProvider',
 
 	),
