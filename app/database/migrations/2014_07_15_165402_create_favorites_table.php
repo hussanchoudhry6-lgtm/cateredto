@@ -13,12 +13,9 @@ class CreateFavoritesTable extends Migration {
 	public function up()
 	{
 		Schema::create('favorites', function(Blueprint $table){
-			$table->increments('id');
-			$table->integer('user_id')->references('id')->on('users');
-			$table->string('strPropId', 3);
+			$table->string('id');
+			$table->integer('property_id')->references('id')->on('properties');
 			$table->timestamps();
-
-			$table->unique(array('user_id', 'strPropId'));
 		});
 	}
 

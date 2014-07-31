@@ -2,17 +2,17 @@
 
 class Favorite extends Eloquent {
 
-	protected $guarded = ['id'];
-	protected $hidden = ['user_id'];
+	protected $fillable = ['id', 'property_id'];
 
+	public function isSaved($property_id, $session_id)
+	{
+		return $this->where('property_id', $property_id)
+					->where('id', $session_id)
+					->count();
+	}
 
 	public function properties()
 	{
-		return $this->belongsTo('Property', 'strPropId', 'strPropId');
+		return $this->belongsToMany('Property', 'favorites', 'id', 'property_id');
 	}
-
-	public function user()
-	{
-		return $this->belongsTo('User');
-	}
-}
+} 
