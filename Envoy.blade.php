@@ -19,7 +19,7 @@
 
     bower update --allow-root
 
-    php artisan migrate --env=dev
+    php artisan migrate --env=development
 @endtask
 
 @after
