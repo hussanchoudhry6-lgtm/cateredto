@@ -6,7 +6,7 @@
 
 @task('deploy-dev', ['on' => 'dev'])
     sudo su -
-    cd /var/www/cateredto.dev
+    cd /var/www/dev.cateredto.designwerk.co.uk
 
     git fetch
     git checkout origin/develop

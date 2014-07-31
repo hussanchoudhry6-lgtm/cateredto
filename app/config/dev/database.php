@@ -33,12 +33,16 @@ return array(
 
     'connections' => array(
 
-        'sqlite' => array(
-            'driver'   => 'sqlite',
-            'database' => '/var/sqlite/cateredto-dev.sqlite',
-            'prefix'   => '',
+        'mysql' => array(
+            'driver'    => 'mysql',
+            'host'      => 'localhost',
+            'database'  => 'CateredTo_Dev',
+            'username'  => 'cateredto-dev',
+            'password'  => '51i7ZTZ54L',
+            'charset'   => 'utf8',
+            'collation' => 'utf8_unicode_ci',
+            'prefix'    => '',
         ),
-
     ),
 
 );
