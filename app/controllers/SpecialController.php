@@ -19,17 +19,18 @@ class SpecialController extends ResourceController
     public function index()
     {
         $models = SpecialsInfo::with(array(
-                    'property' => function($query) {
-                        $query->select('id', 'strPropId', 'strName', 'dblBeds', 'dblBaths', 'intOccu')
-                                ->with(array(
-                                'picList' => function($query) {
-                                    $query->select('property_id', 'thumbURL', 'intWidth', 'intHeight')
-                                            ->groupBy('property_id');
-                                }));
+            'property' => function($query) {
+                $query->select('id', 'strPropId', 'strName', 'dblBeds', 'dblBaths', 'intOccu', 'dblLongitude', 'dblLatitude')
+                ->with(array(
+                    'picList' => function($query) {
+                        $query->select('property_id', 'thumbURL', 'intWidth', 'intHeight')
+                        ->groupBy('property_id');
                     }
-                ))
-                ->orderBy('dtExpDate', 'desc')
-                ->get();
+                ));
+            }
+        ))
+        ->orderBy('dtExpDate', 'desc')
+        ->get();
 
         return Response::json($models);
     }

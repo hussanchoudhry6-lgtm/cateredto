@@ -1,70 +1,71 @@
 <?php
 
-class FavoriteController extends \BaseController {
+use Designwerk\Common\ResourceController;
 
-	/**
-	 * Display a listing of the resource.
-	 *
-	 * @return Response
-	 */
+class FavoriteController extends ResourceController
+{
+
+
+	public function __construct(Favorite $model)
+	{
+		parent::__construct($model);
+	}
+
 	public function index()
 	{
 		$favorites = Favorite::find(Session::get('session_id'));
-		if($favorites){
+		if ($favorites) {
 			return $favorites->properties()->with('pictures')->get();
 		}
 	}
 
 	public function store()
 	{
-		if(!Session::get('session_id')){
-			$session_id = Session::put('session_id', str_random(16));
-		}else{
-			$session_id = Session::get('session_id');
+		// Get the current user or make a new one
+		$user = Auth::user();
+		if (!$user) {
+			$user = new User();
+			$user->save();
+			Auth::login($user);
 		}
 
-		$favorite = new Favorite();
-		$property = Property::find(Input::get('property_id'));
-
-		if($property){
-			if($favorite->isSaved($property->id, $session_id)){
-				return Response::json(['message' => 'Property already saved.']);
-			}else{
-				$favorite->id = $session_id;
-				$favorite->property_id = $property->id;
-				$favorite->save();
-
-				return $favorite;
-			}
+		// Check the property exists
+		$strPropId = Input::get('strPropId');
+		$property = Property::where('strPropId', $strPropId)->first();
+		if (!$property) {
+			return Response::make('Invalid strPropId', 400);
 		}
+
+		// Check if the favorite already exists
+		$favorite = Favorite::where('user_id', $user->id)
+				->where('strPropId', $strPropId)
+				->first();
+
+		// Return it if exists
+		if ($favorite) {
+			return $favorite;
+		}
+
+		// Create new
+		return $this->createEntity(array(
+			'user_id' => $user->id,
+			'strPropId' => $strPropId,
+		));
 	}
 
 	public function show($id)
 	{
-		$favorite = Favorite::find($id);
-
-		return $favorite->properties()->with('pictures')->get();
-	}
-
-	public function destroy($id)
-	{
-		$favorite = Favorite::find($id);
-		if($favorite){
-			$favorite->delete();
-			return Response::json(['message' => 'Favorite deleted.']);
+		$user = Auth::user();
+		if (!$user) {
+			throw new ModelNotFoundException();
 		}
-	}
 
-	public function status()
-	{
-		$favorite_id = Input::get('favorite_id');
-		$property_id = Input::get('property_id');
-		$favorite = new Favorite();
+		$favorite = Favorite::where('strPropId', $id)
+				->where('user_id', $user->id)
+				->first();
 
-		if($favorite->isSaved($property_id, $favorite_id)){
-			return Response::json(['true']);
-		}else{
-			return Response::json(['false']);
+		if (!$favorite) {
+			throw new ModelNotFoundException();
 		}
 	}
 }

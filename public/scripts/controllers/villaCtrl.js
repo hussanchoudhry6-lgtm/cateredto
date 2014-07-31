@@ -3,30 +3,44 @@
 angular.module('cateredTo')
 .controller('VillaCtrl', [
 
-        '$scope', '$state', 'villa', 'Booking', '$filter', 'Favorite',
-function($scope,   $state,   villa,   Booking,   $filter,   Favorite) {
-
-    console.log(villa);
+        '$scope', '$state', 'villa', 'favorite', 'Booking', '$filter', 'Favorite',
+function($scope,   $state,   villa,   favorite,  Booking,   $filter,   Favorite) {
 
     $scope.villa = villa;
+    $scope.saved = favorite;
     $scope.selected = {
         picture: villa.pictures[0],
         offset: 0
     };
 
+    $scope.toggleFavorite = function()
+    {
+        if ($scope.saved) {
+            removeFavorite();
+        }
+        else {
+            addFavorite();
+        }
+    }
 
-
-
-    $scope.saved = false;
-
-    $scope.saveFavorite = function() {
-        var favorite = new Favorite();
-        favorite.property_id = $scope.villa.id;
-        favorite.$save(function(){
-            $scope.saved = true;
+    function removeFavorite()
+    {
+        $scope.saved.$delete(function()
+        {
+            $scope.saved = null;
         });
     }
 
+    function addFavorite()
+    {
+        var favorite = new Favorite();
+        favorite.strPropId = $scope.villa.strPropId;
+        favorite.$save(
+            function() {
+                $scope.saved = favorite;
+            }
+        );
+    }
 
     $scope.getQuote = function()
     {
