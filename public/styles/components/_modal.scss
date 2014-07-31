@@ -1,0 +1,14 @@
+
+.modal-content {
+    padding: 20px;
+    border: 2px solid $grey;
+    border-radius: 0;
+    background: $lightgrey;
+
+    label {
+        width: 22%;
+        margin-top: 7px;
+        text-align: right;
+        margin-right: 10px;
+    }
+}

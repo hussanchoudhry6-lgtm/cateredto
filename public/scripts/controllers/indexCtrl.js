@@ -3,8 +3,8 @@
 angular.module('cateredTo')
 .controller('IndexCtrl', [
 
-        '$rootScope', 'Loading', 'Alert', 'ErrorHandler',
-function($rootScope,   Loading,   Alert,   ErrorHandler)
+        '$rootScope', 'Loading', 'Alert', 'ErrorHandler', '$modal',
+function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal)
 {
     $rootScope.isHome = false;
     $rootScope.loading = Loading;
@@ -34,4 +34,18 @@ function($rootScope,   Loading,   Alert,   ErrorHandler)
     {
         ErrorHandler.setValidationMessages(messages);
     });
+
+
+    if( !localStorage.getItem('cateredTo') ) {
+        localStorage.setItem('cateredTo', true);
+        mailingList();
+    }
+
+    function mailingList () {
+        var modalInstance = $modal.open({
+            templateUrl: 'views/modals/mailing-list.html',
+        });
+    }
+
+
 }]);
