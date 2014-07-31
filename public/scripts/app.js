@@ -32,7 +32,15 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider) {
     $stateProvider
     .state('blog', {
         url: '/blog',
-        templateUrl: 'views/blog/blog-listing.html'
+        templateUrl: 'views/blog/blog-listing.html',
+        controller: 'BlogCtrl',
+        resolve: {
+            posts: function(Post) {
+                return Post.query({scope: 'blog'}).$promise.then(function(data) {
+                    return data;
+                });
+            }
+        }
     });
 
     $stateProvider

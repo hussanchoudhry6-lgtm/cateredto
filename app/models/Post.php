@@ -19,6 +19,15 @@ class Post extends Fbf\LaravelBlog\Post {
                 ->limit(3);
     }
 
+    public function scopeBlog()
+    {
+        return static::live()
+                ->where('main_image', '>', '')
+                ->orderBy('is_sticky', 'desc')
+                ->orderBy('published_date', 'desc')
+                ->limit(3);
+    }
+
     public function getLinksAttribute()
     {
         return [

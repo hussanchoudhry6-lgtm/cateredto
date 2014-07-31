@@ -117,14 +117,14 @@
 }
 
 .thumbnail-blog {
-    word-spacing: -4px;
 
-    .thumbnail {
-        width: 50%;
+    &.listings {
+        padding-bottom: 3rem;
+        margin-bottom: 3rem;
+        border-bottom: 1px solid $grey;
     }
 
     .wrap {
-        width: 50%;
         padding: 1rem 0 0 4%;
         display: inline-block;
 
@@ -137,8 +137,17 @@
             margin-top: 0;
         }
 
+        h5 {
+            @include font-blog-slug;
+        }
+
         .description {
             @include font-blog-body;
+        }
+
+        .read-more {
+            @include font-blog-more;
+            color: $primary;
         }
     }
 }

@@ -51,12 +51,15 @@
     @include fonts($size:5rem);
 }
 
-@mixin h1 {
-    @include fonts($size:2rem);
+@mixin font-h1 {
+    @include fonts($size:2.5rem, $upper:true, $i:italic, $ls:2px);
 }
 
 @mixin font-sub-headings {
     @include fonts($size:1.5rem, $upper:true, $weight:bold, $i:italic);
+}
+@mixin font-sub-headings-v2 {
+    @include fonts($font:'Proxima Nova Regular', $size:1.5rem, $upper:true, $ls:2px);
 }
 
 @mixin font-button-white {
@@ -66,7 +69,7 @@
     @include fonts($font:'Proxima Nova Regular', $size:1.8rem, $upper:true);
 }
 @mixin font-button-orange {
-    @include fonts($font:'Proxima Nova Semibold', $size:1.8rem, $upper:true, $ls:4px);
+    @include fonts($font:'Proxima Nova Semibold', $size:1.7rem, $upper:true, $ls:4px);
 }
 @mixin font-black-underline {
     @include fonts($font:'Proxima Nova Semibold', $size:1.5rem, $upper:true, $ls:4px);
@@ -90,8 +93,19 @@
     @include fonts($size:2.6rem, $i:italic, $ls:2px, $weight:bold);
     color: $primary;
 }
+@mixin font-blog-slug {
+    @include fonts($size:2rem);
+}
 @mixin font-blog-body {
     @include fonts($size:1.3rem, $line:1.6rem);
+}
+@mixin font-blog-more {
+    @include fonts($size:1.3rem, $upper:true);
+}
+
+
+@mixin font-filter-items {
+    @include fonts($font:'Proxima Nova Regular', $size:1.5rem, $upper:true, $weight:bold);
 }
 
 
