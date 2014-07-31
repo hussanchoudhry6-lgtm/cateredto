@@ -10,8 +10,8 @@
 
     git fetch
     git checkout origin/develop
-    chown -R www-data:www-data app/storage
-    chown -R www-data:www-data public/uploads
+    chown -R cateredto-dev:cateredto-dev app/storage
+    chown -R cateredto-dev:cateredto-dev public/uploads
 
     composer dumpautoload
     composer update
