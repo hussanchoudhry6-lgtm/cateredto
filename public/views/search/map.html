@@ -2,11 +2,11 @@
 
     <marker ng-repeat="villa in properties"
         coords="villa.coords"
-        click="onMarkerClick">
+        click="villa.showWindow = true; $apply();">
 
         <window show="villa.showWindow"
             coords="villa.coords"
-            closeClick="onCloseClick"
+            closeClick="villa.showWindow = false; $apply();"
             templateParameter="villa"
             isIconVisibleOnClick="false"
             ng-cloak>
@@ -14,7 +14,7 @@
             <div class="thumbnail-villa">
                 <picture info="villa.pictures[0]" has-special="villa.specials_count"></picture>
                 <h3>
-                    <a title="{{villa.strName}}">{{villa.strName}}</a>
+                    <a title="{{villa.strName}}" ng-href="#/{{villa.strPropId}}">{{villa.strName}}</a>
                 </h3>
                 <p>{{villa.dblBeds}} bed | {{villa.dblBaths}} bath | sleeps {{villa.intOccu}}</p>
             </div>

@@ -29,8 +29,7 @@ class PropertyController extends ResourceController
 
                     }
                 ))
-                ->select('id', 'strPropId', 'strName', 'dblBeds', 'dblBaths', 'intOccu', 'dblLongitude', 'dblLatitude')
-                ->orderBy('strName');
+                ->select('id', 'strPropId', 'strName', 'dblBeds', 'dblBaths', 'intOccu', 'dblLongitude', 'dblLatitude');
 
         $this->filter($query, Input::all());
         $models = $query->get();
@@ -96,6 +95,17 @@ class PropertyController extends ResourceController
             }
 
             $this->filterByAvailableDates($query, $input['checkin'], $input['checkout']);
+        }
+
+        if (isset($input['sort']) && preg_match('/^\w+( (asc|desc))?$/', $input['sort'])) {
+            $parts = explode(' ', $input['sort']);
+            if (!isset($parts[1])) {
+                $parts[1] = 'asc';
+            }
+            $query->orderBy($parts[0], $parts[1]);
+        }
+        else {
+            $query->orderBy('strName');
         }
     }
 

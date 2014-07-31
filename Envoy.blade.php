@@ -6,12 +6,12 @@
 
 @task('deploy-dev', ['on' => 'dev'])
     sudo su -
-    cd /var/www/cateredto.dev
+    cd /var/www/dev.cateredto.designwerk.co.uk
 
     git fetch
     git checkout origin/develop
-    chown -R www-data:www-data app/storage
-    chown -R www-data:www-data public/uploads
+    chown -R cateredto-dev:cateredto-dev app/storage
+    chown -R cateredto-dev:cateredto-dev public/uploads
 
     composer dumpautoload
     composer update
@@ -19,7 +19,7 @@
 
     bower update --allow-root
 
-    php artisan migrate --env=dev
+    php artisan migrate --env=development
 @endtask
 
 @after

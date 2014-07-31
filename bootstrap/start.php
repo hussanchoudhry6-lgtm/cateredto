@@ -26,15 +26,12 @@ $app = new Illuminate\Foundation\Application;
 
 $env = $app->detectEnvironment(function() {
 
-	// Detect Environment for CLI
-    if ( isset( $_SERVER['SHELL'] ) ){
-        if (getenv('ENV') == 'dev') return 'dev';
-        if (array_key_exists('PWD', $_SERVER) && strpos($_SERVER['PWD'], 'dev') !== false) return 'dev';
-    } else {
-        if( strpos($_SERVER['SERVER_NAME'], 'dev.') !== false ) return 'dev';
+    $env = getenv('APP_ENV');
+    if ($env === false) {
+        $env = 'local';
     }
 
-    return 'local';
+    return $env;
 
 });
 

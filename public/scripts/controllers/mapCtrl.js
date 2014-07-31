@@ -34,16 +34,4 @@ function($scope)
             latitude: villa.dblLatitude
         }
     }
-
-    $scope.onMarkerClick = function($markerModel)
-    {
-        $markerModel.onClicked();
-        $scope.$apply();
-    }
-
-    $scope.onCloseClick = function($markerModel)
-    {
-        $markerModel.closeClick();
-        $scope.$apply();
-    }
 }]);

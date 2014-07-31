@@ -27,19 +27,38 @@
     }
 }
 
-#sort-by-drop-down {
-    position: relative;
-
-    .dropdown-menu {
-        left: 65px;
+#villa-header {
+    h2 {
+        margin-top: 0;
     }
 
-    a {
-        padding: 2px 16px 2px 2px;
-        background-position: right 3px center;
-        position: relative;
+    #sort-by {
+        height: 21px;
+        margin-bottom: 5px;
+
+        > p {
+            @include font-small;
+            @include vertical-align-center;
+            margin-right: 14px;
+            margin-bottom: 0;
+        }
+
+        #sort-by-drop-down {
+            position: relative;
+            margin-right: 14px;
+
+            .dropdown-menu {
+                right: 0;
+            }
+        }
+
+        a {
+            width: auto;
+            padding: 2px;
+        }
     }
 }
+
 
 #amenities-form{
     margin-bottom: 2rem;
