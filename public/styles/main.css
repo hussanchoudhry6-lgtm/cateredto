@@ -1,5 +1,16 @@
 @import url(../components/bootstrap/dist/css/bootstrap.css);
 @import url(../components/angular-ui/build/angular-ui.css);
+h1 {
+  line-height: 2.5rem;
+  font-size: 2.5rem;
+  font-weight: 500;
+  font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+  font-style: italic;
+  letter-spacing: 2px;
+  word-spacing: 0;
+  text-transform: uppercase;
+  margin: 0; }
+
 h2 {
   line-height: 1.5rem;
   font-size: 1.5rem;
@@ -15,6 +26,47 @@ h2 {
     margin-top: 15px; }
   h2.orange {
     color: #ec6c49; }
+  h2.alt {
+    line-height: 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 500;
+    font-family: "Proxima Nova Regular", Helvetica, Arial, sans-serif;
+    font-style: normal;
+    letter-spacing: 2px;
+    word-spacing: 0;
+    text-transform: uppercase; }
+
+.cat-filter {
+  margin: 0;
+  padding-left: 10%; }
+  .cat-filter li {
+    line-height: 1.5rem;
+    font-size: 1.5rem;
+    font-weight: bold;
+    font-family: "Proxima Nova Regular", Helvetica, Arial, sans-serif;
+    font-style: normal;
+    letter-spacing: 0;
+    word-spacing: 0;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem; }
+
+.pagination {
+  display: block;
+  margin: 0;
+  text-align: right; }
+  .pagination p {
+    display: inline-block;
+    margin: 0;
+    margin-right: 10px; }
+  .pagination ul {
+    display: inline-block;
+    margin: 0; }
+    .pagination ul li {
+      padding: 0; }
+      .pagination ul li span {
+        padding: 0 5px; }
+      .pagination ul li:last-child span {
+        display: none; }
 
 ul {
   padding-left: 0; }
@@ -149,7 +201,8 @@ body {
         background-position: left bottom; }
       body #content #body-content-container .view-container {
         position: relative;
-        padding: 0 30px; }
+        padding: 0 30px 20px;
+        min-height: 300px; }
 
 header {
   position: relative;
@@ -377,6 +430,19 @@ ul.block-controls {
         position: absolute;
         right: 5px;
         top: 9px; }
+
+.search-field {
+  position: relative;
+  display: inline-block;
+  background: white;
+  border: 1px solid black;
+  padding: 5px; }
+  .search-field input {
+    border: 0;
+    background: transparent;
+    padding: 0; }
+    .search-field input:focus {
+      outline: 0; }
 
 .angular-google-map-container {
   height: 400px; }
@@ -614,43 +680,61 @@ ul.search-nav {
       .thumbnail-villa p span:first-child {
         border-left: 0; }
 
-.thumbnail-blog {
-  word-spacing: -4px; }
-  .thumbnail-blog .thumbnail {
-    width: 50%; }
-  .thumbnail-blog .wrap {
-    width: 50%;
-    padding: 1rem 0 0 4%;
-    display: inline-block; }
-    .thumbnail-blog .wrap .date {
-      line-height: 1.4rem;
-      font-size: 1.4rem;
-      font-weight: 500;
-      font-family: "Proxima Nova Regular", Helvetica, Arial, sans-serif;
-      font-style: normal;
-      letter-spacing: 0;
-      word-spacing: 0;
-      text-transform: initial; }
-    .thumbnail-blog .wrap h4 {
-      line-height: 2.6rem;
-      font-size: 2.6rem;
-      font-weight: bold;
-      font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
-      font-style: italic;
-      letter-spacing: 2px;
-      word-spacing: 0;
-      text-transform: initial;
-      color: #ec6c49;
-      margin-top: 0; }
-    .thumbnail-blog .wrap .description {
-      line-height: 1.6rem;
-      font-size: 1.3rem;
-      font-weight: 500;
-      font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
-      font-style: normal;
-      letter-spacing: 0;
-      word-spacing: 0;
-      text-transform: initial; }
+.thumbnail-blog.listings {
+  padding-bottom: 3rem;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid #b9bbbf; }
+.thumbnail-blog .wrap {
+  padding: 1rem 0 0 4%;
+  display: inline-block; }
+  .thumbnail-blog .wrap .date {
+    line-height: 1.4rem;
+    font-size: 1.4rem;
+    font-weight: 500;
+    font-family: "Proxima Nova Regular", Helvetica, Arial, sans-serif;
+    font-style: normal;
+    letter-spacing: 0;
+    word-spacing: 0;
+    text-transform: initial; }
+  .thumbnail-blog .wrap h4 {
+    line-height: 2.6rem;
+    font-size: 2.6rem;
+    font-weight: bold;
+    font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+    font-style: italic;
+    letter-spacing: 2px;
+    word-spacing: 0;
+    text-transform: initial;
+    color: #ec6c49;
+    margin-top: 0; }
+  .thumbnail-blog .wrap h5 {
+    line-height: 2rem;
+    font-size: 2rem;
+    font-weight: 500;
+    font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+    font-style: normal;
+    letter-spacing: 0;
+    word-spacing: 0;
+    text-transform: initial; }
+  .thumbnail-blog .wrap .description {
+    line-height: 1.6rem;
+    font-size: 1.3rem;
+    font-weight: 500;
+    font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+    font-style: normal;
+    letter-spacing: 0;
+    word-spacing: 0;
+    text-transform: initial; }
+  .thumbnail-blog .wrap .read-more {
+    line-height: 1.3rem;
+    font-size: 1.3rem;
+    font-weight: 500;
+    font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+    font-style: normal;
+    letter-spacing: 0;
+    word-spacing: 0;
+    text-transform: uppercase;
+    color: #ec6c49; }
 
 .picture-feed-component {
   position: relative;
@@ -1012,8 +1096,8 @@ a, button {
         border-right-color: #ec6c49;
         border-bottom-color: #ec6c49; }
   .button.orange {
-    line-height: 1.8rem;
-    font-size: 1.8rem;
+    line-height: 1.7rem;
+    font-size: 1.7rem;
     font-weight: 500;
     font-family: "Proxima Nova Semibold", Helvetica, Arial, sans-serif;
     font-style: normal;
@@ -1202,3 +1286,13 @@ a, button {
   height: 10px; }
 
 /* SVG icons css - iconizr.com - ends  */
+.modal-content {
+  padding: 20px;
+  border: 2px solid #b9bbbf;
+  border-radius: 0;
+  background: #e9e9ea; }
+  .modal-content label {
+    width: 22%;
+    margin-top: 7px;
+    text-align: right;
+    margin-right: 10px; }
