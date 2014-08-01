@@ -35,7 +35,7 @@ return array(
 
         'mysql' => array(
             'driver'    => 'mysql',
-            'host'      => 'localhost',
+            'host'      => '127.0.0.1',
             'database'  => 'CateredTo_Dev',
             'username'  => 'cateredto-dev',
             'password'  => '51i7ZTZ54L',
