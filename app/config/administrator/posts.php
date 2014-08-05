@@ -89,10 +89,10 @@ return array(
             'title' => 'Image ALT text',
             'type' => 'text',
         ),
-        'you_tube_video_id' => array(
-            'title' => 'YouTube Video ID (Takes precedence over the image if it\'s populated)',
-            'type' => 'text',
-        ),
+        // 'you_tube_video_id' => array(
+        //     'title' => 'YouTube Video ID (Takes precedence over the image if it\'s populated)',
+        //     'type' => 'text',
+        // ),
         'summary' => array(
             'title' => 'Summary',
             'type' => 'textarea',
@@ -102,6 +102,12 @@ return array(
         'content' => array(
             'title' => 'Content',
             'type' => 'wysiwyg',
+        ),
+        'categories' => array(
+            'title' => 'Categories',
+            'type' => 'relationship',
+            'name_field' => 'name',
+            'sort_field' => 'name',
         ),
         'link_text' => array(
             'title' => 'Link Text',

@@ -36,4 +36,9 @@ class Post extends Fbf\LaravelBlog\Post {
         ];
     }
 
+    public function categories()
+    {
+        return $this->belongsToMany('Category');
+    }
+
 }
