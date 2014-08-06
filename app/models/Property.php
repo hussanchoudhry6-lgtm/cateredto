@@ -46,14 +46,14 @@ class Property extends UniqueRefModel
         return $this->hasOne('PictureInfo')->where('strImageName', 'like', 'P|Floorplan');
     }
 
-    public function seasonRates()
-    {
-        return $this->hasMany('SeasonRates');
-    }
-
     public function seasonAddons()
     {
         return $this->hasMany('SeasonAddons');
+    }
+
+    public function rates()
+    {
+        return $this->hasMany('Rate');
     }
 
     public function nonAvailDates()
