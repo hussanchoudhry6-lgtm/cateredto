@@ -12,7 +12,7 @@ function($scope)
             latitude: 18.339367,
             longitude: -64.740817
         },
-        zoom: 13,
+        zoom: 12,
         bounds: {
             northeast: {
                 latitude: 18.384435, longitude: -64.647755
@@ -26,12 +26,4 @@ function($scope)
             minZoom: 11
         }
     };
-
-    $scope.getCoords = function(villa)
-    {
-        return {
-            longitude: villa.dblLongitude,
-            latitude: villa.dblLatitude
-        }
-    }
 }]);

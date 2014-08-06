@@ -901,9 +901,15 @@ ul.search-nav {
   border: 1px solid #b9bbbf;
   margin-bottom: 0;
   padding: 1rem 10%;
+  position: relative;
+  margin-bottom: 3rem;
   -webkit-box-shadow: 3px 3px 4px 0px #c2c2c2;
   -moz-box-shadow: 3px 3px 4px 0px #c2c2c2;
   box-shadow: 3px 3px 4px 0px #c2c2c2; }
+  .review h3 {
+    margin: 0 0 15px;
+    font-size: 1.8rem;
+    color: #ec6c49; }
   .review p {
     line-height: 1.4rem;
     font-size: 1.1rem;
@@ -931,6 +937,11 @@ ul.search-nav {
     color: #ec6c49;
     text-align: center;
     display: block; }
+  .review .rating {
+    position: absolute;
+    top: 1rem;
+    right: 10%;
+    color: #ec6c49; }
 
 #masthead {
   position: relative;

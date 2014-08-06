@@ -121,7 +121,8 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider) {
     })
     .state('villa.map', {
         url: '/map',
-        templateUrl: 'views/villa/map.html'
+        templateUrl: 'views/villa/map.html',
+        controller: 'MapCtrl'
     })
     .state('villa.floorplans', {
         url: '/floorplans',

@@ -178,7 +178,8 @@ class Property extends UniqueRefModel
 
     public function reviews()
     {
-        return $this->hasMany('PropertyReview');
+        return $this->hasMany('PropertyReview')
+                ->where('show_on_property', 1);
     }
 
     public function specials()

@@ -1,10 +1,13 @@
 <h2 class="orange">Reviews</h2>
 
-<div class="review" ng-repeat="r in villa.reviews">
-    <div class="txt">{{ r.strReview }}</div>
-    <div class="tiny-hr"></div>
-    <div class="author">{{ r.strDisplayName }}</div>
-    <div class="provider">
-        <img src="images/powered_by_flipkey.png" />
-    </div>
+<blockquote class="review" ng-repeat="r in villa.reviews">
+    <h3>{{ r.strTitle }}</h3>
+    <p>{{ r.strReview }}</p>
+    <hr />
+    <cite>{{ r.strDisplayName }}</cite>
+    <span class="rating">{{ r.dblRating | number : 0 }} / 5</span>
+</blockquote>
+
+<div class="provider">
+    <img src="images/flipkey_large.jpg" />
 </div>
