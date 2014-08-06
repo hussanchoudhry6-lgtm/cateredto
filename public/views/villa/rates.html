@@ -9,7 +9,7 @@
         <th>8+ Persons</th>
     </thead>
     <tbody>
-        <tr class="season-rate" ng-repeat="r in villa.rates | filter : {type: 'season'}">
+        <tr class="season-rate" ng-repeat="r in villa.season_rates | filter : {type: 'season'}">
             <td>{{ r.description }}</td>
             <td>${{ r.two_person | number }}</td>
             <td>${{ r.four_person | number }}</td>
@@ -25,7 +25,7 @@
         <th></th>
     </thead>
     <tbody>
-        <tr class="season-rate" ng-repeat="r in villa.rates | filter : {type: 'holiday'}">
+        <tr class="season-rate" ng-repeat="r in villa.season_rates | filter : {type: 'holiday'}">
             <td>{{ r.description }}</td>
             <td>- ${{ r.flat_rate | number }} -</td>
         </tr>

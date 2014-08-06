@@ -4,13 +4,69 @@ class Property extends UniqueRefModel
 {
     protected $table = 'properties';
     protected $guarded = array('id');
-    protected $hidden = array('dblLongitude', 'dblLatitude');
-    protected $appends = array('coords');
+    protected $hidden = array('dblLongitude', 'dblLatitude', 'rates');
+    protected $appends = array('coords', 'lowestRate', 'dblBeds', 'dblBaths');
     protected $uniqueKey = array('strPropId');
 
 
+    /**
+     * Index info, return as little data as possible please!
+     */
+    public function scopeVague($query)
+    {
+        $query->select('id', 'strPropId', 'strName', 'dblBeds', 'dblBaths', 'intOccu', 'dblLongitude', 'dblLatitude')
+                ->with('firstPic', 'specialsCount', 'rates');
+    }
+
+    /**
+     * All information about a property
+     */
+    public function scopeDetailed($query)
+    {
+        $query->with(
+            'pictures',
+            'floorplan',
+            'propertyAmenities',
+            'nonAvailDates',
+            'seasonRates',
+            'reviews',
+            'specials'
+        );
+    }
+
+    /**
+     * Filter the query by availability
+     */
+    public function scopeAvailable($query, $checkin, $checkout)
+    {
+        $query->has('nonAvailDates', '=', 0, 'and', function($query) use ($checkin, $checkout)
+        {
+            $query->whereNested(function($query) use ($checkin, $checkout)
+            {
+                $query->whereNested(function($query) use ($checkin, $checkout)
+                {
+                    $query->where('dtFromDate', '>=', $checkin)
+                            ->where('dtFromDate', '<', $checkout);
+                });
+
+                $query->whereNested(function($query) use ($checkin, $checkout)
+                {
+                    $query->where('dtToDate', '>', $checkin)
+                            ->where('dtToDate', '<=', $checkout);
+                }, 'or');
+
+                $query->whereNested(function($query) use ($checkin, $checkout)
+                {
+                    $query->where('dtFromDate', '<=', $checkin)
+                            ->where('dtToDate', '>=', $checkout);
+                }, 'or');
+            });
+        });
+    }
+
     public function getCoordsAttribute()
     {
+        // This shouldn't be required if every starts using the scopes!
         if (!isset($this->attributes['dblLatitude']) || !isset($this->attributes['dblLongitude'])) {
             return null;
         }
@@ -21,15 +77,15 @@ class Property extends UniqueRefModel
         );
     }
 
-    // public function getDblBedsAttribute()
-    // {
-    //     return floatval($this->attributes['dblBeds']);
-    // }
+    public function getDblBedsAttribute()
+    {
+        return floatval($this->attributes['dblBeds']);
+    }
 
-    // public function getDblBathsAttribute()
-    // {
-    //     return floatval($this->attributes['dblBaths']);
-    // }
+    public function getDblBathsAttribute()
+    {
+        return floatval($this->attributes['dblBaths']);
+    }
 
     public function picList()
     {
@@ -38,12 +94,23 @@ class Property extends UniqueRefModel
 
     public function pictures()
     {
-        return $this->picList()->where('strImageName', 'not like', 'P|Floorplan');
+        return $this->picList()
+                ->where('strImageName', 'not like', 'P|Floorplan');
+    }
+
+    public function firstPic()
+    {
+        return $this->hasOne('PictureInfo')
+                ->select('property_id', 'thumbURL')
+                ->where('strImageName', 'not like', 'P|Floorplan')
+                ->orderBy('id', 'desc')
+                ->groupBy('property_id');
     }
 
     public function floorplan()
     {
-        return $this->hasOne('PictureInfo')->where('strImageName', 'like', 'P|Floorplan');
+        return $this->hasOne('PictureInfo')
+                ->where('strImageName', 'like', 'P|Floorplan');
     }
 
     public function seasonAddons()
@@ -51,9 +118,35 @@ class Property extends UniqueRefModel
         return $this->hasMany('SeasonAddons');
     }
 
+    /**
+     * This is hidden in json
+     */
     public function rates()
     {
         return $this->hasMany('Rate');
+    }
+
+    /**
+     * This is visible in json
+     */
+    public function seasonRates()
+    {
+        return $this->rates();
+    }
+
+    public function getLowestRateAttribute()
+    {
+        $min = null;
+        $check = ['flat_rate', 'two_person', 'four_person', 'six_person', 'eight_person'];
+        foreach ($this->rates as $rate) {
+            foreach ($check as $field) {
+                if ($min == null || $rate->$field < $min) {
+                    $min = $rate->$field;
+                }
+            }
+        }
+
+        return $min;
     }
 
     public function nonAvailDates()

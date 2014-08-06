@@ -3,13 +3,19 @@
 angular.module('cateredTo')
 .controller('SearchCtrl', [
 
-        '$scope', 'properties', 'amenities', 'Property', '$filter',
-function($scope,   properties,   amenities,   Property,   $filter) {
+        '$scope', 'amenities', 'Property', '$filter',
+function($scope,   amenities,   Property,   $filter) {
 
-    $scope.properties = properties;
+    function init()
+    {
+        $scope.updateResults();
+    }
+
+    $scope.properties = [];
     $scope.amenities = amenities;
 
     $scope.sortable = [
+        {field: 'lowestRate', label: 'Price'},
         {field: 'strName', label: 'Name'},
         {field: 'dblBeds', label: '# Bedrooms'},
         {field: 'dblBaths', label: '# Bathrooms'},
@@ -85,6 +91,7 @@ function($scope,   properties,   amenities,   Property,   $filter) {
 
         if (args.sort) {
             args.sort = args.sort.field + ' ' + args.sortDirection;
+            delete args.sortDirection;
         }
 
         Property.query(args).$promise.then(function(data) {
@@ -119,5 +126,7 @@ function($scope,   properties,   amenities,   Property,   $filter) {
         d.setHours(12, 0, 0);
         return d;
     }
+
+    init();
 
 }]);

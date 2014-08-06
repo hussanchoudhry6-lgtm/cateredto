@@ -116,7 +116,7 @@
     <div class="col-md-8 col-sm-7" id="villa-selection">
         <div class="row villa-grid">
             <div class="col-md-4 col-xs-6 thumbnail-villa" ng-repeat="villa in properties">
-                <picture info="villa.pictures[0]" has-special="villa.specials_count" ui-sref="villa.description({strId: villa.strPropId})"></picture>
+                <picture info="villa.first_pic" has-special="villa.specials_count" ui-sref="villa.description({strId: villa.strPropId})"></picture>
                 <h3>
                     <a ui-sref="villa.description({strId: villa.strPropId})" title="{{villa.strName}}">{{villa.strName}}</a>
                 </h3>
