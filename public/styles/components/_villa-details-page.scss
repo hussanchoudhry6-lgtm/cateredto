@@ -62,11 +62,16 @@
         }
     }
 
+    h2 {
+        font-size: 2.3rem;
+        lineheight: 2.3rem;
+        margin-bottom: 1.5rem;
+    }
 
     ul.villa-nav {
         list-style: none;
         background-color: $primary;
-        margin-bottom: 20px;
+        margin-bottom: 2rem;
         width: 100%;
         display: table;
 
@@ -79,10 +84,11 @@
                 color: $white;
                 padding: 0 10px;
 
-                font-size: 0.85em;
+                font-size: 0.9em;
                 line-height: 1.8em;
                 text-transform: uppercase;
                 text-align: center;
+                letter-spacing: 0.1em;
 
                 border-color: transparent;
                 border-style: solid;
@@ -125,6 +131,22 @@
             .glyphicon {
                 color: $primary;
             }
+        }
+    }
+
+    table.rates-table {
+        width: 100%;
+        margin-bottom: 2rem;
+        letter-spacing: 0.1em;
+        line-height: 1.2em;
+
+        th {
+            color: $primary;
+            font-weight: normal;
+        }
+
+        th, td {
+
         }
     }
 }

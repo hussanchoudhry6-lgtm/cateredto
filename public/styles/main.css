@@ -149,7 +149,14 @@ sup {
 
 body {
   background: url("../images/bground.jpg");
-  font-family: Helvetica, Arial, sans-serif;
+  line-height: 1.6rem;
+  font-size: 1.6rem;
+  font-weight: 500;
+  font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+  font-style: normal;
+  letter-spacing: 0;
+  word-spacing: 0;
+  text-transform: initial;
   font-size: 1.4rem;
   line-height: 1.4rem;
   color: black; }
@@ -836,10 +843,14 @@ ul.search-nav {
       height: 100%; }
       .villa-details-page .content-container.main .img-container img:hover {
         opacity: 1; }
+  .villa-details-page h2 {
+    font-size: 2.3rem;
+    lineheight: 2.3rem;
+    margin-bottom: 1.5rem; }
   .villa-details-page ul.villa-nav {
     list-style: none;
     background-color: #ec6c49;
-    margin-bottom: 20px;
+    margin-bottom: 2rem;
     width: 100%;
     display: table; }
     .villa-details-page ul.villa-nav li {
@@ -849,10 +860,11 @@ ul.search-nav {
         height: 100%;
         color: white;
         padding: 0 10px;
-        font-size: 0.85em;
+        font-size: 0.9em;
         line-height: 1.8em;
         text-transform: uppercase;
         text-align: center;
+        letter-spacing: 0.1em;
         border-color: transparent;
         border-style: solid;
         border-width: 0 1px; }
@@ -876,6 +888,14 @@ ul.search-nav {
     letter-spacing: 0.1em; }
     .villa-details-page .actions a .glyphicon {
       color: #ec6c49; }
+  .villa-details-page table.rates-table {
+    width: 100%;
+    margin-bottom: 2rem;
+    letter-spacing: 0.1em;
+    line-height: 1.2em; }
+    .villa-details-page table.rates-table th {
+      color: #ec6c49;
+      font-weight: normal; }
 
 .review {
   border: 1px solid #b9bbbf;

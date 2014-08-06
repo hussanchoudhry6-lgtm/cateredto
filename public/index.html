@@ -32,6 +32,26 @@
         </section>
         <!-- header content footer ends -->
 
+        <script type="text/javascript">
+            document.onkeypress = function(e)
+            {
+                e = e || window.event;
+                var charCode = e.charCode || e.keyCode;
+                if (charCode != 92) { // backslash \
+                    return;
+                }
+
+                var links = document.getElementsByTagName("link");
+                var time = new Date().getTime();
+                for (var i = 0; i < links.length;i++) {
+                    var link = links[i];
+                    if (link.rel === "stylesheet") {
+                        link.href += "?" + time;
+                    }
+                }
+            };
+        </script>
+
         <!-- fontdeck fonts script -->
         <script type="text/javascript">
             // WebFontConfig = { fontdeck: { id: '46210' } };

@@ -1,18 +1,37 @@
-<div class="section-title">Rates</div>
+<h2 class="orange">Rates</h2>
 
-<table class="table table-striped table-bordered table-condensed">
+<table class="rates-table">
     <thead>
-        <th>Start Date</th>
-        <th>End Date</th>
-        <th>Charge Basis</th>
-        <th>Rate</th>
+        <th>Dates</th>
+        <th>2 Persons</th>
+        <th>4 Persons</th>
+        <th>6 Persons</th>
+        <th>8+ Persons</th>
     </thead>
     <tbody>
-        <tr class="season-rate" ng-repeat="r in villa.season_rates">
-            <td>{{ strToDate(r.dtBeginDate) | date : 'fullDate' }}</td>
-            <td>{{ strToDate(r.dtEndDate) | date : 'fullDate' }}</td>
-            <td>{{ r.strChargeBasis }}</td>
-            <td>$ {{ r.dblRate }}</td>
+        <tr class="season-rate" ng-repeat="r in villa.rates | filter : {type: 'season'}">
+            <td>{{ r.description }}</td>
+            <td>${{ r.two_person | number }}</td>
+            <td>${{ r.four_person | number }}</td>
+            <td>${{ r.six_person | number }}</td>
+            <td>${{ r.eight_person | number }}</td>
         </tr>
     </tbody>
 </table>
+
+<table class="rates-table">
+    <thead>
+        <th>Holidays (Flat Rate)</th>
+        <th></th>
+    </thead>
+    <tbody>
+        <tr class="season-rate" ng-repeat="r in villa.rates | filter : {type: 'holiday'}">
+            <td>{{ r.description }}</td>
+            <td>- ${{ r.flat_rate | number }} -</td>
+        </tr>
+    </tbody>
+</table>
+
+<div ng-repeat="s in villa.specials">
+    {{ s.strDesc }}
+</div>

@@ -45,7 +45,7 @@ class PropertyController extends ResourceController
                     'floorplan',
                     'propertyAmenities',
                     'nonAvailDates',
-                    'seasonRates',
+                    'rates',
                     'minNightsInfo',
                     'turnDayInfo',
                     'reviews',
