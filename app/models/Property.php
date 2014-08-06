@@ -66,7 +66,6 @@ class Property extends UniqueRefModel
 
     public function getCoordsAttribute()
     {
-        // This shouldn't be required if every starts using the scopes!
         if (!isset($this->attributes['dblLatitude']) || !isset($this->attributes['dblLongitude'])) {
             return null;
         }
@@ -79,11 +78,19 @@ class Property extends UniqueRefModel
 
     public function getDblBedsAttribute()
     {
+        if (!isset($this->attributes['dblBaths'])) {
+            return null;
+        }
+
         return floatval($this->attributes['dblBeds']);
     }
 
     public function getDblBathsAttribute()
     {
+        if (!isset($this->attributes['dblBaths'])) {
+            return null;
+        }
+
         return floatval($this->attributes['dblBaths']);
     }
 

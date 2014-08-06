@@ -14,8 +14,11 @@ class DatabaseSeeder extends Seeder {
 		$this->call('CircuitBreakerSeeder');
 		$this->call('PropertySeeder');
 		$this->call('ImageFileSeeder');
-		$this->call('ReviewSeeder');
 		$this->call('SpecialSeeder');
+
+		sleep(1);
+
+		$this->call('ReviewSeeder');
 	}
 
 }

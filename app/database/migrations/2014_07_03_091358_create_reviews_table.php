@@ -54,6 +54,10 @@ class CreateReviewsTable extends Migration {
 			$table->string('strRecommendToFamilyWithKids', 1);
 			$table->string('strRecommendToFamilyWithTeenagers', 1);
 			$table->string('strGuestRecommendation');
+
+			$table->boolean('show_on_property');
+			$table->boolean('show_on_homepage');
+
 			$table->timestamps();
 
 

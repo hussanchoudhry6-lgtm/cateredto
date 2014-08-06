@@ -43,24 +43,12 @@ return array(
         'flat_rate' => array(
             'title' => 'Flat Rate'
         ),
-        // 'two_person' => array(
-        //     'title' => '2 Person'
-        // ),
         'four_person' => array(
             'title' => '4 Person'
         ),
-        // 'six_person' => array(
-        //     'title' => '6 Person'
-        // ),
         'eight_person' => array(
             'title' => '8 Person'
         ),
-        // 'created_at' => array(
-        //     'title' => 'Created At'
-        // ),
-        // 'updated_at' => array(
-        //     'title' => 'Last Updated'
-        // ),
     ),
 
     /**
