@@ -57,15 +57,34 @@ class PropertyController extends ResourceController
     }
 
     /**
+     * Get all options available in search
+     */
+    public function searchOptions()
+    {
+        return array(
+            'amenities' => PropertyAmenity::distinct()->select('strName')->get()->lists('strName'),
+            'locations' => Property::distinct()->select('strArea')->get()->lists('strArea'),
+        );
+    }
+
+    /**
      * Given an associative array of filters, add conditions to the query
      */
     protected function filter($query, $input)
     {
+        $this->filterLocation($query, $input);
         $this->filterBedsAndBaths($query, $input);
         $this->filterOccupants($query, $input);
         $this->filterAmenities($query, $input);
         $this->filterAvailability($query, $input);
         $this->applySort($query, $input);
+    }
+
+    protected function filterLocation($query, $input)
+    {
+        if (isset($input['location'])) {
+            $query->where('strArea', $input['location']);
+        }
     }
 
     protected function filterBedsAndBaths($query, $input)

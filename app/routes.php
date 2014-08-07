@@ -25,9 +25,9 @@ Route::resource('bookings', 'BookingController', array(
 Route::resource('cards', 'CreditCardController', array(
     'only' => array('store'),
 ));
-Route::resource('amenities', 'AmenityController', array(
-    'only' => array('index'),
-));
+// Route::resource('amenities', 'AmenityController', array(
+//     'only' => array('index'),
+// ));
 Route::resource('specials', 'SpecialController', array(
     'only' => array('index'),
 ));
@@ -43,6 +43,8 @@ Route::resource('reviews', 'ReviewController', array(
 Route::resource('posts', 'BlogController', array(
     'only' => array('index', 'show')
 ));
+Route::get('search/options', 'PropertyController@searchOptions');
+
 Route::post('favorite-status', 'FavoriteController@status');
 Route::post('share', 'ShareController@send');
 

@@ -39,7 +39,7 @@
             <ul class="block-controls search-controls clearfix">
 
                 <li>
-                    <a ng-click="open($event, 'checkin')" class="button arrow white"
+                    <a ng-click="open($event, 'checkin')" class="button arrow white" ng-class="{active: search.checkin}"
                             datepicker-popup="dd-MMMM-yyyy" ng-model="search.checkin"
                             is-open="isopen.checkin" datepicker-options="dateOptions" min-date="tomorrow" close-text="Close">
 
@@ -49,7 +49,7 @@
                 </li>
 
                 <li>
-                    <a ng-click="open($event, 'checkout')" class="button arrow white"
+                    <a ng-click="open($event, 'checkout')" class="button arrow white" ng-class="{active: search.checkout}"
                             datepicker-popup="dd-MMMM-yyyy" ng-model="search.checkout"
                             is-open="isopen.checkout" datepicker-options="dateOptions" min-date="tomorrow" close-text="Close">
                         <i class="glyphicon glyphicon-calendar"></i> Depart
@@ -57,8 +57,31 @@
                     </a>
                 </li>
 
+                <li dropdown is-open="isopen.location">
+                    <a class="dropdown-toggle button arrow white" ng-class="{active: search.location}">
+                        Location
+                        <tiny>{{ search.location }}</tiny>
+                    </a>
+                    <ul class="dropdown-menu" role="menu" aria-label="location">
+                        <li><a ng-click="search.location = null; isopen.location = false;">Any</a></li>
+                        <li ng-repeat="loc in options.locations">
+                            <a ng-click="search.location = loc; isopen.location = false;">{{ loc }}</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li dropdown is-open="isopen.name">
+                    <a class="dropdown-toggle button arrow white" ng-class="{active: search.name}">
+                        Villa Name
+                        <tiny>{{ search.name }}</tiny>
+                    </a>
+                    <div class="dropdown-menu" role="menu" aria-label="villa name">
+                        <input type="text" ng-click="prevent($event)" ng-model="search.name" />
+                    </div>
+                </li>
+
                 <li dropdown is-open="isopen.beds">
-                    <a class="dropdown-toggle button arrow white">{{ search.beds }} Beds</a>
+                    <a class="dropdown-toggle button arrow white" ng-class="{active: search.beds}">{{ search.beds }} Beds</a>
                     <ul class="dropdown-menu" role="menu" aria-label="number of bedrooms">
                         <li><a ng-click="search.beds = null; isopen.beds = false;">Any</a></li>
                         <li ng-repeat="n in [] | range : 1 : 6">
@@ -68,7 +91,7 @@
                 </li>
 
                 <li dropdown is-open="isopen.baths">
-                    <a class="dropdown-toggle button arrow white">{{ search.baths }} Baths</a>
+                    <a class="dropdown-toggle button arrow white" ng-class="{active: search.baths}">{{ search.baths }} Baths</a>
                     <ul class="dropdown-menu" role="menu" aria-label="number of bathrooms">
                         <li><a ng-click="search.baths = null; isopen.baths = false;">Any</a></li>
                         <li ng-repeat="n in [] | range : 1 : 7">
@@ -78,7 +101,7 @@
                 </li>
 
                 <li dropdown is-open="isopen.adults">
-                    <a class="dropdown-toggle button arrow white">{{ search.adults }} Adults</a>
+                    <a class="dropdown-toggle button arrow white" ng-class="{active: search.adults}">{{ search.adults }} Adults</a>
                     <ul class="dropdown-menu" role="menu" aria-label="number of adults">
                         <li><a ng-click="search.adults = null; isopen.adults = false;">Any</a></li>
                         <li ng-repeat="n in [] | range : 1 : 16">
@@ -88,7 +111,7 @@
                 </li>
 
                 <li dropdown is-open="isopen.children">
-                    <a class="dropdown-toggle button arrow white">{{ search.children }} Children</a>
+                    <a class="dropdown-toggle button arrow white" ng-class="{active: search.children}">{{ search.children }} Children</a>
                     <ul class="dropdown-menu" role="menu" aria-label="number of bathrooms">
                         <li><a ng-click="search.children = '#'; isopen.children = false;">None</a></li>
                         <li ng-repeat="n in [] | range : 1 : 16">
@@ -102,10 +125,10 @@
             <h2>Select Amenities</h2>
 
             <form id="amenities-form" class="clearfix">
-                <label class="amenity" ng-repeat="a in amenities">
-                    <input type="checkbox" ng-model="search.amenities[a.strName]" ng-true-value="1" ng-false-value="0">
+                <label class="amenity" ng-repeat="a in options.amenities">
+                    <input type="checkbox" ng-model="search.amenities[a]" ng-true-value="1" ng-false-value="0">
                     <span class="check"></span>
-                    <p class="txt">{{ a.strName }}</p>
+                    <p class="txt">{{ a }}</p>
                 </label>
             </form>
             <button id="update-results" class="button orange" ng-click="updateResults()">Update Results</button>
@@ -115,7 +138,7 @@
 
     <div class="col-md-8 col-sm-7" id="villa-selection">
         <div class="row villa-grid">
-            <div class="col-md-4 col-xs-6 thumbnail-villa" ng-repeat="villa in properties">
+            <div class="col-md-4 col-xs-6 thumbnail-villa" ng-repeat="villa in properties | filter : {strName: search.name}">
                 <picture info="villa.first_pic" has-special="villa.specials_count" ui-sref="villa.description({strId: villa.strPropId})"></picture>
                 <h3>
                     <a ui-sref="villa.description({strId: villa.strPropId})" title="{{villa.strName}}">{{villa.strName}}</a>

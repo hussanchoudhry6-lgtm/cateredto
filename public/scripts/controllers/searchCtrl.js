@@ -3,8 +3,8 @@
 angular.module('cateredTo')
 .controller('SearchCtrl', [
 
-        '$scope', 'amenities', 'Property', '$filter',
-function($scope,   amenities,   Property,   $filter) {
+        '$scope', 'options', 'Property', '$filter',
+function($scope,   options,   Property,   $filter) {
 
     function init()
     {
@@ -12,7 +12,7 @@ function($scope,   amenities,   Property,   $filter) {
     }
 
     $scope.properties = [];
-    $scope.amenities = amenities;
+    $scope.options = options;
 
     $scope.sortable = [
         {field: 'lowestRate', label: 'Price'},
@@ -58,6 +58,12 @@ function($scope,   amenities,   Property,   $filter) {
 
         $scope.isopen[name] = true;
     };
+
+    $scope.prevent = function($event)
+    {
+        $event.preventDefault();
+        $event.stopPropagation();
+    }
 
     $scope.dateOptions = {
         'show-weeks': false

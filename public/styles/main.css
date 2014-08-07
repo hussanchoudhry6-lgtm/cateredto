@@ -80,7 +80,10 @@ ul.datepicker-legend {
     display: table-cell; }
 
 .push-bottom {
-  margin-bottom: 3rem; }
+  margin-bottom: 3rem !important; }
+
+.push-bottom-half {
+  margin-bottom: 1.5rem !important; }
 
 .clipper {
   display: block;
@@ -404,7 +407,6 @@ ul.block-controls {
   list-style: none;
   margin-left: -1.5%;
   margin-right: -1.5%;
-  padding-top: .5rem;
   margin-bottom: 0; }
   ul.block-controls > li {
     position: relative;
@@ -424,8 +426,7 @@ ul.block-controls {
       text-transform: uppercase;
       border: 1px solid #b9bbbf;
       padding: 5px;
-      color: black;
-      background-color: white; }
+      color: black; }
       ul.block-controls > li > a:hover {
         background-color: #e9e9ea; }
       ul.block-controls > li > a tiny {
@@ -433,18 +434,23 @@ ul.block-controls {
         bottom: 0;
         left: 15px;
         font-size: 0.6em; }
+      ul.block-controls > li > a .glyphicon + tiny {
+        left: 22px; }
       ul.block-controls > li > a .arrow-down-right {
         position: absolute;
         right: 5px;
         top: 9px; }
-    ul.block-controls > li ul.dropdown-menu {
+    ul.block-controls > li .dropdown-menu {
       border-radius: 0;
       border-top-width: 0px;
       min-width: 0;
       left: 3%;
-      right: 3%;
+      min-width: 94%;
       margin: -1px 0 0; }
-      ul.block-controls > li ul.dropdown-menu li a {
+      ul.block-controls > li .dropdown-menu input[type=text] {
+        width: auto;
+        margin: 0 3px; }
+      ul.block-controls > li .dropdown-menu a {
         line-height: 1.3rem;
         font-size: 1.3rem;
         font-weight: 500;
@@ -576,7 +582,7 @@ ul.search-nav {
   display: table;
   list-style: none;
   width: 100%;
-  margin: 10px 0; }
+  margin: 0; }
   ul.search-nav li {
     display: table-cell; }
     ul.search-nav li a {
@@ -676,10 +682,11 @@ ul.search-nav {
     opacity: 1; }
 
 .thumbnail-villa {
-  margin-bottom: 1rem; }
+  margin-bottom: 2rem; }
   .thumbnail-villa h3 {
     text-align: center;
-    margin: .5rem 0; }
+    margin: .5rem 0;
+    line-height: 0; }
     .thumbnail-villa h3 a {
       line-height: 1.6rem;
       font-size: 1.6rem;
@@ -833,6 +840,30 @@ ul.search-nav {
   .villa-grid .thumbnail {
     height: 90px; } }
 
+#villa-rate span {
+  display: inline-block; }
+#villa-rate .rate {
+  line-height: 4rem;
+  font-size: 4rem;
+  font-weight: 500;
+  font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+  font-style: normal;
+  letter-spacing: 0;
+  word-spacing: 0;
+  text-transform: uppercase;
+  margin: 0; }
+#villa-rate .rate-info {
+  line-height: 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+  font-family: "Proxima Nova Regular", Helvetica, Arial, sans-serif;
+  font-style: normal;
+  letter-spacing: 0;
+  word-spacing: 0;
+  text-transform: uppercase;
+  margin: 0;
+  padding: 0 20%; }
+
 .villa-icon .icon {
   margin-left: 15px;
   margin-right: 5px; }
@@ -865,10 +896,6 @@ ul.search-nav {
       height: 100%; }
       .villa-details-page .content-container.main .img-container img:hover {
         opacity: 1; }
-  .villa-details-page h2 {
-    font-size: 2.3rem;
-    lineheight: 2.3rem;
-    margin-bottom: 1.5rem; }
   .villa-details-page ul.villa-nav {
     list-style: none;
     background-color: #ec6c49;
@@ -902,8 +929,6 @@ ul.search-nav {
     text-align: center; }
     .villa-details-page .reserve-now:hover {
       background-color: #ec6c49; }
-  .villa-details-page .actions .block-controls {
-    margin: 10px 0; }
   .villa-details-page .actions a {
     background-color: #e9e9ea;
     font-size: 1.2em;
@@ -1135,9 +1160,14 @@ a, button {
     word-spacing: 0;
     text-transform: uppercase;
     position: relative;
-    border: 1px solid #B9BBBF;
-    background-color: #FFF;
+    border: 1px solid #b9bbbf;
+    background-color: rgba(255, 255, 255, 0.8);
     color: #000; }
+    .button.white.active {
+      background-color: #ec6c49; }
+      .button.white.active.arrow:after {
+        border-right-color: white;
+        border-bottom-color: white; }
     .button.white.arrow {
       padding-right: 16px !important; }
       .button.white.arrow::after {
@@ -1163,7 +1193,7 @@ a, button {
     border: 0;
     text-align: center; }
     .button.orange:hover {
-      background-color: #E1342B; }
+      background-color: #e4331a; }
   .button.grey {
     line-height: 1.8rem;
     font-size: 1.8rem;

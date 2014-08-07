@@ -54,9 +54,9 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider) {
         templateUrl: 'views/search/villas.html',
         controller: 'SearchCtrl',
         resolve: {
-            amenities: function(Amenity) {
-                return Amenity.query().$promise.then(function(data) {
-                    return data;
+            options: function($http) {
+                return $http.get('/search/options').then(function(response) {
+                    return response.data;
                 });
             }
         }

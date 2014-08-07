@@ -36,7 +36,6 @@ ul.block-controls {
             border: 1px solid $grey;
             padding: 5px;
             color: $black;
-            background-color: $white;
 
             &:hover {
                 background-color: $lightgrey;
@@ -49,6 +48,10 @@ ul.block-controls {
                 font-size: 0.6em;
             }
 
+            .glyphicon + tiny {
+                left: 22px;
+            }
+
             .arrow-down-right {
                 position: absolute;
                 right: 5px;
@@ -56,15 +59,20 @@ ul.block-controls {
             }
         }
 
-        ul.dropdown-menu {
+        .dropdown-menu {
             border-radius: 0;
             border-top-width: 0px;
             min-width: 0;
             left: 3%;
-            right: 3%;
+            min-width: 94%;
             margin: -1px 0 0;
 
-            li a {
+            input[type=text] {
+                width: auto;
+                margin: 0 3px;
+            }
+
+            a {
                 @include dropdown-menu;
                 color: $primary;
                 text-transform: uppercase;
