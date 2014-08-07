@@ -76,26 +76,31 @@
         <div id="reserve-now" class="orange-border left right push-bottom">
             <ul class="block-controls reserve-controls clearfix">
 
-                <li dropdown is-open="isopen.checkin">
-                    <a class="dropdown-toggle button arrow white">
-                        <span class="glyphicon glyphicon-calendar"></span> Arrive
-                    </a>
-                    <div class="dropdown-menu">
+                <li>
+                    <a ng-click="search.open($event, 'checkin')" class="button arrow white" ng-class="{active: details.checkin}"
+                            datepicker-popup="dd-MMMM-yyyy" ng-model="details.checkin"
+                            is-open="search.isopen.checkin" datepicker-options="search.dateOptions" min-date="search.tomorrow" close-text="Close">
 
-                    </div>
+                        <i class="glyphicon glyphicon-calendar"></i> Arrive
+                        <tiny>{{details.checkin | date : 'dd-MMMM-yyyy'}}</tiny>
+                    </a>
                 </li>
 
-                <li dropdown is-open="isopen.checkout">
-                    <a class="dropdown-toggle button arrow white">
-                        <span class="glyphicon glyphicon-calendar"></span> Depart
+                <li>
+                    <a ng-click="search.open($event, 'checkout')" class="button arrow white"
+                            ng-class="{active: details.checkout}" datepicker-popup="dd-MMMM-yyyy"
+                            ng-model="details.checkout" is-open="search.isopen.checkout"
+                            datepicker-options="search.dateOptions" min-date="search.tomorrow" close-text="Close">
+                        <i class="glyphicon glyphicon-calendar"></i> Depart
+                        <tiny>{{details.checkout | date : 'dd-MMMM-yyyy'}}</tiny>
                     </a>
-                    <div class="dropdown-menu">
-
-                    </div>
                 </li>
 
                 <li dropdown is-open="isopen.intAdults">
-                    <a class="dropdown-toggle button arrow white">{{ details.intAdults }} Adults</a>
+                    <a class="dropdown-toggle button arrow white"
+                            ng-class="{active: details.intAdults}">
+                        {{ details.intAdults }} Adults
+                    </a>
                     <ul class="dropdown-menu">
                         <li ng-repeat="n in [] | range : 1 : villa.intOccu">
                             <a ng-click="details.intAdults = n; isopen.intAdults = false;">{{n}}</a>
@@ -104,7 +109,8 @@
                 </li>
 
                 <li dropdown is-open="isopen.intChildren">
-                    <a class="right dropdown-toggle" ng-click="">
+                    <a class="dropdown-toggle button arrow white"
+                            ng-class="{active: details.intChildren}">
                         {{ details.intChildren }} Children<tiny>12 and under</tiny>
                     </a>
                     <ul class="dropdown-menu">
@@ -142,37 +148,6 @@
             </ul>
         </div>
 
-        <div>Checkin: {{ details.checkin | date : 'fullDate' }}</div>
-        <div>Nights: {{ details.intNights }}</div>
-
-        <div form-group="strPromotionCode">
-            <label class="control-label">Coupon</label>
-            <div>
-                <input class="form-control" ng-model="details.strPromotionCode" />
-            </div>
-        </div>
-
-        <a ng-click="getQuote()" class="btn btn-default" ng-disabled="!isValidBooking()">Get Quote</a>
-
-        <table class="table table-bordered table-striped table-condensed">
-            <caption>Summary</caption>
-            <thead>
-                <tr>
-                    <th>Goods</th>
-                    <th>Tax</th>
-                    <th>Total</th>
-                    <th>Due Now</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>{{ booking.dblTotalGoods }}</td>
-                    <td>{{ booking.dblTotalTax }}</td>
-                    <td>{{ booking.dblTotalCost }}</td>
-                    <td>{{ booking.dblDues }}</td>
-                </tr>
-            </tbody>
-        </table>
     </div>
 
 </div>

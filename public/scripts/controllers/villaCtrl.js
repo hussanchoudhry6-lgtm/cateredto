@@ -14,10 +14,14 @@ function($scope,   $state,   villa,   Booking,   $filter,   Favorite) {
         offset: 0
     };
 
-
-
-
     $scope.saved = false;
+
+    $scope.details = {
+        checkin: $scope.search.args.checkin,
+        checkout: $scope.search.args.checkout,
+        intAdults: $scope.search.args.adults,
+        intChildren: $scope.search.args.children
+    };
 
     $scope.saveFavorite = function() {
         var favorite = new Favorite();
@@ -26,7 +30,6 @@ function($scope,   $state,   villa,   Booking,   $filter,   Favorite) {
             $scope.saved = true;
         });
     }
-
 
     $scope.getQuote = function()
     {
@@ -94,6 +97,15 @@ function($scope,   $state,   villa,   Booking,   $filter,   Favorite) {
     $scope.today = new Date();
     $scope.today.setHours(12, 0, 0);
 
+    $scope.$watch('details.checkin', watchClassify);
+    $scope.$watch('details.checkout', watchClassify);
+
+    function watchClassify(newValue, oldValue)
+    {
+        if (newValue != oldValue) {
+            $scope.$broadcast('monthpane.reclassify');
+        }
+    }
 
     $scope.$on('day.click', function(event, data)
     {
@@ -122,8 +134,6 @@ function($scope,   $state,   villa,   Booking,   $filter,   Favorite) {
             d.checkin = date;
             d.checkout = null;
         }
-
-        $scope.$broadcast('monthpane.reclassify');
     });
 
     $scope.classifyDay = function(date)

@@ -18,6 +18,8 @@ class CreateCategoryPostTable extends Migration {
 			$table->integer('category_id')->unsigned();
 			$table->integer('post_id')->unsigned();
 			$table->timestamps();
+
+			$table->unique(array('category_id', 'post_id'));
 		});
 	}
 

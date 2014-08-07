@@ -59,8 +59,7 @@
 
                 <li dropdown is-open="search.isopen.location">
                     <a class="dropdown-toggle button arrow white" ng-class="{active: search.args.location}">
-                        Location
-                        <tiny>{{ search.args.location }}</tiny>
+                        {{ search.args.location ? search.args.location : 'Location' }}
                     </a>
                     <ul class="dropdown-menu" role="menu" aria-label="location">
                         <li><a ng-click="search.args.location = null; search.isopen.location = false;">Any</a></li>
@@ -76,7 +75,8 @@
                         <tiny>{{ search.args.name }}</tiny>
                     </a>
                     <div class="dropdown-menu" role="menu" aria-label="villa name">
-                        <input type="text" ng-click="prevent($event)" ng-model="search.args.name" />
+                        <input type="text" ng-click="prevent($event)" ng-model="search.args.name"
+                                placeholder="Enter villa name" focus-me="search.isopen.name" />
                     </div>
                 </li>
 
