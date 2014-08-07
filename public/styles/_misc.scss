@@ -77,7 +77,10 @@ ul.datepicker-legend {
 
 
 .push-bottom {
-    margin-bottom: 3rem;
+    margin-bottom: $push-bottom !important;
+}
+.push-bottom-half {
+    margin-bottom: $push-bottom / 2 !important;
 }
 
 .clipper {

@@ -125,3 +125,10 @@
 @mixin font-small {
     @include fonts($font:'Proxima Nova Regular', $size:1.2rem, $upper:true);
 }
+
+@mixin font-rate {
+    @include fonts($size:4rem, $upper:true);
+}
+@mixin font-rate-info {
+    @include fonts($font:'Proxima Nova Regular', $size:1rem, $upper:true);
+}

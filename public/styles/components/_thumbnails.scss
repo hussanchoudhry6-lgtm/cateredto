@@ -88,11 +88,12 @@
 
 
 .thumbnail-villa {
-    margin-bottom: 1rem;
+    margin-bottom: 2rem;
 
     h3 {
         text-align: center;
         margin: .5rem 0;
+        line-height: 0;
 
         a {
             @include font-thumb-title;
