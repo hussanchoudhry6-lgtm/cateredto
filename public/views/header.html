@@ -16,9 +16,7 @@
             <li dropdown>
                 <a class="dropdown-toggle">About</a>
                 <ul class="dropdown-menu" role="menu" aria-labelledby="menu3">
-                    <li><a>About dd 1</a></li>
-                    <li><a>About dd 2</a></li>
-                    <li><a>About dd 3</a></li>
+                    <li ng-repeat="page in pages"><a>{{ page.name }}</a></li>
                 </ul>
             </li>
             <li dropdown>
