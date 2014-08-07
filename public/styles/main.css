@@ -896,13 +896,14 @@ ul.search-nav {
     .villa-details-page table.rates-table th {
       color: #ec6c49;
       font-weight: normal; }
+  .villa-details-page .review {
+    margin-bottom: 3rem; }
 
 .review {
   border: 1px solid #b9bbbf;
   margin-bottom: 0;
   padding: 1rem 10%;
   position: relative;
-  margin-bottom: 3rem;
   -webkit-box-shadow: 3px 3px 4px 0px #c2c2c2;
   -moz-box-shadow: 3px 3px 4px 0px #c2c2c2;
   box-shadow: 3px 3px 4px 0px #c2c2c2; }

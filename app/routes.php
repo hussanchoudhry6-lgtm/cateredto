@@ -34,11 +34,15 @@ Route::resource('specials', 'SpecialController', array(
 Route::resource('favorites', 'FavoriteController', array(
     'only' => array('index', 'show', 'store', 'delete'),
 ));
-Route::resource('users', 'UserController', array(
-	'only' => array('index')
+// Route::resource('users', 'UserController', array(
+// 	'only' => array('index')
+// ));
+Route::resource('reviews', 'ReviewController', array(
+    'only' => array('index', 'show')
 ));
-
-Route::get('posts', 'BlogController@main');
+Route::resource('posts', 'BlogController', array(
+    'only' => array('index', 'show')
+));
 Route::post('favorite-status', 'FavoriteController@status');
 Route::post('share', 'ShareController@send');
 

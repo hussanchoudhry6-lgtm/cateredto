@@ -9,7 +9,7 @@ class BlogController extends ResourceController
         parent::__construct($model);
     }
 
-    public function main()
+    public function index()
     {
         $scope = Input::get('scope', 'query');
 

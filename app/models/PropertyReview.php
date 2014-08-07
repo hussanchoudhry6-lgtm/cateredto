@@ -8,6 +8,17 @@ class PropertyReview extends UniqueRefModel
     protected $uniqueKey = array('property_id', 'intReviewID');
 
 
+    /**
+     * Show two random reviews that have been approved for the homepage
+     */
+    public function scopeHome($query)
+    {
+        $query->select('id', 'strReview', 'strDisplayName')
+                ->where('show_on_homepage', 1)
+                ->orderBy(DB::raw('rand()'))
+                ->limit(2);
+    }
+
     public function property()
     {
         return $this->belongsTo('Property');

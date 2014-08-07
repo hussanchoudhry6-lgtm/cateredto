@@ -41,18 +41,11 @@
 <!-- row -->
 <h2 class="sub-heading">Reviews</h2>
 <div class="row push-bottom">
-    <div class="col-sm-6">
+    <div class="col-sm-6" ng-repeat="r in reviews">
         <blockquote class="review">
-            <p>"Halvah chupa chups jujubes marshmallow tart dessert chocolate. Unerdwear.com brownie pastry jelly-o candy canes macaroon. Jelly beans cheesecake powder brownie pastry bear claw."</p>
+            <p>"{{ r.strReview }}"</p>
             <hr />
-            <cite >Jennifer L. &ndash; Baltimore , MD</cite>
-        </blockquote>
-    </div>
-    <div class="col-sm-6">
-        <blockquote class="review">
-            <p>"Halvah chupa chups jujubes marshmallow tart dessert chocolate. Unerdwear.com brownie pastry jelly-o candy canes macaroon. Jelly beans cheesecake powder brownie pastry bear claw."</p>
-            <hr />
-            <cite >Jennifer L. &ndash; Baltimore , MD</cite>
+            <cite >{{ r.strDisplayName }}</cite>
         </blockquote>
     </div>
 </div>

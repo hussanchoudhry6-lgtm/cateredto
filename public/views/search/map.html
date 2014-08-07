@@ -1,4 +1,5 @@
-<google-map center="map.center" zoom="map.zoom" bounds="map.bounds" options="map.options">
+<google-map center="map.center" zoom="map.zoom" bounds="map.bounds" options="map.options"
+        draggable="true">
 
     <marker ng-repeat="villa in properties"
         coords="villa.coords"
@@ -12,7 +13,7 @@
             ng-cloak>
 
             <div class="thumbnail-villa">
-                <picture info="villa.pictures[0]" has-special="villa.specials_count"></picture>
+                <picture info="villa.first_pic" has-special="villa.specials_count"></picture>
                 <h3>
                     <a title="{{villa.strName}}" ng-href="#/{{villa.strPropId}}">{{villa.strName}}</a>
                 </h3>

@@ -25,6 +25,11 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider) {
                 return Post.query({scope: 'home'}).$promise.then(function(data) {
                     return data;
                 });
+            },
+            reviews: function(Review) {
+                return Review.query({scope: 'home'}).$promise.then(function(data) {
+                    return data;
+                });
             }
         }
     });
