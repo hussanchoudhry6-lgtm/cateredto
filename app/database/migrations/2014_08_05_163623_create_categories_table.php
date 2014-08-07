@@ -19,8 +19,8 @@ class CreateCategoriesTable extends Migration {
 			$table->string('slug', 30);
 			$table->timestamps();
 
-			$table->index('name');
-			$table->index('slug');
+			$table->unique('name');
+			$table->unique('slug');
 		});
 	}
 
