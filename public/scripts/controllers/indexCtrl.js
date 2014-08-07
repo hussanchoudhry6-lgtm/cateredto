@@ -3,8 +3,8 @@
 angular.module('cateredTo')
 .controller('IndexCtrl', [
 
-        '$rootScope', 'Loading', 'Alert', 'ErrorHandler', '$modal',
-function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal)
+        '$rootScope', 'Loading', 'Alert', 'ErrorHandler', '$modal', 'Page',
+function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Page)
 {
     $rootScope.isHome = false;
     $rootScope.loading = Loading;
@@ -12,6 +12,11 @@ function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal)
         intAdults: 2,
         intChildren: 0
     };
+
+    Page.query().$promise.then(function(data)
+    {
+        $rootScope.pages = data;
+    });
 
     $rootScope.$on('$stateChangeSuccess',
     function(event, toState, toParams, fromState, fromParams)

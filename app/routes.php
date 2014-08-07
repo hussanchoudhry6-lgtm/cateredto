@@ -43,6 +43,9 @@ Route::resource('reviews', 'ReviewController', array(
 Route::resource('posts', 'BlogController', array(
     'only' => array('index', 'show')
 ));
+Route::resource('pages', 'PageController', array(
+    'only' => array('index', 'show')
+));
 Route::get('search/options', 'PropertyController@searchOptions');
 
 Route::post('favorite-status', 'FavoriteController@status');

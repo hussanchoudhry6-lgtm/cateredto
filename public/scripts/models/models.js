@@ -86,6 +86,14 @@ angular.module('cateredTo')
 }]);
 
 angular.module('cateredTo')
+.factory('Page', ['restfulResource', function($resource) {
+    return $resource(
+        '/pages/:id',
+        {id: '@id'}
+    );
+}]);
+
+angular.module('cateredTo')
 .factory('Review', ['restfulResource', function($resource) {
     return $resource(
         '/reviews/:id',
