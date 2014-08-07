@@ -35,6 +35,10 @@
     @include fonts($font:'Proxima Nova Regular', $size:1.3rem, $upper:true, $ls:2px);
 }
 
+@mixin dropdown-menu {
+    @include fonts($font:'Proxima Nova Regular', $size:1.3rem, $upper:true, $ls:2px);
+}
+
 @mixin header-strapline {
     @include fonts($size:1.5rem, $ls:1.6px, $i:italic);
     color: $white;

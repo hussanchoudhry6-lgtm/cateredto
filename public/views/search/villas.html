@@ -60,9 +60,9 @@
                 <li dropdown is-open="isopen.beds">
                     <a class="dropdown-toggle button arrow white">{{ search.beds }} Beds</a>
                     <ul class="dropdown-menu" role="menu" aria-label="number of bedrooms">
-                        <li><a ng-click="search.beds = null; isopen.beds = false;">#</a></li>
+                        <li><a ng-click="search.beds = null; isopen.beds = false;">Any</a></li>
                         <li ng-repeat="n in [] | range : 1 : 6">
-                            <a ng-click="search.beds = n; isopen.beds = false;">{{ n }}</a>
+                            <a ng-click="search.beds = n; isopen.beds = false;">{{ n }} Bedroom{{ n==1 ? '' : 's' }}</a>
                         </li>
                     </ul>
                 </li>
@@ -70,9 +70,9 @@
                 <li dropdown is-open="isopen.baths">
                     <a class="dropdown-toggle button arrow white">{{ search.baths }} Baths</a>
                     <ul class="dropdown-menu" role="menu" aria-label="number of bathrooms">
-                        <li><a ng-click="search.baths = null; isopen.baths = false;">#</a></li>
+                        <li><a ng-click="search.baths = null; isopen.baths = false;">Any</a></li>
                         <li ng-repeat="n in [] | range : 1 : 7">
-                            <a ng-click="search.baths = n; isopen.baths = false;">{{ n }}</a>
+                            <a ng-click="search.baths = n; isopen.baths = false;">{{ n }} Bathroom{{ n==1 ? '' : 's' }}</a>
                         </li>
                     </ul>
                 </li>
@@ -80,9 +80,9 @@
                 <li dropdown is-open="isopen.adults">
                     <a class="dropdown-toggle button arrow white">{{ search.adults }} Adults</a>
                     <ul class="dropdown-menu" role="menu" aria-label="number of adults">
-                        <li><a ng-click="search.adults = null; isopen.adults = false;">#</a></li>
+                        <li><a ng-click="search.adults = null; isopen.adults = false;">Any</a></li>
                         <li ng-repeat="n in [] | range : 1 : 16">
-                            <a ng-click="search.adults = n; isopen.adults = false;">{{ n }}</a>
+                            <a ng-click="search.adults = n; isopen.adults = false;">{{ n }} Adult{{ n==1 ? '' : 's' }}</a>
                         </li>
                     </ul>
                 </li>
@@ -90,9 +90,9 @@
                 <li dropdown is-open="isopen.children">
                     <a class="dropdown-toggle button arrow white">{{ search.children }} Children</a>
                     <ul class="dropdown-menu" role="menu" aria-label="number of bathrooms">
-                        <li><a ng-click="search.children = '#'; isopen.children = false;">#</a></li>
-                        <li ng-repeat="n in [] | range : 0 : 16">
-                            <a ng-click="search.children = n; isopen.children = false;">{{ n }}</a>
+                        <li><a ng-click="search.children = '#'; isopen.children = false;">None</a></li>
+                        <li ng-repeat="n in [] | range : 1 : 16">
+                            <a ng-click="search.children = n; isopen.children = false;">{{ n }} Child{{ n==1 ? '' : 'ren' }}</a>
                         </li>
                     </ul>
                 </li>

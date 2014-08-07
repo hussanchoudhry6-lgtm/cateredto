@@ -55,5 +55,23 @@ ul.block-controls {
                 top: 9px;
             }
         }
+
+        ul.dropdown-menu {
+            border-radius: 0;
+            border-top-width: 0px;
+            min-width: 0;
+            left: 3%;
+            right: 3%;
+            margin: -1px 0 0;
+
+            li a {
+                @include dropdown-menu;
+                color: $primary;
+                text-transform: uppercase;
+                padding-left: 5px;
+                padding-right: 5px;
+                letter-spacing: 0.3rem;
+            }
+        }
     }
 }
