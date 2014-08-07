@@ -1,7 +1,7 @@
 <google-map center="map.center" zoom="map.zoom" bounds="map.bounds" options="map.options"
         draggable="true">
 
-    <marker ng-repeat="villa in properties"
+    <marker ng-repeat="villa in search.results.list"
         coords="villa.coords"
         click="villa.showWindow = true; $apply();">
 

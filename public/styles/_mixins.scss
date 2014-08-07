@@ -86,7 +86,8 @@
     color: $black;
 }
 @mixin font-thumb-spec {
-    @include fonts($size:1.2rem, $upper:true, $ls:1px);
+    @include fonts($size:1rem, $upper:true, $ls:0.1rem);
+    height: 2rem;
 }
 
 
