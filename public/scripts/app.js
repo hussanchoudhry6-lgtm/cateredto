@@ -51,7 +51,7 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider) {
     $stateProvider
     .state('villas', {
         url: '/villas',
-        templateUrl: 'views/search/villas.html',
+        templateUrl: 'views/search/search.html',
         controller: 'SearchCtrl',
         resolve: {
             options: function($http) {
