@@ -1,0 +1,27 @@
+<h1 class="push-bottom">{{page.name}}</h1>
+<div class="col-md-offset-3 col-md-9">{{Breadcrumb}}</div>
+
+<div class="row">
+    <div class="col-md-3">
+        <p>Image</p>
+    </div>
+    <div class="col-md-9">
+        <p>Content</p>
+    </div>
+</div>
+
+ <!-- picture browser -->
+<div class="col-sm-12 picture-feed-component home-page">
+    <a class="icon-previous-arrow" ng-click="previous()"></a>
+    <a class="icon-next-arrow" ng-click="next()"></a>
+    <div class="left-nav" ng-click="previous()"></div>
+    <div class="right-nav" ng-click="next()"></div>
+
+    <ul>
+        <li class="thumbnail-villa" ng-repeat="villa in properties" ng-style="feedStyle($index)">
+            <picture info="villa.first_pic" has-special="villa.specials_count" ui-sref="villa.description({strId: villa.strPropId})"></picture>
+            <h3><a ui-sref="villa.description({strId: villa.strPropId})" title="{{villa.strName}}">{{villa.strName}}</a></h3>
+            <p><span>{{villa.dblBeds}} bed</span><span>{{villa.dblBaths}} bath</span><span>sleeps {{villa.intOccu}}</span></p>
+        </li>
+    </ul>
+</div>

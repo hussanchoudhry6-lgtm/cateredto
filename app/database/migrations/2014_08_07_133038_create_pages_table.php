@@ -20,8 +20,8 @@ class CreatePagesTable extends Migration {
             $table->string('content');
 			$table->timestamps();
 
-            $table->index('name');
-            $table->index('slug');
+            $table->unique('name');
+            $table->unique('slug');
 		});
 	}
 

@@ -10,4 +10,15 @@ class PageController extends ResourceController
     {
         parent::__construct($model);
     }
+
+    /**
+     * Show all info for one page
+     */
+    public function show($id)
+    {
+        $model = Page::where('slug', $id)
+                ->firstOrFail();
+
+        return Response::json($model);
+    }
 }

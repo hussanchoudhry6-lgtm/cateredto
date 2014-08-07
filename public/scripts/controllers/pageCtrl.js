@@ -1,0 +1,38 @@
+'use strict';
+
+angular.module('cateredTo')
+.controller('PageCtrl', [
+
+        '$scope', 'properties', 'page',
+function($scope,   properties,  page)
+{
+    $scope.page = page;
+    $scope.properties = properties;
+
+    $scope.selected = {
+        offset: 0
+    };
+
+    $scope.feedStyle = function(index)
+    {
+        return {
+            left: (index * 25 - $scope.selected.offset * 25) + '%'
+        }
+    }
+
+    $scope.next = function()
+    {
+        $scope.selected.offset += 4;
+        if ($scope.selected.offset >= $scope.properties.length) {
+            $scope.selected.offset = $scope.properties.length - 1;
+        }
+    }
+
+    $scope.previous = function()
+    {
+        $scope.selected.offset -= 4;
+        if ($scope.selected.offset < 0) {
+            $scope.selected.offset = 0;
+        }
+    }
+}]);
