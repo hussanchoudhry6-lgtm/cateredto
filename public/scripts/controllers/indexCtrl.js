@@ -3,15 +3,21 @@
 angular.module('cateredTo')
 .controller('IndexCtrl', [
 
-        '$rootScope', 'Loading', 'Alert', 'ErrorHandler', '$modal', 'Page',
-function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Page)
+        '$rootScope', 'Loading', 'Alert', 'ErrorHandler', '$modal', 'Search', 'Page',
+function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   Page)
 {
+    function init()
+    {
+        if (!localStorage.getItem('cateredTo')) {
+            localStorage.setItem('cateredTo', true);
+            mailingList();
+        }
+    }
+
     $rootScope.isHome = false;
     $rootScope.loading = Loading;
-    $rootScope.details = {
-        intAdults: 2,
-        intChildren: 0
-    };
+    $rootScope.search = Search;
+
 
     Page.query().$promise.then(function(data)
     {
@@ -40,17 +46,26 @@ function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Page)
         ErrorHandler.setValidationMessages(messages);
     });
 
+    $rootScope.$watch('search.checkin', function(newValue, oldValue)
+    {
+        if (newValue !== oldValue && !$scope.search.checkout) {
+            $scope.search.checkout = newValue;
+        }
+    });
 
-    if( !localStorage.getItem('cateredTo') ) {
-        localStorage.setItem('cateredTo', true);
-        mailingList();
-    }
-
-    function mailingList () {
+    function mailingList()
+    {
         var modalInstance = $modal.open({
             templateUrl: 'views/modals/mailing-list.html',
         });
     }
 
+    $rootScope.prevent = function($event)
+    {
+        $event.preventDefault();
+        $event.stopPropagation();
+    };
+
+    init();
 
 }]);

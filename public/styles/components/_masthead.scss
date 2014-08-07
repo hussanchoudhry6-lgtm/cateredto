@@ -115,39 +115,14 @@
         #quick-search {
 
             #search-filters {
-                width: 65%;
                 margin-bottom: -1rem;
-                display: inline-block;
                 word-spacing: -5px;
+                padding-bottom: 10px;
 
                 li {
-                    display: inline-block;
-                    width: 49.9%;
-                    padding-right: 2.5%;
-                    padding-bottom: 1rem;
+                    width: 33.33%;
                 }
             }
-
-            #search {
-                width: 34%;
-                display: inline-block;
-                vertical-align: top;
-
-                button {
-                    display: block;
-                    width: 100%;
-                }
-
-                a {
-                    @include font-black-underline ;
-                    display: block;
-                    width: 100%;
-                    padding-bottom: 2px;
-                    border-bottom: 2px solid $black;
-                    margin-top: 5px;
-                }
-            }
-
         }
 
         #masthead-strapline {

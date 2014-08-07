@@ -92,17 +92,54 @@
 
                     <!-- row -->
                     <div id="quick-search" class="orange-border left">
-                        <ul id="search-filters" class="list-unstyled">
-                            <li><a class="button arrow white" href="#">Arrive</a></li>
-                            <li><a class="button arrow white" href="#">Depart</a></li>
-                            <li><a class="button arrow white" href="#"># Bedrooms</a></li>
-                            <li><a class="button arrow white" href="#">Villa Name</a></li>
+                        <ul id="search-filters" class="block-controls clearfix">
+                            <li>
+                                <a ng-click="search.open($event, 'checkin')" class="button arrow white" ng-class="{active: search.args.checkin}"
+                                        datepicker-popup="dd-MMMM-yyyy" ng-model="search.args.checkin"
+                                        is-open="search.isopen.checkin" datepicker-options="search.dateOptions" min-date="search.tomorrow" close-text="Close">
+
+                                    <i class="glyphicon glyphicon-calendar"></i> Arrive
+                                    <tiny>{{search.args.checkin | date : 'dd-MMMM-yyyy'}}</tiny>
+                                </a>
+                            </li>
+
+                            <li>
+                                <a ng-click="search.open($event, 'checkout')" class="button arrow white" ng-class="{active: search.args.checkout}"
+                                        datepicker-popup="dd-MMMM-yyyy" ng-model="search.args.checkout"
+                                        is-open="search.isopen.checkout" datepicker-options="search.dateOptions" min-date="search.tomorrow" close-text="Close">
+                                    <i class="glyphicon glyphicon-calendar"></i> Depart
+                                    <tiny>{{search.args.checkout | date : 'dd-MMMM-yyyy'}}</tiny>
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="button orange" ui-sref="villas">Search</a>
+                            </li>
+
+                            <li dropdown is-open="search.isopen.beds">
+                                <a class="dropdown-toggle button arrow white" ng-class="{active: search.args.beds}">{{ search.args.beds }} Beds</a>
+                                <ul class="dropdown-menu" role="menu" aria-label="number of bedrooms">
+                                    <li><a ng-click="search.args.beds = null; search.isopen.beds = false;">Any</a></li>
+                                    <li ng-repeat="n in [] | range : 1 : 6">
+                                        <a ng-click="search.args.beds = n; search.isopen.beds = false;">{{ n }} Bedroom{{ n==1 ? '' : 's' }}</a>
+                                    </li>
+                                </ul>
+                            </li>
+
+                            <li dropdown is-open="search.isopen.name">
+                                <a class="dropdown-toggle button arrow white" ng-class="{active: search.args.name}">
+                                    Villa Name
+                                    <tiny>{{ search.args.name }}</tiny>
+                                </a>
+                                <div class="dropdown-menu" role="menu" aria-label="villa name">
+                                    <input type="text" ng-click="prevent($event)" ng-model="search.args.name" />
+                                </div>
+                            </li>
                         </ul>
-                        <div id="search" class="component">
-                            <button class="button orange">Search</button>
-                            <!-- <a class="black" href="#">ADV. Search </a> -->
-                            <!-- <a class="black" href="#">MAP Search </a> -->
-                        </div>
+                        <!-- <ul id="search" class="block-controls">
+                            <a class="black" href="#">ADV. Search </a>
+                            <a class="black" href="#">MAP Search </a>
+                        </ul> -->
                     </div>
                 </div>
                     <!-- row end -->

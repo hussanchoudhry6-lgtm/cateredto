@@ -432,7 +432,7 @@ ul.block-controls {
       ul.block-controls > li > a tiny {
         position: absolute;
         bottom: 0;
-        left: 15px;
+        left: 5px;
         font-size: 0.6em; }
       ul.block-controls > li > a .glyphicon + tiny {
         left: 22px; }
@@ -479,7 +479,8 @@ ul.block-controls {
       outline: 0; }
 
 .angular-google-map-container {
-  height: 400px; }
+  height: 400px;
+  margin-bottom: 15px; }
   .angular-google-map-container .thumbnail-villa .thumbnail {
     width: 190px;
     height: 130px; }
@@ -698,18 +699,19 @@ ul.search-nav {
       text-transform: initial;
       color: black; }
   .thumbnail-villa p {
-    line-height: 1.2rem;
-    font-size: 1.2rem;
+    line-height: 1rem;
+    font-size: 1rem;
     font-weight: 500;
     font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
     font-style: normal;
-    letter-spacing: 1px;
+    letter-spacing: 0.1rem;
     word-spacing: 0;
     text-transform: uppercase;
+    height: 2rem;
     width: 100%;
     margin-bottom: 0;
     text-align: center;
-    height: 2.4rem; }
+    height: 2rem; }
     .thumbnail-villa p span {
       padding: 0 3%;
       border-left: 1px solid black; }
@@ -1072,37 +1074,11 @@ ul.search-nav {
       #masthead #details .unit #social #subscribe .icon-social-count {
         margin-right: 5px !important; }
   #masthead #details #quick-search #search-filters {
-    width: 65%;
     margin-bottom: -1rem;
-    display: inline-block;
-    word-spacing: -5px; }
+    word-spacing: -5px;
+    padding-bottom: 10px; }
     #masthead #details #quick-search #search-filters li {
-      display: inline-block;
-      width: 49.9%;
-      padding-right: 2.5%;
-      padding-bottom: 1rem; }
-  #masthead #details #quick-search #search {
-    width: 34%;
-    display: inline-block;
-    vertical-align: top; }
-    #masthead #details #quick-search #search button {
-      display: block;
-      width: 100%; }
-    #masthead #details #quick-search #search a {
-      line-height: 1.5rem;
-      font-size: 1.5rem;
-      font-weight: 500;
-      font-family: "Proxima Nova Semibold", Helvetica, Arial, sans-serif;
-      font-style: normal;
-      letter-spacing: 4px;
-      word-spacing: 0;
-      text-transform: uppercase;
-      color: black;
-      display: block;
-      width: 100%;
-      padding-bottom: 2px;
-      border-bottom: 2px solid black;
-      margin-top: 5px; }
+      width: 33.33%; }
   #masthead #details #masthead-strapline {
     line-height: 2.6rem;
     font-size: 2.9rem;
