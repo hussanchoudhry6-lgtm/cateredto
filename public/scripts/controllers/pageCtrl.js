@@ -3,10 +3,11 @@
 angular.module('cateredTo')
 .controller('PageCtrl', [
 
-        '$scope', 'properties', 'page',
-function($scope,   properties,  page)
+        '$scope', '$sce', 'properties', 'page',
+function($scope,   $sce,   properties,   page)
 {
     $scope.page = page;
+    $scope.page.trustedHtml = $sce.trustAsHtml(page.content);
     $scope.properties = properties;
 
     $scope.selected = {
