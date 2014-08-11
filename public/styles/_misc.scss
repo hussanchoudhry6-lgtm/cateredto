@@ -8,10 +8,6 @@ h2 {
     margin: 0;
     margin-bottom: 5px;
 
-    &.sub-heading {
-        margin-top: 15px;
-    }
-
     &.orange {
         color: $primary;
     }
@@ -19,6 +15,11 @@ h2 {
     &.alt {
         @include font-sub-headings-v2;
     }
+}
+
+.small {
+    @include font-small;
+    margin: 0;
 }
 
 .cat-filter {
@@ -155,43 +156,3 @@ sup {
     text-align: right;
 }
 
-
-// .arrow-down-right {
-//     border: 5px solid transparent;
-//     border-right-color: $primary;
-//     border-bottom-color: $primary;
-// }
-//
-// // h2 {
-//     font-size: 15px;
-//     letter-spacing: 3.1px;
-//     margin:0 0 7px 0;
-//     padding: 0;
-//     text-transform: uppercase;
-//     line-height: 1;
-
-//     &.alt {
-//         margin-bottom: 3px;
-//     }
-
-//     &.lg {
-//         font-size: 20px;
-//         letter-spacing: 1.4px;
-//         text-transform: none;
-//     }
-// }
-
-
-
-// h3 {
-//     font-size: 16px;
-//     margin: 0;
-// }
-
-// h4 {
-//     color: #EC6C49;
-//     font-size: 26px;
-//     margin: 0 0 3px 0;
-//     line-height: 1.1;
-//     letter-spacing: 1px;
-// }

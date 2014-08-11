@@ -12,13 +12,12 @@
     #details {
 
         .lg {
+            @include font-h1;
             margin: 32px 0 28px 0;
-            font-size: 20px;
-            letter-spacing: 1.4px;
-            text-transform: none;
 
             span {
-                white-space: nowrap;
+                font-variant: small-caps;
+                text-transform: initial;
             }
         }
 
@@ -43,14 +42,10 @@
                     display: inline-block;
                     padding: 0;
                     margin: 0;
-
-                    .small {
-                        letter-spacing: 0;
-                        line-height: 0.9;
-                    }
                 }
 
                 #contacts {
+                    @include font-medium;
                     position: relative;
                     width: 60%;
                     height: 100%;
@@ -59,11 +54,11 @@
 
                     p {
                         margin: 0;
-                        line-height: 16px;
                     }
 
                     a {
-                        margin-top: 14px;
+                        display: inline-block;
+                        margin-top: 10px;
                     }
                 }
             }
@@ -72,6 +67,11 @@
                 float: left;
                 width: 40%;
                 margin-right: 0px !important;
+
+                #share {
+                    margin-bottom: 6px;
+                    display: inline-block;
+                }
 
                 .full-width {
                     margin: 5px 0;
@@ -115,7 +115,7 @@
         #quick-search {
 
             #search-filters {
-                margin-bottom: -1rem;
+                margin-bottom: -1.5rem;
                 word-spacing: -5px;
                 padding-bottom: 10px;
 
@@ -127,7 +127,7 @@
 
         #masthead-strapline {
             @include strapline;
-            margin-top: 14rem;
+            margin-top: 12.6rem;
             margin-bottom: 4.5rem;
             display: block;
 
@@ -137,7 +137,7 @@
 
             small {
                 @include strapline-small;
-                margin-top: 10px;
+                margin-top: 1.5rem;
                 display: block;
                 text-align: right;
             }
