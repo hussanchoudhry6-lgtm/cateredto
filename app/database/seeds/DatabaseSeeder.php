@@ -11,7 +11,7 @@ class DatabaseSeeder extends Seeder {
 	{
 		Eloquent::unguard();
 
-		$this->call('CircuitBreakerSeeder');
+		// $this->call('CircuitBreakerSeeder');
 		$this->call('PropertySeeder');
 		$this->call('ImageFileSeeder');
 		$this->call('SpecialSeeder');
@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder {
 		sleep(1);
 
 		$this->call('ReviewSeeder');
+		$this->call('RateSeeder');
 	}
 
 }

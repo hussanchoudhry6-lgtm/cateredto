@@ -130,7 +130,7 @@ class Property extends UniqueRefModel
      */
     public function rates()
     {
-        return $this->hasMany('Rate');
+        return $this->hasMany('Rate', 'strPropId', 'strPropId');
     }
 
     /**
