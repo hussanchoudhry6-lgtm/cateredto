@@ -29,25 +29,32 @@ return array(
      * @type array
      */
     'columns' => array(
-        'property_strName' => array(
+        'strPropId' => array(
             'title' => 'Property',
-            'relationship' => 'property',
-            'select' => '(:table).strName',
+        ),
+        'year' => array(
+            'title' => 'Year'
         ),
         'type' => array(
             'title' => 'Type'
         ),
-        'description' => array(
-            'title' => 'Description'
+        'rate_2' => array(
+            'title' => '2 Person'
         ),
-        'flat_rate' => array(
-            'title' => 'Flat Rate'
-        ),
-        'four_person' => array(
+        'rate_4' => array(
             'title' => '4 Person'
         ),
-        'eight_person' => array(
+        'rate_6' => array(
+            'title' => '6 Person'
+        ),
+        'rate_8' => array(
             'title' => '8 Person'
+        ),
+        'rate_10' => array(
+            'title' => '10 Person'
+        ),
+        'rate_12' => array(
+            'title' => '12 Person'
         ),
     ),
 
@@ -62,37 +69,41 @@ return array(
             'type' => 'relationship',
             'name_field' => 'strName',
         ),
+        'year' => array(
+            'title' => 'Type',
+        ),
         'type' => array(
             'title' => 'Type',
             'type' => 'enum',
-            'options' => array('season', 'holiday'),
+            'options' => array('Winter', 'Summer', 'Thanksgiving', 'Christmas/New Years'),
         ),
-        'description' => array(
-            'title' => 'Description',
-            'type' => 'text',
-        ),
-        'flat_rate' => array(
-            'title' => 'Flat Rate',
-            'type' => 'number',
-            'symbol' => '$',
-        ),
-        'two_person' => array(
+        'rate_2' => array(
             'title' => '2 Person',
             'type' => 'number',
             'symbol' => '$',
         ),
-        'four_person' => array(
+        'rate_4' => array(
             'title' => '4 Person',
             'type' => 'number',
             'symbol' => '$',
         ),
-        'six_person' => array(
+        'rate_6' => array(
             'title' => '6 Person',
             'type' => 'number',
             'symbol' => '$',
         ),
-        'eight_person' => array(
+        'rate_8' => array(
             'title' => '8 Person',
+            'type' => 'number',
+            'symbol' => '$',
+        ),
+        'rate_10' => array(
+            'title' => '10 Person',
+            'type' => 'number',
+            'symbol' => '$',
+        ),
+        'rate_12' => array(
+            'title' => '12 Person',
             'type' => 'number',
             'symbol' => '$',
         ),
@@ -135,8 +146,8 @@ return array(
      */
     'rules' => array(
         'property_id' => 'required',
+        'year' => 'required',
         'type' => 'required',
-        'description' => 'required|max:255',
     ),
 
     /**
