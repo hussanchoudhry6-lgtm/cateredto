@@ -20,4 +20,14 @@ class Page extends Eloquent
         return $sanitized;
     }
 
+    public static function boot()
+    {
+        parent::boot();
+
+        self::creating(function($page)
+        {
+            $page->attributes['slug'] = $page->getSlugAttribute();
+        });
+    }
+
 }

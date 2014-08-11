@@ -49,6 +49,25 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider) {
     });
 
     $stateProvider
+    .state('page', {
+        url: '/about/{id}',
+        templateUrl: 'views/about/pages.html',
+        controller: 'PageCtrl',
+        resolve: {
+            page: function(Page, $stateParams) {
+                return Page.get({id: $stateParams.id}).$promise.then(function(data) {
+                    return data;
+                });
+            },
+            properties: function(Property) {
+                return Property.query().$promise.then(function(data) {
+                    return data;
+                });
+            }
+        }
+    });
+
+    $stateProvider
     .state('villas', {
         url: '/villas',
         templateUrl: 'views/search/search.html',
