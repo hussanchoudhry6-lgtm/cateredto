@@ -4,7 +4,7 @@ class Rate extends Eloquent
 {
     protected $guarded = array('id');
     protected $hidden = array();
-    protected $appends = array('description');
+    protected $appends = array('description', 'isHoliday');
 
 
     public function property()
@@ -34,5 +34,10 @@ class Rate extends Eloquent
             default:
                 return "";
         }
+    }
+
+    public function getIsHolidayAttribute()
+    {
+        return in_array($this->attributes['type'], ['Thanksgiving', 'Christmas/New Years']);
     }
 }

@@ -6,15 +6,19 @@
         <th>2 Persons</th>
         <th>4 Persons</th>
         <th>6 Persons</th>
-        <th>8+ Persons</th>
+        <th>8 Persons</th>
+        <th>10 Persons</th>
+        <th>12 Persons</th>
     </thead>
     <tbody>
-        <tr class="season-rate" ng-repeat="r in villa.season_rates | filter : {type: 'season'}">
+        <tr class="season-rate" ng-repeat="r in villa.season_rates | filter : {isHoliday: false}">
             <td>{{ r.description }}</td>
-            <td>${{ r.two_person | number }}</td>
-            <td>${{ r.four_person | number }}</td>
-            <td>${{ r.six_person | number }}</td>
-            <td>${{ r.eight_person | number }}</td>
+            <td>${{ r.rate_2 | number }}</td>
+            <td>${{ r.rate_4 | number }}</td>
+            <td>${{ r.rate_6 | number }}</td>
+            <td>${{ r.rate_8 | number }}</td>
+            <td>${{ r.rate_10 | number }}</td>
+            <td>${{ r.rate_12 | number }}</td>
         </tr>
     </tbody>
 </table>
@@ -25,9 +29,9 @@
         <th></th>
     </thead>
     <tbody>
-        <tr class="season-rate" ng-repeat="r in villa.season_rates | filter : {type: 'holiday'}">
+        <tr class="season-rate" ng-repeat="r in villa.season_rates | filter : {isHoliday: true}">
             <td>{{ r.description }}</td>
-            <td>- ${{ r.flat_rate | number }} -</td>
+            <td>- ${{ r.rate_2 | number }} -</td>
         </tr>
     </tbody>
 </table>

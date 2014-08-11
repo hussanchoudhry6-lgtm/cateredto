@@ -138,16 +138,16 @@ class Property extends UniqueRefModel
      */
     public function seasonRates()
     {
-        return $this->rates();
+        return $this->rates()->orderBy('year')->orderByRaw("FIELD(`type`, 'Winter' 'Summer', 'Thanskgiving', 'Christmas/New Years')");
     }
 
     public function getLowestRateAttribute()
     {
         $min = null;
-        $check = ['flat_rate', 'two_person', 'four_person', 'six_person', 'eight_person'];
+        $check = ['rate_2', 'rate_4', 'rate_6', 'rate_8', 'rate_10', 'rate_12'];
         foreach ($this->rates as $rate) {
             foreach ($check as $field) {
-                if ($min == null || $rate->$field < $min) {
+                if (!empty($rate->$field) && ($min == null || $rate->$field < $min)) {
                     $min = $rate->$field;
                 }
             }
