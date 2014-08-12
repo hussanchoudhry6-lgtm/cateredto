@@ -20,7 +20,7 @@ ul.block-controls {
         display: inline-block;
         width: 50%;
         height: 2.4em;
-        margin-bottom: .6rem;
+        // margin-bottom: .6rem;
         padding-left: 1.5%;
         padding-right: 1.5%;
 
@@ -37,9 +37,9 @@ ul.block-controls {
             // padding: 5px;
             // color: $black;
 
-            &:hover {
-                background-color: $lightgrey;
-            }
+            // &:hover {
+            //     background-color: $lightgrey;
+            // }
 
             tiny {
                 position: absolute;

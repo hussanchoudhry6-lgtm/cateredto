@@ -79,7 +79,7 @@
     @include fonts($font:'Whitney SSm A', $size:1.5rem, $upper:true);
 }
 @mixin font-button-grey {
-    @include fonts($font:'Whitney SSm A', $size:1.8rem, $upper:true);
+    @include fonts($size:2rem, $ls:2px, $upper:true);
 }
 @mixin font-button-orange {
     @include fonts($font:'Whitney SSm A', $size:1.7rem, $upper:true, $ls:4px);
