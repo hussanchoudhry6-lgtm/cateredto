@@ -48,8 +48,15 @@ function()
 
                 if (imageRatio > aspectRatio) {
                     angular.element(element).addClass('fit-height');
+                } else {
+                    angular.element(element).removeClass('fit-height');
                 }
             }
+
+            scope.$on('window.resize', function()
+            {
+                image.onload();
+            });
         }
     }
 }]);

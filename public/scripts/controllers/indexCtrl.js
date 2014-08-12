@@ -3,8 +3,8 @@
 angular.module('cateredTo')
 .controller('IndexCtrl', [
 
-        '$rootScope', 'Loading', 'Alert', 'ErrorHandler', '$modal', 'Search', 'Page',
-function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   Page)
+        '$rootScope', 'Loading', 'Alert', 'ErrorHandler', '$modal', 'Search', 'Page', '$window', '$timeout',
+function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   Page,   $window,   $timeout)
 {
     function init()
     {
@@ -52,6 +52,30 @@ function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
             $scope.search.checkout = newValue;
         }
     });
+
+    var lastResize = null;
+    var timeout = null;
+    $window.onresize = function()
+    {
+        lastResize = new Date().getTime();
+        if (!timeout) {
+            timeout = checkLastResize();
+        }
+    }
+
+    function checkLastResize()
+    {
+        return $timeout(function()
+        {
+            var time = new Date().getTime();
+            if (time - lastResize >= 100) {
+                timeout = null;
+                $rootScope.$broadcast('window.resize');
+            } else {
+                timeout = checkLastResize();
+            }
+        }, 150)
+    }
 
     function mailingList()
     {
