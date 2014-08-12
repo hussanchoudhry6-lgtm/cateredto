@@ -35,6 +35,10 @@
     }
 }
 
+@mixin font-body {
+    @include fonts($font:'Whitney SSm A', $size:1.4rem, $line:1.8rem, $ls:1px);
+}
+
 @mixin nav-menu {
     @include fonts($font:'Whitney SSm A', $size:1.3rem, $upper:true, $ls:2px);
 }
@@ -160,4 +164,9 @@
 @mixin font-footer-links {
     @include fonts($size:1.2rem, $upper:true, $ls:0.3px);
 }
+
+@mixin font-villa-nav {
+    @include fonts($size:1.5rem, $line:2rem, $upper:true, $ls:0.5px);
+}
+
 

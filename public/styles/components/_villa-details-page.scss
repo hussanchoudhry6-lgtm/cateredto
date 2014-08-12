@@ -71,7 +71,6 @@
     ul.villa-nav {
         list-style: none;
         background-color: $primary;
-        margin-bottom: 2rem;
         width: 100%;
         display: table;
 
@@ -79,17 +78,11 @@
             display: table-cell;
 
             a {
+                @include font-villa-nav;
                 display: block;
-                height: 100%;
                 color: $white;
-                padding: 0 10px;
-
-                font-size: 0.9em;
-                line-height: 1.8em;
-                text-transform: uppercase;
                 text-align: center;
-                letter-spacing: 0.1em;
-
+                padding: 0 10px;
                 border-color: transparent;
                 border-style: solid;
                 border-width: 0 1px;
@@ -116,19 +109,6 @@
             background-color: $primary;
         }
     }
-
-    // .actions {
-
-    //     a {
-    //         background-color: $lightgrey;
-    //         font-size: 1.2em;
-    //         letter-spacing: 0.1em;
-
-    //         .glyphicon {
-    //             color: $primary;
-    //         }
-    //     }
-    // }
 
     table.rates-table {
         width: 100%;

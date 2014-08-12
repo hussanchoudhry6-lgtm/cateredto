@@ -1,27 +1,29 @@
-<google-map center="map.center" zoom="map.zoom" bounds="map.bounds" options="map.options"
-        draggable="true">
+<div class="thumbnail">
+    <google-map center="map.center" zoom="map.zoom" bounds="map.bounds" options="map.options"
+            draggable="true">
 
-    <marker ng-repeat="villa in search.results.list"
-        coords="villa.coords"
-        click="villa.showWindow = true; $apply();">
-
-        <window show="villa.showWindow"
+        <marker ng-repeat="villa in search.results.list"
             coords="villa.coords"
-            closeClick="villa.showWindow = false; $apply();"
-            templateParameter="villa"
-            isIconVisibleOnClick="false"
-            ng-cloak>
+            click="villa.showWindow = true; $apply();">
 
-            <div class="thumbnail-villa">
-                <picture info="villa.first_pic" has-special="villa.specials_count"></picture>
-                <h3>
-                    <a title="{{villa.strName}}" ng-href="#/{{villa.strPropId}}">{{villa.strName}}</a>
-                </h3>
-                <p>{{villa.dblBeds}} bed | {{villa.dblBaths}} bath | sleeps {{villa.intOccu}}</p>
-            </div>
+            <window show="villa.showWindow"
+                coords="villa.coords"
+                closeClick="villa.showWindow = false; $apply();"
+                templateParameter="villa"
+                isIconVisibleOnClick="false"
+                ng-cloak>
 
-        </window>
+                <div class="thumbnail-villa">
+                    <picture info="villa.first_pic" has-special="villa.specials_count"></picture>
+                    <h3>
+                        <a title="{{villa.strName}}" ng-href="#/{{villa.strPropId}}">{{villa.strName}}</a>
+                    </h3>
+                    <p>{{villa.dblBeds}} bed | {{villa.dblBaths}} bath | sleeps {{villa.intOccu}}</p>
+                </div>
 
-    </marker>
+            </window>
 
-</google-map>
+        </marker>
+
+    </google-map>
+</div>

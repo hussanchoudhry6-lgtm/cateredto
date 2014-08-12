@@ -62,7 +62,8 @@ h2 {
 }
 
 ul {
-    padding-left: 0;
+    margin: 0;
+    padding: 0;
 
     li {
         margin-bottom: 0.6rem;
@@ -153,11 +154,6 @@ sup {
         padding-right: 2%;
         border-right-width: 2px;
     }
-}
-
-.section-container {
-    padding-left: 16px;
-    padding-right: 16px;
 }
 
 .right-align {
