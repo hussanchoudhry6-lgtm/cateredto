@@ -85,20 +85,20 @@ return array(
                 ),
             ),
         ),
-        'main_image_alt' => array(
-            'title' => 'Image ALT text',
-            'type' => 'text',
-        ),
+        // 'main_image_alt' => array(
+        //     'title' => 'Image ALT text',
+        //     'type' => 'text',
+        // ),
         // 'you_tube_video_id' => array(
         //     'title' => 'YouTube Video ID (Takes precedence over the image if it\'s populated)',
         //     'type' => 'text',
         // ),
-        'summary' => array(
-            'title' => 'Summary',
-            'type' => 'textarea',
-            'limit' => 300, //optional, defaults to no limit
-            'height' => 130, //optional, defaults to 100
-        ),
+        // 'summary' => array(
+        //     'title' => 'Summary',
+        //     'type' => 'textarea',
+        //     'limit' => 300, //optional, defaults to no limit
+        //     'height' => 130, //optional, defaults to 100
+        // ),
         'content' => array(
             'title' => 'Content',
             'type' => 'wysiwyg',
@@ -109,28 +109,28 @@ return array(
             'name_field' => 'name',
             'sort_field' => 'name',
         ),
-        'link_text' => array(
-            'title' => 'Link Text',
-            'type' => 'text',
-            'visible' => Config::get('laravel-blog::link.show'),
-        ),
-        'link_url' => array(
-            'title' => 'Link URL',
-            'type' => 'text',
-            'visible' => Config::get('laravel-blog::link.show'),
-        ),
-        'is_sticky' => array(
-            'title' => 'Is sticky?',
-            'type' => 'bool',
-        ),
-        'in_rss' => array(
-            'title' => 'In RSS Feed?',
-            'type' => 'bool',
-        ),
-        'page_title' => array(
-            'title' => 'Page Title',
-            'type' => 'text',
-        ),
+        // 'link_text' => array(
+        //     'title' => 'Link Text',
+        //     'type' => 'text',
+        //     'visible' => Config::get('laravel-blog::link.show'),
+        // ),
+        // 'link_url' => array(
+        //     'title' => 'Link URL',
+        //     'type' => 'text',
+        //     'visible' => Config::get('laravel-blog::link.show'),
+        // ),
+        // 'is_sticky' => array(
+        //     'title' => 'Is sticky?',
+        //     'type' => 'bool',
+        // ),
+        // 'in_rss' => array(
+        //     'title' => 'In RSS Feed?',
+        //     'type' => 'bool',
+        // ),
+        // 'page_title' => array(
+        //     'title' => 'Page Title',
+        //     'type' => 'text',
+        // ),
         'meta_description' => array(
             'title' => 'Meta Description',
             'type' => 'textarea',
@@ -174,10 +174,10 @@ return array(
         'title' => array(
             'title' => 'Title',
         ),
-        'summary' => array(
-            'type' => 'text',
-            'title' => 'Summary',
-        ),
+        // 'summary' => array(
+        //     'type' => 'text',
+        //     'title' => 'Summary',
+        // ),
         'content' => array(
             'type' => 'text',
             'title' => 'Content',
@@ -211,8 +211,8 @@ return array(
     'rules' => array(
         'title' => 'required|max:255',
         'main_image' => 'max:255',
-        'main_image_alt' => 'max:255',
-        'you_tube_video_id' => 'max:255',
+        // 'main_image_alt' => 'max:255',
+        // 'you_tube_video_id' => 'max:255',
         'status' => 'required|in:'.Fbf\LaravelBlog\Post::DRAFT.','.Fbf\LaravelBlog\Post::APPROVED,
         'published_date' => 'required|date_format:"Y-m-d H:i:s"|date',
     ),

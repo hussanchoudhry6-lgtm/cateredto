@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder {
 
 		sleep(1);
 
+		$this->call('CategorySeeder');
 		$this->call('ReviewSeeder');
 		$this->call('RateSeeder');
 	}

@@ -102,14 +102,14 @@ class Property extends UniqueRefModel
     public function pictures()
     {
         return $this->picList()
-                ->where('strImageName', 'not like', 'P|Floorplan');
+                ->where('strImageName', 'not like', '%Floorplan%');
     }
 
     public function firstPic()
     {
         return $this->hasOne('PictureInfo')
                 ->select('property_id', 'thumbURL')
-                ->where('strImageName', 'not like', 'P|Floorplan')
+                ->where('strImageName', 'not like', '%Floorplan%')
                 ->orderBy('id', 'desc')
                 ->groupBy('property_id');
     }
@@ -117,7 +117,7 @@ class Property extends UniqueRefModel
     public function floorplan()
     {
         return $this->hasOne('PictureInfo')
-                ->where('strImageName', 'like', 'P|Floorplan');
+                ->where('strImageName', 'like', '%Floorplan%');
     }
 
     public function seasonAddons()
