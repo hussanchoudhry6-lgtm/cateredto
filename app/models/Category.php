@@ -9,7 +9,7 @@ class Category extends Eloquent
     );
 
     protected $guarded = array('id');
-    protected $appends = array('slug');
+    protected $appends = array();
     protected $hidden = array();
 
 
@@ -20,11 +20,21 @@ class Category extends Eloquent
         }
 
         $sanitized = isset($this->attributes['name']) ? $this->attributes['name'] : '';
-        $sanitized = preg_replace('/[^\w\s\-]/', '', $sanitized);
-        $sanitized = preg_replace('/[\s\-]+/', '-', $sanitized);
+        $sanitized = preg_replace('/\s+/', '-', $sanitized);
+        $sanitized = preg_replace('/[^\w\-]/', '', $sanitized);
         $sanitized = strtolower($sanitized);
 
         return $sanitized;
+    }
+
+    public static function boot()
+    {
+        parent::boot();
+
+        self::creating(function($page)
+        {
+            $page->attributes['slug'] = $page->getSlugAttribute();
+        });
     }
 
     public function posts()

@@ -3,7 +3,7 @@
 class Page extends Eloquent
 {
     protected $guarded = array('id');
-    protected $appends = array('slug');
+    protected $appends = array();
     protected $hidden = array();
 
     public function getSlugAttribute()

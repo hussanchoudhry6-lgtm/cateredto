@@ -33,11 +33,10 @@ class CategorySeeder extends Seeder {
             ],
         ];
 
-        foreach ($models as &$m) {
-            $m['created_at'] = $date;
-            $m['updated_at'] = $date;
+        foreach ($models as $data) {
+            $m = new Category($data);
+            $m->save();
         }
 
-        DB::table('categories')->insert($models);
 ;   }
 }
