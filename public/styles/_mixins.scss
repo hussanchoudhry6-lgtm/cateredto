@@ -149,3 +149,15 @@
 @mixin font-rate-info {
     @include fonts($font:'Whitney SSm A', $size:1rem, $upper:true);
 }
+
+
+@mixin font-footer {
+    @include fonts($size:1.4rem, $line:1.8rem, $upper:true, $ls:1.4px);
+}
+@mixin font-footer-small {
+    @include fonts($size:1rem, $line:1.8rem, $upper:true, $ls:1.4px);
+}
+@mixin font-footer-links {
+    @include fonts($size:1.2rem, $upper:true, $ls:0.3px);
+}
+
