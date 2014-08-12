@@ -1335,13 +1335,11 @@ ul.search-nav {
         margin-right: 5px !important; }
   /* line 140, components/_masthead.scss */
   #masthead #details #quick-search #search-filters {
-    margin-bottom: -1.5rem;
-    word-spacing: -5px;
-    padding-bottom: 10px; }
-    /* line 145, components/_masthead.scss */
-    #masthead #details #quick-search #search-filters ul {
-      margin: 0 -5px; }
-  /* line 151, components/_masthead.scss */
+    margin-bottom: -0.6rem; }
+    /* line 143, components/_masthead.scss */
+    #masthead #details #quick-search #search-filters > li {
+      margin: 0; }
+  /* line 149, components/_masthead.scss */
   #masthead #details #masthead-strapline {
     line-height: 4rem;
     font-size: 4rem;
@@ -1355,15 +1353,15 @@ ul.search-nav {
     margin-bottom: 4.5rem;
     display: block; }
     @media screen and (max-width: 1200px) {
-      /* line 151, components/_masthead.scss */
+      /* line 149, components/_masthead.scss */
       #masthead #details #masthead-strapline {
         margin-top: 3.6rem;
         margin-bottom: 0.5rem; } }
     @media screen and (max-width: 768px) {
-      /* line 151, components/_masthead.scss */
+      /* line 149, components/_masthead.scss */
       #masthead #details #masthead-strapline {
         display: none; } }
-    /* line 165, components/_masthead.scss */
+    /* line 163, components/_masthead.scss */
     #masthead #details #masthead-strapline small {
       line-height: 1.8rem;
       font-size: 1.8rem;
@@ -1376,7 +1374,7 @@ ul.search-nav {
       margin-top: 1.5rem;
       display: block;
       text-align: right; }
-    /* line 172, components/_masthead.scss */
+    /* line 170, components/_masthead.scss */
     #masthead #details #masthead-strapline::before, #masthead #details #masthead-strapline::after {
       content: ''; }
 

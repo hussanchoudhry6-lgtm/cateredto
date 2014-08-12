@@ -138,12 +138,10 @@
         #quick-search {
 
             #search-filters {
-                margin-bottom: -1.5rem;
-                word-spacing: -5px;
-                padding-bottom: 10px;
+                margin-bottom: -0.6rem;
 
-                ul {
-                    margin: 0 -5px;
+                > li {
+                    margin: 0;
                 }
             }
         }
