@@ -117,7 +117,7 @@ class Property extends UniqueRefModel
     public function floorplan()
     {
         return $this->hasOne('PictureInfo')
-                ->where('strImageName', 'like', 'P|Floorplan');
+                ->where('strImageName', 'like', '%Floorplan%');
     }
 
     public function seasonAddons()
