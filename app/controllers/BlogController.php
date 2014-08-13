@@ -31,7 +31,16 @@ class BlogController extends ResourceController
             });
         }
 
-        return $query->get();
+        if (Input::has('count')) {
+            return $query->count();
+        }
+
+        $page = Input::get('page', 1);
+        $perPage = Input::get('perPage', 3);
+
+        return $query->limit($perPage)
+                ->offset(($page - 1) * $perPage)
+                ->get();
     }
 
     public function categories()

@@ -7,6 +7,10 @@
 	    {
 	        "type": "vcs",
 	        "url": "git@bitbucket.org:designwerk/laravel-commons.git"
+	    },
+	    {
+	    	"type": "vcs",
+	    	"url": "git@github.com:jjc88/Laravel-Administrator.git"
 	    }
 	],
 	"require": {
@@ -14,7 +18,7 @@
 		"designwerk/laravel-commons": "1.0.*",
         "fbf/laravel-blog": "dev-master",
         "thujohn/rss": "dev-master",
-        "frozennode/administrator": "dev-master",
+        "frozennode/administrator": "~4.9.1",
         "guzzlehttp/guzzle": "~4.0"
 	},
     "require-dev": {
