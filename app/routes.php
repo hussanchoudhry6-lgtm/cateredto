@@ -19,36 +19,49 @@ Route::get('/', function()
 Route::resource('properties', 'PropertyController', array(
     'only' => array('index', 'show'),
 ));
+
 Route::resource('bookings', 'BookingController', array(
     'only' => array('show', 'store', 'update'),
 ));
+
 Route::resource('cards', 'CreditCardController', array(
     'only' => array('store'),
 ));
+
 // Route::resource('amenities', 'AmenityController', array(
 //     'only' => array('index'),
 // ));
+
 Route::resource('specials', 'SpecialController', array(
     'only' => array('index'),
 ));
+
 Route::resource('favorites', 'FavoriteController', array(
     'only' => array('index', 'show', 'store', 'delete'),
 ));
+
 // Route::resource('users', 'UserController', array(
 // 	'only' => array('index')
 // ));
+
 Route::resource('reviews', 'ReviewController', array(
     'only' => array('index', 'show')
 ));
+
 Route::resource('posts', 'BlogController', array(
     'only' => array('index', 'show')
 ));
+
+Route::get('/categories', 'BlogController@categories');
+
 Route::resource('pages', 'PageController', array(
     'only' => array('index', 'show')
 ));
+
 Route::get('search/options', 'PropertyController@searchOptions');
 
 Route::post('favorite-status', 'FavoriteController@status');
+
 Route::post('share', 'ShareController@send');
 
 // Route::get('test/env', 'TestController@env');

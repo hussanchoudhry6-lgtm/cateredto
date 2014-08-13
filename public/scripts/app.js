@@ -37,14 +37,63 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider) {
     $stateProvider
     .state('blog', {
         url: '/blog',
-        templateUrl: 'views/blog/blog-listing.html',
+        abstract: true,
+        templateUrl: 'views/blog/menu.html',
         controller: 'BlogCtrl',
+        resolve: {
+            categories: function($http) {
+                return $http.get('/categories').then(function(response) {
+                    return response.data;
+                });
+            }
+        }
+    })
+    .state('blog.list', {
+        url: '',
+        templateUrl: 'views/blog/listing.html',
+        controller: 'BlogListCtrl',
         resolve: {
             posts: function(Post) {
                 return Post.query({scope: 'blog'}).$promise.then(function(data) {
                     return data;
                 });
             }
+        }
+    })
+    .state('blog.search', {
+        url: '/search/{search}',
+        templateUrl: 'views/blog/listing.html',
+        controller: 'BlogListCtrl',
+        resolve: {
+            posts: function(Post, $stateParams) {
+                return Post.query({scope: 'blog', search: $stateParams.search}).$promise.then(function(data) {
+                    return data;
+                });
+            }
+        }
+    })
+    .state('blog.category', {
+        url: '/category/{slug}',
+        templateUrl: 'views/blog/listing.html',
+        controller: 'BlogListCtrl',
+        resolve: {
+            posts: function(Post, $stateParams) {
+                return Post.query({scope: 'blog', category: $stateParams.slug}).$promise.then(function(data) {
+                    return data;
+                });
+            }
+        }
+    })
+    .state('blog.detail', {
+        url: '/post/{slug}',
+        templateUrl: 'views/blog/detail.html',
+        controller: 'BlogDetailCtrl',
+        resolve: {
+            post: function(Post, $stateParams) {
+                return Post.get({id: $stateParams.slug}).$promise.then(function(data) {
+                    return data;
+                });
+            },
         }
     });
 

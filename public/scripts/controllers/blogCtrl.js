@@ -3,9 +3,19 @@
 angular.module('cateredTo')
 .controller('BlogCtrl', [
 
-        '$scope', 'posts',
-function($scope,   posts)
+        '$scope', 'categories', '$state',
+function($scope,   categories,   $state)
 {
-    $scope.posts = posts;
+    $scope.categories = categories;
+    $scope.blog = {};
+
+    $scope.searchBlog = function()
+    {
+        if (/[^\s]/.test($scope.blog.search)) {
+            $state.go('blog.search', {search: $scope.blog.search});
+        } else {
+            $state.go('blog.list');
+        }
+    }
 
 }]);

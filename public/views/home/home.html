@@ -26,7 +26,9 @@
 
     <div class="col-sm-4 thumbnail-blog" ng-repeat="post in posts">
         <div class="col-md-6 thumbnail">
-            <a><img ng-src="{{post.links.thumb}}" /></a>
+            <a ui-sref="blog.detail({slug: post.slug})">
+                <img ng-src="{{post.links.thumb}}" />
+            </a>
         </div>
         <div class="col-md-6 wrap">
             <time class="date">{{post.published_date}}</time>

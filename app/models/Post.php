@@ -22,9 +22,15 @@ class Post extends Fbf\LaravelBlog\Post {
     public function scopeBlog()
     {
         return static::live()
-                ->where('main_image', '>', '')
                 ->orderBy('is_sticky', 'desc')
                 ->orderBy('published_date', 'desc')
+                ->limit(3);
+    }
+
+    public function scopeDetailed()
+    {
+        return static::live()
+                ->with('categories')
                 ->limit(3);
     }
 

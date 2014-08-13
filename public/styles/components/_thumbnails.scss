@@ -118,39 +118,3 @@
         }
     }
 }
-
-.thumbnail-blog {
-
-    &.listings {
-        padding-bottom: 3rem;
-        margin-bottom: 3rem;
-        border-bottom: 1px solid $grey;
-    }
-
-    .wrap {
-        padding: 1rem 0 0 4%;
-        display: inline-block;
-
-        .date {
-            @include font-blog-date;
-        }
-
-        h4 {
-            @include font-blog-heading;
-            margin-top: 0;
-        }
-
-        h5 {
-            @include font-blog-slug;
-        }
-
-        .description {
-            @include font-blog-body;
-        }
-
-        .read-more {
-            @include font-blog-more;
-            color: $primary;
-        }
-    }
-}

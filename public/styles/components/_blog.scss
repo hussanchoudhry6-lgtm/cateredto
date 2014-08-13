@@ -1,0 +1,86 @@
+.blog-page {
+    .search-field {
+        position: relative;
+        display: inline-block;
+        background: $white;
+        border: 1px solid $black;
+        padding: 5px;
+        margin-bottom: 2rem !important;
+
+        input {
+            border: 0;
+            background: transparent;
+            padding: 0;
+            text-transform: uppercase;
+
+            &:focus {
+                outline: 0;
+            }
+        }
+
+        .glyphicon {
+            color: $primary;
+            cursor: pointer;
+
+            &:hover {
+                color: $black;
+            }
+        }
+    }
+
+    .category-filter {
+
+        a {
+            color: $black;
+
+            &:hover, &.active {
+                color: $primary;
+            }
+        }
+    }
+
+    .thumbnail-blog {
+
+        &.listings {
+            padding-bottom: 3rem;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid $grey;
+
+            .description {
+                max-height: 15.9rem;
+                overflow: hidden;
+            }
+        }
+
+        .wrap {
+            padding: 1rem 0 0 4%;
+            display: inline-block;
+
+            .date {
+                @include font-blog-date;
+            }
+
+            h4 {
+                @include font-blog-heading;
+                margin-top: 0;
+            }
+
+            h5 {
+                @include font-blog-slug;
+            }
+
+            .description {
+                @include font-blog-body;
+
+                ul li {
+                    margin-bottom: 0.6rem !important;
+                }
+            }
+
+            .read-more {
+                @include font-blog-more;
+                color: $primary;
+            }
+        }
+    }
+}
