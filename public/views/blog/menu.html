@@ -14,7 +14,7 @@
             <h2 class="orange alt">Categories:</h2>
             <ul class="list-unstyled category-filter">
                 <li ng-repeat="cat in categories">
-                    <a ui-sref="blog.category({slug: cat.slug})" ui-sref-active="active">
+                    <a ng-click="setCategory(cat.slug)" ng-class="{active: blog.category == cat.slug}">
                         <h2 class="alt">{{cat.name}}</h2>
                     </a>
                 </li>
@@ -26,11 +26,5 @@
             <div ui-view></div>
 
         </div>
-    </div>
-    <div class="pagination push-bottom">
-        <p>More entries</p>
-        <ul class="list-unstyled list-inline">
-            <li ng-repeat="page in ['one','two','three']">{{$index + 1}}<span>/</span></li>
-        </ul>
     </div>
 </div>

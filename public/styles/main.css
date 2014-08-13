@@ -597,7 +597,6 @@ ul.search-nav {
 
 .thumbnail {
   position: relative;
-  width: 100%;
   margin-bottom: 0;
   padding: 0.5rem;
   background-color: #FFF;
@@ -1364,7 +1363,7 @@ a, button {
   margin-bottom: 3rem;
   border-bottom: 1px solid #b9bbbf; }
   .blog-page .thumbnail-blog.listings .description {
-    max-height: 15.9rem;
+    max-height: 16.2rem;
     overflow: hidden; }
 .blog-page .thumbnail-blog .wrap {
   padding: 1rem 0 0 4%;
@@ -1406,7 +1405,8 @@ a, button {
     font-style: normal;
     letter-spacing: 0;
     word-spacing: 0;
-    text-transform: initial; }
+    text-transform: initial;
+    margin-bottom: 1rem; }
     .blog-page .thumbnail-blog .wrap .description ul li {
       margin-bottom: 0.6rem !important; }
   .blog-page .thumbnail-blog .wrap .read-more {

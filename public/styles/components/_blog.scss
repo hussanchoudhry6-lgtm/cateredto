@@ -47,7 +47,7 @@
             border-bottom: 1px solid $grey;
 
             .description {
-                max-height: 15.9rem;
+                max-height: 16.2rem;
                 overflow: hidden;
             }
         }
@@ -71,6 +71,7 @@
 
             .description {
                 @include font-blog-body;
+                margin-bottom: 1rem;
 
                 ul li {
                     margin-bottom: 0.6rem !important;

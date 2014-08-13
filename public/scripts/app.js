@@ -49,43 +49,26 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider) {
         }
     })
     .state('blog.list', {
-        url: '',
-        templateUrl: 'views/blog/listing.html',
-        controller: 'BlogListCtrl',
-        resolve: {
-            posts: function(Post) {
-                return Post.query({scope: 'blog'}).$promise.then(function(data) {
-                    return data;
-                });
-            }
-        }
-    })
-    .state('blog.search', {
-        url: '/search/{search}',
+        url: '?page&category&search',
         templateUrl: 'views/blog/listing.html',
         controller: 'BlogListCtrl',
         resolve: {
             posts: function(Post, $stateParams) {
-                return Post.query({scope: 'blog', search: $stateParams.search}).$promise.then(function(data) {
+                var args = {scope: 'blog', category: $stateParams.category, search: $stateParams.search, page: $stateParams.page};
+                return Post.query(args).$promise.then(function(data) {
                     return data;
                 });
-            }
-        }
-    })
-    .state('blog.category', {
-        url: '/category/{slug}',
-        templateUrl: 'views/blog/listing.html',
-        controller: 'BlogListCtrl',
-        resolve: {
-            posts: function(Post, $stateParams) {
-                return Post.query({scope: 'blog', category: $stateParams.slug}).$promise.then(function(data) {
-                    return data;
+            },
+            count: function($http, $stateParams) {
+                var args = {count: true, page: $stateParams.page, category: $stateParams.category, search: $stateParams.search};
+                return $http({url: '/posts', params: args}).then(function(response) {
+                    return response.data;
                 });
             }
         }
     })
     .state('blog.detail', {
-        url: '/post/{slug}',
+        url: '/{slug}',
         templateUrl: 'views/blog/detail.html',
         controller: 'BlogDetailCtrl',
         resolve: {
