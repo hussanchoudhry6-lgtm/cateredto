@@ -1,11 +1,13 @@
+h1, h2, h3, h4, h5, p {
+    margin: 0;
+}
+
 h1 {
     @include font-h1;
-    margin: 0;
 }
 
 h2 {
     @include font-sub-headings;
-    margin: 0;
     margin-bottom: 5px;
 
     &.orange {
@@ -20,6 +22,10 @@ h2 {
 .small {
     @include font-small;
     margin: 0;
+}
+
+.google-map {
+    width: 100%;
 }
 
 .cat-filter {

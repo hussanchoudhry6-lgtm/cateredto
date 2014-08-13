@@ -40,17 +40,25 @@
 
 
 .villa-details-page {
-    margin-top: 5rem;
 
     .villa-name {
-        font-size: 2.2em;
+        @include font-villa-name;
+        display: inline-block;
     }
 
     .villa-stats {
-        font-size: 1.2em;
-        letter-spacing: 0.1em;
-        margin-left: 10px;
+        @include font-villa-name-amenities;
         display: inline-block;
+
+        span {
+            padding: 1px 10px;
+            border-left: 1px solid $black;
+
+            &:first-child {
+                margin-left: 20px;
+                border: none;
+            }
+        }
     }
 
     .content-container.main {
@@ -112,6 +120,10 @@
         &:hover {
             background-color: $primary;
         }
+    }
+
+    .floorplan {
+        width: 100%;
     }
 
     table.rates-table {

@@ -35,6 +35,10 @@ body {
             background-position-y: -110px;
         }
 
+        > div {
+            min-height: 260px;
+        }
+
         #body-content-container {
             position: relative;
 
