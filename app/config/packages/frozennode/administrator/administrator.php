@@ -51,7 +51,12 @@ return array(
 	 * 		'Analytics' => array('E-Commerce' => 'page.ecommerce.analytics'),
 	 *	)
 	 */
-	'menu' => array('posts', 'categories', 'rates', 'reviews', 'pages'),
+	'menu' => array(
+		'Blog' => array('posts', 'categories'),
+		'rates',
+		'reviews',
+		'pages'
+	),
 
 	/**
 	 * The permission option is the highest-level authentication check that lets you define a closure that should return true if the current user
