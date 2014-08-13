@@ -1,5 +1,8 @@
 @import url(../components/bootstrap/dist/css/bootstrap.css);
 @import url(../components/angular-ui/build/angular-ui.css);
+h1, h2, h3, h4, h5, p {
+  margin: 0; }
+
 h1 {
   line-height: 2.5rem;
   font-size: 2.5rem;
@@ -8,8 +11,7 @@ h1 {
   font-style: normal;
   letter-spacing: 0.5px;
   word-spacing: 0;
-  text-transform: uppercase;
-  margin: 0; }
+  text-transform: uppercase; }
 
 h2 {
   line-height: 1.5rem;
@@ -20,7 +22,6 @@ h2 {
   letter-spacing: 2.5px;
   word-spacing: 0;
   text-transform: uppercase;
-  margin: 0;
   margin-bottom: 5px; }
   h2.orange {
     color: #ec6c49; }
@@ -44,20 +45,6 @@ h2 {
   word-spacing: 0;
   text-transform: initial;
   margin: 0; }
-
-.cat-filter {
-  margin: 0;
-  padding-left: 10%; }
-  .cat-filter li {
-    line-height: 1.5rem;
-    font-size: 1.5rem;
-    font-weight: 600;
-    font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
-    font-style: normal;
-    letter-spacing: 0;
-    word-spacing: 0;
-    text-transform: uppercase;
-    margin-bottom: 0.8rem; }
 
 .pagination {
   display: block;
@@ -181,6 +168,8 @@ body {
     @media screen and (max-width: 922px) {
       body #content {
         background-position-y: -110px; } }
+    body #content > div {
+      min-height: 260px; }
     body #content #body-content-container {
       position: relative; }
       body #content #body-content-container #gradient {
@@ -471,13 +460,12 @@ ul.block-controls > li {
       padding-right: 5px;
       letter-spacing: 0.3rem; }
 
-.thumbnail.search-map {
+.search-map.thumbnail {
   width: 100%;
   margin-bottom: 2rem; }
-
-.angular-google-map-container {
+.search-map .angular-google-map-container {
   height: 400px; }
-  .angular-google-map-container .thumbnail-villa .thumbnail {
+  .search-map .angular-google-map-container .thumbnail-villa .thumbnail {
     width: 190px;
     height: 130px; }
 
@@ -805,71 +793,90 @@ ul.search-nav {
   text-transform: initial;
   color: #4d4d4d; }
 
-.villa-details-page {
-  margin-top: 5rem; }
-  .villa-details-page .villa-name {
-    font-size: 2.2em; }
-  .villa-details-page .villa-stats {
-    font-size: 1.2em;
-    letter-spacing: 0.1em;
-    margin-left: 10px;
-    display: inline-block; }
-  .villa-details-page .content-container.main {
+.villa-details-page .villa-name {
+  line-height: 3rem;
+  font-size: 3rem;
+  font-weight: 500;
+  font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+  font-style: normal;
+  letter-spacing: 0.6px;
+  word-spacing: 0;
+  text-transform: initial;
+  display: inline-block; }
+.villa-details-page .villa-stats {
+  line-height: 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+  font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+  font-style: normal;
+  letter-spacing: 2.4px;
+  word-spacing: 0;
+  text-transform: initial;
+  display: inline-block; }
+  .villa-details-page .villa-stats span {
+    padding: 1px 10px;
+    border-left: 1px solid black; }
+    .villa-details-page .villa-stats span:first-child {
+      margin-left: 20px;
+      border: none; }
+.villa-details-page .content-container.main {
+  width: 100%;
+  height: 400px;
+  padding: 14px !important; }
+  .villa-details-page .content-container.main .img-container {
     width: 100%;
-    height: 400px;
-    padding: 14px !important; }
-    .villa-details-page .content-container.main .img-container {
-      width: 100%;
-      height: 100%; }
-      .villa-details-page .content-container.main .img-container img:hover {
-        opacity: 1; }
-  .villa-details-page .villa-description {
-    white-space: pre-line; }
-  .villa-details-page ul.villa-nav {
-    list-style: none;
-    background-color: #ec6c49;
-    width: 100%;
-    display: table; }
-    .villa-details-page ul.villa-nav li {
-      display: table-cell; }
-      .villa-details-page ul.villa-nav li a {
-        line-height: 2rem;
-        font-size: 1.5rem;
-        font-weight: 500;
-        font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
-        font-style: normal;
-        letter-spacing: 0.5px;
-        word-spacing: 0;
-        text-transform: uppercase;
-        display: block;
-        color: white;
-        text-align: center;
-        padding: 0 10px;
-        border-color: transparent;
-        border-style: solid;
-        border-width: 0 1px; }
-        .villa-details-page ul.villa-nav li a.active {
-          background-color: #e4331a;
-          border-color: white; }
-  .villa-details-page .villa-info {
-    min-height: 300px;
-    padding-bottom: 20px; }
-  .villa-details-page .reserve-now {
-    background-color: #e4331a;
-    color: white;
-    text-align: center; }
-    .villa-details-page .reserve-now:hover {
-      background-color: #ec6c49; }
-  .villa-details-page table.rates-table {
-    width: 100%;
-    margin-bottom: 2rem;
-    letter-spacing: 0.1em;
-    line-height: 1.2em; }
-    .villa-details-page table.rates-table th {
-      color: #ec6c49;
-      font-weight: normal; }
-  .villa-details-page .review {
-    margin-bottom: 3rem; }
+    height: 100%; }
+    .villa-details-page .content-container.main .img-container img:hover {
+      opacity: 1; }
+.villa-details-page .villa-description {
+  white-space: pre-line; }
+.villa-details-page ul.villa-nav {
+  list-style: none;
+  background-color: #ec6c49;
+  width: 100%;
+  display: table; }
+  .villa-details-page ul.villa-nav li {
+    display: table-cell; }
+    .villa-details-page ul.villa-nav li a {
+      line-height: 2rem;
+      font-size: 1.5rem;
+      font-weight: 500;
+      font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+      font-style: normal;
+      letter-spacing: 0.5px;
+      word-spacing: 0;
+      text-transform: uppercase;
+      display: block;
+      color: white;
+      text-align: center;
+      padding: 0 10px;
+      border-color: transparent;
+      border-style: solid;
+      border-width: 0 1px; }
+      .villa-details-page ul.villa-nav li a.active {
+        background-color: #e4331a;
+        border-color: white; }
+.villa-details-page .villa-info {
+  min-height: 300px;
+  padding-bottom: 20px; }
+.villa-details-page .reserve-now {
+  background-color: #e4331a;
+  color: white;
+  text-align: center; }
+  .villa-details-page .reserve-now:hover {
+    background-color: #ec6c49; }
+.villa-details-page .floorplan {
+  width: 100%; }
+.villa-details-page table.rates-table {
+  width: 100%;
+  margin-bottom: 2rem;
+  letter-spacing: 0.1em;
+  line-height: 1.2em; }
+  .villa-details-page table.rates-table th {
+    color: #ec6c49;
+    font-weight: normal; }
+.villa-details-page .review {
+  margin-bottom: 3rem; }
 
 .review {
   border: 1px solid #b9bbbf;

@@ -1,23 +1,19 @@
+.search-map {
 
-.thumbnail.search-map {
-    width: 100%;
-    margin-bottom: 2rem;
-}
-
-.angular-google-map-container {
-    height: 400px;
-
-    .thumbnail-villa {
-        .thumbnail {
-            width: 190px;
-            height: 130px;
-        }
+    &.thumbnail {
+        width: 100%;
+        margin-bottom: 2rem;
     }
-}
 
-#villa-header {
-    h2 {
-        // margin-top: 0;
+    .angular-google-map-container {
+        height: 400px;
+
+        .thumbnail-villa {
+            .thumbnail {
+                width: 190px;
+                height: 130px;
+            }
+        }
     }
 }
 
@@ -36,8 +32,6 @@
         }
     }
 }
-
-
 
 #amenities-form{
     margin-bottom: 2rem;

@@ -1,11 +1,13 @@
+h1, h2, h3, h4, h5, p {
+    margin: 0;
+}
+
 h1 {
     @include font-h1;
-    margin: 0;
 }
 
 h2 {
     @include font-sub-headings;
-    margin: 0;
     margin-bottom: 5px;
 
     &.orange {
@@ -20,16 +22,6 @@ h2 {
 .small {
     @include font-small;
     margin: 0;
-}
-
-.cat-filter {
-    margin: 0;
-    padding-left: 10%;
-
-    li {
-        @include font-filter-items;
-        margin-bottom: 0.8rem;
-    }
 }
 
 .pagination {
