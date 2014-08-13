@@ -50,7 +50,7 @@ class PropertyController extends ResourceController
     public function show($id)
     {
         $model = Property::detailed()
-                ->where('strPropId', $id)
+                ->where('slug', $id)
                 ->firstOrFail();
 
         return Response::json($model);

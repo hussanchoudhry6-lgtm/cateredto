@@ -17,6 +17,7 @@ class CreatePropertiesTable extends Migration {
 			$table->increments('id');
 			$table->string('strPropId', 3);
 			$table->string('strName', 100);
+			$table->string('slug', 100);
 
 			$table->string('strAddress1');
 			$table->string('strAddress2');

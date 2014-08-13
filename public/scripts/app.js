@@ -160,12 +160,12 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider) {
     $stateProvider
     .state('villa', {
         abstract: true,
-        url: '/{strId}',
+        url: '/{slug}',
         templateUrl: 'views/villa/villa.html',
         controller: 'VillaCtrl',
         resolve: {
             villa: function(Property, $stateParams) {
-                return Property.get({id: $stateParams.strId}).$promise.then(function(data) {
+                return Property.get({id: $stateParams.slug}).$promise.then(function(data) {
                     return data;
                 });
             }

@@ -33,7 +33,7 @@
 
         <picture info="villa.pictures[0]" has-special="villa.specials_count" selectable="1" selected="isSelected(villa)"  ng-click="toggleSelected(villa)"></picture>
         <h3>
-            <a ui-sref="villa.description({strId: villa.strPropId})" title="{{villa.strName}}">{{villa.strName}}</a>
+            <a ui-sref="villa.description({slug: villa.slug})" title="{{villa.strName}}">{{villa.strName}}</a>
         </h3>
         <p>{{villa.dblBeds}} bed | {{villa.dblBaths}} bath | sleeps {{villa.intOccu}}</p>
     </div>

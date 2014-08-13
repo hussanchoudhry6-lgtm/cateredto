@@ -13,8 +13,8 @@ class Page extends Eloquent
         }
 
         $sanitized = isset($this->attributes['name']) ? $this->attributes['name'] : '';
-        $sanitized = preg_replace('/\s+/', '-', $sanitized);
-        $sanitized = preg_replace('/[^\w\-]/', '', $sanitized);
+        $sanitized = preg_replace('/[^\w\s\-]/', '', $sanitized);
+        $sanitized = preg_replace('/[\s\-]+/', '-', $sanitized);
         $sanitized = strtolower($sanitized);
 
         return $sanitized;

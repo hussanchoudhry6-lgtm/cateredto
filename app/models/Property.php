@@ -9,12 +9,36 @@ class Property extends UniqueRefModel
     protected $uniqueKey = array('strPropId');
 
 
+    public function getSlugAttribute()
+    {
+        if (!empty($this->attributes['slug'])) {
+            return $this->attributes['slug'];
+        }
+
+        $sanitized = isset($this->attributes['strName']) ? $this->attributes['strName'] : '';
+        $sanitized = preg_replace('/[^\w\s\-]/', '', $sanitized);
+        $sanitized = preg_replace('/[\s\-]+/', '-', $sanitized);
+        $sanitized = strtolower($sanitized);
+
+        return $sanitized;
+    }
+
+    public static function boot()
+    {
+        parent::boot();
+
+        self::creating(function($page)
+        {
+            $page->attributes['slug'] = $page->getSlugAttribute();
+        });
+    }
+
     /**
      * Index info, return as little data as possible please!
      */
     public function scopeVague($query)
     {
-        $query->select('id', 'strPropId', 'strName', 'dblBeds', 'dblBaths', 'intOccu', 'dblLongitude', 'dblLatitude')
+        $query->select('id', 'strPropId', 'strName', 'slug', 'dblBeds', 'dblBaths', 'intOccu', 'dblLongitude', 'dblLatitude')
                 ->with('firstPic', 'specialsCount', 'rates');
     }
 

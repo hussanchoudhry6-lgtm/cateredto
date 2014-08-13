@@ -145,9 +145,9 @@
     <div class="col-lg-8 col-md-7" id="villa-selection">
         <div class="row villa-grid">
             <div class="col-lg-4 col-sm-6 thumbnail-villa" ng-repeat="villa in search.results.list | filter : {strName: search.args.name}">
-                <picture info="villa.first_pic" has-special="villa.specials_count" ui-sref="villa.description({strId: villa.strPropId})"></picture>
+                <picture info="villa.first_pic" has-special="villa.specials_count" ui-sref="villa.description({slug: villa.slug})"></picture>
                 <h3>
-                    <a ui-sref="villa.description({strId: villa.strPropId})" title="{{villa.strName}}">{{villa.strName}}</a>
+                    <a ui-sref="villa.description({slug: villa.slug})" title="{{villa.strName}}">{{villa.strName}}</a>
                 </h3>
                 <p><span>{{villa.dblBeds}} bed</span><span>{{villa.dblBaths}} bath</span><span>sleeps {{villa.intOccu}}</span></p>
             </div>
