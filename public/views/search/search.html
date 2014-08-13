@@ -58,8 +58,8 @@
                 </li>
 
                 <li dropdown is-open="search.isopen.location">
-                    <a class="dropdown-toggle button arrow white" ng-class="{active: search.args.location}">
-                        {{ search.args.location ? search.args.location : 'Location' }}
+                    <a class="dropdown-toggle button arrow white" ng-class="{active: search.args.location}"> Location
+                        <tiny>{{search.args.location}}</tiny>
                     </a>
                     <ul class="dropdown-menu" role="menu" aria-label="location">
                         <li><a ng-click="search.args.location = null; search.isopen.location = false;">Any</a></li>

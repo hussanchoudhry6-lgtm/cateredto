@@ -19,7 +19,7 @@ ul.block-controls {
         float: left;
         display: inline-block;
         width: 50%;
-        height: 2.4em;
+        // height: 2.4em;
         // margin-bottom: .6rem;
         padding-left: 1.5%;
         padding-right: 1.5%;
@@ -41,16 +41,7 @@ ul.block-controls {
             //     background-color: $lightgrey;
             // }
 
-            tiny {
-                position: absolute;
-                bottom: 0;
-                left: 5px;
-                font-size: 0.6em;
-            }
 
-            .glyphicon + tiny {
-                left: 22px;
-            }
 
             .arrow-down-right {
                 position: absolute;

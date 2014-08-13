@@ -525,27 +525,17 @@ ul.block-controls > li {
   float: left;
   display: inline-block;
   width: 50%;
-  height: 2.4em;
   padding-left: 1.5%;
   padding-right: 1.5%; }
   /* line 27, components/_block-controls.scss */
   ul.block-controls > li.wide {
     width: 100%; }
-  /* line 44, components/_block-controls.scss */
-  ul.block-controls > li > a tiny {
-    position: absolute;
-    bottom: 0;
-    left: 5px;
-    font-size: 0.6em; }
-  /* line 51, components/_block-controls.scss */
-  ul.block-controls > li > a .glyphicon + tiny {
-    left: 22px; }
-  /* line 55, components/_block-controls.scss */
+  /* line 46, components/_block-controls.scss */
   ul.block-controls > li > a .arrow-down-right {
     position: absolute;
     right: 5px;
     top: 9px; }
-  /* line 62, components/_block-controls.scss */
+  /* line 53, components/_block-controls.scss */
   ul.block-controls > li .dropdown-menu {
     border-radius: 0;
     border-top-width: 0px;
@@ -553,11 +543,11 @@ ul.block-controls > li {
     left: 3%;
     min-width: 94%;
     margin: -1px 0 0; }
-    /* line 70, components/_block-controls.scss */
+    /* line 61, components/_block-controls.scss */
     ul.block-controls > li .dropdown-menu input[type=text] {
       width: auto;
       margin: 0 3px; }
-    /* line 75, components/_block-controls.scss */
+    /* line 66, components/_block-controls.scss */
     ul.block-controls > li .dropdown-menu a {
       line-height: 1.3rem;
       font-size: 1.3rem;
@@ -1392,7 +1382,7 @@ a, button {
   cursor: pointer; }
   /* line 24, components/_buttons.scss */
   .button.white {
-    line-height: 1.5rem;
+    line-height: 2.2rem;
     font-size: 1.5rem;
     font-weight: 500;
     font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
@@ -1429,7 +1419,7 @@ a, button {
         border-bottom-color: #ec6c49; }
   /* line 60, components/_buttons.scss */
   .button.orange {
-    line-height: 1.7rem;
+    line-height: 2.2rem;
     font-size: 1.7rem;
     font-weight: 500;
     font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
@@ -1446,7 +1436,7 @@ a, button {
       background-color: #e4331a; }
   /* line 72, components/_buttons.scss */
   .button.grey {
-    line-height: 2rem;
+    line-height: 2.2rem;
     font-size: 2rem;
     font-weight: 500;
     font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
@@ -1464,6 +1454,26 @@ a, button {
         color: #ec6c49;
         margin-left: 5px;
         margin-right: 10px; }
+  /* line 92, components/_buttons.scss */
+  .button .glyphicon + tiny {
+    left: 25px; }
+  /* line 96, components/_buttons.scss */
+  .button tiny {
+    line-height: 0.9rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+    font-style: normal;
+    letter-spacing: 0;
+    word-spacing: 0;
+    text-transform: uppercase;
+    position: absolute;
+    bottom: 3px;
+    left: 5px;
+    width: 80%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis; }
 
 /* SVG icons css - iconizr.com */
 /* line 2, components/_icons.scss */

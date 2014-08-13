@@ -88,4 +88,19 @@ a, button {
     &.glyphicon {
 
     }
+
+    .glyphicon + tiny {
+        left: 25px;
+    }
+
+    tiny {
+        @include font-button-tiny;
+        position: absolute;
+        bottom: 3px;
+        left: 5px;
+        width: 80%;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
 }
