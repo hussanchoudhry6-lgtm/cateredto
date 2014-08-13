@@ -2,18 +2,24 @@
 <div class="row">
     <div id="villa-header" class="col-lg-offset-4 col-lg-5 col-md-offset-5 col-md-4">
         <h2 >YOUR VILLA SELECTION</h2>
-        <div id="sort-by">
-            <p class="pull-left">SORT BY</p>
-            <div id="sort-by-drop-down" dropdown is-open="isopen.sort" class="pull-left">
-                <a class="dropdown-toggle button white arrow">{{search.args.sort.label}}</a>
+
+        <div id="sort-by" class="clearfix push-bottom-half">
+            <div>
+                <p>SORT BY</p>
+            </div>
+            <div dropdown is-open="isopen.sort" class="">
+                <a class="dropdown-toggle button white arrow small">{{search.args.sort.label}}</a>
                 <ul class="dropdown-menu" role="menu" aria-label="sort by">
                     <li ng-repeat="s in search.sortable">
                         <a ng-click="sortBy(s)">{{s.label}}</a>
                     </li>
                 </ul>
             </div>
-            <a class="button white pull-left" ng-click="flipSortDirection()">{{search.sortDirection}}ending</a>
+            <div >
+                <a class="button white small" ng-click="flipSortDirection()">{{search.sortDirection}}ending</a>
+            </div>
         </div>
+
     </div>
 
     <div class="col-md-3">

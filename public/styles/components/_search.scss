@@ -29,35 +29,26 @@
 
 #villa-header {
     h2 {
-        margin-top: 0;
+        // margin-top: 0;
     }
+}
 
-    #sort-by {
-        height: 21px;
-        margin-bottom: 5px;
+#sort-by {
+
+    > div {
+        display: inline-block;
+        float: left;
+        height: 22px;
+        margin-right: 5px;
 
         > p {
             @include font-small;
             @include vertical-align-center;
-            margin-right: 14px;
-            margin-bottom: 0;
-        }
-
-        #sort-by-drop-down {
-            position: relative;
-            margin-right: 14px;
-
-            .dropdown-menu {
-                right: 0;
-            }
-        }
-
-        a {
-            width: auto;
-            padding: 2px;
+            margin: 0;
         }
     }
 }
+
 
 
 #amenities-form{

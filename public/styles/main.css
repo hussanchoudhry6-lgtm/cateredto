@@ -587,15 +587,14 @@ ul.block-controls > li {
     width: 190px;
     height: 130px; }
 
-/* line 31, components/_search.scss */
-#villa-header h2 {
-  margin-top: 0; }
-/* line 35, components/_search.scss */
-#villa-header #sort-by {
-  height: 21px;
-  margin-bottom: 5px; }
-  /* line 39, components/_search.scss */
-  #villa-header #sort-by > p {
+/* line 38, components/_search.scss */
+#sort-by > div {
+  display: inline-block;
+  float: left;
+  height: 22px;
+  margin-right: 5px; }
+  /* line 44, components/_search.scss */
+  #sort-by > div > p {
     line-height: 1.1rem;
     font-size: 1rem;
     font-weight: 600;
@@ -609,24 +608,12 @@ ul.block-controls > li {
     -webkit-transform: translateY(-50%);
     -ms-transform: translateY(-50%);
     transform: translateY(-50%);
-    margin-right: 14px;
-    margin-bottom: 0; }
-  /* line 46, components/_search.scss */
-  #villa-header #sort-by #sort-by-drop-down {
-    position: relative;
-    margin-right: 14px; }
-    /* line 50, components/_search.scss */
-    #villa-header #sort-by #sort-by-drop-down .dropdown-menu {
-      right: 0; }
-  /* line 55, components/_search.scss */
-  #villa-header #sort-by a {
-    width: auto;
-    padding: 2px; }
+    margin: 0; }
 
-/* line 63, components/_search.scss */
+/* line 54, components/_search.scss */
 #amenities-form {
   margin-bottom: 2rem; }
-  /* line 66, components/_search.scss */
+  /* line 57, components/_search.scss */
   #amenities-form label {
     position: relative;
     width: 50%;
@@ -634,12 +621,12 @@ ul.block-controls > li {
     padding-right: 2%;
     float: left;
     cursor: pointer; }
-    /* line 74, components/_search.scss */
+    /* line 65, components/_search.scss */
     #amenities-form label:hover .check::after {
       -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=30)";
       filter: alpha(opacity=30);
       opacity: 0.5; }
-    /* line 80, components/_search.scss */
+    /* line 71, components/_search.scss */
     #amenities-form label .check {
       position: absolute;
       top: 0;
@@ -654,7 +641,7 @@ ul.block-controls > li {
       background: -ms-linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
       background: linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
       filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#fcfff4', endColorstr='#b3bead',GradientType=0 ); }
-      /* line 95, components/_search.scss */
+      /* line 86, components/_search.scss */
       #amenities-form label .check:after {
         -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
         filter: alpha(opacity=0);
@@ -674,12 +661,12 @@ ul.block-controls > li {
         -o-transform: rotate(-45deg);
         -ms-transform: rotate(-45deg);
         transform: rotate(-45deg); }
-    /* line 117, components/_search.scss */
+    /* line 108, components/_search.scss */
     #amenities-form label input[type=checkbox]:checked + .check:after {
       -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
       filter: alpha(opacity=100);
       opacity: 1; }
-    /* line 123, components/_search.scss */
+    /* line 114, components/_search.scss */
     #amenities-form label .txt {
       line-height: 1.6rem;
       font-size: 1.2rem;
@@ -691,20 +678,20 @@ ul.block-controls > li {
       text-transform: initial;
       padding-left: 15%;
       margin-bottom: .2rem; }
-    /* line 129, components/_search.scss */
+    /* line 120, components/_search.scss */
     #amenities-form label input[type=checkbox] {
       display: none; }
 
-/* line 135, components/_search.scss */
+/* line 126, components/_search.scss */
 ul.search-nav {
   display: table;
   list-style: none;
   width: 100%;
   margin: 0; }
-  /* line 141, components/_search.scss */
+  /* line 132, components/_search.scss */
   ul.search-nav li {
     display: table-cell; }
-    /* line 144, components/_search.scss */
+    /* line 135, components/_search.scss */
     ul.search-nav li a {
       display: block;
       text-transform: uppercase;
@@ -714,13 +701,13 @@ ul.search-nav {
       background-color: #e9e9ea;
       color: black;
       padding: 0 5px; }
-      /* line 154, components/_search.scss */
+      /* line 145, components/_search.scss */
       ul.search-nav li a:hover {
         background-color: #b9bbbf; }
-      /* line 158, components/_search.scss */
+      /* line 149, components/_search.scss */
       ul.search-nav li a.middle {
         margin: 0 1px 0 3px; }
-      /* line 162, components/_search.scss */
+      /* line 153, components/_search.scss */
       ul.search-nav li a .glyphicon {
         color: #ec6c49;
         margin-top: 4px; }
@@ -1378,11 +1365,11 @@ a, button {
   display: block;
   width: 100%;
   height: 100%;
-  padding: 8px 5px;
+  padding: 0 5px;
   cursor: pointer; }
   /* line 24, components/_buttons.scss */
   .button.white {
-    line-height: 2.2rem;
+    line-height: 3.8rem;
     font-size: 1.5rem;
     font-weight: 500;
     font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
@@ -1406,7 +1393,7 @@ a, button {
       background: #e9e9ea; }
     /* line 44, components/_buttons.scss */
     .button.white.arrow {
-      padding-right: 16px !important; }
+      padding-right: 25px !important; }
       /* line 47, components/_buttons.scss */
       .button.white.arrow::after {
         content: '';
@@ -1417,9 +1404,12 @@ a, button {
         border: 5px solid transparent;
         border-right-color: #ec6c49;
         border-bottom-color: #ec6c49; }
-  /* line 60, components/_buttons.scss */
+    /* line 59, components/_buttons.scss */
+    .button.white.small {
+      line-height: 2rem; }
+  /* line 64, components/_buttons.scss */
   .button.orange {
-    line-height: 2.2rem;
+    line-height: 3.8rem;
     font-size: 1.7rem;
     font-weight: 500;
     font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
@@ -1431,12 +1421,12 @@ a, button {
     color: white;
     border: 0;
     text-align: center; }
-    /* line 67, components/_buttons.scss */
+    /* line 71, components/_buttons.scss */
     .button.orange:hover {
       background-color: #e4331a; }
-  /* line 72, components/_buttons.scss */
+  /* line 76, components/_buttons.scss */
   .button.grey {
-    line-height: 2.2rem;
+    line-height: 3.8rem;
     font-size: 2rem;
     font-weight: 500;
     font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
@@ -1446,18 +1436,18 @@ a, button {
     text-transform: uppercase;
     background-color: #e9e9ea;
     border: 1px solid #b5b5b8; }
-    /* line 77, components/_buttons.scss */
+    /* line 81, components/_buttons.scss */
     .button.grey a {
       color: black; }
-      /* line 80, components/_buttons.scss */
+      /* line 84, components/_buttons.scss */
       .button.grey a span.glyphicon {
         color: #ec6c49;
         margin-left: 5px;
         margin-right: 10px; }
-  /* line 92, components/_buttons.scss */
+  /* line 96, components/_buttons.scss */
   .button .glyphicon + tiny {
     left: 25px; }
-  /* line 96, components/_buttons.scss */
+  /* line 100, components/_buttons.scss */
   .button tiny {
     line-height: 0.9rem;
     font-size: 0.9rem;
