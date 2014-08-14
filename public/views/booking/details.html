@@ -1,180 +1,158 @@
-<div class="booking">
-    <h1>Reservation process</h1>
+<h1>Quote</h1>
 
-    <div class="progress-track">
-        <div class="line"></div>
-        <div class="steps">
-            <span class="step active">
-                <span class="step-circle">1</span>
-                <div class="step-label">Details</div>
-            </span>
-            <span class="step">
-                <span class="step-circle">2</span>
-                <div class="step-label">Confirmation</div>
-            </span>
-            <span class="step">
-                <span class="step-circle">3</span>
-                <div class="step-label">Summary</div>
-            </span>
-        </div>
+<div class="booking-box">
+    <table>
+        <tr>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Amount</th>
+            <th>Tax</th>
+        </tr>
+        <tr class="line-below" ng-repeat="c in booking.charges">
+            <td>{{c.enumType}}</td>
+            <td>{{c.strDesc}}</td>
+            <td>${{c.dblAmount | number : 2}}</td>
+            <td>${{c.dblTax | number : 2}}</td>
+        </tr>
+        <tr class="thinner separate" ng-if="booking.blnHasCSA">
+            <th colspan="2">CSA</th>
+            <th>CSA Amount</th>
+            <th>Tax</th>
+        </tr>
+        <tr class="thinner line-below" ng-if="booking.blnHasCSA">
+            <td colspan="2">Travel Insurance</td>
+            <td>${{booking.dblCSAAmount | number : 2}}</td>
+            <td>$0.00</td>
+        </tr>
+        <tr class="separate">
+            <th colspan="4">Total Due</th>
+        </tr>
+        <tr>
+            <td class="total-cost" colspan="4">${{booking.dblTotalCost}}</td>
+        </tr>
+    </table>
+</div>
+
+<div class="booking-box" ng-if="booking.blnHasCSA">
+    <p>By Clicking FINALIZE RESERVATION below, you are agreeing to rent <b>{{villa.strName}}</b> for <b>{{booking.intNights}} nights</b> beginning on <b>{{booking.strCheckIn}}</b>. You also understand that the total reservation amount is <b>${{booking.dblTotalCost | number : 2}}</b>. You also understand that <b>${{booking.dblDues | number : 2}}</b> may be charged to the credit card listed above in accordance with our online reservation policy and the outlined payment schedule.</p>
+    <p>Unless declined, <b>${{booking.dblCSAAmount | number : 2}}</b> will be charged to your account by <b>CSA Travel Protection</b> within 24 hours. <a target="_blank" ng-href="http://www.csatravelprotection.com">Click Here</a> to learn more about <b>CSA Travel Protection</b>.</p>
+    <div class="decline-csa-form">
+        <label class="tickbox">
+            <input type="checkbox" ng-model="booking.declineCSA" />
+            <span class="check"></span>
+            <span class="txt">I Decline CSA Coverage</span>
+        </label>
     </div>
+</div>
 
-    <h1>Quote</h1>
+<h1>Payment schedule</h1>
 
-    <div class="booking-box">
-        <table>
-            <tr>
-                <th>Type</th>
-                <th>Description</th>
-                <th>Amount</th>
-                <th>Tax</th>
-            </tr>
-            <tr class="line-below" ng-repeat="c in booking.charges">
-                <td>{{c.enumType}}</td>
-                <td>{{c.strDesc}}</td>
-                <td>${{c.dblAmount | number : 2}}</td>
-                <td>${{c.dblTax | number : 2}}</td>
-            </tr>
-            <tr class="thinner separate" ng-if="booking.blnHasCSA">
-                <th colspan="2">CSA</th>
-                <th>CSA Amount</th>
-                <th>Tax</th>
-            </tr>
-            <tr class="thinner line-below" ng-if="booking.blnHasCSA">
-                <td colspan="2">Travel Insurance</td>
-                <td>${{booking.dblCSAAmount | number : 2}}</td>
-                <td>$0.00</td>
-            </tr>
-            <tr class="separate">
-                <th colspan="4">Total Due</th>
-            </tr>
-            <tr>
-                <td class="total-cost" colspan="4">${{booking.dblTotalCost}}</td>
-            </tr>
-        </table>
-    </div>
+<div class="booking-box">
+    <table>
+        <tr>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Due</th>
+        </tr>
+        <tr ng-repeat="p in booking.payments">
+            <td>{{booking.payments.length == 2 && $index == 1 ? 'Deposit' : 'Balance'}}</td>
+            <td>${{p.dblAmount | number : 2}}</td>
+            <td>{{p.dtDuedate | date : 'MM/dd/YYYY'}}</td>
+        </tr>
+        <tr ng-if="booking.blnHasCSA && !booking.declineCSA">
+            <td>CSA</td>
+            <td>${{booking.dblCSAAmount | number : 2}}</td>
+            <td>Will be billed separately by CSA</td>
+        </tr>
+    </table>
+</div>
 
-    <div class="booking-box" ng-if="booking.blnHasCSA">
-        <p>By Clicking FINALIZE RESERVATION below, you are agreeing to rent <b>{{villa.strName}}</b> for <b>{{booking.intNights}} nights</b> beginning on <b>{{booking.strCheckIn}}</b>. You also understand that the total reservation amount is <b>${{booking.dblTotalCost | number : 2}}</b>. You also understand that <b>${{booking.dblDues | number : 2}}</b> may be charged to the credit card listed above in accordance with our online reservation policy and the outlined payment schedule.</p>
-        <p>Unless declined, <b>${{booking.dblCSAAmount | number : 2}}</b> will be charged to your account by <b>CSA Travel Protection</b> within 24 hours. <a target="_blank" ng-href="https://secure.instantsoftwareonline.com/stayusa/wfrmCSAInfo.aspx?product=330CSA&amount={{booking.dblCSAAmount | number : 2}}">Click Here</a> to learn more about <b>CSA Travel Protection</b>.</p>
-        <div class="decline-csa-form">
-            <label class="tickbox">
-                <input type="checkbox" ng-model="booking.declineCSA" />
-                <span class="check"></span>
-                <span class="txt">I Decline CSA Coverage</span>
-            </label>
-        </div>
-    </div>
+<h1>Details</h1>
 
-    <h1>Payment schedule</h1>
-
-    <div class="booking-box">
-        <table>
-            <tr>
-                <th>Type</th>
-                <th>Amount</th>
-                <th>Due</th>
-            </tr>
-            <tr ng-repeat="p in booking.payments">
-                <td>{{booking.payments.length == 2 && $index == 1 ? 'Deposit' : 'Balance'}}</td>
-                <td>${{p.dblAmount | number : 2}}</td>
-                <td>{{p.dtDuedate | date : 'MM/dd/YYYY'}}</td>
-            </tr>
-            <tr ng-if="booking.blnHasCSA && !booking.declineCSA">
-                <td>CSA</td>
-                <td>${{booking.dblCSAAmount | number : 2}}</td>
-                <td>Will be billed separately by CSA</td>
-            </tr>
-        </table>
-    </div>
-
-    <h1>Details</h1>
-
-    <div class="booking-box">
-        <div class="row">
-            <div class="col-sm-6">
-                <div form-group="strFName" >
-                    <input type="text" ng-model="booking.strFName" placehold="First name" class="form-control required">
-                </div>
-                <div form-group="strLName">
-                    <input type="text" ng-model="booking.strLName" placehold="Last name" class="form-control required">
-                </div>
-
-                <div form-group="strAddress1">
-                    <input type="text" ng-model="booking.strAddress1" placehold="Billing address line 1" class="form-control required">
-                </div>
-                <div form-group="strAddress2">
-                    <input type="text" ng-model="booking.strAddress2" placehold="Billing address line 2" class="form-control">
-                </div>
-
-                <div form-group="strCity">
-                    <input type="text" ng-model="booking.strCity" placehold="City" class="form-control required">
-                </div>
-                <div form-group="strState">
-                    <select ng-model="booking.strState" ng-options="s.a2 as s.name for s in UsStates" class="form-control">
-                        <option value="">State</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="col-sm-6">
-                <div form-group="strZIP">
-                    <input type="text" ng-model="booking.strZIP" placehold="ZIP Code" class="form-control required">
-                </div>
-                <div form-group="strProvince">
-                    <input type="text" ng-model="booking.strProvince" placehold="Province/Region" class="form-control">
-                </div>
-
-                <div form-group="strCountry">
-                    <select ng-model="booking.strCountry" ng-options="c.a2 as c.name for c in Countries" class="form-control required">
-                        <option value="">Country</option>
-                    </select>
-                </div>
-                <div form-group="strHPhone">
-                    <input type="text" ng-model="booking.strHPhone" placehold="Phone" class="form-control required">
-                </div>
-
-                <div form-group="strWPhone">
-                    <input type="text" ng-model="booking.strWPhone" placehold="Work Phone" class="form-control">
-                </div>
-                <div form-group="strEmail">
-                    <input type="text" ng-model="booking.strEmail" placehold="Email" class="form-control required">
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <h1>Credit card details</h1>
-
-    <div class="booking-box row">
+<div class="booking-box">
+    <div class="row">
         <div class="col-sm-6">
-            <div form-group="strCCType">
-                <select ng-model="booking.strCCType" class="form-control required">
-                    <option value="VISA">Card type</option>
-                    <option value="VISA">Visa</option>
-                    <option value="MC">Mastercard</option>
-                    <option value="DISC">Discover</option>
-                    <option value="AMEX">American Express</option>
+            <div form-group="strFName" >
+                <input type="text" ng-model="booking.strFName" placehold="First name" class="form-control required">
+            </div>
+            <div form-group="strLName">
+                <input type="text" ng-model="booking.strLName" placehold="Last name" class="form-control required">
+            </div>
+
+            <div form-group="strAddress1">
+                <input type="text" ng-model="booking.strAddress1" placehold="Billing address line 1" class="form-control required">
+            </div>
+            <div form-group="strAddress2">
+                <input type="text" ng-model="booking.strAddress2" placehold="Billing address line 2" class="form-control">
+            </div>
+
+            <div form-group="strCity">
+                <input type="text" ng-model="booking.strCity" placehold="City" class="form-control required">
+            </div>
+            <div form-group="strState">
+                <select ng-model="booking.strState" ng-options="s.a2 as s.name for s in UsStates" class="form-control">
+                    <option value="">State</option>
                 </select>
             </div>
-            <div form-group="strCardNo">
-                <input type="text" ng-model="booking.strCardNo" placehold="Card number" class="form-control">
+        </div>
+
+        <div class="col-sm-6">
+            <div form-group="strZIP">
+                <input type="text" ng-model="booking.strZIP" placehold="ZIP Code" class="form-control required">
             </div>
-            <div form-group="strName">
-                <input type="text" ng-model="booking.strName" placehold="Name on card" class="form-control">
+            <div form-group="strProvince">
+                <input type="text" ng-model="booking.strProvince" placehold="Province/Region" class="form-control">
             </div>
 
-            <p>Expiration date</p>
-            <div class="row" form-group="intExpMonth,intExpYear">
-                <div class="col-xs-6">
-                    <input type="text" class="form-control" ng-model="card.intExpMonth" placehold="MM">
-                </div>
-                <div class="col-xs-6">
-                    <input type="text" class="form-control" ng-model="card.intExpYear" placehold="YY">
-                </div>
+            <div form-group="strCountry">
+                <select ng-model="booking.strCountry" ng-options="c.a2 as c.name for c in Countries" class="form-control required">
+                    <option value="">Country</option>
+                </select>
+            </div>
+            <div form-group="strHPhone">
+                <input type="text" ng-model="booking.strHPhone" placehold="Phone" class="form-control required">
+            </div>
+
+            <div form-group="strWPhone">
+                <input type="text" ng-model="booking.strWPhone" placehold="Work Phone" class="form-control">
+            </div>
+            <div form-group="strEmail">
+                <input type="text" ng-model="booking.strEmail" placehold="Email" class="form-control required">
             </div>
         </div>
     </div>
-
-    <a class="button" ui-sref="booking.summary">Next</a>
 </div>
+
+<h1>Credit card details</h1>
+
+<div class="booking-box row">
+    <div class="col-sm-6">
+        <div form-group="strCCType">
+            <select ng-model="booking.strCCType" class="form-control required">
+                <option value="">Card type</option>
+                <option value="VISA">Visa</option>
+                <option value="MC">Mastercard</option>
+                <option value="DISC">Discover</option>
+                <option value="AMEX">American Express</option>
+            </select>
+        </div>
+        <div form-group="strCardNo">
+            <input type="text" ng-model="booking.strCardNo" placehold="Card number" class="form-control required">
+        </div>
+        <div form-group="strName">
+            <input type="text" ng-model="booking.strName" placehold="Name on card" class="form-control required">
+        </div>
+
+        <p>Expiration date</p>
+        <div class="row" form-group="intExpMonth,intExpYear">
+            <div class="col-xs-6">
+                <input type="text" class="form-control required" ng-model="card.intExpMonth" placehold="MM">
+            </div>
+            <div class="col-xs-6">
+                <input type="text" class="form-control required" ng-model="card.intExpYear" placehold="YY">
+            </div>
+        </div>
+    </div>
+</div>
+
+<a class="button" ui-sref="booking.confirmation">Next</a>

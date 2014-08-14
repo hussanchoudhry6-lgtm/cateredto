@@ -123,10 +123,32 @@
 
         input.placeheld, select.ng-pristine {
             color: $grey;
+        }
 
-            &.required {
-                border-left-color: $primary;
-                border-left-width: 2px;
+        input.required, select.required {
+            border-left-color: $primary;
+            border-left-width: 2px;
+        }
+    }
+
+    .terms-and-conditions {
+        padding: 3rem 15%;
+
+        h3 {
+            font-size: 1.2em;
+            margin: 2em 0 1em;
+            font-weight: bold;
+        }
+
+        p {
+            margin-bottom: 1.5em;
+        }
+
+        ul {
+            list-style: none;
+
+            li {
+                margin-bottom: 1.5em;
             }
         }
     }

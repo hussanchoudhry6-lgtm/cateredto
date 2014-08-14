@@ -28,10 +28,6 @@ Route::resource('cards', 'CreditCardController', array(
     'only' => array('store'),
 ));
 
-// Route::resource('amenities', 'AmenityController', array(
-//     'only' => array('index'),
-// ));
-
 Route::resource('specials', 'SpecialController', array(
     'only' => array('index'),
 ));
@@ -58,6 +54,7 @@ Route::resource('pages', 'PageController', array(
     'only' => array('index', 'show')
 ));
 
+Route::get('content/{name}', 'ContentController@show');
 Route::get('search/options', 'PropertyController@searchOptions');
 
 Route::post('favorite-status', 'FavoriteController@status');

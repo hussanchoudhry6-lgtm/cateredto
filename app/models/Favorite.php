@@ -1,8 +1,9 @@
 <?php
 
-class Favorite extends Eloquent {
-
+class Favorite extends Eloquent
+{
 	protected $fillable = ['id', 'property_id'];
+
 
 	public function isSaved($property_id, $session_id)
 	{
@@ -15,4 +16,4 @@ class Favorite extends Eloquent {
 	{
 		return $this->belongsToMany('Property', 'favorites', 'id', 'property_id');
 	}
-} 
+}

@@ -206,12 +206,17 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider) {
     .state('booking', {
         abstract: true,
         url: '/booking/{id}',
-        template: '<div ui-view />',
+        templateUrl: 'views/booking/booking.html',
         controller: 'BookingCtrl',
         resolve: {
             booking: function(Booking, $stateParams) {
                 return Booking.get({id: $stateParams.id}).$promise.then(function(data) {
                     return data;
+                });
+            },
+            terms: function($http) {
+                return $http.get('/content/Terms and Conditions').then(function(response) {
+                    return response.data;
                 });
             }
         }
