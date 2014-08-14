@@ -14,6 +14,12 @@
               transform: translateY(-50%);
 }
 
+@mixin border-radius($definition...) {
+    border-radius: $definition;
+    -moz-border-radius: $definition;
+    -webkit-border-radius: $definition;
+}
+
 //------ font mixins ----------------//
 
 @mixin fonts ($font:"Farnham Display Light", $size:1.6rem, $line:$size, $weight:500, $upper:false, $i:normal, $ls:0){

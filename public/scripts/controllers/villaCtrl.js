@@ -20,7 +20,7 @@ function($scope,   $state,   villa,   Booking,   $filter,   Favorite) {
         checkin: $scope.search.args.checkin,
         checkout: $scope.search.args.checkout,
         intAdults: $scope.search.args.adults,
-        intChildren: $scope.search.args.children
+        intChildren: $scope.search.args.children ? $scope.search.args.children : 0
     };
 
     $scope.saveFavorite = function() {
@@ -105,6 +105,10 @@ function($scope,   $state,   villa,   Booking,   $filter,   Favorite) {
         if (newValue != oldValue) {
             $scope.$broadcast('monthpane.reclassify');
         }
+
+        var d = $scope.details;
+        d.strCheckIn = $filter('date')(d.checkin, "MM/dd/yyyy");
+        d.intNights = d.checkin && d.checkout ? daysBetween(d.checkin, d.checkout) : null;
     }
 
     $scope.$on('day.click', function(event, data)
@@ -127,8 +131,6 @@ function($scope,   $state,   villa,   Booking,   $filter,   Favorite) {
             else {
                 d.checkout = date;
             }
-            d.strCheckIn = $filter('date')(d.checkin, "MM/dd/yyyy");
-            d.intNights = daysBetween(d.checkin, d.checkout);
         }
         else {
             d.checkin = date;
