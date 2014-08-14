@@ -221,13 +221,13 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider) {
         templateUrl: 'views/booking/details.html',
         controller: 'DetailsCtrl'
     })
-    .state('booking.charges', {
-        url: '/charges',
-        templateUrl: 'views/booking/charges.html'
+    .state('booking.confirmation', {
+        url: '/confirmation',
+        templateUrl: 'views/booking/confirmation.html'
     })
-    .state('booking.payment', {
-        url: '/payment',
-        templateUrl: 'views/booking/payment.html',
+    .state('booking.summary', {
+        url: '/summary',
+        templateUrl: 'views/booking/summary.html',
     });
 
 }]);

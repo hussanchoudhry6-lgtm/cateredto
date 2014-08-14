@@ -25,14 +25,14 @@ function($scope,   $state,   UsStates,   Countries)
     // angular.extend($scope.booking, testData);
 
 
-    $scope.saveDetails = function()
-    {
-        $scope.loading(true);
-        $scope.booking.$update(
-            function()
-            {
-                $state.go('^.charges');
-            }
-        );
-    }
+    // $scope.saveDetails = function()
+    // {
+    //     $scope.loading(true);
+    //     $scope.booking.$update(
+    //         function()
+    //         {
+    //             $state.go('^.charges');
+    //         }
+    //     );
+    // }
 }]);
