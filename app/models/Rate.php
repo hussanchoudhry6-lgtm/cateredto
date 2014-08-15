@@ -4,7 +4,7 @@ class Rate extends Eloquent
 {
     protected $guarded = array('id');
     protected $hidden = array();
-    protected $appends = array('description', 'isHoliday');
+    protected $appends = array('dates', 'isHoliday');
 
 
     public function property()
@@ -12,7 +12,7 @@ class Rate extends Eloquent
         return $this->belongsTo('Property', 'strPropId', 'strPropId');
     }
 
-    public function getDescriptionAttribute()
+    public function getDatesAttribute()
     {
         $type = $this->getAttribute('type');
         $year = $this->getAttribute('year');
@@ -20,16 +20,16 @@ class Rate extends Eloquent
         switch (strtolower($type))
         {
             case 'winter':
-                return "$type $year (Jan 5th $year to Apr 10th $year)";
+                return "Jan 5th $year to Apr 10th $year";
 
             case 'summer':
-                return "$type $year (Apr 12th $year to Dec 16th $year)";
+                return "Apr 12th $year to Dec 16th $year";
 
             case 'thanksgiving':
-                return "$type $year (Nov 22nd $year to Nov 29th $year)";
+                return "Nov 22nd $year to Nov 29th $year";
 
             case 'christmas/new years':
-                return "$type (Dec 17th $year to Jan 4th " . ($year + 1) . ")";
+                return "Dec 17th $year to Jan 4th " . ($year + 1) ;
 
             default:
                 return "";
