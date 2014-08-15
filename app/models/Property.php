@@ -203,7 +203,8 @@ class Property extends UniqueRefModel
     public function reviews()
     {
         return $this->hasMany('PropertyReview')
-                ->where('show_on_property', 1);
+                    ->useful()
+                    ->where('show_on_property', 1);
     }
 
     public function specials()
@@ -214,8 +215,8 @@ class Property extends UniqueRefModel
     public function specialsCount()
     {
         return $this->hasOne('SpecialsInfo', 'strPropId', 'strPropId')
-                ->selectRaw('strPropId, count(*) as count')
-                ->groupBy('strPropId');
+                    ->selectRaw('strPropId, count(*) as count')
+                    ->groupBy('strPropId');
     }
 
     public function getHasSpecialAttribute()

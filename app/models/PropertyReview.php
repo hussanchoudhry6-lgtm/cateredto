@@ -13,10 +13,15 @@ class PropertyReview extends UniqueRefModel
      */
     public function scopeHome($query)
     {
-        $query->select('id', 'strReview', 'strDisplayName')
+        $query->useful()
                 ->where('show_on_homepage', 1)
                 ->orderBy(DB::raw('rand()'))
                 ->limit(2);
+    }
+
+    public function scopeUseful($query)
+    {
+        $query->select('id', 'property_id', 'strPropId', 'strReview', 'strTitle', 'dblRating', 'strDisplayName');
     }
 
     public function property()
