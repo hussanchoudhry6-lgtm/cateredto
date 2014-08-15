@@ -255,6 +255,7 @@ header {
       text-align: right; }
       header nav #header-navigation > li {
         padding: 0 !important;
+        margin: 0;
         margin-left: 35px; }
         header nav #header-navigation > li:first-child {
           margin-left: 0; }
@@ -338,7 +339,8 @@ footer {
     text-align: right; }
     footer #sub-navigation li {
       border-left: 1px solid white;
-      padding: 1px 10px; }
+      padding: 1px 10px;
+      margin: 0; }
       footer #sub-navigation li a {
         line-height: 1.2rem;
         font-size: 1.2rem;
@@ -834,19 +836,42 @@ ul.search-nav {
 .villa-details-page .villa-description {
   white-space: pre-line; }
 .villa-details-page ul.villa-nav {
-  list-style: none;
   background-color: #ec6c49;
   width: 100%;
-  display: table; }
+  margin: 0;
+  word-spacing: -5px; }
   .villa-details-page ul.villa-nav li {
-    display: table-cell; }
+    margin: 0;
+    padding: 0; }
+    @media screen and (min-width: 922px) {
+      .villa-details-page ul.villa-nav li {
+        width: 25%; }
+        .villa-details-page ul.villa-nav li:nth-child(4n+1) a.active {
+          border-left-color: transparent; }
+        .villa-details-page ul.villa-nav li:nth-child(4n) a.active {
+          border-right-color: transparent; } }
+    @media screen and (max-width: 922px) and (min-width: 768px) {
+      .villa-details-page ul.villa-nav li {
+        width: 33.33333%; }
+        .villa-details-page ul.villa-nav li:nth-child(3n+1) a.active {
+          border-left-color: transparent; }
+        .villa-details-page ul.villa-nav li:nth-child(3n) a.active {
+          border-right-color: transparent; } }
+    @media screen and (max-width: 768px) {
+      .villa-details-page ul.villa-nav li {
+        width: 100%;
+        border-top: 1px solid white; }
+        .villa-details-page ul.villa-nav li a.active {
+          border: none; }
+        .villa-details-page ul.villa-nav li:first-child {
+          border: none; } }
     .villa-details-page ul.villa-nav li a {
       line-height: 2rem;
-      font-size: 1.5rem;
+      font-size: 1.2rem;
       font-weight: 500;
       font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
       font-style: normal;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.2px;
       word-spacing: 0;
       text-transform: uppercase;
       display: block;
@@ -878,6 +903,8 @@ ul.search-nav {
   .villa-details-page table.rates-table th {
     color: #ec6c49;
     font-weight: normal; }
+  .villa-details-page table.rates-table tr td:first-child {
+    width: 30%; }
 .villa-details-page .review {
   margin-bottom: 3rem; }
 
