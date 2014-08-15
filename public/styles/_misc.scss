@@ -113,17 +113,38 @@ sup {
     padding: .5rem;
 
     &.left {
-        padding-left: 2%;
+        padding-left: 0.8rem;
         border-left-width: 2px;
     }
 
     &.right {
-        padding-right: 2%;
+        padding-right: 0.8rem;
         border-right-width: 2px;
     }
 }
 
 .right-align {
     text-align: right;
+}
+
+.dropdown-menu {
+    border-radius: 0;
+    border-top-width: 0px;
+    min-width: 100%;
+    margin-top: -1px;
+
+    input[type=text] {
+        width: auto;
+        margin: 0 3px;
+    }
+
+    a {
+        @include dropdown-menu;
+        color: $primary;
+        text-transform: uppercase;
+        padding-left: 1em !important;
+        padding-right: 1em !important;
+        letter-spacing: 0.3rem;
+    }
 }
 

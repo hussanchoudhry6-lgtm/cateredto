@@ -110,14 +110,37 @@ sup {
   border-width: 0;
   padding: .5rem; }
   .orange-border.left {
-    padding-left: 2%;
+    padding-left: 0.8rem;
     border-left-width: 2px; }
   .orange-border.right {
-    padding-right: 2%;
+    padding-right: 0.8rem;
     border-right-width: 2px; }
 
 .right-align {
   text-align: right; }
+
+.dropdown-menu {
+  border-radius: 0;
+  border-top-width: 0px;
+  min-width: 100%;
+  margin-top: -1px; }
+  .dropdown-menu input[type=text] {
+    width: auto;
+    margin: 0 3px; }
+  .dropdown-menu a {
+    line-height: 1.3rem;
+    font-size: 1.3rem;
+    font-weight: 500;
+    font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+    font-style: normal;
+    letter-spacing: 2px;
+    word-spacing: 0;
+    text-transform: uppercase;
+    color: #ec6c49;
+    text-transform: uppercase;
+    padding-left: 1em !important;
+    padding-right: 1em !important;
+    letter-spacing: 0.3rem; }
 
 @media screen and (max-width: 1200px) {
   html {
@@ -419,29 +442,12 @@ ul.block-controls {
     ul.block-controls > li.wide {
       width: 100%; }
     ul.block-controls > li .dropdown-menu {
-      border-radius: 0;
-      border-top-width: 0px;
-      min-width: 0;
       left: 3%;
       min-width: 94%;
       margin-top: -1px; }
       ul.block-controls > li .dropdown-menu input[type=text] {
         width: auto;
         margin: 0 3px; }
-      ul.block-controls > li .dropdown-menu a {
-        line-height: 1.3rem;
-        font-size: 1.3rem;
-        font-weight: 500;
-        font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
-        font-style: normal;
-        letter-spacing: 2px;
-        word-spacing: 0;
-        text-transform: uppercase;
-        color: #ec6c49;
-        text-transform: uppercase;
-        padding-left: 5px;
-        padding-right: 5px;
-        letter-spacing: 0.3rem; }
 
 .search-map.thumbnail {
   width: 100%;
@@ -453,6 +459,7 @@ ul.block-controls {
     height: 130px; }
 
 #sort-by > div {
+  position: relative;
   display: inline-block;
   float: left;
   height: 22px;
@@ -867,18 +874,29 @@ ul.search-nav {
   padding-bottom: 20px; }
 .villa-details-page #villa-actions {
   border-color: transparent; }
-.villa-details-page .floorplan {
+.villa-details-page .floorplan, .villa-details-page .search-map {
   width: 100%; }
 .villa-details-page table.rates-table {
-  width: 100%;
-  margin-bottom: 2rem;
-  letter-spacing: 0.1em;
-  line-height: 1.2em; }
-  .villa-details-page table.rates-table th {
+  width: 100%; }
+  .villa-details-page table.rates-table thead {
     color: #ec6c49;
     font-weight: normal; }
-  .villa-details-page table.rates-table tr td:first-child {
-    width: 30%; }
+    .villa-details-page table.rates-table thead td {
+      padding: 5px; }
+  .villa-details-page table.rates-table td {
+    padding: 5px; }
+    .villa-details-page table.rates-table td:first-child {
+      width: 30%; }
+      .villa-details-page table.rates-table td:first-child span {
+        line-height: 0.9rem;
+        font-size: 0.9rem;
+        font-weight: 500;
+        font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+        font-style: normal;
+        letter-spacing: 0;
+        word-spacing: 0;
+        text-transform: uppercase;
+        display: block; }
 .villa-details-page .review {
   margin-bottom: 3rem; }
 
