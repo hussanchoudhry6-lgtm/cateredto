@@ -206,28 +206,32 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider) {
     .state('booking', {
         abstract: true,
         url: '/booking/{id}',
-        template: '<div ui-view />',
+        templateUrl: 'views/booking/booking.html',
         controller: 'BookingCtrl',
         resolve: {
             booking: function(Booking, $stateParams) {
                 return Booking.get({id: $stateParams.id}).$promise.then(function(data) {
                     return data;
                 });
+            },
+            terms: function($http) {
+                return $http.get('/content/Terms and Conditions').then(function(response) {
+                    return response.data;
+                });
             }
         }
     })
     .state('booking.details', {
         url: '/details',
-        templateUrl: 'views/booking/details.html',
-        controller: 'DetailsCtrl'
+        templateUrl: 'views/booking/details.html'
     })
-    .state('booking.charges', {
-        url: '/charges',
-        templateUrl: 'views/booking/charges.html'
+    .state('booking.confirmation', {
+        url: '/confirmation',
+        templateUrl: 'views/booking/confirmation.html'
     })
-    .state('booking.payment', {
-        url: '/payment',
-        templateUrl: 'views/booking/payment.html',
+    .state('booking.summary', {
+        url: '/summary',
+        templateUrl: 'views/booking/summary.html',
     });
 
 }]);

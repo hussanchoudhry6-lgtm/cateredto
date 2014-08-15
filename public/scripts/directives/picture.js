@@ -22,12 +22,11 @@ function()
                     + '</a>'
                     + '<span ng-if="selectable" class="selectable"></span>'
                 + '</span>',
+        compile: function(element, attrs){
+            if (!attrs.srcProp) { attrs.srcProp = 'thumbURL'; }
+        },
         controller: function($scope)
         {
-            if (!$scope.srcProp) {
-                $scope.srcProp = 'thumbURL';
-            }
-
             $scope.classify = function()
             {
                 return {

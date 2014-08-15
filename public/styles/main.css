@@ -210,8 +210,11 @@ body {
             display: none; } }
       body #content #body-content-container .view-container {
         position: relative;
-        padding: 0 30px 20px;
+        padding: 0 15px 20px;
         min-height: 300px; }
+        @media (min-width: 768px) {
+          body #content #body-content-container .view-container {
+            padding: 0 30px 20px; } }
 
 header {
   position: relative;
@@ -933,7 +936,8 @@ ul.search-nav {
     left: 0; }
     @media screen and (max-width: 922px) {
       #masthead .logo {
-        left: 50%; } }
+        left: 50%;
+        margin-left: -25%; } }
     #masthead .logo .icon-catered-to-logo-dims {
       width: 236px;
       height: 145px;
@@ -942,8 +946,7 @@ ul.search-nav {
       text-indent: -9999px; }
       @media screen and (max-width: 922px) {
         #masthead .logo .icon-catered-to-logo-dims {
-          margin-left: 0;
-          -webkit-transform: translateX(-50%); } }
+          margin-left: 0; } }
   @media screen and (max-width: 922px) {
     #masthead #details {
       margin-top: 30rem; } }
@@ -1430,3 +1433,170 @@ a, button {
     word-spacing: 0;
     text-transform: uppercase;
     color: #ec6c49; }
+
+.booking h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  text-transform: capitalize; }
+.booking .progress-track {
+  position: relative;
+  margin: 2rem 10% 4rem; }
+  .booking .progress-track .line {
+    display: block;
+    position: relative;
+    height: 3px;
+    top: 3rem;
+    margin: 0 17%;
+    background-color: #b9bbbf; }
+  .booking .progress-track .steps {
+    display: table;
+    width: 100%; }
+    .booking .progress-track .steps .step {
+      display: table-cell;
+      width: 33.33%; }
+      .booking .progress-track .steps .step .step-circle {
+        display: inline-block;
+        position: relative;
+        width: 6rem;
+        height: 6rem;
+        line-height: 6rem;
+        margin: 0 auto;
+        background-color: #e9e9ea;
+        border: 1px solid #b9bbbf;
+        border-radius: 50%;
+        -moz-border-radius: 50%;
+        -webkit-border-radius: 50%;
+        display: block;
+        text-align: center;
+        color: white;
+        font-size: 2.5rem; }
+      .booking .progress-track .steps .step .step-label {
+        display: block;
+        margin-top: 1rem;
+        text-align: center;
+        color: #b9bbbf;
+        font-size: 1.8rem; }
+      .booking .progress-track .steps .step.active .step-circle {
+        background-color: #ec6c49;
+        border-color: #ec6c49; }
+      .booking .progress-track .steps .step.active .step-label {
+        color: black; }
+.booking .booking-box {
+  padding: 1rem;
+  border: 2px solid #b9bbbf;
+  margin-bottom: 2em;
+  font-size: 1.6rem; }
+  @media (min-width: 768px) {
+    .booking .booking-box {
+      padding: 2rem; } }
+  .booking .booking-box table {
+    width: 100%; }
+    .booking .booking-box table th, .booking .booking-box table td {
+      padding: 1em 0.5em; }
+    .booking .booking-box table th {
+      color: #ec6c49;
+      text-transform: uppercase; }
+    .booking .booking-box table tr.line-below {
+      border-bottom: 1px solid #b9bbbf; }
+    .booking .booking-box table td.total-cost {
+      font-size: 1.6em; }
+    .booking .booking-box table .thinner {
+      padding: 0.5em 0.5em; }
+    .booking .booking-box table .separate th {
+      padding-top: 2em; }
+  .booking .booking-box > p {
+    text-align: center;
+    line-height: 1.6em;
+    margin-bottom: 2em; }
+  .booking .booking-box .decline-csa-form {
+    border-top: 1px solid grey;
+    padding-top: 1em;
+    text-transform: uppercase; }
+    .booking .booking-box .decline-csa-form .check {
+      vertical-align: middle;
+      font-size: 1.5em; }
+    .booking .booking-box .decline-csa-form .txt {
+      vertical-align: middle;
+      margin-left: 0.5em;
+      line-height: 1.5em; }
+  .booking .booking-box input.placeheld, .booking .booking-box select.ng-pristine {
+    color: #b9bbbf; }
+  .booking .booking-box input.required, .booking .booking-box select.required {
+    border-left-color: #ec6c49;
+    border-left-width: 2px; }
+.booking .terms-and-conditions {
+  padding: 3rem 15%; }
+  .booking .terms-and-conditions h3 {
+    font-size: 1.2em;
+    margin: 2em 0 1em;
+    font-weight: bold; }
+  .booking .terms-and-conditions p {
+    margin-bottom: 1.5em; }
+  .booking .terms-and-conditions ul {
+    list-style: none; }
+    .booking .terms-and-conditions ul li {
+      margin-bottom: 1.5em; }
+.booking .reservation-details .details-block {
+  border-left: 2px solid #ec6c49;
+  border-right: 2px solid #ec6c49; }
+.booking .reservation-details .thumbnail {
+  width: 100%;
+  height: 170px; }
+.booking .reservation-details .core-details {
+  text-transform: uppercase; }
+.booking .reservation-details .booking-nav {
+  border-left: 2px solid transparent;
+  border-right: 2px solid transparent; }
+  .booking .reservation-details .booking-nav .button {
+    text-align: center; }
+    .booking .reservation-details .booking-nav .button.arrow-left:after {
+      border: 1em solid transparent;
+      border-right-color: #ec6c49;
+      position: absolute;
+      left: 0; }
+    .booking .reservation-details .booking-nav .button.arrow-left.orange:after {
+      border-right-color: white; }
+
+label.tickbox {
+  cursor: pointer; }
+  label.tickbox:hover .check::after {
+    -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=30)";
+    filter: alpha(opacity=30);
+    opacity: 0.5; }
+  label.tickbox .check {
+    position: relative;
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    -moz-box-shadow: inset 0px 1px 1px white, 0px 1px 3px rgba(0, 0, 0, 0.5);
+    background: #eaebec;
+    background: -moz-linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
+    background: -o-linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
+    background: -ms-linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
+    background: linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#fcfff4', endColorstr='#b3bead',GradientType=0 ); }
+    label.tickbox .check:after {
+      -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
+      filter: alpha(opacity=0);
+      opacity: 0;
+      content: '';
+      position: absolute;
+      width: 1.3em;
+      height: 0.4em;
+      background: transparent;
+      top: 0.05em;
+      left: 0.1em;
+      border: 0.2em solid #EC6C49;
+      border-top: none;
+      border-right: none;
+      -webkit-transform: rotate(-45deg);
+      -moz-transform: rotate(-45deg);
+      -o-transform: rotate(-45deg);
+      -ms-transform: rotate(-45deg);
+      transform: rotate(-45deg); }
+  label.tickbox input[type=checkbox]:checked + .check:after {
+    -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
+    filter: alpha(opacity=100);
+    opacity: 1; }
+  label.tickbox input[type=checkbox] {
+    display: none; }

@@ -10,6 +10,7 @@
 
         @media screen and (max-width: $screen-md-min) {
             left: 50%;
+            margin-left: -25%;
         }
 
         .icon-catered-to-logo-dims {
@@ -21,7 +22,6 @@
 
             @media screen and (max-width: $screen-md-min) {
                 margin-left: 0;
-                -webkit-transform: translateX(-50%);
             }
         }
 
