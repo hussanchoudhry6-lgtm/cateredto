@@ -21,5 +21,8 @@ class ReviewSeeder extends Seeder
             $relation->arrReviews = $reviews;
             $traverser->processRelations($p, $relation);
         }
+
+        // @TODO remove at production
+        DB::table('reviews')->update(['show_on_homepage' => 1, 'show_on_property' => 1]);
     }
 }

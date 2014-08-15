@@ -11,12 +11,12 @@
                 <a class="dropdown-toggle button white arrow small">{{search.args.sort.label}}</a>
                 <ul class="dropdown-menu" role="menu" aria-label="sort by">
                     <li ng-repeat="s in search.sortable">
-                        <a ng-click="sortBy(s)">{{s.label}}</a>
+                        <a ng-click="search.sortBy(s)">{{s.label}}</a>
                     </li>
                 </ul>
             </div>
             <div >
-                <a class="button white small" ng-click="flipSortDirection()">{{search.sortDirection}}ending</a>
+                <a class="button white small" ng-click="search.flipSortDirection()">{{search.args.sortDirection}}ending</a>
             </div>
         </div>
 

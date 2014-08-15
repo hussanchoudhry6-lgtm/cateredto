@@ -36,7 +36,6 @@ function(Property,   $filter)
             {field: 'dblBaths', label: '# Bathrooms'},
             {field: 'intOccu', label: '# Occupants'}
         ],
-        sortDirection: 'asc',
         results: {
             idx: 0,
             list: [],

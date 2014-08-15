@@ -18,9 +18,6 @@ ul.block-controls {
         }
 
         .dropdown-menu {
-            border-radius: 0;
-            border-top-width: 0px;
-            min-width: 0;
             left: 3%;
             min-width: 94%;
             margin-top: -1px;
@@ -28,15 +25,6 @@ ul.block-controls {
             input[type=text] {
                 width: auto;
                 margin: 0 3px;
-            }
-
-            a {
-                @include dropdown-menu;
-                color: $primary;
-                text-transform: uppercase;
-                padding-left: 5px;
-                padding-right: 5px;
-                letter-spacing: 0.3rem;
             }
         }
     }
