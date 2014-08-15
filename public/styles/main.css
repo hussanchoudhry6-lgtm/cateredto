@@ -897,8 +897,10 @@ ul.search-nav {
         word-spacing: 0;
         text-transform: uppercase;
         display: block; }
-.villa-details-page .review {
-  margin-bottom: 3rem; }
+.villa-details-page .provider {
+  position: absolute;
+  bottom: 0;
+  right: -40%; }
 
 .review {
   border: 1px solid #b9bbbf;
@@ -909,9 +911,11 @@ ul.search-nav {
   -moz-box-shadow: 3px 3px 4px 0px #c2c2c2;
   box-shadow: 3px 3px 4px 0px #c2c2c2; }
   .review h3 {
-    margin: 0 0 15px;
+    margin: 0 auto 15px;
     font-size: 1.8rem;
-    color: #ec6c49; }
+    color: #ec6c49;
+    width: 80%;
+    text-align: center; }
   .review p {
     line-height: 1.4rem;
     font-size: 1.1rem;
@@ -923,10 +927,6 @@ ul.search-nav {
     text-transform: initial;
     margin: 0;
     text-align: center; }
-  .review hr {
-    width: 10%;
-    margin: 1rem auto;
-    border-top: 2px solid #ec6c49; }
   .review cite {
     line-height: 1.6rem;
     font-size: 1.4rem;
@@ -940,10 +940,21 @@ ul.search-nav {
     text-align: center;
     display: block; }
   .review .rating {
-    position: absolute;
-    top: 1rem;
-    right: 10%;
-    color: #ec6c49; }
+    display: block;
+    margin: 10px;
+    color: #ec6c49;
+    letter-spacing: 5px;
+    text-align: center; }
+    .review .rating.stars1::before {
+      content: "\e006"; }
+    .review .rating.stars2::before {
+      content: "\e006 \e006"; }
+    .review .rating.stars3::before {
+      content: "\e006 \e006 \e006"; }
+    .review .rating.stars4::before {
+      content: "\e006 \e006 \e006 \e006"; }
+    .review .rating.stars5::before {
+      content: "\e006 \e006 \e006 \e006 \e006"; }
 
 #masthead {
   position: relative;
