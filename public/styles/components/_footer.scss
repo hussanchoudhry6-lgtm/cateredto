@@ -35,6 +35,7 @@ footer {
         li {
             border-left: 1px solid white;
             padding: 1px 10px;
+            margin: 0;
 
             a {
                 @include font-footer-links;
