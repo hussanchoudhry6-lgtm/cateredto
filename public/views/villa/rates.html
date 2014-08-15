@@ -2,23 +2,20 @@
 
 <table class="rates-table">
     <thead>
-        <th>Dates</th>
-        <th>2 Persons</th>
-        <th>4 Persons</th>
-        <th>6 Persons</th>
-        <th>8 Persons</th>
-        <th>10 Persons</th>
-        <th>12 Persons</th>
+        <tr>
+            <td>Dates</td>
+            <td ng-repeat="r in villa.season_rates">{{ $index * 2 + 2}} Persons</td>
+        </tr>
     </thead>
     <tbody>
         <tr class="season-rate" ng-repeat="r in villa.season_rates | filter : {isHoliday: false}">
-            <td>{{ r.description }}</td>
-            <td>${{ r.rate_2 | number }}</td>
-            <td>${{ r.rate_4 | number }}</td>
-            <td>${{ r.rate_6 | number }}</td>
-            <td>${{ r.rate_8 | number }}</td>
-            <td>${{ r.rate_10 | number }}</td>
-            <td>${{ r.rate_12 | number }}</td>
+            <td>{{ getRateDescription(r.description) }}</td>
+            <td ng-if="r.rate_2">${{ r.rate_2 | number }}</td>
+            <td ng-if="r.rate_4">${{ r.rate_4 | number }}</td>
+            <td ng-if="r.rate_6">${{ r.rate_6 | number }}</td>
+            <td ng-if="r.rate_8">${{ r.rate_8 | number }}</td>
+            <td ng-if="r.rate_10">${{ r.rate_10 | number }}</td>
+            <td ng-if="r.rate_12">${{ r.rate_12 | number }}</td>
         </tr>
     </tbody>
 </table>
