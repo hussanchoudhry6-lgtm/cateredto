@@ -17,7 +17,7 @@ class CreatePagesTable extends Migration {
             $table->increments('id');
 			$table->string('name', 100);
             $table->string('slug', 30);
-            $table->string('content');
+            $table->longText('content');
 			$table->timestamps();
 
             $table->unique('name');

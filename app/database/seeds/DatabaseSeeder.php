@@ -21,6 +21,8 @@ class DatabaseSeeder extends Seeder {
 		$this->call('CategorySeeder');
 		$this->call('ReviewSeeder');
 		$this->call('RateSeeder');
+		$this->call('PageSeeder');
+		$this->call('ContentSeeder');
 	}
 
 }

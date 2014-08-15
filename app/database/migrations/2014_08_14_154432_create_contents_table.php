@@ -16,7 +16,7 @@ class CreateContentsTable extends Migration {
 		{
 			$table->increments('id');
 			$table->string('name');
-			$table->text('value');
+			$table->longText('value');
 			$table->timestamps();
 
 			$table->unique('name');
