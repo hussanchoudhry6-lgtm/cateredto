@@ -16,4 +16,26 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms)
         return $state.current.name;
     };
 
+    $scope.stepNext = function()
+    {
+        var step = $scope.currentStep();
+        if (step == 'booking.details') {
+            $state.go('booking.confirmation');
+        }
+        else if (step == 'booking.confirmation') {
+            // Make booking post
+        }
+    };
+
+    $scope.stepBack = function()
+    {
+        var step = $scope.currentStep();
+        if (step == 'booking.details') {
+            $state.go('villa.description', {slug: booking.property.slug});
+        }
+        else if (step == 'booking.confirmation') {
+            $state.go('booking.details');
+        }
+    };
+
 }]);

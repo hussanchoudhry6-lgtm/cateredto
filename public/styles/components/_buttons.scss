@@ -20,13 +20,54 @@ a, button {
     height: 100%;
     padding: 0 5px;
     cursor: pointer;
+    position: relative;
+
+    &.disabled {
+        cursor: default;
+
+        &:hover {
+            background-color: inherit !important;
+        }
+    }
+
+    &.arrow-left::after, &.arrow-right::after {
+        content: ' ';
+        position: absolute;
+        top: 50%;
+        margin-top: -0.5em;
+        border: 0.5em solid transparent;
+    }
+
+    &.arrow-left::after {
+        border-right-color: $primary;
+        left: 0;
+    }
+
+    &.arrow-right::after {
+        border-left-color: $primary;
+        right: 0;
+    }
+
+    &.arrow {
+        padding-right: 25px !important;
+
+        &::after {
+            content: '';
+            position: absolute;
+            right: 0.5em;
+            top: 50%;
+            margin-top: -0.5em;
+            border: 0.5em solid transparent;
+            border-right-color: $primary;
+            border-bottom-color: $primary
+        }
+    }
 
     &.white {
         @include font-button-white;
-        position: relative;
         border: 1px solid $grey;
         background-color: rgba($white, 0.8);
-        color: #000;
+        color: $black;
 
         &.active {
             background-color: $primary;
@@ -41,21 +82,6 @@ a, button {
             background: $lightgrey;
         }
 
-        &.arrow {
-            padding-right: 25px !important;
-
-            &::after {
-                content: '';
-                position: absolute;
-                right: 5px;
-                top: 50%;
-                margin-top: -5px;
-                border: 5px solid transparent;
-                border-right-color: $primary;
-                border-bottom-color: $primary
-            }
-        }
-
         &.small {
             line-height: 2rem;
         }
@@ -68,6 +94,14 @@ a, button {
         border: 0;
         text-align: center;
 
+        &.arrow-left::after {
+            border-right-color: $white;
+        }
+
+        &.arrow-right::after {
+            border-left-color: $white;
+        }
+
         &:hover {
             background-color: $primary-dark;
         }
@@ -76,16 +110,17 @@ a, button {
     &.grey {
         @include font-button-grey;
         background-color: $lightgrey;
-        border: 1px solid darken($lightgrey, 20%);
+        border: 1px solid $grey;
+        color: $black;
 
-        a {
-            color: $black;
+        &:hover {
+            background-color: $grey;
+        }
 
-            span.glyphicon  {
-                color: $primary ;
-                margin-left: 5px;
-                margin-right: 10px;
-            }
+        .glyphicon  {
+            color: $primary;
+            margin-left: 5px;
+            margin-right: 10px;
         }
     }
 

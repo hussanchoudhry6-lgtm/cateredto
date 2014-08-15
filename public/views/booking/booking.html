@@ -25,33 +25,29 @@
     <div class="col-md-3 reservation-details">
         <h5>Your reservation details</h5>
 
-        <div class="row details-block">
-            <div class="col-xs-12">
-                <h6>{{booking.property.strName}}</h6>
-                <picture info="booking.property.first_pic"></picture>
-                <div class="core-details">
-                    <div>
-                        <i class="glyphicon glyphicon-calendar"></i> Arrive: {{booking.strCheckIn | date : 'MM/dd/YY'}}
-                    </div>
-                    <div>
-                        <i class="glyphicon glyphicon-calendar"></i> Depart: {{booking.strCheckIn | date : 'MM/dd/YY'}}
-                    </div>
-                    <div>
-                        <i class="glyphicon glyphicon-calendar"></i> Nights: {{booking.intNights}}
-                    </div>
-                    <ul class="block-controls">
-                        <li><span class="button white">Adults: {{booking.intAdults}}</span></li>
-                        <li><span class="button white">Children: {{booking.intChildren}}</span></li>
-                    </ul>
-                </div>
+        <div class="orange-border left right push-bottom">
+            <div>{{booking.property.strName}}</div>
+            <picture info="booking.property.first_pic"></picture>
+            <div class="core-details">
+                <p><i class="glyphicon glyphicon-calendar"></i> Arrive: {{booking.strCheckIn | date : 'MM/dd/YY'}}</p>
+                <p><i class="glyphicon glyphicon-calendar"></i> Depart: {{booking.strCheckIn | date : 'MM/dd/YY'}}</p>
+                <p><i class="glyphicon glyphicon-calendar"></i> Nights: {{booking.intNights}}</p>
+                <ul class="block-controls clearfix">
+                    <li><span class="button white disabled">Adults: {{booking.intAdults}}</span></li>
+                    <li><span class="button white disabled">Children: {{booking.intChildren}}</span></li>
+                </ul>
             </div>
         </div>
 
-        <div class="row">
-            <div class="col-xs-12 booking-nav">
-                <button class="button white arrow-left" ng-click="back()">Edit Booking</button>
-                <button class="button orange arrow-right" ng-click="next()">Next</button>
-            </div>
+        <div class="orange-border left right booking-nav">
+            <ul class="block-controls">
+                <li class="wide">
+                    <a class="button grey arrow-left text-center" ng-click="stepBack()">Edit Booking</a>
+                </li>
+                <li class="wide">
+                    <a class="button orange arrow-right text-center" ng-click="stepNext()">Next</a>
+                </li>
+            </ul>
         </div>
     </div>
 </div>

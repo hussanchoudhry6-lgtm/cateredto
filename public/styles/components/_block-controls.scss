@@ -1,53 +1,20 @@
 
-// controls at the side of villa details and villa search
-
-.primary-controls {
-    border-left: 1px solid $primary;
-    border-right: 1px solid $primary;
-    padding-left: 8px;
-    padding-right: 8px;
-}
+// controls at the side of villa details, villa search and booking
 
 ul.block-controls {
-    // list-style: none;
-    // margin-left: -1.5%;
-    // margin-right: -1.5%;
-    // margin-bottom: 0;
+    margin-left: -1.5%;
+    margin-right: -1.5%;
 
     > li {
         position: relative;
         float: left;
         display: inline-block;
         width: 50%;
-        // height: 2.4em;
-        // margin-bottom: .6rem;
         padding-left: 1.5%;
         padding-right: 1.5%;
 
         &.wide {
             width: 100%;
-        }
-
-        > a {
-            // position: relative;
-            // display: block;
-            // height: 100%;
-            // text-transform: uppercase;
-            // border: 1px solid $grey;
-            // padding: 5px;
-            // color: $black;
-
-            // &:hover {
-            //     background-color: $lightgrey;
-            // }
-
-
-
-            .arrow-down-right {
-                position: absolute;
-                right: 5px;
-                top: 9px;
-            }
         }
 
         .dropdown-menu {
@@ -56,7 +23,7 @@ ul.block-controls {
             min-width: 0;
             left: 3%;
             min-width: 94%;
-            margin: -1px 0 0;
+            margin-top: -1px;
 
             input[type=text] {
                 width: auto;

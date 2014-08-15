@@ -148,14 +148,8 @@
         padding-bottom: 20px;
     }
 
-    .reserve-now {
-        background-color: $primary-dark;
-        color: $white;
-        text-align: center;
-
-        &:hover {
-            background-color: $primary;
-        }
+    #villa-actions {
+        border-color: transparent;
     }
 
     .floorplan {
