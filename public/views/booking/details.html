@@ -1,31 +1,29 @@
 <h1>Quote</h1>
 
-<div class="booking-box">
+<div class="booking-box" >
     <table>
         <tr>
-            <th>Type</th>
             <th>Description</th>
             <th>Amount</th>
             <th>Tax</th>
         </tr>
         <tr class="line-below" ng-repeat="c in booking.charges">
-            <td>{{c.enumType}}</td>
             <td>{{c.strDesc}}</td>
             <td>${{c.dblAmount | number : 2}}</td>
             <td>${{c.dblTax | number : 2}}</td>
         </tr>
         <tr class="thinner separate" ng-if="booking.blnHasCSA">
-            <th colspan="2">CSA</th>
+            <th>CSA</th>
             <th>CSA Amount</th>
             <th>Tax</th>
         </tr>
         <tr class="thinner line-below" ng-if="booking.blnHasCSA">
-            <td colspan="2">Travel Insurance</td>
+            <td>Travel Insurance</td>
             <td>${{booking.dblCSAAmount | number : 2}}</td>
             <td>$0.00</td>
         </tr>
         <tr class="separate">
-            <th colspan="4">Total Due</th>
+            <th colspan="3">Total Due</th>
         </tr>
         <tr>
             <td class="total-cost" colspan="4">${{booking.dblTotalCost}}</td>
@@ -34,7 +32,7 @@
 </div>
 
 <div class="booking-box" ng-if="booking.blnHasCSA">
-    <p>By Clicking FINALIZE RESERVATION below, you are agreeing to rent <b>{{villa.strName}}</b> for <b>{{booking.intNights}} nights</b> beginning on <b>{{booking.strCheckIn}}</b>. You also understand that the total reservation amount is <b>${{booking.dblTotalCost | number : 2}}</b>. You also understand that <b>${{booking.dblDues | number : 2}}</b> may be charged to the credit card listed above in accordance with our online reservation policy and the outlined payment schedule.</p>
+    <p>By Clicking FINALIZE RESERVATION below, you are agreeing to rent <b>{{booking.property.strName}}</b> for <b>{{booking.intNights}} nights</b> beginning on <b>{{booking.strCheckIn}}</b>. You also understand that the total reservation amount is <b>${{booking.dblTotalCost | number : 2}}</b>. You also understand that <b>${{booking.dblDues | number : 2}}</b> may be charged to the credit card listed above in accordance with our online reservation policy and the outlined payment schedule.</p>
     <p>Unless declined, <b>${{booking.dblCSAAmount | number : 2}}</b> will be charged to your account by <b>CSA Travel Protection</b> within 24 hours. <a target="_blank" ng-href="http://www.csatravelprotection.com">Click Here</a> to learn more about <b>CSA Travel Protection</b>.</p>
     <div class="decline-csa-form">
         <label class="tickbox">
@@ -125,31 +123,33 @@
 
 <h1>Credit card details</h1>
 
-<div class="booking-box row">
-    <div class="col-sm-6">
-        <div form-group="strCCType">
-            <select ng-model="booking.strCCType" class="form-control required">
-                <option value="">Card type</option>
-                <option value="VISA">Visa</option>
-                <option value="MC">Mastercard</option>
-                <option value="DISC">Discover</option>
-                <option value="AMEX">American Express</option>
-            </select>
-        </div>
-        <div form-group="strCardNo">
-            <input type="text" ng-model="booking.strCardNo" placehold="Card number" class="form-control required">
-        </div>
-        <div form-group="strName">
-            <input type="text" ng-model="booking.strName" placehold="Name on card" class="form-control required">
-        </div>
-
-        <p>Expiration date</p>
-        <div class="row" form-group="intExpMonth,intExpYear">
-            <div class="col-xs-6">
-                <input type="text" class="form-control required" ng-model="card.intExpMonth" placehold="MM">
+<div class="booking-box">
+    <div class="row">
+        <div class="col-sm-6">
+            <div form-group="strCCType">
+                <select ng-model="booking.strCCType" class="form-control required">
+                    <option value="">Card type</option>
+                    <option value="VISA">Visa</option>
+                    <option value="MC">Mastercard</option>
+                    <option value="DISC">Discover</option>
+                    <option value="AMEX">American Express</option>
+                </select>
             </div>
-            <div class="col-xs-6">
-                <input type="text" class="form-control required" ng-model="card.intExpYear" placehold="YY">
+            <div form-group="strCardNo">
+                <input type="text" ng-model="booking.strCardNo" placehold="Card number" class="form-control required">
+            </div>
+            <div form-group="strName">
+                <input type="text" ng-model="booking.strName" placehold="Name on card" class="form-control required">
+            </div>
+
+            <p>Expiration date</p>
+            <div class="row" form-group="intExpMonth,intExpYear">
+                <div class="col-xs-6">
+                    <input type="text" class="form-control required" ng-model="card.intExpMonth" placehold="MM">
+                </div>
+                <div class="col-xs-6">
+                    <input type="text" class="form-control required" ng-model="card.intExpYear" placehold="YY">
+                </div>
             </div>
         </div>
     </div>

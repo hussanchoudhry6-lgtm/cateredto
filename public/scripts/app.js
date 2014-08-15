@@ -223,8 +223,7 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider) {
     })
     .state('booking.details', {
         url: '/details',
-        templateUrl: 'views/booking/details.html',
-        controller: 'DetailsCtrl'
+        templateUrl: 'views/booking/details.html'
     })
     .state('booking.confirmation', {
         url: '/confirmation',

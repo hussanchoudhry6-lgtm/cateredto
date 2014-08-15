@@ -44,7 +44,7 @@ class Booking extends Eloquent
 
     protected $guarded = array('id');
     protected $hidden = array();
-    protected $with = array('charges', 'payments');
+    protected $with = array('charges', 'payments', 'property');
 
 
     public function charges()
@@ -71,6 +71,12 @@ class Booking extends Eloquent
 
 	public function users()
 	{
-		$this->belongsToMany('Booking');
+		return $this->belongsToMany('Booking');
 	}
+
+    public function property()
+    {
+        return $this->belongsTo('Property', 'strProperty', 'strPropId')
+                ->vague();
+    }
 }

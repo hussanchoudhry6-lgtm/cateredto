@@ -22,7 +22,36 @@
 
         <div ui-view></div>
     </div>
-    <div class="col-md-3">
+    <div class="col-md-3 reservation-details">
+        <h5>Your reservation details</h5>
 
+        <div class="row details-block">
+            <div class="col-xs-12">
+                <h6>{{booking.property.strName}}</h6>
+                <picture info="booking.property.first_pic"></picture>
+                <div class="core-details">
+                    <div>
+                        <i class="glyphicon glyphicon-calendar"></i> Arrive: {{booking.strCheckIn | date : 'MM/dd/YY'}}
+                    </div>
+                    <div>
+                        <i class="glyphicon glyphicon-calendar"></i> Depart: {{booking.strCheckIn | date : 'MM/dd/YY'}}
+                    </div>
+                    <div>
+                        <i class="glyphicon glyphicon-calendar"></i> Nights: {{booking.intNights}}
+                    </div>
+                    <ul class="block-controls">
+                        <li><span class="button white">Adults: {{booking.intAdults}}</span></li>
+                        <li><span class="button white">Children: {{booking.intChildren}}</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-12 booking-nav">
+                <button class="button white arrow-left" ng-click="back()">Edit Booking</button>
+                <button class="button orange arrow-right" ng-click="next()">Next</button>
+            </div>
+        </div>
     </div>
 </div>

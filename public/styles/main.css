@@ -210,8 +210,11 @@ body {
             display: none; } }
       body #content #body-content-container .view-container {
         position: relative;
-        padding: 0 30px 20px;
+        padding: 0 15px 20px;
         min-height: 300px; }
+        @media (min-width: 768px) {
+          body #content #body-content-container .view-container {
+            padding: 0 30px 20px; } }
 
 header {
   position: relative;
@@ -933,7 +936,8 @@ ul.search-nav {
     left: 0; }
     @media screen and (max-width: 922px) {
       #masthead .logo {
-        left: 50%; } }
+        left: 50%;
+        margin-left: -25%; } }
     #masthead .logo .icon-catered-to-logo-dims {
       width: 236px;
       height: 145px;
@@ -942,8 +946,7 @@ ul.search-nav {
       text-indent: -9999px; }
       @media screen and (max-width: 922px) {
         #masthead .logo .icon-catered-to-logo-dims {
-          margin-left: 0;
-          -webkit-transform: translateX(-50%); } }
+          margin-left: 0; } }
   @media screen and (max-width: 922px) {
     #masthead #details {
       margin-top: 30rem; } }
@@ -1479,13 +1482,17 @@ a, button {
       .booking .progress-track .steps .step.active .step-label {
         color: black; }
 .booking .booking-box {
-  padding: 2rem;
+  padding: 1rem;
   border: 2px solid #b9bbbf;
   margin-bottom: 2em;
   font-size: 1.6rem; }
+  @media (min-width: 768px) {
+    .booking .booking-box {
+      padding: 2rem; } }
   .booking .booking-box table {
-    width: 100%;
-    line-height: 3em; }
+    width: 100%; }
+    .booking .booking-box table th, .booking .booking-box table td {
+      padding: 1em 0.5em; }
     .booking .booking-box table th {
       color: #ec6c49;
       text-transform: uppercase; }
@@ -1494,7 +1501,7 @@ a, button {
     .booking .booking-box table td.total-cost {
       font-size: 1.6em; }
     .booking .booking-box table .thinner {
-      line-height: 2em; }
+      padding: 0.5em 0.5em; }
     .booking .booking-box table .separate th {
       padding-top: 2em; }
   .booking .booking-box > p {
@@ -1529,6 +1536,26 @@ a, button {
     list-style: none; }
     .booking .terms-and-conditions ul li {
       margin-bottom: 1.5em; }
+.booking .reservation-details .details-block {
+  border-left: 2px solid #ec6c49;
+  border-right: 2px solid #ec6c49; }
+.booking .reservation-details .thumbnail {
+  width: 100%;
+  height: 170px; }
+.booking .reservation-details .core-details {
+  text-transform: uppercase; }
+.booking .reservation-details .booking-nav {
+  border-left: 2px solid transparent;
+  border-right: 2px solid transparent; }
+  .booking .reservation-details .booking-nav .button {
+    text-align: center; }
+    .booking .reservation-details .booking-nav .button.arrow-left:after {
+      border: 1em solid transparent;
+      border-right-color: #ec6c49;
+      position: absolute;
+      left: 0; }
+    .booking .reservation-details .booking-nav .button.arrow-left.orange:after {
+      border-right-color: white; }
 
 label.tickbox {
   cursor: pointer; }
