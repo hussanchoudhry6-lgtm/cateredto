@@ -52,6 +52,27 @@ Route::resource('pages', 'PageController', array(
     'only' => array('index', 'show')
 ));
 
+Route::get('login', function(){
+	return View::make('admin.login');
+});
+
+Route::get('logout', function(){
+	Auth::logout();
+	return Redirect::to('/');
+});
+
+Route::post('login', function(){
+
+	$username = Input::get('username');
+	$password = Input::get('password');
+
+	if (Auth::attempt(array('username' => $username, 'password' => $password), true))
+	{
+		return Redirect::intended('/admin/posts');
+	}
+});
+
+
 Route::get('content/{name}', 'ContentController@show');
 Route::get('search/options', 'PropertyController@searchOptions');
 
