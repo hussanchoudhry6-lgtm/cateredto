@@ -1559,9 +1559,10 @@ a, button {
     text-align: center;
     line-height: 1.6em;
     margin-bottom: 2em; }
-  .booking .booking-box .decline-csa-form {
+  .booking .booking-box .box-separator {
     border-top: 1px solid grey;
-    padding-top: 1em;
+    padding-top: 1em; }
+  .booking .booking-box .decline-csa-form {
     text-transform: uppercase; }
     .booking .booking-box .decline-csa-form .check {
       vertical-align: middle;

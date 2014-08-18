@@ -14,52 +14,48 @@ class BookingController extends ResourceController
     {
         $booking = parent::createEntity(Input::all(), Booking::$basicFields);
 
-        $quote = HA::getReservationQuery(Input::all());
-        $this->saveQuote($booking, $quote);
+        $booking->fetchQuote();
+        Session::set('booking_id', $booking->id);
+
+        return $this->show($booking->id);
+    }
+
+    public function show($id)
+    {
+        if ($id != Session::get('booking_id')) {
+            return Response::make("Unknown booking [$id].", 403);
+        }
+
+        return parent::show($id);
+    }
+
+    public function requotePromotionCode($id)
+    {
+        if ($id != Session::get('booking_id')) {
+            return Response::make("Unknown booking [$id].", 403);
+        }
+
+        $booking = Booking::findOrFail($id);
+
+        $coupon = Input::get('strPromotionCode');
+        $booking->strPromotionCode = $coupon;
+        $booking->fetchQuote();
 
         return $this->show($booking->id);
     }
 
     public function update($id)
     {
+        if ($id != Session::get('booking_id')) {
+            return Response::make("Unknown booking [$id].", 403);
+        }
+
         $except = array_merge(Booking::$quoteFields);
         $input = array_except(Input::all(), $except);
 
-		// check if user exists
-		$user = User::where('strEmail',Input::get('strEmail'))->first();
+		$booking = Booking::findOrFail($id);
+		$booking = $this->updateEntity($id, $input);
 
-		if($user){
-			Auth::login($user);
-		}
-
-		// create new user and session
-		if(!$user){
-			$user = new User(Input::all());
-			$user->save();
-			Auth::login($user);
-		}
-
-		// retrieve and update booking
-		$booking = Booking::find($id);
-
-		if($booking){
-			$user_booking = new UsersBookings();
-			$user_booking->user_id = Auth::user()->id;
-			$user_booking->booking_id = $booking->id;
-			$user_booking->save();
-
-			$booking = $this->updateEntity($id, $input);
-			Session::set('booking_id', $id);
-
-			return $this->show($id);
-		}
-    }
-
-    protected function saveQuote(Booking $booking, stdClass $quote)
-    {
-        $traverser = App::make('HATraverser');
-        $traverser->processData($booking, $quote);
-        $booking->save();
-        $traverser->processRelations($booking, $quote);
+		return $this->show($id);
     }
 }

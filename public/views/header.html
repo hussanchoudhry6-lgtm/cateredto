@@ -1,5 +1,5 @@
 <!-- header -->
-<header class="clearfix">
+<header class="contain-padding clearfix">
 
     <div id="header-strapline" class="col-sm-5 col-xs-12 mobile-hide">
         <p class="pull-left">On island experts since 1989</p>
@@ -33,127 +33,124 @@
             </li>
         </ul>
     </nav>
-
 </header>
 <!-- header ends -->
 
 <!-- masthead -->
-<div>
-    <section id="masthead" class="container transition">
-        <!-- row -->
-        <div class="row">
-            <div class="logo">
-                <a ui-sref="home">
-                    <h1 class="icon icon-catered-to-logo icon-catered-to-logo-dims">Catered to, st.John</h1>
-                </a>
+<section id="masthead" class="contain-padding transition push-bottom">
+    <!-- row -->
+    <div class="row">
+        <div class="logo">
+            <a ui-sref="home">
+                <h1 class="icon icon-catered-to-logo icon-catered-to-logo-dims">Catered to, st.John</h1>
+            </a>
+        </div>
+
+        <!-- pull-right -->
+        <div id="details" class="col-md-6 col-md-offset-6">
+
+            <h2 class="lg">VACATION VILLAS <span>of</span> ST. JOHN, USVI</h2>
+
+            <!-- row -->
+            <div class="unit clearfix push-bottom hidden-xs">
+                <div class="orange-border left top-wrap" >
+                    <div id="weather">
+                        <p id="temperature">92<sup>&deg;</sup></p>
+                        <p class="small">Clear skies<br>with sun</p>
+                    </div>
+                    <div id="contacts">
+                        <p class="tel">800-424-6641</p>
+                        <p class="tel">340-776-6641</p>
+                        <a href="mailto:info@cateredto.com">info@cateredto.com</a>
+                    </div>
+                </div>
+
+                <div id="social" class="component orange-border left">
+                    <p id="share" class="small">SHARE</p>
+                    <div class="full-width">
+                        <div class="icon icon-twitter icon-twitter-dims"></div>
+                        <div class="icon icon-social-count icon-social-count-dims"></div>
+                        <div class="icon icon-pinterest icon-pinterest-dims"></div>
+                        <div class="icon icon-social-count icon-social-count-dims"></div>
+                        <div class="icon icon-facebook icon-facebook-dims"></div>
+                        <div class="icon icon-social-count icon-social-count-dims no-right-margin"></div>
+                    </div>
+
+                    <a id="subscribe" href="#">SUBSCRIBE<div class="icon-crosshair icon-crosshair-dims"></div>
+                    </a>
+                </div>
             </div>
 
-            <!-- pull-right -->
-            <div id="details" class="col-md-6 col-md-offset-6">
-
-                <h2 class="lg">VACATION VILLAS <span>of</span> ST. JOHN, USVI</h2>
+            <!-- only in home state -->
+            <div ng-show="isHome" class="search-block">
+                <!-- row -->
+                <h2 class="sub-heading">SEARCH OUR VACATION VILLAS</h2>
+                <!-- row end -->
 
                 <!-- row -->
-                <div class="unit clearfix push-bottom">
-                    <div class="orange-border left top-wrap" >
-                        <div id="weather">
-                            <p id="temperature">92<sup>&deg;</sup></p>
-                            <p class="small">Clear skies<br>with sun</p>
-                        </div>
-                        <div id="contacts">
-                            <p class="tel">800-424-6641</p>
-                            <p class="tel">340-776-6641</p>
-                            <a href="mailto:info@cateredto.com">info@cateredto.com</a>
-                        </div>
-                    </div>
+                <div id="quick-search" class="orange-border left">
+                    <ul id="search-filters" class="row list-unstyled list-inline">
+                        <li class="col-sm-8 col-xs-12">
+                            <ul class="list-unstyled list-inline">
+                                <li class="col-sm-6 col-xs-12">
+                                    <a ng-click="search.open($event, 'checkin')" class="button arrow white" ng-class="{active: search.args.checkin}"
+                                            datepicker-popup="dd-MMMM-yyyy" ng-model="search.args.checkin"
+                                            is-open="search.isopen.checkin" datepicker-options="search.dateOptions" min-date="search.tomorrow" close-text="Close">
 
-                    <div id="social" class="component orange-border left hidden-xs">
-                        <p id="share" class="small">SHARE</p>
-                        <div class="full-width">
-                            <div class="icon icon-twitter icon-twitter-dims"></div>
-                            <div class="icon icon-social-count icon-social-count-dims"></div>
-                            <div class="icon icon-pinterest icon-pinterest-dims"></div>
-                            <div class="icon icon-social-count icon-social-count-dims"></div>
-                            <div class="icon icon-facebook icon-facebook-dims"></div>
-                            <div class="icon icon-social-count icon-social-count-dims no-right-margin"></div>
-                        </div>
+                                        <i class="glyphicon glyphicon-calendar"></i> Arrive
+                                        <tiny>{{search.args.checkin | date : 'dd-MMMM-yyyy'}}</tiny>
+                                    </a>
+                                </li>
 
-                        <a id="subscribe" href="#">SUBSCRIBE<div class="icon-crosshair icon-crosshair-dims"></div>
-                        </a>
-                    </div>
+                                <li class="col-sm-6 col-xs-12">
+                                    <a ng-click="search.open($event, 'checkout')" class="button arrow white" ng-class="{active: search.args.checkout}"
+                                            datepicker-popup="dd-MMMM-yyyy" ng-model="search.args.checkout"
+                                            is-open="search.isopen.checkout" datepicker-options="search.dateOptions" min-date="search.tomorrow" close-text="Close">
+                                        <i class="glyphicon glyphicon-calendar"></i> Depart
+                                        <tiny>{{search.args.checkout | date : 'dd-MMMM-yyyy'}}</tiny>
+                                    </a>
+                                </li>
+
+                                <li class="col-sm-6 col-xs-12" dropdown is-open="search.isopen.beds">
+                                    <a class="dropdown-toggle button arrow white" ng-class="{active: search.args.beds}">{{ search.args.beds }} Beds</a>
+                                    <ul class="dropdown-menu" role="menu" aria-label="number of bedrooms">
+                                        <li><a ng-click="search.args.beds = null; search.isopen.beds = false;">Any</a></li>
+                                        <li ng-repeat="n in [] | range : 1 : 6">
+                                            <a ng-click="search.args.beds = n; search.isopen.beds = false;">{{ n }} Bedroom{{ n==1 ? '' : 's' }}</a>
+                                        </li>
+                                    </ul>
+                                </li>
+
+                                <li class="col-sm-6 col-xs-12" dropdown is-open="search.isopen.name">
+                                    <a class="dropdown-toggle button arrow white" ng-class="{active: search.args.name}">
+                                        Villa Name
+                                        <tiny>{{ search.args.name }}</tiny>
+                                    </a>
+                                    <div class="dropdown-menu" role="menu" aria-label="villa name">
+                                        <input type="text" ng-click="prevent($event)" ng-model="search.args.name"
+                                                placeholder="Enter villa name" focus-me="search.isopen.name" />
+                                    </div>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="col-sm-4 col-xs-12">
+                            <a class="button orange" ui-sref="villas">Search</a>
+                        </li>
+                    </ul>
+                    <!-- <ul id="search" class="block-controls">
+                        <a class="black" href="#">ADV. Search </a>
+                        <a class="black" href="#">MAP Search </a>
+                    </ul> -->
                 </div>
-
-                <!-- only in home state -->
-                <div ng-show="isHome" class="search-block">
-                    <!-- row -->
-                    <h2 class="sub-heading">SEARCH OUR VACATION VILLAS</h2>
-                    <!-- row end -->
-
-                    <!-- row -->
-                    <div id="quick-search" class="orange-border left">
-                        <ul id="search-filters" class="row list-unstyled list-inline">
-                            <li class="col-sm-8 col-xs-12">
-                                <ul class="list-unstyled list-inline">
-                                    <li class="col-sm-6 col-xs-12">
-                                        <a ng-click="search.open($event, 'checkin')" class="button arrow white" ng-class="{active: search.args.checkin}"
-                                                datepicker-popup="dd-MMMM-yyyy" ng-model="search.args.checkin"
-                                                is-open="search.isopen.checkin" datepicker-options="search.dateOptions" min-date="search.tomorrow" close-text="Close">
-
-                                            <i class="glyphicon glyphicon-calendar"></i> Arrive
-                                            <tiny>{{search.args.checkin | date : 'dd-MMMM-yyyy'}}</tiny>
-                                        </a>
-                                    </li>
-
-                                    <li class="col-sm-6 col-xs-12">
-                                        <a ng-click="search.open($event, 'checkout')" class="button arrow white" ng-class="{active: search.args.checkout}"
-                                                datepicker-popup="dd-MMMM-yyyy" ng-model="search.args.checkout"
-                                                is-open="search.isopen.checkout" datepicker-options="search.dateOptions" min-date="search.tomorrow" close-text="Close">
-                                            <i class="glyphicon glyphicon-calendar"></i> Depart
-                                            <tiny>{{search.args.checkout | date : 'dd-MMMM-yyyy'}}</tiny>
-                                        </a>
-                                    </li>
-
-                                    <li class="col-sm-6 col-xs-12" dropdown is-open="search.isopen.beds">
-                                        <a class="dropdown-toggle button arrow white" ng-class="{active: search.args.beds}">{{ search.args.beds }} Beds</a>
-                                        <ul class="dropdown-menu" role="menu" aria-label="number of bedrooms">
-                                            <li><a ng-click="search.args.beds = null; search.isopen.beds = false;">Any</a></li>
-                                            <li ng-repeat="n in [] | range : 1 : 6">
-                                                <a ng-click="search.args.beds = n; search.isopen.beds = false;">{{ n }} Bedroom{{ n==1 ? '' : 's' }}</a>
-                                            </li>
-                                        </ul>
-                                    </li>
-
-                                    <li class="col-sm-6 col-xs-12" dropdown is-open="search.isopen.name">
-                                        <a class="dropdown-toggle button arrow white" ng-class="{active: search.args.name}">
-                                            Villa Name
-                                            <tiny>{{ search.args.name }}</tiny>
-                                        </a>
-                                        <div class="dropdown-menu" role="menu" aria-label="villa name">
-                                            <input type="text" ng-click="prevent($event)" ng-model="search.args.name"
-                                                    placeholder="Enter villa name" focus-me="search.isopen.name" />
-                                        </div>
-                                    </li>
-                                </ul>
-                            </li>
-                            <li class="col-sm-4 col-xs-12">
-                                <a class="button orange" ui-sref="villas">Search</a>
-                            </li>
-                        </ul>
-                        <!-- <ul id="search" class="block-controls">
-                            <a class="black" href="#">ADV. Search </a>
-                            <a class="black" href="#">MAP Search </a>
-                        </ul> -->
-                    </div>
-                </div>
-                    <!-- row end -->
-
-                    <!-- row -->
-                <q id="masthead-strapline" ng-show="isHome">Whatever your Holiday desires, we cater to you. <small>&ndash; Our Promise</small> </q>
-                    <!-- row end -->
-                </div>
-                <!-- only in home state end -->
-
             </div>
+                <!-- row end -->
+
+                <!-- row -->
+            <q id="masthead-strapline" class="hidden-xs" ng-show="isHome">Whatever your Holiday desires, we cater to you. <small>&ndash; Our Promise</small> </q>
+                <!-- row end -->
+            </div>
+            <!-- only in home state end -->
+
         </div>
-    </section>
-</div>
+    </div>
+</section>

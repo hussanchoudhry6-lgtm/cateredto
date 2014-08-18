@@ -6,7 +6,10 @@ angular.module('cateredTo')
         '$scope', '$state', 'villa', 'Booking', '$filter', 'Favorite',
 function($scope,   $state,   villa,   Booking,   $filter,   Favorite) {
 
-    console.log(villa);
+    function init()
+    {
+        recalcDetails();
+    }
 
     $scope.villa = villa;
     $scope.selected = {
@@ -15,6 +18,8 @@ function($scope,   $state,   villa,   Booking,   $filter,   Favorite) {
     };
 
     $scope.saved = false;
+    $scope.today = new Date();
+    $scope.today.setHours(12, 0, 0);
 
     $scope.details = {
         checkin: $scope.search.args.checkin,
@@ -93,18 +98,22 @@ function($scope,   $state,   villa,   Booking,   $filter,   Favorite) {
 
     // Date stuff
     // @TODO refactor into a model
-
-    $scope.today = new Date();
-    $scope.today.setHours(12, 0, 0);
-
     $scope.$watch('details.checkin', watchClassify);
     $scope.$watch('details.checkout', watchClassify);
 
     function watchClassify(newValue, oldValue)
     {
+        recalcDetails();
         if (newValue != oldValue) {
             $scope.$broadcast('monthpane.reclassify');
         }
+    }
+
+    function recalcDetails()
+    {
+        var d = $scope.details;
+        d.strCheckIn = $filter('date')(d.checkin, "MM/dd/yyyy");
+        d.intNights = daysBetween(d.checkin, d.checkout);
     }
 
     $scope.$on('day.click', function(event, data)
@@ -127,8 +136,6 @@ function($scope,   $state,   villa,   Booking,   $filter,   Favorite) {
             else {
                 d.checkout = date;
             }
-            d.strCheckIn = $filter('date')(d.checkin, "MM/dd/yyyy");
-            d.intNights = daysBetween(d.checkin, d.checkout);
         }
         else {
             d.checkin = date;
@@ -206,6 +213,10 @@ function($scope,   $state,   villa,   Booking,   $filter,   Favorite) {
 
     function daysBetween(checkin, checkout)
     {
+        if (!checkin || !checkout) {
+            return null;
+        }
+
         var one = new Date(checkin.getFullYear(), checkin.getMonth(), checkin.getDate());
         var two = new Date(checkout.getFullYear(), checkout.getMonth(), checkout.getDate());
 
@@ -253,5 +264,6 @@ function($scope,   $state,   villa,   Booking,   $filter,   Favorite) {
         return a.getDate() - b.getDate();
     }
 
+    init();
 
 }]);

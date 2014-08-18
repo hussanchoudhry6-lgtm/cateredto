@@ -69,6 +69,23 @@ class Booking extends Eloquent
         $this->save();
     }
 
+    public function fetchQuote()
+    {
+        $this->forgetQuote();
+
+        $args = array_only($this->toArray(), self::$basicFields);
+        if (empty($args['intChildren'])) {
+            $args['intChildren'] = 0;
+        }
+
+        $quote = HA::getReservationQuery($args);
+
+        $traverser = App::make('HATraverser');
+        $traverser->processData($this, $quote);
+        $this->save();
+        $traverser->processRelations($this, $quote);
+    }
+
 	public function users()
 	{
 		return $this->belongsToMany('Booking');

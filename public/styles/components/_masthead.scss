@@ -1,27 +1,26 @@
 #masthead {
     position: relative;
-    padding: 0 30px;
-    margin-bottom: 20px;
 
     .logo {
         position: absolute;
         top: 0;
-        left: 0;
+        left: 50%;
+        margin-left: -25%;
 
-        @media screen and (max-width: $screen-md-min) {
-            left: 50%;
-            margin-left: -25%;
+        @media screen and (min-width: $screen-md-min + 1) {
+            left: 0;
+            margin: 0;
         }
 
         .icon-catered-to-logo-dims {
             width:236px;
             height:145px;
             margin-top: 21px;
-            margin-left: 23px;
+            margin-left: 0;
             text-indent: -9999px;
 
-            @media screen and (max-width: $screen-md-min) {
-                margin-left: 0;
+            @media screen and (min-width: $screen-md-min) {
+                margin-left: 23px;
             }
         }
 

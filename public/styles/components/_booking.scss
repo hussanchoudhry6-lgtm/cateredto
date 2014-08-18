@@ -111,9 +111,12 @@
             margin-bottom: 2em;
         }
 
-        .decline-csa-form {
+        .box-separator {
             border-top: 1px solid grey;
             padding-top: 1em;
+        }
+
+        .decline-csa-form {
             text-transform: uppercase;
 
             .check {
