@@ -40,7 +40,7 @@
 </div>
 
 <div class="booking-box" ng-if="booking.blnHasCSA">
-    <p>By Clicking FINALIZE RESERVATION below, you are agreeing to rent <b>{{booking.property.strName}}</b> for <b>{{booking.intNights}} nights</b> beginning on <b>{{booking.strCheckIn}}</b>. You also understand that the total reservation amount is <b>${{booking.dblTotalCost | number : 2}}</b>. You also understand that <b>${{booking.dblDues | number : 2}}</b> may be charged to the credit card listed above in accordance with our online reservation policy and the outlined payment schedule.</p>
+    <p>By Clicking FINALIZE RESERVATION on the next page, you are agreeing to rent <b>{{booking.property.strName}}</b> for <b>{{booking.intNights}} nights</b> beginning on <b>{{booking.strCheckIn}}</b>. You also understand that the total reservation amount is <b>${{booking.dblTotalCost | number : 2}}</b>. You also understand that <b>${{booking.dblDues | number : 2}}</b> may be charged to the credit card listed above in accordance with our online reservation policy and the outlined payment schedule.</p>
     <p>Unless declined, <b>${{booking.dblCSAAmount | number : 2}}</b> will be charged to your account by <b>CSA Travel Protection</b> within 24 hours. <a target="_blank" ng-href="http://www.csatravelprotection.com">Click Here</a> to learn more about <b>CSA Travel Protection</b>.</p>
     <div class="box-separator decline-csa-form">
         <label class="tickbox">
@@ -96,7 +96,8 @@
                 <input type="text" ng-model="booking.strCity" placehold="City" class="form-control required">
             </div>
             <div form-group="strState">
-                <select ng-model="booking.strState" ng-options="s.a2 as s.name for s in UsStates" class="form-control">
+                <select ng-model="booking.strState" ng-options="s.a2 as s.name for s in UsStates"
+                        class="form-control" ng-class="{empty: !booking.strState}">
                     <option value="">State</option>
                 </select>
             </div>
@@ -111,7 +112,8 @@
             </div>
 
             <div form-group="strCountry">
-                <select ng-model="booking.strCountry" ng-options="c.a2 as c.name for c in Countries" class="form-control required">
+                <select ng-model="booking.strCountry" ng-options="c.a2 as c.name for c in Countries"
+                        class="form-control required" ng-class="{empty: !booking.strCountry}">
                     <option value="">Country</option>
                 </select>
             </div>
@@ -135,28 +137,30 @@
     <div class="row">
         <div class="col-sm-6">
             <div form-group="strCCType">
-                <select ng-model="booking.strCCType" class="form-control required">
+                <select ng-model="card.strCCType" class="form-control required" ng-class="{empty: !card.strCCType}">
                     <option value="">Card type</option>
                     <option value="VISA">Visa</option>
                     <option value="MC">Mastercard</option>
-                    <option value="DISC">Discover</option>
-                    <option value="AMEX">American Express</option>
+                    <!-- <option value="DISC">Discover</option>
+                    <option value="AMEX">American Express</option> -->
                 </select>
             </div>
             <div form-group="strCardNo">
-                <input type="text" ng-model="booking.strCardNo" placehold="Card number" class="form-control required">
+                <input type="text" ng-model="card.strCardNo" placehold="Card number" class="form-control required">
             </div>
             <div form-group="strName">
-                <input type="text" ng-model="booking.strName" placehold="Name on card" class="form-control required">
+                <input type="text" ng-model="card.strName" placehold="Name on card" class="form-control required">
             </div>
 
             <p>Expiration date</p>
-            <div class="row" form-group="intExpMonth,intExpYear">
-                <div class="col-xs-6">
-                    <input type="text" class="form-control required" ng-model="card.intExpMonth" placehold="MM">
-                </div>
-                <div class="col-xs-6">
-                    <input type="text" class="form-control required" ng-model="card.intExpYear" placehold="YY">
+            <div form-group="intExpMonth,intExpYear">
+                <div class="row">
+                    <div class="col-xs-6">
+                        <input type="text" class="form-control required" ng-model="card.intExpMonth" placehold="MM">
+                    </div>
+                    <div class="col-xs-6">
+                        <input type="text" class="form-control required" ng-model="card.intExpYear" placehold="YYYY">
+                    </div>
                 </div>
             </div>
         </div>

@@ -47,6 +47,11 @@ angular.module('cateredTo')
                 method: 'PUT',
                 url: 'bookings/:id/requote',
                 isArray: false
+            },
+            finalize: {
+                method: 'PUT',
+                url: 'bookings/:id/finalize',
+                isArray: false
             }
         }
     );

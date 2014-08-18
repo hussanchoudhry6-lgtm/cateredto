@@ -5,15 +5,15 @@
         <div class="progress-track">
             <div class="line"></div>
             <div class="steps">
-                <span class="step" ng-class="{active: currentStep() == 'booking.details'}">
+                <span class="step" ng-class="{active: step.name == 'details'}">
                     <span class="step-circle">1</span>
                     <div class="step-label">Details</div>
                 </span>
-                <span class="step" ng-class="{active: currentStep() == 'booking.confirmation'}">
+                <span class="step" ng-class="{active: step.name == 'confirmation'}">
                     <span class="step-circle">2</span>
                     <div class="step-label">Confirmation</div>
                 </span>
-                <span class="step" ng-class="{active: currentStep() == 'booking.summary'}">
+                <span class="step" ng-class="{active: step.name == 'summary'}">
                     <span class="step-circle">3</span>
                     <div class="step-label">Summary</div>
                 </span>
@@ -39,13 +39,13 @@
             </div>
         </div>
 
-        <div class="orange-border left right booking-nav">
+        <div class="orange-border left right booking-nav" ng-if="step.name != 'summary'">
             <ul class="block-controls">
                 <li class="wide">
-                    <a class="button grey arrow-left text-center" ng-click="stepBack()">Edit Booking</a>
+                    <a class="button grey arrow-left text-center" ng-click="step.back()">{{step.backButton}}</a>
                 </li>
-                <li class="wide">
-                    <a class="button orange arrow-right text-center" ng-click="stepNext()">Next</a>
+                <li class="wide" ng-if="step.backButton">
+                    <a class="button orange arrow-right text-center" ng-click="step.next()">{{step.nextButton}}</a>
                 </li>
             </ul>
         </div>

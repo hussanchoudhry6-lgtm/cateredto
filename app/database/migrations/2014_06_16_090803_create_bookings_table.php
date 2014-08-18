@@ -45,6 +45,8 @@ class CreateBookingsTable extends Migration {
 			$table->decimal('dblCSAAmount', 10, 2)->nullable();
 			$table->decimal('dblDues', 10, 2)->nullable();
 
+			$table->string('booking_ref', 30)->nullable();
+
 
 			$table->index(array('strProperty', 'strCheckin'));
 			$table->index('strCheckin');

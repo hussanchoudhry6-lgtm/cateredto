@@ -1571,7 +1571,7 @@ a, button {
       vertical-align: middle;
       margin-left: 0.5em;
       line-height: 1.5em; }
-  .booking .booking-box input.placeheld, .booking .booking-box select.ng-pristine {
+  .booking .booking-box input.placeheld, .booking .booking-box select.empty {
     color: #b9bbbf; }
   .booking .booking-box input.required, .booking .booking-box select.required {
     border-left-color: #ec6c49;

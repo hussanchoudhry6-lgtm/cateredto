@@ -6,45 +6,78 @@ angular.module('cateredTo')
         '$scope', 'booking', 'UsStates', 'Countries', '$state', '$sce', 'terms',
 function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms)
 {
+    function init()
+    {
+        $scope.step = currentStep();
+    }
+
+
     $scope.booking = booking;
+    $scope.card = {};
     $scope.UsStates = UsStates;
     $scope.Countries = Countries;
     $scope.terms = $sce.trustAsHtml(terms);
+    $scope.step = null;
 
+    var steps = {
+        'booking.details': {
+            name: 'details',
+            nextButton: 'Next',
+            backButton: 'Edit Booking',
+            next: function()
+            {
+                $scope.booking = angular.extend($scope.booking, $scope.card);
+                $scope.booking.$update(function()
+                {
+                    $state.go('booking.confirmation');
+                });
+            },
+            back: function()
+            {
+                $state.go('villa.description', {slug: booking.property.slug});
+            }
+        },
+        'booking.confirmation': {
+            name: 'confirmation',
+            nextButton: 'Finalize',
+            backButton: 'Edit Details',
+            next: function()
+            {
+                $scope.booking = angular.extend($scope.booking, $scope.card);
+                $scope.booking.$finalize(function()
+                {
+                    $state.go('booking.summary');
+                });
+            },
+            back: function()
+            {
+                $state.go('booking.details', {slug: booking.property.slug});
+            }
+        },
+        'booking.summary': {
+            name: 'summary',
+        },
+    };
+
+    $scope.$on('$stateChangeSuccess',
+    function(event, toState, toParams, fromState, fromParams)
+    {
+        $scope.step = currentStep();
+    });
 
     $scope.requote = function()
     {
         $scope.booking.$requote();
     }
 
-    $scope.currentStep = function()
+    $scope.stepName = function()
     {
         return $state.current.name;
     };
 
-    $scope.stepNext = function()
+    function currentStep()
     {
-        var step = $scope.currentStep();
-        if (step == 'booking.details') {
-            $state.go('booking.confirmation');
-        }
-        else if (step == 'booking.confirmation') {
-            $scope.booking.$update(function()
-            {
-
-            });
-        }
-    };
-
-    $scope.stepBack = function()
-    {
-        var step = $scope.currentStep();
-        if (step == 'booking.details') {
-            $state.go('villa.description', {slug: booking.property.slug});
-        }
-        else if (step == 'booking.confirmation') {
-            $state.go('booking.details');
-        }
-    };
+        return steps[$state.current.name];
+    }
 
 }]);

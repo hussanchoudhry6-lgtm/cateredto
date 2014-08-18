@@ -25,6 +25,7 @@ Route::resource('bookings', 'BookingController', array(
 ));
 
 Route::put('bookings/{id}/requote', 'BookingController@requotePromotionCode');
+Route::put('bookings/{id}/finalize', 'BookingController@finalize');
 
 Route::resource('specials', 'SpecialController', array(
     'only' => array('index'),
@@ -33,10 +34,6 @@ Route::resource('specials', 'SpecialController', array(
 Route::resource('favorites', 'FavoriteController', array(
     'only' => array('index', 'show', 'store', 'delete'),
 ));
-
-// Route::resource('users', 'UserController', array(
-// 	'only' => array('index')
-// ));
 
 Route::resource('reviews', 'ReviewController', array(
     'only' => array('index', 'show')
@@ -80,7 +77,4 @@ Route::post('favorite-status', 'FavoriteController@status');
 
 Route::post('share', 'ShareController@send');
 
-// Route::get('test/env', 'TestController@env');
-// Route::get('test/schema', 'TestController@schema');
-// Route::get('test/seed', 'TestController@seed');
 Route::get('test/{method}', 'TestController@test');

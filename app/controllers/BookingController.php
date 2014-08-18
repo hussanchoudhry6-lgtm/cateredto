@@ -1,6 +1,7 @@
 <?php
 
 use Designwerk\Common\ResourceController;
+use Designwerk\Common\ValidationException;
 
 class BookingController extends ResourceController
 {
@@ -13,6 +14,7 @@ class BookingController extends ResourceController
     public function store()
     {
         $booking = parent::createEntity(Input::all(), Booking::$basicFields);
+        $booking->checkForAutomaticPromotions();
 
         $booking->fetchQuote();
         Session::set('booking_id', $booking->id);
@@ -23,7 +25,7 @@ class BookingController extends ResourceController
     public function show($id)
     {
         if ($id != Session::get('booking_id')) {
-            return Response::make("Unknown booking [$id].", 403);
+            return Response::make("Invalid booking ID.", 403);
         }
 
         return parent::show($id);
@@ -31,14 +33,9 @@ class BookingController extends ResourceController
 
     public function requotePromotionCode($id)
     {
-        if ($id != Session::get('booking_id')) {
-            return Response::make("Unknown booking [$id].", 403);
-        }
+        $booking = $this->getBookingForUpdate($id);
 
-        $booking = Booking::findOrFail($id);
-
-        $coupon = Input::get('strPromotionCode');
-        $booking->strPromotionCode = $coupon;
+        $booking->strPromotionCode = Input::get('strPromotionCode');
         $booking->fetchQuote();
 
         return $this->show($booking->id);
@@ -46,16 +43,42 @@ class BookingController extends ResourceController
 
     public function update($id)
     {
+        $booking = $this->getBookingForUpdate($id);
+
+        $input = array_only(Input::all(), Booking::$detailsFields);
+		$booking = $this->updateEntity($id, $input, Booking::$detailsFields);
+
+        $card = array_only(Input::all(), Booking::$cardFields);
+        $booking->validateCard($card);
+
+        return $this->show($id);
+    }
+
+    public function finalize($id)
+    {
+        $booking = $this->getBookingForUpdate($id);
+
+        $input = array_only(Input::all(), Booking::$detailsFields);
+        $booking = $this->updateEntity($id, $input, Booking::$detailsFields);
+
+        $card = array_only(Input::all(), Booking::$cardFields);
+        $booking->placeReservation($card);
+
+        return $this->show($id);
+    }
+
+    protected function getBookingForUpdate($id)
+    {
         if ($id != Session::get('booking_id')) {
-            return Response::make("Unknown booking [$id].", 403);
+            return Response::make("Invalid booking ID. Your session may have expired, please try again.", 400);
         }
 
-        $except = array_merge(Booking::$quoteFields);
-        $input = array_except(Input::all(), $except);
+        $booking = Booking::findOrFail($id);
+        if ($booking->booking_ref) {
+            throw new AlertException('This booking has been finalized.');
+        }
 
-		$booking = Booking::findOrFail($id);
-		$booking = $this->updateEntity($id, $input);
-
-		return $this->show($id);
+        return $booking;
     }
+
 }

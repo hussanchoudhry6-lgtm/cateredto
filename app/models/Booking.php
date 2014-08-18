@@ -1,25 +1,29 @@
 <?php
 
+use Designwerk\Common\ValidationException;
+
 class Booking extends Eloquent
 {
     public static $rules = array(
         'strProperty'   => 'required',
+        'strCheckIn'    => 'required|date_format:m/d/Y',
+        'intNights'     => 'required|integer|min:1',
         'intAdults'     => 'required|integer|min:1',
         'intChildren'   => 'integer|min:0',
-        'intNights'     => 'required|integer|min:1',
-        'strAddress1'   => 'required',
-        'strAddress2'   => '',
-        'strCheckIn'    => 'required|date_format:m/d/Y',
-        'strCity'       => '',
-        'strCountry'    => 'required',
-        'strEmail'      => 'required|email',
-        'strFName'      => 'required',
-        'strLName'      => 'required',
-        'strHPhone'     => 'required',
+        'strPromotionCode' => '',
+
+        'strFName'      => 'required|max:30',
+        'strLName'      => 'required|max:30',
+        'strAddress1'   => 'required|max:30',
+        'strAddress2'   => 'max:60',
+        'strCity'       => 'required|max:30',
+        'strState'      => 'size:2',
+        'strZIP'        => 'required|max:10',
         'strProvince'   => '',
-        'strState'      => '',
+        'strCountry'    => 'required|size:2',
+        'strEmail'      => 'required|email|max:100',
+        'strHPhone'     => 'required',
         'strWPhone'     => '',
-        'strZIP'        => '',
     );
 
     public static $basicFields = array(
@@ -31,15 +35,56 @@ class Booking extends Eloquent
         'strPromotionCode',
     );
 
-    public static $quoteFields = array(
-        'dblTotalGoods',
-        'dblTotalTax',
-        'dblTotalCost',
-        'blnHasCSA',
-        'dblCSAAmount',
-        'dblDues',
-        'charges',
-        'payments',
+    public static $detailsFields = array(
+        'strFName',
+        'strLName',
+        'strAddress1',
+        'strAddress2',
+        'strCity',
+        'strState',
+        'strZIP',
+        'strProvince',
+        'strCountry',
+        'strEmail',
+        'strHPhone',
+        'strWPhone',
+    );
+
+    public static $cardRules = array(
+        'strCCType' => 'required|in:VISA,MC,DISC,AMEX',
+        'strCardNo' => 'required',
+        'strName' => 'required',
+        'intExpMonth' => 'required|digits:2',
+        'intExpYear' => 'required|digits:4',
+    );
+
+    public static $cardFields = array(
+        'strCCType',
+        'strCardNo',
+        'strName',
+        'intExpMonth',
+        'intExpYear',
+    );
+
+    public static $niceNames = array(
+        'strFName'    => 'First Name',
+        'strLName'    => 'Last Name',
+        'strAddress1' => 'Address 1',
+        'strAddress2' => 'Address 2',
+        'strCity'     => 'City',
+        'strState'    => 'State',
+        'strZIP'      => 'ZIP',
+        'strProvince' => 'Province',
+        'strCountry'  => 'Country',
+        'strEmail'    => 'Email',
+        'strHPhone'   => 'Home Phone',
+        'strWPhone'   => 'Work Phone',
+
+        'strCCType'     => 'Card Type',
+        'strCardNo'     => 'Card Number',
+        'strName'       => 'Name on Card',
+        'intExpMonth'   => 'Expire Month',
+        'intExpYear'    => 'Expire Year',
     );
 
     protected $guarded = array('id');
@@ -86,10 +131,68 @@ class Booking extends Eloquent
         $traverser->processRelations($this, $quote);
     }
 
-	public function users()
-	{
-		return $this->belongsToMany('Booking');
-	}
+    public function validateCard(array $card)
+    {
+        $validation = Validator::make($card, self::$cardRules);
+        $validation->setAttributeNames(self::$niceNames);
+        if ($validation->fails()) {
+            throw new ValidationException($validation->messages()->toArray());
+        }
+
+        return true;
+    }
+
+    public function placeReservation(array $card)
+    {
+        $this->validateCard($card);
+
+        $pay = App::make('PaymentAPI');
+        $data = $pay->tokenize($card['strCardNo']);
+
+        unset($card['strCardNo']);
+        $card['strToken'] = $data['strToken'];
+
+        $res = HA::createBooking($this, $card);
+        $this->booking_ref = $res->createBookingResult->strBookingNo;
+        $this->save();
+
+        dd($res);
+    }
+
+    public function checkForAutomaticPromotions()
+    {
+        $promotions = Config::get('promotions');
+        foreach ($promotions as $deal) {
+            if (empty($deal['auto'])) {
+                continue;
+            }
+
+            $func = $deal['applicable'];
+            if ($func($this)) {
+                $this->attributes['strPromotionCode'] = $deal['code'];
+            }
+        }
+    }
+
+    public function checkPromotionIsValid()
+    {
+        if (empty($this->attributes['strPromotionCode'])) {
+            return true;
+        }
+
+        $promotions = Config::get('promotions');
+        foreach ($promotions as $deal) {
+            if ($this->attributes['strPromotionCode'] == $deal['code']) {
+                $func = $deal['applicable'];
+                if (!$func($this)) {
+                    $this->attributes['strPromotionCode'] = '';
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
 
     public function property()
     {
