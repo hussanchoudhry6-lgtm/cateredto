@@ -24,9 +24,7 @@ Route::resource('bookings', 'BookingController', array(
     'only' => array('show', 'store', 'update'),
 ));
 
-Route::resource('cards', 'CreditCardController', array(
-    'only' => array('store'),
-));
+Route::put('bookings/{id}/requote', 'BookingController@requotePromotionCode');
 
 Route::resource('specials', 'SpecialController', array(
     'only' => array('index'),

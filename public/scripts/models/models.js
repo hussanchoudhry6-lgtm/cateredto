@@ -41,23 +41,14 @@ angular.module('cateredTo')
 .factory('Booking', ['restfulResource', function($resource) {
     return $resource(
         '/bookings/:id',
-        {id: '@id'}
-    );
-}]);
-
-angular.module('cateredTo')
-.factory('Card', ['restfulResource', function($resource) {
-    return $resource(
-        '/cards/:id',
-        {id: '@id'}
-    );
-}]);
-
-angular.module('cateredTo')
-.factory('Amenity', ['restfulResource', function($resource) {
-    return $resource(
-        '/amenities/:id',
-        {id: '@id'}
+        {id: '@id'},
+        {
+            requote: {
+                method: 'PUT',
+                url: 'bookings/:id/requote',
+                isArray: false
+            }
+        }
     );
 }]);
 

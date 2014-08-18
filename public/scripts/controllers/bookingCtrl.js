@@ -11,6 +11,12 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms)
     $scope.Countries = Countries;
     $scope.terms = $sce.trustAsHtml(terms);
 
+
+    $scope.requote = function()
+    {
+        $scope.booking.$requote();
+    }
+
     $scope.currentStep = function()
     {
         return $state.current.name;
@@ -23,7 +29,10 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms)
             $state.go('booking.confirmation');
         }
         else if (step == 'booking.confirmation') {
-            // Make booking post
+            $scope.booking.$update(function()
+            {
+
+            });
         }
     };
 
