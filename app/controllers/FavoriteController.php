@@ -18,7 +18,8 @@ class FavoriteController extends \BaseController {
 	public function store()
 	{
 		if(!Session::get('session_id')){
-			$session_id = Session::put('session_id', str_random(16));
+			Session::put('session_id', str_random(16));
+			$session_id = Session::get('session_id');
 		}else{
 			$session_id = Session::get('session_id');
 		}
