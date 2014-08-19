@@ -8,6 +8,11 @@ class BlogSeeder extends Seeder
         DB::table('cms_images')->truncate();
         DB::table('cms_image_post')->truncate();
 
-        DB::exec(file_get_contents(app_path('database/data/blog.sql')));
+        $host = Config::get('database.connections.mysql.host');
+        $database = Config::get('database.connections.mysql.database');
+        $user = Config::get('database.connections.mysql.username');
+        $pass = Config::get('database.connections.mysql.password');
+
+        exec("mysql -h$host -u$user -p$pass $database < " . app_path('database/data/blog.sql'));
     }
 }
