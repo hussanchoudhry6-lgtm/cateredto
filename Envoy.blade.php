@@ -8,6 +8,24 @@
     sudo su -
     cd /var/www/dev.cateredto.designwerk.co.uk
 
+    git fetch
+    git checkout origin/develop
+    chown -R cateredto-dev:cateredto-dev app/storage
+    chown -R cateredto-dev:cateredto-dev public/uploads
+
+    composer dumpautoload
+    composer update
+    composer dumpautoload
+
+    bower update --allow-root
+
+    php artisan migrate --seed --env=development
+@endtask
+
+@task('deploy-dev-rebuild', ['on' => 'dev'])
+    sudo su -
+    cd /var/www/dev.cateredto.designwerk.co.uk
+
     php artisan migrate:reset --env=development
 
     git fetch

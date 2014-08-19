@@ -85,10 +85,10 @@ return array(
                 ),
             ),
         ),
-        // 'main_image_alt' => array(
-        //     'title' => 'Image ALT text',
-        //     'type' => 'text',
-        // ),
+        'main_image_alt' => array(
+            'title' => 'Image ALT text',
+            'type' => 'text',
+        ),
         // 'you_tube_video_id' => array(
         //     'title' => 'YouTube Video ID (Takes precedence over the image if it\'s populated)',
         //     'type' => 'text',
@@ -105,6 +105,12 @@ return array(
         ),
         'categories' => array(
             'title' => 'Categories',
+            'type' => 'relationship',
+            'name_field' => 'name',
+            'sort_field' => 'name',
+        ),
+        'images' => array(
+            'title' => 'Images',
             'type' => 'relationship',
             'name_field' => 'name',
             'sort_field' => 'name',
