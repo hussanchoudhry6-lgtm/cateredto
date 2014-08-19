@@ -17,7 +17,7 @@ class CreateRatesTable extends Migration {
 			$table->increments('id');
 			$table->string('strPropId', 3);
 			$table->mediumInteger('year');
-			$table->enum('type', array('Winter', 'Summer', 'Christmas/New Years', 'Thanksgiving'));
+			$table->enum('type', array('Winter', 'Summer', 'Christmas/New Years', 'Thanksgiving', 'Presidents Day'));
 			$table->integer('rate_2')->nullable();
 			$table->integer('rate_4')->nullable();
 			$table->integer('rate_6')->nullable();
