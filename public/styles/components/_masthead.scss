@@ -30,6 +30,9 @@
         @media screen and (max-width: $screen-md-min) {
             margin-top: 30rem;
         }
+        @media screen and (max-width: $screen-sm-min) {
+            margin-top: 12rem;
+        }
 
         .lg {
             @include font-h1;
@@ -137,11 +140,11 @@
         #quick-search {
 
             #search-filters {
-                margin: 0;
-                margin-bottom: -0.6rem;
+                // margin: 0;
+                // margin-bottom: -0.6rem;
 
                 > li {
-                    margin: 0;
+                    // margin: 0;
                 }
             }
         }

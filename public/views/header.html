@@ -1,37 +1,59 @@
 <!-- header -->
-<header class="contain-padding clearfix">
+<header class="contain-padding clearfix" role="navigation">
 
-    <div id="header-strapline" class="col-sm-5 col-xs-12 mobile-hide">
+    <!-- <div id="header-strapline" class="col-sm-5 col-xs-8 mobile-hide">
         <p class="pull-left">On island experts since 1989</p>
-    </div>
+    </div> -->
 
-    <nav class="col-sm-7 col-xs-12 ">
-        <ul id="header-navigation" class="list-unstyled list-inline">
-            <li dropdown>
-                <a ui-sref="villas">Villas</a>
-            </li>
-            <li>
-                <a ui-sref="specials">Specials</a>
-            </li>
-            <li dropdown>
-                <a class="dropdown-toggle">About</a>
-                <ul class="dropdown-menu" role="menu" aria-labelledby="menu3">
-                    <li ng-repeat="page in pages">
-                        <a ui-sref="page({id: page.slug})">{{ page.name }}</a></li>
-                </ul>
-            </li>
-            <li dropdown>
-                <a ui-sref="blog.list">Blog</a>
-            </li>
-            <li dropdown class="no-right-margin">
-                <a class="dropdown-toggle">Contact</a>
-                <ul class="dropdown-menu" role="menu" aria-labelledby="menu4">
-                    <li><a>Contact dd 1</a></li>
-                    <li><a>Contact dd 2</a></li>
-                    <li><a>Contact dd 3</a></li>
-                </ul>
-            </li>
-        </ul>
+    <nav class="navbar" role="navigation">
+
+        <div class="navbar-header">
+            <button type="button"
+                    ng-click="navCollapsed = !navCollapsed"
+                    class="navbar-toggle">
+
+               <span class="icon-bar"></span>
+               <span class="icon-bar"></span>
+               <span class="icon-bar"></span>
+            </button >
+            <a class="brand hidden-xs" href="#">On island experts since 1989</a>
+            <a class="brand visible-xs" href="#">Catered To - st. John</a>
+        </div>
+
+        <!-- <div class="collapse navbar-collapse" collapse="navbarCollapsed"> -->
+
+
+        <div id="header-navigation"  class="collapse navbar-collapse"
+            ng-class="!navCollapsed && 'in'" >
+
+            <ul class="nav navbar-nav">
+                <li>
+                    <a ui-sref="villas">Villas</a>
+                </li>
+                <li>
+                    <a ui-sref="specials">Specials</a>
+                </li>
+                <li dropdown>
+                    <a class="dropdown-toggle">About</a>
+                    <ul class="dropdown-menu" role="menu" aria-labelledby="menu3">
+                        <li ng-repeat="page in pages">
+                            <a ui-sref="page({id: page.slug})">{{ page.name }}</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a ui-sref="blog.list">Blog</a>
+                </li>
+                <li dropdown>
+                    <a class="dropdown-toggle">Contact</a>
+                    <ul class="dropdown-menu" role="menu" aria-labelledby="menu4">
+                        <li><a>Contact dd 1</a></li>
+                        <li><a>Contact dd 2</a></li>
+                        <li><a>Contact dd 3</a></li>
+                    </ul>
+                </li>
+
+            </ul>
+        </div>
     </nav>
 </header>
 <!-- header ends -->
@@ -40,7 +62,7 @@
 <section id="masthead" class="contain-padding transition push-bottom">
     <!-- row -->
     <div class="row">
-        <div class="logo">
+        <div class="logo hidden-xs">
             <a ui-sref="home">
                 <h1 class="icon icon-catered-to-logo icon-catered-to-logo-dims">Catered to, st.John</h1>
             </a>
@@ -49,7 +71,7 @@
         <!-- pull-right -->
         <div id="details" class="col-md-6 col-md-offset-6">
 
-            <h2 class="lg">VACATION VILLAS <span>of</span> ST. JOHN, USVI</h2>
+            <h2 class="lg hidden-xs">VACATION VILLAS <span>of</span> ST. JOHN, USVI</h2>
 
             <!-- row -->
             <div class="unit clearfix push-bottom hidden-xs">
@@ -85,14 +107,12 @@
             <div ng-show="isHome" class="search-block">
                 <!-- row -->
                 <h2 class="sub-heading">SEARCH OUR VACATION VILLAS</h2>
-                <!-- row end -->
-
-                <!-- row -->
-                <div id="quick-search" class="orange-border left">
-                    <ul id="search-filters" class="row list-unstyled list-inline">
+                <div id="quick-search" class="orange-border left clearfix">
+                    <ul class="row list-unstyled list-inline">
                         <li class="col-sm-8 col-xs-12">
-                            <ul class="list-unstyled list-inline">
-                                <li class="col-sm-6 col-xs-12">
+
+                            <ul class="block-controls clearfix">
+                                <li>
                                     <a ng-click="search.open($event, 'checkin')" class="button arrow white" ng-class="{active: search.args.checkin}"
                                             datepicker-popup="dd-MMMM-yyyy" ng-model="search.args.checkin"
                                             is-open="search.isopen.checkin" datepicker-options="search.dateOptions" min-date="search.tomorrow" close-text="Close">
@@ -102,7 +122,7 @@
                                     </a>
                                 </li>
 
-                                <li class="col-sm-6 col-xs-12">
+                                <li>
                                     <a ng-click="search.open($event, 'checkout')" class="button arrow white" ng-class="{active: search.args.checkout}"
                                             datepicker-popup="dd-MMMM-yyyy" ng-model="search.args.checkout"
                                             is-open="search.isopen.checkout" datepicker-options="search.dateOptions" min-date="search.tomorrow" close-text="Close">
@@ -111,7 +131,7 @@
                                     </a>
                                 </li>
 
-                                <li class="col-sm-6 col-xs-12" dropdown is-open="search.isopen.beds">
+                                <li dropdown is-open="search.isopen.beds">
                                     <a class="dropdown-toggle button arrow white" ng-class="{active: search.args.beds}">{{ search.args.beds }} Beds</a>
                                     <ul class="dropdown-menu" role="menu" aria-label="number of bedrooms">
                                         <li><a ng-click="search.args.beds = null; search.isopen.beds = false;">Any</a></li>
@@ -121,7 +141,7 @@
                                     </ul>
                                 </li>
 
-                                <li class="col-sm-6 col-xs-12" dropdown is-open="search.isopen.name">
+                                <li dropdown is-open="search.isopen.name">
                                     <a class="dropdown-toggle button arrow white" ng-class="{active: search.args.name}">
                                         Villa Name
                                         <tiny>{{ search.args.name }}</tiny>

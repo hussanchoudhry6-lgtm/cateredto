@@ -17,6 +17,7 @@ function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
     $rootScope.isHome = false;
     $rootScope.loading = Loading;
     $rootScope.search = Search;
+    $rootScope.navCollapsed = true;
 
 
     Page.query().$promise.then(function(data)

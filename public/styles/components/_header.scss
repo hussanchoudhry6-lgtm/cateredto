@@ -4,48 +4,126 @@ header {
     background-color: #EC6C49;
     z-index: 1;
 
-    #header-strapline {
-        height: 100%;
+    @media screen and (max-width: $screen-md-min) {
+        height: 36px;
+    }
 
-        p {
+    .navbar {
+        height: 100%;
+        margin: 0;
+        border-radius: 0;
+        min-height: inherit;
+
+        .brand {
             @include header-strapline;
             @include vertical-align-center;
             margin: 0;
             padding: 0;
+            position: absolute;
         }
-    }
 
-    nav {
-        height: 100%;
+        .navbar-header {
+
+            button {
+                margin: 0;
+                padding: 7px;
+                border-radius: 0;
+
+
+                span {
+                    background: white;
+                }
+            }
+        }
+
 
         #header-navigation {
             @include vertical-align-center;
+            display: block;
+            overflow: hidden;
             margin: 0;
             padding: 0;
             line-height: 0;
             text-align: right;
+            float: right;
 
-            > li {
-                padding: 0 !important;
-                margin: 0;
-                margin-left: 35px;
+            @media screen and (max-width: $screen-sm-min) {
+                position: absolute;
+                top: 36px;
+                left: -31px;
+                right: -31px;
+                background: #EC6C49;
+                max-height: 0;
+                -webkit-transform: none;
 
-                &:first-child {
-                    margin-left: 0;
+                ul {
+                    width: 100%;
+                    margin: 0;
+
+                    li {
+                        margin: 0;
+
+                        a {
+                            width: 100%;
+                            line-height: 34px !important;
+                            display: block;
+                            text-align: center;
+                            border-bottom: 1px solid white;
+
+
+                            &:hover {
+                                background: darken(#EC6C49, 10%);
+                            }
+                        }
+
+                        .dropdown-menu a {
+                            background: lighten(#EC6C49, 30%);
+
+                            &:hover {
+                                background: lighten(#EC6C49, 20%);
+                            }
+                        }
+                    }
                 }
+            }
 
-                &:hover {
-                    background-color: #e1342b;
-                }
+            -webkit-transition: max-height 300ms ease-in-out;
+            -moz-transition: max-height 300ms ease-in-out;
+            -ms-transition: max-height 300ms ease-in-out;
+            -o-transition: max-height 300ms ease-in-out;
+            transition: max-height 300ms ease-in-out;
 
-                a {
-                    @include nav-menu;
-                    padding: 5px;
-                    color: #fff;
-                    float: left;
+            .navbar-nav {
 
-                    &:hover {
+                > li {
+                    padding: 0 !important;
+                    margin: 0;
+                    margin-left: 35px;
+
+                    @media screen and (max-width: $screen-md-min) {
+                        margin-left: 10px;
+                    }
+                    @media screen and (max-width: $screen-sm-min) {
+                        margin-left: 0;
+                    }
+
+                    a {
+                        @include nav-menu;
+                        padding: 5px;
                         color: #fff;
+                        float: left;
+
+                        &:hover {
+                            background: darken(#EC6C49,10%);
+                        }
+                    }
+
+                    &.open > a {
+                        background: #E7471B;
+                    }
+
+                    &:first-child {
+                        margin-left: 0;
                     }
                 }
 
@@ -66,24 +144,28 @@ header {
 
                     li {
                         width: 100%;
+                        margin: 0;
 
                         a {
-                            padding: 0;
-                            margin: 0;
                             width: 100%;
-                            padding: 7px !important;
                             height: auto;
+                            margin: 0;
+                            padding: 7px !important;
                             line-height: 1;
                             color: #EC6C49;
 
-                            &:hover, &:focus {
-                                background-color: #EC6C49;
-                                color: #fff;
+                            &:hover {
+                                background: #EC6C49;
+                                color: white;
                             }
-
                         }
-
                     }
+                }
+            }
+
+            &.in {
+                @media screen and (max-width: $screen-sm-min) {
+                    max-height: 2000px;
                 }
             }
         }
