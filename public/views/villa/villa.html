@@ -83,39 +83,37 @@
             </ul>
         </div>
 
-        <div id="villa-actions" class="orange-border left right">
-            <ul class="block-controls">
-                <li class="wide" ng-hide="saved">
-                    <a class="button grey" ng-click="saveFavorite()">
-                        <span class="glyphicon glyphicon-heart"></span>
-                        Save property
-                    </a>
-                </li>
-                <li class="wide" ng-show="saved">
-                    <a class="button grey">
-                        <span class="glyphicon glyphicon-heart"></span>
-                        Property Saved
-                    </a>
-                </li>
-                <li class="wide push-bottom">
-                    <a class="button grey" ui-sref="favorites">
-                        <span class="glyphicon glyphicon-th-list"></span>
-                        View all saved
-                    </a>
-                </li>
-                <li class="wide">
-                    <a class="button grey">
-                        <span class="glyphicon glyphicon-envelope"></span>
-                        Send Inquiry
-                    </a>
-                </li>
-            </ul>
-        </div>
+        <ul class="block-controls clearfix">
+            <li class="wide" ng-hide="saved">
+                <a class="button grey" ng-click="saveFavorite()">
+                    <span class="glyphicon glyphicon-heart"></span>
+                    Save property
+                </a>
+            </li>
+            <li class="wide" ng-show="saved">
+                <a class="button grey">
+                    <span class="glyphicon glyphicon-heart"></span>
+                    Property Saved
+                </a>
+            </li>
+            <li class="wide push-bottom">
+                <a class="button grey" ui-sref="favorites">
+                    <span class="glyphicon glyphicon-th-list"></span>
+                    View all saved
+                </a>
+            </li>
+            <li class="wide push-bottom">
+                <a class="button grey">
+                    <span class="glyphicon glyphicon-envelope"></span>
+                    Send Inquiry
+                </a>
+            </li>
+        </ul>
     </div>
 
     <div class="col-md-8 col-md-pull-4">
         <!-- main villa picture -->
-        <picture info="selected.picture" class="main" src-prop="largeURL"></picture>
+        <picture info="selected.picture" class="main push-bottom-half" src-prop="largeURL"></picture>
 
         <!-- picture browser -->
         <div class="picture-feed-component villa-detail clearfix push-bottom">

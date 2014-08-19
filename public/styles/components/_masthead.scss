@@ -43,8 +43,9 @@
                 text-transform: initial;
             }
 
-            @media screen and (max-width: $screen-md-min) {
+            @media screen and (max-width: $screen-lg-min) {
                 text-align: center;
+                font-size: 2.2rem;
             }
         }
 

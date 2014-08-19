@@ -180,7 +180,7 @@
     @include fonts($size:3rem, $ls:0.6px);
 }
 @mixin font-villa-name-amenities {
-    @include fonts($size:1.5rem, $ls:2.4px);
+    @include fonts($size:1.5rem, $line:3rem, $ls:2.4px);
 }
 @mixin font-villa-nav {
     @include fonts($size:1.2rem, $line:2rem, $upper:true, $ls:0.2px);

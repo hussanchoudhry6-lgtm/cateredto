@@ -44,6 +44,7 @@
     .villa-name {
         @include font-villa-name;
         display: inline-block;
+        margin-right: 20px;
     }
 
     .villa-stats {
@@ -55,8 +56,11 @@
             border-left: 1px solid $black;
 
             &:first-child {
-                margin-left: 20px;
                 border: none;
+
+                @media screen and (max-width: $screen-sm-min) {
+                    padding-left: 0;
+                }
             }
         }
     }
