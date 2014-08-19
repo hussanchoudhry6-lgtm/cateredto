@@ -6,7 +6,7 @@ angular.module('cateredTo')
         '$scope', 'properties', 'posts', 'reviews',
 function($scope,   properties,   posts,   reviews)
 {
-    $scope.properties = properties;
+    $scope.search.results.list = properties;
     $scope.posts = posts;
     $scope.reviews = reviews;
 

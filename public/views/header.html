@@ -142,19 +142,22 @@
                                 </li>
 
                                 <li dropdown is-open="search.isopen.name">
-                                    <a class="dropdown-toggle button arrow white" ng-class="{active: search.args.name}">
+                                    <a class="dropdown-toggle button arrow white" ng-class="{active: search.specific}">
                                         Villa Name
-                                        <tiny>{{ search.args.name }}</tiny>
+                                        <tiny>{{ search.specific.strName }}</tiny>
                                     </a>
                                     <div class="dropdown-menu" role="menu" aria-label="villa name">
-                                        <input type="text" ng-click="prevent($event)" ng-model="search.args.name"
+                                        <input type="text" ng-click="prevent($event)"
+                                                ng-model="search.specific"
+                                                typeahead="villa as villa.strName for villa in search.results.list | filter:{strName: $viewValue} | limitTo:5"
                                                 placeholder="Enter villa name" focus-me="search.isopen.name" />
+
                                     </div>
                                 </li>
                             </ul>
                         </li>
                         <li class="col-sm-4 col-xs-12">
-                            <a class="button orange" ui-sref="villas">Search</a>
+                            <a class="button orange" ng-click="searchOrGo()">{{search.specific.slug ? 'Go' : 'Search'}}</a>
                         </li>
                     </ul>
                     <!-- <ul id="search" class="block-controls">

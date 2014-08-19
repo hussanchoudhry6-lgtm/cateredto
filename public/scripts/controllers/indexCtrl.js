@@ -3,8 +3,8 @@
 angular.module('cateredTo')
 .controller('IndexCtrl', [
 
-        '$rootScope', 'Loading', 'Alert', 'ErrorHandler', '$modal', 'Search', 'Page', '$window', '$timeout',
-function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   Page,   $window,   $timeout)
+        '$rootScope', 'Loading', 'Alert', 'ErrorHandler', '$modal', 'Search', 'Page', '$window', '$timeout', '$state',
+function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   Page,   $window,   $timeout,   $state)
 {
     function init()
     {
@@ -90,6 +90,16 @@ function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
         $event.preventDefault();
         $event.stopPropagation();
     };
+
+    $rootScope.searchOrGo = function()
+    {
+        if ($rootScope.search.specific) {
+            $state.go('villa.description', {slug: $rootScope.search.specific.slug});
+        }
+        else {
+            $state.go('villas');
+        }
+    }
 
     init();
 
