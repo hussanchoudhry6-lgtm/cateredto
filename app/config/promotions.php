@@ -11,7 +11,7 @@ return array(
             $checkin = date_create_from_format($booking->strCheckIn, 'm/d/Y');
 
             $lastMinCutoff = new DateTime();
-            $lastMinCutoff->add(new DateInterval('P38D'));
+            $lastMinCutoff->add(new DateInterval('P30D'));
 
             return $checkin < $lastMinCutoff;
         },
