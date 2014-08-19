@@ -30,11 +30,11 @@ function(Property,   $filter)
             sortDirection: 'asc'
         },
         sortable: [
-            {field: 'lowestRate', label: 'Price'},
-            {field: 'strName', label: 'Name'},
-            {field: 'dblBeds', label: '# Bedrooms'},
-            {field: 'dblBaths', label: '# Bathrooms'},
-            {field: 'intOccu', label: '# Occupants'}
+            {field: 'dblBeds',    label: 'Bedrooms'},
+            {field: 'dblBaths',   label: 'Bathrooms'},
+            {field: 'strName',    label: 'Name'},
+            {field: 'intOccu',    label: 'Occupants'},
+            {field: 'lowestRate', label: 'Price'}
         ],
         results: {
             idx: 0,
