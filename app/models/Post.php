@@ -41,4 +41,9 @@ class Post extends Fbf\LaravelBlog\Post {
         return $this->belongsToMany('Category');
     }
 
+    public function images()
+    {
+        return $this->belongsToMany('CmsImage');
+    }
+
 }
