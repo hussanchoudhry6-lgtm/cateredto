@@ -130,11 +130,11 @@
 
         <!-- navigation -->
         <div class="push-bottom-half">
-            <ul class=" list-unstyled list-inline villa-nav">
+            <ul class=" list-unstyled list-inline villa-nav clearfix">
                 <li><a ui-sref=".description" ui-sref-active="active">Description</a></li>
                 <li><a ui-sref=".map" ui-sref-active="active">Map</a></li>
-                <li ng-if="villa.floorplan"><a ui-sref=".floorplans" ui-sref-active="active">Floorplans</a></li>
-                <li><a ui-sref=".amenities" ui-sref-active="active">Amenities</a></li>
+                <!-- <li ng-if="villa.floorplan"><a ui-sref=".floorplans" ui-sref-active="active">Floorplans</a></li> -->
+                <!-- <li><a ui-sref=".amenities" ui-sref-active="active">Amenities</a></li> -->
                 <li><a ui-sref=".reviews" ui-sref-active="active">Reviews</a></li>
                 <li><a ui-sref=".rates" ui-sref-active="active">Rates</a></li>
                 <li><a ui-sref=".availability" ui-sref-active="active">Availability</a></li>
@@ -143,7 +143,7 @@
 
         <!-- nested view -->
         <div class="section-container">
-            <div ui-view class="villa-info"></div>
+            <div class="push-bottom" ui-view class="villa-info"></div>
         </div>
     </div>
 </div>

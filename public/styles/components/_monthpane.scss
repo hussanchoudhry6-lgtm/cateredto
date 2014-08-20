@@ -1,6 +1,21 @@
 
 // For the monthpane directive
 
+ul.datepicker-legend {
+    display: table;
+    width: 100%;
+
+    li {
+        display: table-cell;
+
+        .day {
+            position: relative;
+            top: -2px;
+            margin-right: 5px;
+        }
+    }
+}
+
 .monthpane {
     padding: 5px;
     border: 1px solid black;
