@@ -23,7 +23,8 @@ function($scope)
         },
         options: {
             scrollwheel: false,
-            minZoom: 11
+            minZoom: 11,
+            mapTypeId: google.maps.MapTypeId.HYBRID
         }
     };
 

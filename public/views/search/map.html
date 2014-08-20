@@ -1,7 +1,10 @@
 
 <div class="search-map thumbnail">
-    <google-map center="map.center" zoom="map.zoom" bounds="map.bounds" options="map.options"
-            draggable="true">
+    <google-map center="map.center"
+                zoom="map.zoom"
+                bounds="map.bounds"
+                options="map.options"
+                draggable="true">
 
         <marker ng-repeat="villa in search.results.list"
             coords="villa.coords"
