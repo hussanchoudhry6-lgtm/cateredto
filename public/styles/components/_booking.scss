@@ -66,81 +66,6 @@
         }
     }
 
-    .booking-box {
-        padding: 1rem;
-        border: 2px solid $grey;
-        margin-bottom: 2em;
-        font-size: 1.6rem;
-
-        @media (min-width: 768px) {
-            padding: 2rem;
-        }
-
-        table {
-            width: 100%;
-
-            th, td {
-                padding: 1em 0.5em;
-            }
-
-            th {
-                color: $primary;
-                text-transform: uppercase;
-            }
-
-            tr.line-below {
-                border-bottom: 1px solid $grey;
-            }
-
-            td.total-cost {
-                font-size: 1.6em;
-            }
-
-            .thinner {
-                padding: 0.5em 0.5em;
-            }
-
-            .separate th {
-                padding-top: 2em;
-            }
-        }
-
-        > p {
-            text-align: center;
-            line-height: 1.6em;
-            margin-bottom: 2em;
-        }
-
-        .box-separator {
-            border-top: 1px solid grey;
-            padding-top: 1em;
-        }
-
-        .decline-csa-form {
-            text-transform: uppercase;
-
-            .check {
-                vertical-align: middle;
-                font-size: 1.5em;
-            }
-
-            .txt {
-                vertical-align: middle;
-                margin-left: 0.5em;
-                line-height: 1.5em;
-            }
-        }
-
-        input.placeheld, select.empty {
-            color: $grey;
-        }
-
-        input.required, select.required {
-            border-left-color: $primary;
-            border-left-width: 2px;
-        }
-    }
-
     .terms-and-conditions {
         padding: 3rem 15%;
 
@@ -181,6 +106,81 @@
         .booking-nav {
             border-color: transparent;
         }
+    }
+}
+
+.booking-box {
+    padding: 1rem;
+    border: 2px solid $grey;
+    background: $white;
+    font-size: 1.6rem;
+
+    @media (min-width: 768px) {
+        padding: 2rem;
+    }
+
+    table {
+        width: 100%;
+
+        th, td {
+            padding: 1em 0.5em;
+        }
+
+        th {
+            color: $primary;
+            text-transform: uppercase;
+        }
+
+        tr.line-below {
+            border-bottom: 1px solid $grey;
+        }
+
+        td.total-cost {
+            font-size: 1.6em;
+        }
+
+        .thinner {
+            padding: 0.5em 0.5em;
+        }
+
+        .separate th {
+            padding-top: 2em;
+        }
+    }
+
+    > p {
+        text-align: center;
+        line-height: 1.6em;
+        margin-bottom: 2em;
+    }
+
+    .box-separator {
+        border-top: 1px solid grey;
+        padding-top: 1em;
+    }
+
+    .decline-csa-form {
+        text-transform: uppercase;
+
+        .check {
+            vertical-align: middle;
+            font-size: 1.5em;
+        }
+
+        .txt {
+            vertical-align: middle;
+            margin-left: 0.5em;
+            line-height: 1.5em;
+        }
+    }
+
+    input.placeheld, select.empty {
+        color: $grey;
+    }
+
+    input.required, select.required, textarea.required {
+        border-left-color: $primary;
+        border-left-width: 2px;
     }
 }
 

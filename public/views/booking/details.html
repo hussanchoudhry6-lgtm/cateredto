@@ -1,6 +1,6 @@
 <h1>Quote</h1>
 
-<div class="booking-box" >
+<div class="booking-box push-bottom" >
     <table>
         <tr>
             <th>Description</th>
@@ -39,7 +39,7 @@
     </div>
 </div>
 
-<div class="booking-box" ng-if="booking.blnHasCSA">
+<div class="booking-box push-bottom" ng-if="booking.blnHasCSA">
     <p>By Clicking FINALIZE RESERVATION on the next page, you are agreeing to rent <b>{{booking.property.strName}}</b> for <b>{{booking.intNights}} nights</b> beginning on <b>{{booking.strCheckIn}}</b>. You also understand that the total reservation amount is <b>${{booking.dblTotalCost | number : 2}}</b>. You also understand that <b>${{booking.dblDues | number : 2}}</b> may be charged to the credit card listed above in accordance with our online reservation policy and the outlined payment schedule.</p>
     <p>Unless declined, <b>${{booking.dblCSAAmount | number : 2}}</b> will be charged to your account by <b>CSA Travel Protection</b> within 24 hours. <a target="_blank" ng-href="http://www.csatravelprotection.com">Click Here</a> to learn more about <b>CSA Travel Protection</b>.</p>
     <div class="box-separator decline-csa-form">
@@ -53,7 +53,7 @@
 
 <h1>Payment schedule</h1>
 
-<div class="booking-box">
+<div class="booking-box push-bottom">
     <table>
         <tr>
             <th>Type</th>
@@ -75,7 +75,7 @@
 
 <h1>Details</h1>
 
-<div class="booking-box">
+<div class="booking-box push-bottom">
     <div class="row">
         <div class="col-sm-6">
             <div form-group="strFName" >
@@ -133,7 +133,7 @@
 
 <h1>Credit card details</h1>
 
-<div class="booking-box">
+<div class="booking-box push-bottom">
     <div class="row">
         <div class="col-sm-6">
             <div form-group="strCCType">

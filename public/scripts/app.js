@@ -81,6 +81,12 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider) {
     });
 
     $stateProvider
+    .state('contact', {
+        url: '/contact',
+        templateUrl: 'views/contacts/contact.html'
+    });
+
+    $stateProvider
     .state('page', {
         url: '/about/{id}',
         templateUrl: 'views/about/pages.html',

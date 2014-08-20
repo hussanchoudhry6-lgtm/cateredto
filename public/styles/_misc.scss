@@ -1,4 +1,4 @@
-h1, h2, h3, h4, h5, p {
+h1, h2, h3, h4, h5, p, address {
     margin: 0;
 }
 
@@ -16,6 +16,16 @@ h2 {
 
     &.alt {
         @include font-sub-headings-v2;
+    }
+}
+
+.form-control {
+    border-radius: 0;
+
+    &:focus {
+        box-shadow: none;
+        border: 2px solid #EC6C49;
+
     }
 }
 
