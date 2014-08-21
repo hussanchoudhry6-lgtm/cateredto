@@ -1,5 +1,6 @@
 <!-- <h2 class="orange">Description</h2> -->
-<div class="col-md-4 amenities push-bottom">
+<div class="col-md-8 col-md-push-4 villa-description push-bottom">{{ villa.strDesc }}</div>
+<div class="col-md-4 col-md-pull-8 amenities push-bottom">
     <ul class="list-unstyled push-bottom-half">
         <li ng-repeat="a in villa.property_amenities">
             {{ a.strName }}
@@ -7,5 +8,4 @@
     </ul>
     <img class="thumbnail floorplan small" ng-click="openFloorplan()" ng-if="villa.floorplan" ng-src="{{villa.floorplan.largeURL}}" />
 </div>
-<div class="col-md-8 villa-description push-bottom">{{ villa.strDesc }}</div>
 
