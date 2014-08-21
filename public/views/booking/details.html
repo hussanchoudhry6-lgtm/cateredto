@@ -12,16 +12,6 @@
             <td>${{c.dblAmount | number : 2}}</td>
             <td>${{c.dblTax | number : 2}}</td>
         </tr>
-        <tr class="thinner separate" ng-if="booking.blnHasCSA">
-            <th>CSA</th>
-            <th>CSA Amount</th>
-            <th>Tax</th>
-        </tr>
-        <tr class="thinner line-below" ng-if="booking.blnHasCSA">
-            <td>Travel Insurance</td>
-            <td>${{booking.dblCSAAmount | number : 2}}</td>
-            <td>$0.00</td>
-        </tr>
         <tr class="separate">
             <th coslpan="3">Total Due</th>
         </tr>
@@ -41,6 +31,7 @@
 
 <div class="booking-box push-bottom" ng-if="booking.blnHasCSA">
     <p>By Clicking FINALIZE RESERVATION on the next page, you are agreeing to rent <b>{{booking.property.strName}}</b> for <b>{{booking.intNights}} nights</b> beginning on <b>{{booking.strCheckIn}}</b>. You also understand that the total reservation amount is <b>${{booking.dblTotalCost | number : 2}}</b>. You also understand that <b>${{booking.dblDues | number : 2}}</b> may be charged to the credit card listed above in accordance with our online reservation policy and the outlined payment schedule.</p>
+    <h5>Travel Insurance &dash; CSA</h5>
     <p>Unless declined, <b>${{booking.dblCSAAmount | number : 2}}</b> will be charged to your account by <b>CSA Travel Protection</b> within 24 hours. <a target="_blank" ng-href="http://www.csatravelprotection.com">Click Here</a> to learn more about <b>CSA Travel Protection</b>.</p>
     <div class="box-separator decline-csa-form">
         <label class="tickbox">
@@ -75,29 +66,29 @@
 
 <h1>Details</h1>
 
-<div class="booking-box push-bottom">
-    <div class="row">
+<form class="booking-box push-bottom" method="Post">
+    <fieldset class="row">
         <div class="col-sm-6">
             <div form-group="strFName" >
-                <input type="text" ng-model="booking.strFName" placehold="First name" class="form-control required">
+                <input type="text" name="firstname" value="First name" ng-model="booking.strFName" placehold="First name" class="form-control required">
             </div>
             <div form-group="strLName">
-                <input type="text" ng-model="booking.strLName" placehold="Last name" class="form-control required">
+                <input type="text" name="lastname" value="Surname" ng-model="booking.strLName" placehold="Last name" class="form-control required">
             </div>
 
             <div form-group="strAddress1">
-                <input type="text" ng-model="booking.strAddress1" placehold="Billing address line 1" class="form-control required">
+                <input type="text" name="address-line-1" ng-model="booking.strAddress1" placehold="Billing address line 1" class="form-control required">
             </div>
             <div form-group="strAddress2">
-                <input type="text" ng-model="booking.strAddress2" placehold="Billing address line 2" class="form-control">
+                <input type="text" name="address-line-2" ng-model="booking.strAddress2" placehold="Billing address line 2" class="form-control">
             </div>
 
             <div form-group="strCity">
-                <input type="text" ng-model="booking.strCity" placehold="City" class="form-control required">
+                <input type="text" name="city" ng-model="booking.strCity" placehold="City" class="form-control required">
             </div>
             <div form-group="strState">
-                <select ng-model="booking.strState" ng-options="s.a2 as s.name for s in UsStates"
-                        class="form-control" ng-class="{empty: !booking.strState}">
+                <select ng-model="booking.strState" name="state" ng-show="!booking.strProvince.length" ng-options="s.a2 as s.name for s in UsStates"
+                        class="form-control required" ng-class="{empty: !booking.strState}">
                     <option value="">State</option>
                 </select>
             </div>
@@ -105,31 +96,31 @@
 
         <div class="col-sm-6">
             <div form-group="strZIP">
-                <input type="text" ng-model="booking.strZIP" placehold="ZIP Code" class="form-control required">
+                <input type="text" name="zip postal" ng-model="booking.strZIP" placehold="ZIP Code" class="form-control required">
             </div>
             <div form-group="strProvince">
-                <input type="text" ng-model="booking.strProvince" placehold="Province/Region" class="form-control">
+                <input type="text" name="province" ng-model="booking.strProvince" ng-show="!booking.strState.length" placehold="Province/Region" class="form-control required">
             </div>
 
             <div form-group="strCountry">
-                <select ng-model="booking.strCountry" ng-options="c.a2 as c.name for c in Countries"
+                <select ng-model="booking.strCountry" name="country" ng-options="c.a2 as c.name for c in Countries"
                         class="form-control required" ng-class="{empty: !booking.strCountry}">
                     <option value="">Country</option>
                 </select>
             </div>
             <div form-group="strHPhone">
-                <input type="text" ng-model="booking.strHPhone" placehold="Phone" class="form-control required">
+                <input type="text" name="phone" value="phone" ng-model="booking.strHPhone" placehold="Phone" class="form-control required">
             </div>
 
             <div form-group="strWPhone">
-                <input type="text" ng-model="booking.strWPhone" placehold="Work Phone" class="form-control">
+                <input type="text" name="workphone" value="Work phone" ng-model="booking.strWPhone" placehold="Work Phone" class="form-control">
             </div>
             <div form-group="strEmail">
-                <input type="text" ng-model="booking.strEmail" placehold="Email" class="form-control required">
+                <input type="text" name="useremail" value="email" ng-model="booking.strEmail" placehold="Email" class="form-control required">
             </div>
         </div>
-    </div>
-</div>
+    </fieldset>
+</form>
 
 <h1>Credit card details</h1>
 

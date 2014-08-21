@@ -13,7 +13,10 @@ class BookingController extends ResourceController
 
     public function store()
     {
-        $booking = parent::createEntity(Input::all(), Booking::$basicFields);
+        $booking = parent::createEntity(Input::all(), [
+            'only' => Booking::$basicFields
+        ]);
+
         $booking->checkForAutomaticPromotions();
 
         $booking->fetchQuote();
@@ -46,7 +49,16 @@ class BookingController extends ResourceController
         $booking = $this->getBookingForUpdate($id);
 
         $input = array_only(Input::all(), Booking::$detailsFields);
-		$booking = $this->updateEntity($id, $input, Booking::$detailsFields);
+		$booking = $this->updateEntity($id, $input, [
+            'only' => Booking::$detailsFields,
+            'validate' => function($v)
+            {
+                $v->sometimes(array('strState', 'strProvince'), 'required', function($input)
+                {
+                    return empty($input['strState']) && empty($input['strProvince']);
+                });
+            }
+        ]);
 
         $card = array_only(Input::all(), Booking::$cardFields);
         $booking->validateCard($card);
@@ -59,7 +71,16 @@ class BookingController extends ResourceController
         $booking = $this->getBookingForUpdate($id);
 
         $input = array_only(Input::all(), Booking::$detailsFields);
-        $booking = $this->updateEntity($id, $input, Booking::$detailsFields);
+        $booking = $this->updateEntity($id, $input, [
+            'only' => Booking::$detailsFields,
+            'validate' => function($v)
+            {
+                $v->sometimes(array('strState', 'strProvince'), 'required', function($input)
+                {
+                    return empty($input['strState']) && empty($input['strProvince']);
+                });
+            }
+        ]);
 
         $card = array_only(Input::all(), Booking::$cardFields);
         $booking->placeReservation($card);
@@ -80,5 +101,38 @@ class BookingController extends ResourceController
 
         return $booking;
     }
+
+    // protected function validator(array $input, array $only=null)
+    // {
+    //     $class = $this->class;
+    //     $rules = $class::$rules;
+    //     if ($only) {
+    //         $rules = array_only($rules, $only);
+    //     }
+
+    //     $v = Validator::make($input, $rules);
+    //     if (isset($class::$niceNames)) {
+    //         $v->setAttributeNames($class::$niceNames);
+    //     }
+
+    //     $v->sometimes(array('strState', 'strProvince'), 'required', function($input)
+    //     {
+    //         return empty($input['strState']) || empty($input['strProvince']);
+    //     });
+
+    //     return $v;
+    // }
+
+//     protected function validator(array $input, array $only=null)
+//     {
+//         $v = parent::validator($input, $only);
+
+// $v->sometimes(array('strState', 'strProvince'), 'required', function($input)
+//                 {
+//                     return true; empty($input['strState']) || empty($input['strProvince']);
+//                 });
+
+//         return $v;
+//     }
 
 }

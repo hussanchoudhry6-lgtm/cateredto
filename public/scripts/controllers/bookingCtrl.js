@@ -29,7 +29,7 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms)
                 $scope.booking = angular.extend($scope.booking, $scope.card);
                 $scope.booking.$update(function()
                 {
-                    $state.go('booking.confirmation');
+                    $state.go('booking.summary');
                 });
             },
             back: function()
@@ -37,8 +37,8 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms)
                 $state.go('villa.description', {slug: booking.property.slug});
             }
         },
-        'booking.confirmation': {
-            name: 'confirmation',
+        'booking.summary': {
+            name: 'summary',
             nextButton: 'Finalize',
             backButton: 'Edit Details',
             next: function()
@@ -46,7 +46,7 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms)
                 $scope.booking = angular.extend($scope.booking, $scope.card);
                 $scope.booking.$finalize(function()
                 {
-                    $state.go('booking.summary');
+                    $state.go('booking.confirmation');
                 });
             },
             back: function()
@@ -54,8 +54,8 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms)
                 $state.go('booking.details', {slug: booking.property.slug});
             }
         },
-        'booking.summary': {
-            name: 'summary',
+        'booking.confirmation': {
+            name: 'confirmation',
         },
     };
 

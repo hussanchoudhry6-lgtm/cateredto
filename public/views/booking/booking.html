@@ -9,24 +9,27 @@
                     <span class="step-circle">1</span>
                     <div class="step-label">Details</div>
                 </span>
-                <span class="step" ng-class="{active: step.name == 'confirmation'}">
-                    <span class="step-circle">2</span>
-                    <div class="step-label">Confirmation</div>
-                </span>
                 <span class="step" ng-class="{active: step.name == 'summary'}">
-                    <span class="step-circle">3</span>
+                    <span class="step-circle">2</span>
                     <div class="step-label">Summary</div>
+                </span>
+                <span class="step" ng-class="{active: step.name == 'confirmation'}">
+                    <span class="step-circle">3</span>
+                    <div class="step-label">Confirmation</div>
                 </span>
             </div>
         </div>
 
         <div ui-view></div>
+        <div class="push-bottom col-sm-6 col-sm-push-6">
+            <a class="button orange arrow-right text-center" ng-click="step.next()">{{step.nextButton}}</a>
+        </div>
     </div>
     <div class="col-md-4 col-lg-4 reservation-details">
-        <h5>Your reservation details</h5>
+        <h2>Your reservation details</h2>
 
         <div class="orange-border left right push-bottom">
-            <div>{{booking.property.strName}}</div>
+            <h2>{{booking.property.strName}}</h2>
             <picture info="booking.property.first_pic"></picture>
             <div class="core-details">
                 <p><i class="glyphicon glyphicon-calendar"></i> Arrive: {{booking.strCheckIn | date : 'MM/dd/YY'}}</p>
