@@ -3,8 +3,8 @@
 angular.module('cateredTo')
 .controller('VillaCtrl', [
 
-        '$scope', '$state', 'villa', 'Booking', '$filter', 'Favorite',
-function($scope,   $state,   villa,   Booking,   $filter,   Favorite) {
+        '$scope', '$state',  '$modal', 'villa', 'Booking', '$filter', 'Favorite',
+function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite) {
 
     function init()
     {
@@ -27,6 +27,18 @@ function($scope,   $state,   villa,   Booking,   $filter,   Favorite) {
         intAdults: $scope.search.args.adults,
         intChildren: $scope.search.args.children
     };
+
+    $scope.openFloorplan = function (argument) {
+        var modalInstance = $modal.open({
+            templateUrl: 'views/modals/floorplan.html',
+            scope: $scope,
+            resolve: {
+                floorplan: function () {
+                    return $scope.villa.floorplan;
+                }
+            }
+        });
+    }
 
     $scope.saveFavorite = function() {
         var favorite = new Favorite();

@@ -81,6 +81,13 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider) {
     });
 
     $stateProvider
+    .state('contact', {
+        url: '/contact',
+        templateUrl: 'views/contacts/contact.html',
+        controller: 'ContactCtrl'
+    });
+
+    $stateProvider
     .state('page', {
         url: '/about/{id}',
         templateUrl: 'views/about/pages.html',
@@ -225,13 +232,13 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider) {
         url: '/details',
         templateUrl: 'views/booking/details.html'
     })
-    .state('booking.confirmation', {
-        url: '/confirmation',
-        templateUrl: 'views/booking/confirmation.html'
-    })
     .state('booking.summary', {
         url: '/summary',
-        templateUrl: 'views/booking/summary.html',
+        templateUrl: 'views/booking/summary.html'
+    })
+    .state('booking.confirmation', {
+        url: '/confirmation',
+        templateUrl: 'views/booking/confirmation.html',
     });
 
 }]);

@@ -42,7 +42,7 @@
 }
 
 @mixin font-body {
-    @include fonts($font:'Whitney SSm A', $size:1.4rem, $line:1.8rem, $ls:1px);
+    @include fonts($font:'Whitney SSm A', $size:1.3rem, $line:1.9rem, $ls:1px);
 }
 
 @mixin nav-menu {

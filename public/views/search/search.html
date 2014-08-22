@@ -1,6 +1,6 @@
 
 <div class="row">
-    <div id="villa-header" class="col-lg-offset-4 col-lg-5 col-md-offset-5 col-md-4">
+    <div id="villa-header" class="col-lg-offset-4 col-lg-8 col-md-offset-5 col-md-7">
         <h2 >YOUR VILLA SELECTION</h2>
 
         <div id="sort-by" class="clearfix push-bottom-half">
@@ -18,25 +18,15 @@
             <div >
                 <a class="button white small" ng-click="search.flipSortDirection()">{{search.args.sortDirection}}ending</a>
             </div>
-        </div>
-
-    </div>
-
-    <div class="col-md-3">
-        <div class="villa-icon pull-right">
-            <div class="icon icon-map-view icon-map-view-dims pull-left"></div>
-            <a ui-sref="villas.map" class="black">Map view</a>
-        </div>
-
-        <div class="villa-icon pull-right">
-            <div class="icon icon-grid-view icon-grid-view-dims pull-left"></div>
-            <a ui-sref="villas" class="black">Grid view</a>
+            <div class="pull-right">
+                <a class="button white small" ng-click="toggleMap()">
+                    <i class="glyphicon glyphicon-map-marker" ></i>
+                    {{ mapToggle }} map</a>
+            </div>
         </div>
     </div>
 </div>
 
-<!-- Google map -->
-<div ui-view></div>
 
 <div class="row">
     <div class="col-lg-4 col-md-5 push-bottom">
@@ -142,7 +132,11 @@
         </div>
     </div>
 
-    <div class="col-lg-8 col-md-7" id="villa-selection">
+    <div class="col-lg-8 col-md-7 push-bottom" id="villa-selection">
+
+        <!-- Google map -->
+        <div ui-view></div>
+
         <div class="row villa-grid">
             <div class="col-lg-4 col-sm-6 thumbnail-villa" ng-repeat="villa in search.results.list | filter : {strName: search.args.name}">
                 <picture info="villa.first_pic" has-special="villa.specials_count" ui-sref="villa.description({slug: villa.slug})"></picture>
