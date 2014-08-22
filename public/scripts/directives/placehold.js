@@ -28,7 +28,6 @@ angular.module('cateredTo')
         el.bind('blur', check);
 
         function check () {
-            console.log(el[0].value);
             if (el[0].value == '' ) {
                 placehold();
             } else {

@@ -42,7 +42,7 @@
             </div>
 
             <div class="booking-nav" ng-if="step.name != 'details'">
-                <ul class="list-unstyled push-bottom-half">
+                <ul ng-show="step.name == 'confirmation'" class="list-unstyled push-bottom-half">
                     <li><h2>Booking reference</h2></li>
                     <li>{{booking.booking_ref}}</li>
                 </ul>
