@@ -109,12 +109,12 @@ return array(
             'name_field' => 'name',
             'sort_field' => 'name',
         ),
-        'images' => array(
-            'title' => 'Images',
-            'type' => 'relationship',
-            'name_field' => 'name',
-            'sort_field' => 'name',
-        ),
+//        'images' => array(
+//            'title' => 'Images',
+//            'type' => 'relationship',
+//            'name_field' => 'name',
+//            'sort_field' => 'name',
+//        ),
         // 'link_text' => array(
         //     'title' => 'Link Text',
         //     'type' => 'text',

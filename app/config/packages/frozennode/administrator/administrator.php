@@ -52,7 +52,7 @@ return array(
 	 *	)
 	 */
 	'menu' => array(
-		'Blog' => array('posts', 'categories', 'images'),
+		'Blog' => array('posts', 'categories'),
 		'rates',
 		'reviews',
 		'pages'
