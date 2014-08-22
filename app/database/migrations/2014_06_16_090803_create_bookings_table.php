@@ -47,6 +47,8 @@ class CreateBookingsTable extends Migration {
 
 			$table->string('booking_ref', 30)->nullable();
 
+            $table->string('cardType', 5)->nullable();
+            $table->integer('lastFour')->unsigned();
 
 			$table->index(array('strProperty', 'strCheckin'));
 			$table->index('strCheckin');
@@ -68,5 +70,4 @@ class CreateBookingsTable extends Migration {
 	{
 		Schema::drop('bookings');
 	}
-
 }

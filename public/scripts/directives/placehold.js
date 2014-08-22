@@ -2,40 +2,41 @@ angular.module('cateredTo')
 .directive('placehold', function() {
   return {
     restrict: 'A',
-    require: 'ngModel',
-    link: function(scope, element, attr, ctrl) {
+    transclude: true,
+    scope: {
+        placehold: '@'
+    },
+    template:   '<div ng-transclude></div>' +
+                '<label for="{{ name }}" >{{ placehold }}</label>',
+    link: function(scope, element, attr, ctrl)
+    {
 
-      var value;
+        var el = angular.element(element.find('input'));
 
-      var placehold = function () {
-          element.val(attr.placehold);
-          element.addClass('placeheld');
-      };
-      var unplacehold = function () {
-          element.val('');
-          element.removeClass('placeheld');
-      };
+        var placehold = function () {
+            element.removeClass('placeheld');
+        };
 
-      scope.$watch(attr.ngModel, function (val) {
-        value = val || '';
-      });
+        var unplacehold = function () {
+            element.addClass('placeheld');
+        };
 
-      element.bind('focus', function () {
-         if(value == '') unplacehold();
-      });
+        el.bind('focus', function () {
+            unplacehold();
+        });
 
-      element.bind('blur', function () {
-         if (element.val() == '') placehold();
-      });
+        el.bind('blur', check);
 
-      ctrl.$formatters.unshift(function (val) {
-        if (!val) {
-          placehold();
-          value = '';
-          return attr.placehold;
-        }
-        return val;
-      });
+        function check () {
+            console.log(el[0].value);
+            if (el[0].value == '' ) {
+                placehold();
+            } else {
+                unplacehold();
+            }
+        };
+
+        // if ( el[0] != undefined ) check();
     }
   };
 });

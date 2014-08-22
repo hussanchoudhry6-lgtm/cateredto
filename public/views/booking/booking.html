@@ -28,10 +28,10 @@
     <div class="col-md-4 col-lg-4 reservation-details">
         <h2>Your reservation details</h2>
 
-        <div class="orange-border left right push-bottom">
+        <div class="orange-border left right push-bottom-half">
             <h2>{{booking.property.strName}}</h2>
             <picture info="booking.property.first_pic"></picture>
-            <div class="core-details">
+            <div class="core-details push-bottom-half">
                 <p><i class="glyphicon glyphicon-calendar"></i> Arrive: {{booking.strCheckIn | date : 'MM/dd/YY'}}</p>
                 <p><i class="glyphicon glyphicon-calendar"></i> Depart: {{booking.strCheckIn | date : 'MM/dd/YY'}}</p>
                 <p><i class="glyphicon glyphicon-calendar"></i> Nights: {{booking.intNights}}</p>
@@ -40,17 +40,44 @@
                     <li><span class="button white disabled">Children: {{booking.intChildren}}</span></li>
                 </ul>
             </div>
-        </div>
 
-        <div class="orange-border left right booking-nav" ng-if="step.name != 'summary'">
-            <ul class="block-controls">
-                <li class="wide">
-                    <a class="button grey arrow-left text-center" ng-click="step.back()">{{step.backButton}}</a>
-                </li>
-                <li class="wide" ng-if="step.backButton">
-                    <a class="button orange arrow-right text-center" ng-click="step.next()">{{step.nextButton}}</a>
-                </li>
-            </ul>
+
+            <div class="booking-nav" >
+                <ul class="list-unstyled push-bottom-half">
+                    <li><h2>Booking details</h2></li>
+                    <li>{{booking.strFName}} {{booking.strLName}}</li>
+                    <li>{{booking.strAddress1}}</li>
+                    <li>{{booking.strAddress2}}</li>
+                    <li>{{booking.strProvince}}</li>
+                    <li>{{booking.strState}}</li>
+                    <li>{{booking.strCountry}}</li>
+                    <li>{{booking.strCity}}</li>
+                    <li>{{booking.strZip}}</li>
+                    <li></li>
+                    <li>{{booking.strEmail}}</li>
+                    <li>{{booking.strHPhone}}</li>
+                </ul>
+                <ul class="list-unstyled push-bottom-half">
+                    <li><h2>Card details</h2></li>
+                    <li>{{booking.cardType}}</li>
+                    <li>**** **** **** {{booking.lastFour}}</li>
+                </ul>
+            </div>
         </div>
+        <ul class="total list-unstyled push-bottom-half">
+            <li><h2>Total Due</h2></li>
+            <li>${{ booking.dblTotalCost }}</li>
+        </ul>
+        <ul class="block-controls clearfix push-bottom">
+            <li class="wide" ng-if="step.name != 'confirmation'">
+                <a class="button grey arrow-left text-center" ng-click="step.back()">{{step.backButton}}</a>
+            </li>
+            <li class="wide" ng-if="step.backButton">
+                <a class="button orange arrow-right text-center" ng-click="step.next()">{{step.nextButton}}</a>
+            </li>
+            <li class="wide" ng-if="step.name == 'confirmation'">
+                <a class="button grey text-center" ng-click="print()">Print</a>
+            </li>
+        </ul>
     </div>
 </div>
