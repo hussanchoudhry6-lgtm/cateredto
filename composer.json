@@ -10,7 +10,7 @@
 	    },
 	    {
 	    	"type": "vcs",
-	    	"url": "git@github.com:jjc88/Laravel-Administrator.git"
+	    	"url": "git@bitbucket.org:designwerk/laravel-administrator.git"
 	    }
 	],
 	"require": {
