@@ -88,6 +88,12 @@
         }
     }
 
+    .confirmation {
+        p {
+            margin-bottom: 1.5em;
+        }
+    }
+
     .reservation-details {
 
         .thumbnail {
@@ -182,13 +188,39 @@
         }
     }
 
-    input.placeheld, select.empty {
-        color: $grey;
+    .form-group {
+        position: relative;
+
+        label {
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            margin: 0;
+            color: $grey;
+            z-index: 1;
+        }
+    }
+
+    .placeheld label {
+        display: none;
+    }
+
+    input.form-control {
+        position: relative;
+        background: transparent;
+        z-index: 2;
     }
 
     input.required, select.required, textarea.required {
         border-left-color: $primary;
         border-left-width: 2px;
     }
+
+}
+
+.total {
+    border-top: 1px solid $grey;
+    border-bottom: 1px solid $grey;
+    padding: 15px 0;
 }
 

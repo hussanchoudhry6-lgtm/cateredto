@@ -139,6 +139,10 @@ class Booking extends Eloquent
             throw new ValidationException($validation->messages()->toArray());
         }
 
+        $this->attributes['cardType'] = $card['strCCType'];
+        $this->attributes['lastFour'] = substr($card['strCardNo'], -4);
+        $this->save();
+
         return true;
     }
 
@@ -153,10 +157,8 @@ class Booking extends Eloquent
         $card['strToken'] = $data['strToken'];
 
         $res = HA::createBooking($this, $card);
-        $this->booking_ref = $res->createBookingResult->strBookingNo;
+        $this->attributes['booking_ref'] = $res->createBookingResult->strBookingNo;
         $this->save();
-
-        dd($res);
     }
 
     public function checkForAutomaticPromotions()
