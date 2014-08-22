@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder {
 		$this->call('ImageFileSeeder');
 		$this->call('SpecialSeeder');
 		$this->call('UserSeeder');
+		$this->call('BlogSeeder');
 
 		sleep(1);
 
