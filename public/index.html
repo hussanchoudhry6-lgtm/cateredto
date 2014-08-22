@@ -1,8 +1,10 @@
 <!doctype html>
 <html ng-app="cateredTo" ng-controller="IndexCtrl">
     <head>
-        <title>Catered To Vacation Homes</title>
+        <title>{{ (headerTitle) ? headerTitle : 'Catered To Vacation Homes' }}</title>
         <meta charset="UTF-8">
+        <meta name="description" content="{{ metaDescription }}">
+        <meta name="keywords" content="{{ metaKeywords }}">
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
         <link rel="icon" href="favicon.ico" type="image/x-icon">
         <link rel="stylesheet" type="text/css" href="components/ng-tags-input/ng-tags-input.min.css">
@@ -11,6 +13,13 @@
         <link href="//cloud.webtype.com/css/6692c1c3-416c-4d84-99c5-b5c192e34e6d.css" rel="stylesheet" type="text/css" />
         <!-- Cloud typography -->
         <link rel="stylesheet" type="text/css" href="//cloud.typography.com/6993712/610724/css/fonts.css" />
+
+        <!-- facebook og tags -->
+        <meta property="og:site_name" content="Catered To Vacation Homes" />
+        <meta property="og:title" content="{{ (headerTitle) ? headerTitle : 'Catered To Vacation Homes' }}" />
+        <meta property="og:url" content="{{ ogUrl }}" />
+        <meta property="og:image" content="{{ ogImage }}" />
+        <meta property="og:description" content="{{ metaDescription }}" />
     </head>
     <body>
         <!-- header content footer -->
