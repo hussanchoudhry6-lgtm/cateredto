@@ -222,5 +222,28 @@
     border-top: 1px solid $grey;
     border-bottom: 1px solid $grey;
     padding: 15px 0;
+
+    .amount {
+        @include font-rate ;
+    }
+
+}
+
+@media print {
+
+    body, html {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    @page {
+
+        size: 210mm 297mm;
+        margin: 10mm;
+    }
+
+    .print-hide, header, #masthead, footer {
+        display: none !important;
+    }
 }
 
