@@ -1,3 +1,9 @@
+<div class="row">
+    <div class="col-md-12">
+        <a href="{{ previous }}" ng-if="previous">&laquo; Previous</a>
+        <a href="{{ next }}" ng-if="next">Next &raquo;</a>
+    </div>
+</div>
 <div class="row thumbnail-blog">
     <div class="col-sm-3 thumbnail">
         <a><img ng-src="{{post.links.thumb}}" /></a>
