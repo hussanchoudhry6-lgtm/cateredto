@@ -74,6 +74,12 @@ body {
                 background-position: left bottom;
             }
 
+            .wysiwyg-wrap {
+                p {
+                    margin-bottom: 20px;
+                }
+            }
+
             .view-container {
                 position: relative;
                 min-height: 300px;
