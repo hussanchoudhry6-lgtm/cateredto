@@ -3,8 +3,8 @@
 angular.module('cateredTo')
 .factory('Search', [
 
-        'Property', '$filter',
-function(Property,   $filter)
+        'Property', '$filter', '$state',
+function(Property,   $filter,   $state)
 {
     function tomorrow()
     {
@@ -37,21 +37,53 @@ function(Property,   $filter)
             {field: 'lowestRate', label: 'Price'}
         ],
         results: {
-            idx: 0,
             list: [],
-            prev: function() {
-                this.idx--;
-                if (this.idx < 0) {
-                    this.idx = this.list.length - 1;
+            prev: function(villa, dontRetry) {
+                // If the list was never populated, try populating it once
+                if (this.list.length == 0 && !dontRetry) {
+                    search.updateResults(function()
+                    {
+                        search.results.prev(villa, true);
+                    });
+                    return;
                 }
-                return this.list[idx].strPropId;
+
+                var idx = this.getIndex(villa);
+
+                idx--;
+                if (idx < 0) {
+                    idx = this.list.length - 1;
+                }
+
+                $state.go('villa.description', {slug: this.list[idx].slug});;
             },
-            next: function() {
-                this.idx++;
-                if (this.idx >= this.list.length) {
-                    this.idx = 0;
+            next: function(villa, dontRetry) {
+                // If the list was never populated, try populating it once
+                if (this.list.length == 0 && !dontRetry) {
+                    search.updateResults(function()
+                    {
+                        search.results.next(villa, true);
+                    });
+                    return;
                 }
-                return this.list[idx].strPropId;
+
+                var idx = this.getIndex(villa);
+
+                idx++;
+                if (idx >= this.list.length) {
+                    idx = 0;
+                }
+
+                $state.go('villa.description', {slug: this.list[idx].slug});;
+            },
+            getIndex: function(villa) {
+                for (var idx = 0; idx < this.list.length; idx++) {
+                    if (this.list[idx].strPropId == villa.strPropId) {
+                        return idx;
+                    }
+                }
+
+                throw 'Villa not found in results list';
             }
         },
         open: function($event, name)
@@ -65,7 +97,7 @@ function(Property,   $filter)
 
             this.isopen[name] = true;
         },
-        updateResults: function()
+        updateResults: function(callback)
         {
             var args = angular.copy(this.args);
 
@@ -96,6 +128,10 @@ function(Property,   $filter)
 
             Property.query(args).$promise.then(function(data) {
                 search.results.list = data;
+
+                if (typeof callback == 'function') {
+                    callback();
+                }
             });
         },
         sortBy: function(sort)
