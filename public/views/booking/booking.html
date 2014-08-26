@@ -2,7 +2,7 @@
     <div class="col-md-8 col-lg-8">
         <h1>Reservation process</h1>
 
-        <div class="progress-track">
+        <div class="print-hide progress-track">
             <div class="line"></div>
             <div class="steps">
                 <span class="step" ng-class="{active: step.name == 'details'}">
@@ -21,7 +21,7 @@
         </div>
 
         <div ui-view></div>
-        <div class="push-bottom col-sm-6 col-sm-push-6">
+        <div class="print-hide push-bottom col-sm-6 col-sm-push-6">
             <a class="button orange arrow-right text-center" ng-click="step.next()">{{step.nextButton}}</a>
         </div>
     </div>
@@ -31,7 +31,7 @@
         <div class="orange-border left right push-bottom-half">
             <h2>{{booking.property.strName}}</h2>
             <picture info="booking.property.first_pic"></picture>
-            <div class="core-details push-bottom-half">
+            <div class="core-details" ng-class="{'push-bottom': step.name != 'details'}">
                 <p><i class="glyphicon glyphicon-calendar"></i> Arrive: {{booking.strCheckIn | date : 'MM/dd/YY'}}</p>
                 <p><i class="glyphicon glyphicon-calendar"></i> Depart: {{booking.strCheckIn | date : 'MM/dd/YY'}}</p>
                 <p><i class="glyphicon glyphicon-calendar"></i> Nights: {{booking.intNights}}</p>
@@ -41,8 +41,11 @@
                 </ul>
             </div>
 
-
-            <div class="booking-nav" >
+            <div class="booking-nav" ng-if="step.name != 'details'">
+                <ul ng-show="step.name == 'confirmation'" class="list-unstyled push-bottom-half">
+                    <li><h2>Booking reference</h2></li>
+                    <li>{{booking.booking_ref}}</li>
+                </ul>
                 <ul class="list-unstyled push-bottom-half">
                     <li><h2>Booking details</h2></li>
                     <li>{{booking.strFName}} {{booking.strLName}}</li>
@@ -57,6 +60,17 @@
                     <li>{{booking.strEmail}}</li>
                     <li>{{booking.strHPhone}}</li>
                 </ul>
+                <!-- <ul class="list-unstyled push-bottom-half">
+                    <li><h2>Villa details</h2></li>
+                    <li>{{booking.property.strAddress1}}</li>
+                    <li>{{booking.property.strAddress2}}</li>
+                    <li>{{booking.property.strState}}, {{booking.property.strCity}}</li>
+                    <li>{{booking.property.strZip}}</li>
+                </ul> -->
+                <ul class="list-unstyled push-bottom-half">
+                    <li>{{booking.strEmail}}</li>
+                    <li>{{booking.strHPhone}}</li>
+                </ul>
                 <ul class="list-unstyled push-bottom-half">
                     <li><h2>Card details</h2></li>
                     <li>{{booking.cardType}}</li>
@@ -64,11 +78,11 @@
                 </ul>
             </div>
         </div>
-        <ul class="total list-unstyled push-bottom-half">
+        <ul class="total list-unstyled push-bottom-half" ng-if="step.name != 'details'">
             <li><h2>Total Due</h2></li>
-            <li>${{ booking.dblTotalCost }}</li>
+            <li class="amount">${{ booking.dblTotalCost }}</li>
         </ul>
-        <ul class="block-controls clearfix push-bottom">
+        <ul class="print-hide block-controls clearfix push-bottom">
             <li class="wide" ng-if="step.name != 'confirmation'">
                 <a class="button grey arrow-left text-center" ng-click="step.back()">{{step.backButton}}</a>
             </li>
@@ -76,7 +90,7 @@
                 <a class="button orange arrow-right text-center" ng-click="step.next()">{{step.nextButton}}</a>
             </li>
             <li class="wide" ng-if="step.name == 'confirmation'">
-                <a class="button grey text-center" ng-click="print()">Print</a>
+                <a class="button grey text-center" href="javascript:window.print()" >Print</a>
             </li>
         </ul>
     </div>

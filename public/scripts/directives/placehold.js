@@ -11,7 +11,7 @@ angular.module('cateredTo')
     link: function(scope, element, attr, ctrl)
     {
 
-        var el = angular.element(element.find('input'));
+        var el = angular.element(element.children().children());
 
         var placehold = function () {
             element.removeClass('placeheld');
@@ -28,7 +28,6 @@ angular.module('cateredTo')
         el.bind('blur', check);
 
         function check () {
-            console.log(el[0].value);
             if (el[0].value == '' ) {
                 placehold();
             } else {

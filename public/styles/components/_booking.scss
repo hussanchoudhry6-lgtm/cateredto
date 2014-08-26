@@ -201,6 +201,10 @@
         }
     }
 
+    [placehold] {
+        padding: 0 !important;
+    }
+
     .placeheld label {
         display: none;
     }
@@ -222,5 +226,33 @@
     border-top: 1px solid $grey;
     border-bottom: 1px solid $grey;
     padding: 15px 0;
+
+    .amount {
+        @include font-rate ;
+    }
+
+}
+
+@media print {
+
+    body, html {
+        margin: 0 !important;
+        padding: 0 !important;
+
+        #content {
+            margin-bottom: 0;
+        }
+    }
+
+
+    @page {
+
+        size: 210mm 297mm;
+        margin: 10mm;
+    }
+
+    .print-hide, header, #masthead, footer, .thumbnail {
+        display: none !important;
+    }
 }
 

@@ -45,19 +45,27 @@
         <form class="booking-box clearfix">
             <div class="col-sm-6">
                 <div form-group="strName" >
-                    <input type="text" ng-model="Something.strFName" placehold="Name" class="form-control required">
+                     <div placehold="Name">
+                        <input type="text" ng-model="Something.strFName" class="form-control required">
+                    </div>
                 </div>
                 <div form-group="strHPhone">
-                    <input type="text" ng-model="Something.strHPhone" placehold="Phone" class="form-control required">
+                    <div placehold="Phone">
+                        <input type="text" ng-model="Something.strHPhone" class="form-control required">
+                    </div>
                 </div>
 
                 <div form-group="strEmail">
-                    <input type="text" ng-model="Something.strEmail" placehold="Email" class="form-control required">
+                    <div placehold="Email">
+                        <input type="text" ng-model="Something.strEmail" class="form-control required">
+                    </div>
                 </div>
             </div>
             <div class="col-sm-6">
                 <div form-group="strComment">
-                    <textarea placeholder="Enter text" ng-model="Something.strComment" class="form-control required"></textarea>
+                    <div placehold="Comment here...">
+                        <textarea ng-model="Something.strComment" class="form-control required"></textarea>
+                    </div>
                 </div>
             </div>
             <div class="col-md-6">

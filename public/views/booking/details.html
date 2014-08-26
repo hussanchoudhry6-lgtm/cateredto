@@ -97,10 +97,10 @@
                 </div>
             </div>
             <div form-group="strState" ng-show="!booking.strProvince.length">
-                <div placehold="">
+                <div placehold="State" class="button arrow">
                     <select ng-model="booking.strState" name="state" ng-options="s.a2 as s.name for s in UsStates"
                             class="form-control required" ng-class="{empty: !booking.strState}">
-                        <option value="">State</option>
+                        <option value=""></option>
                     </select>
                 </div>
             </div>
@@ -119,10 +119,12 @@
             </div>
 
             <div form-group="strCountry">
-                <select ng-model="booking.strCountry" name="country" ng-options="c.a2 as c.name for c in Countries"
-                        class="form-control required" ng-class="{empty: !booking.strCountry}">
-                    <option value="">Country</option>
-                </select>
+                <div placehold="Country" class="button arrow">
+                    <select ng-model="booking.strCountry" name="country" ng-options="c.a2 as c.name for c in Countries"
+                            class="form-control required" ng-class="{empty: !booking.strCountry}">
+                        <option value=""></option>
+                    </select>
+                </div>
             </div>
             <div form-group="strHPhone">
                 <div placehold="Phone">
@@ -150,13 +152,15 @@
     <div class="row">
         <div class="col-sm-6">
             <div form-group="strCCType">
-                <select ng-model="card.strCCType" class="form-control required" ng-class="{empty: !card.strCCType}">
-                    <option value="">Card type</option>
-                    <option value="VISA">Visa</option>
-                    <option value="MC">Mastercard</option>
-                    <!-- <option value="DISC">Discover</option>
-                    <option value="AMEX">American Express</option> -->
-                </select>
+                <div placehold="Card type" class="button arrow">
+                    <select ng-model="card.strCCType" class="form-control required" ng-class="{empty: !card.strCCType}">
+                        <option value=""></option>
+                        <option value="VISA">Visa</option>
+                        <option value="MC">Mastercard</option>
+                        <!-- <option value="DISC">Discover</option>
+                        <option value="AMEX">American Express</option> -->
+                    </select>
+                </div>
             </div>
             <div form-group="strCardNo">
                 <div placehold="Card number">
