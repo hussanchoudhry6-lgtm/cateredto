@@ -21,6 +21,7 @@ h2 {
 
 .form-control {
     border-radius: 0;
+    -webkit-appearance: none;
 
     &:focus {
         box-shadow: none;
