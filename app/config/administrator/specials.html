@@ -1,0 +1,149 @@
+<?php
+
+return array(
+
+    /**
+     * Model title
+     *
+     * @type string
+     */
+    'title' => 'Specials',
+
+    /**
+     * The singular name of your model
+     *
+     * @type string
+     */
+    'single' => 'specials',
+
+    /**
+     * The class name of the Eloquent model that this config represents
+     *
+     * @type string
+     */
+    'model' => 'Specials',
+
+    /**
+     * The columns array
+     *
+     * @type array
+     */
+    'columns' => array(
+        'strPropId' => array(
+            'title' => 'Property',
+        ),
+        'coupon' => array(
+            'title' => 'Coupon',
+        ),
+        'description' => array(
+            'title' => 'Description'
+        ),
+        'type' => array(
+            'title' => 'Type'
+        ),
+        'amount_fixed' => array(
+            'title' => 'Amount ($)'
+        ),
+        'amount_percent' => array(
+            'title' => 'Amount (%)'
+        ),
+        'book_from' => array(
+            'title' => 'Book From'
+        ),
+        'book_thro' => array(
+            'title' => 'Book Through'
+        ),
+        'arrival_from' => array(
+            'title' => 'Arrival From'
+        ),
+        'arrival_thro' => array(
+            'title' => 'Arrival Through'
+        ),
+        'min_nights' => array(
+            'title' => 'Min Nights'
+        ),
+        'max_nights' => array(
+            'title' => 'Max Nights'
+        ),
+    ),
+
+     /**
+     * The edit fields array
+     *
+     * @type array
+     */
+    'edit_fields' => array(
+        'property' => array(
+            'title' => 'Property',
+            'type' => 'relationship',
+            'name_field' => 'strName',
+        ),
+        'Description' => array(
+            'title' => 'Description'
+            'type' => 'Textarea',
+            'limited' => 300,
+            'height' => 150,
+        ),
+        'amount_fixed' => array(
+            'title' => 'Amount ($)',
+            'type' => 'number',
+            'symbol' => '$',
+        ),
+        'amount_percent' => array(
+            'title' => 'Amount (%)',
+            'type' => 'number',
+            'symbol' => '%',
+        ),
+        'book_from' => array(
+            'title' => 'Book From'
+            'type' => 'date',
+            'date_format' => 'mm-dd-yyyy',
+        ),
+        'book_thro' => array(
+            'title' => 'Book Through'
+            'type' => 'date',
+            'date_format' => 'mm-dd-yyyy',
+        ),
+        'arrival_from' => array(
+            'title' => 'Arrival From'
+            'type' => 'date',
+            'date_format' => 'mm-dd-yyyy',
+        ),
+        'arrival_thro' => array(
+            'title' => 'Arrival Through'
+            'type' => 'date',
+            'date_format' => 'mm-dd-yyyy',
+        ),
+        'min_nights' => array(
+            'title' => 'Min Nights'
+            'type' => 'number',
+        ),
+        'max_nights' => array(
+            'title' => 'Max Nights'
+            'type' => 'number',
+        ),
+    ),
+
+    /**
+     * The filter fields
+     *
+     * @type array
+     */
+    'filters' => array(
+        'property' => array(
+            'title' => 'Property',
+            'type' => 'relationship',
+            'name_field' => 'strName',
+        ),
+    ),
+
+    /**
+     * The sort options for a model
+     *
+     * @type array
+     */
+    'sort' => array(
+        'field' => 'updated_at',
+        'direction' => 'desc',
+    ),
+);

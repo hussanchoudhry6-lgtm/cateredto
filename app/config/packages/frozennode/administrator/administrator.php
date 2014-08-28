@@ -55,7 +55,8 @@ return array(
 		'Blog' => array('posts', 'categories'),
 		'rates',
 		'reviews',
-		'pages'
+		'pages',
+        'specials'
 	),
 
 	/**
