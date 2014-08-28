@@ -591,6 +591,14 @@ ul.datepicker-legend {
       width: 31px;
       top: 34%; }
 
+/* line 128, components/_monthpane.scss */
+.date-clash {
+  margin-top: 20px;
+  padding: 12px;
+  background: #ec6c49;
+  color: #FFF;
+  text-transform: uppercase; }
+
 /* line 4, components/_block-controls.scss */
 ul.block-controls {
   margin-left: -1.5%;
