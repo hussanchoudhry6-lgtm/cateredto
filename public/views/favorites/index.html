@@ -1,29 +1,16 @@
 <div id="villa-header" class="row">
     <h2>YOUR SAVED VILLAS</h2>
-    <div id="sort-by">
-        <p class="pull-left">SORT BY</p>
-        <div style="position:relative;">
-            <div id="sort-by-drop-down" class="pull-left">
-                <a data-toggle="dropdown" class="button white arrow" href="#">Price: Highest</a>
-                <ul class="dropdown-menu" role="menu" aria-labelledby="sort-by-drop-down">
-                    <li><a href="#">Price: Lowest</a></li>
-                    <li><a href="#">Availability</a></li>
-                    <li><a href="#"># Bedrooms</a></li>
-                    <li><a href="#"># Bathrooms</a></li>
-                </ul>
-            </div>
+     <div id="sort-by" class="clearfix push-bottom-half">
+        <div>
+            <p>SORT BY</p>
         </div>
-    </div>
-
-    <div class="pull-right">
-        <div class="pull-left villa-icon">
-            <div class="icon icon-grid-view icon-grid-view-dims pull-left"></div>
-            <a href="#" class="pull-left black">Grid view</a>
-        </div>
-
-        <div class="pull-left villa-icon no-right-margin">
-            <div class="icon icon-map-view icon-map-view-dims pull-left"></div>
-            <a href="#" class="pull-left black">Map view</a>
+        <div dropdown is-open="isopen.sort" class="">
+            <a class="dropdown-toggle button white arrow small">{{search.args.sort.label}}</a>
+            <ul class="dropdown-menu" role="menu" aria-label="sort by">
+                <li ng-repeat="s in search.sortable">
+                    <a ng-click="search.sortBy(s)">{{s.label}}</a>
+                </li>
+            </ul>
         </div>
     </div>
 </div>
@@ -39,4 +26,8 @@
     </div>
 </div>
 
-<button ng-click="shareFavorites()" class="button grey">Share Selection</button>
+<div class="row push-bottom">
+    <div class="col-sm-6 col-md-4" >
+        <button ng-click="shareFavorites()" class="button grey">Share Selection</button>
+    </div>
+</div>
