@@ -4,7 +4,7 @@ angular.module('cateredTo')
 .controller('VillaCtrl', [
 
         '$scope', '$state',  '$modal', 'villa', 'Booking', '$filter', 'Favorite', '$rootScope',
-function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite, $rootScope) {
+function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,   $rootScope) {
 
     function init()
     {
@@ -197,6 +197,13 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
                 continue;
             }
 
+            var nxtBooking = booked[idx+1];
+            if (booked.length - 1 !== idx) {
+                var nxtInDiff = dateCmp(date, new Date(nxtBooking.dtFromDate));
+                if (nxtInDiff == 0 && outDiff == 0) {
+                    return 'checkinout';
+                }
+            }
             if (inDiff == 0) {
                 return 'checkin';
             }

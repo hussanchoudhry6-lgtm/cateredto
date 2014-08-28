@@ -1,7 +1,7 @@
 @import url(../components/bootstrap/dist/css/bootstrap.css);
 @import url(../components/angular-ui/build/angular-ui.css);
 /* line 1, _misc.scss */
-h1, h2, h3, h4, h5, p {
+h1, h2, h3, h4, h5, p, address {
   margin: 0; }
 
 /* line 5, _misc.scss */
@@ -41,6 +41,15 @@ h2 {
     text-transform: uppercase; }
 
 /* line 22, _misc.scss */
+.form-control {
+  border-radius: 0;
+  -webkit-appearance: none; }
+  /* line 26, _misc.scss */
+  .form-control:focus {
+    box-shadow: none;
+    border: 2px solid #EC6C49; }
+
+/* line 33, _misc.scss */
 .small {
   line-height: 1.1rem;
   font-size: 1rem;
@@ -52,49 +61,39 @@ h2 {
   text-transform: initial;
   margin: 0; }
 
-/* line 27, _misc.scss */
+/* line 38, _misc.scss */
 .contain-padding {
   padding-left: 30px;
   padding-right: 30px; }
 
-/* line 32, _misc.scss */
+/* line 43, _misc.scss */
 .pagination {
   display: block;
   margin: 0;
   text-align: right; }
-  /* line 37, _misc.scss */
+  /* line 48, _misc.scss */
   .pagination p {
     display: inline-block;
     margin: 0;
     margin-right: 10px; }
-  /* line 43, _misc.scss */
+  /* line 54, _misc.scss */
   .pagination ul {
     display: inline-block;
     margin: 0; }
-    /* line 47, _misc.scss */
+    /* line 58, _misc.scss */
     .pagination ul li {
       padding: 0; }
-      /* line 50, _misc.scss */
+      /* line 61, _misc.scss */
       .pagination ul li span {
         padding: 0 5px; }
-      /* line 54, _misc.scss */
+      /* line 65, _misc.scss */
       .pagination ul li:last-child span {
         display: none; }
 
-/* line 61, _misc.scss */
+/* line 72, _misc.scss */
 ul {
   margin: 0;
   padding: 0; }
-
-/* line 66, _misc.scss */
-ul.datepicker-legend {
-  display: table;
-  width: 100%;
-  list-style: none;
-  margin: 10px 20px; }
-  /* line 72, _misc.scss */
-  ul.datepicker-legend li {
-    display: table-cell; }
 
 /* line 78, _misc.scss */
 .push-bottom {
@@ -187,8 +186,8 @@ sup {
 /* line 16, components/_body.scss */
 body {
   background: url("../images/bground.jpg");
-  line-height: 1.8rem;
-  font-size: 1.4rem;
+  line-height: 1.9rem;
+  font-size: 1.3rem;
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -253,7 +252,10 @@ body {
         background: url("../images/footer.jpg");
         background-repeat: no-repeat;
         background-position: left bottom; }
-      /* line 77, components/_body.scss */
+      /* line 78, components/_body.scss */
+      body #content #body-content-container .wysiwyg-wrap p {
+        margin-bottom: 20px; }
+      /* line 83, components/_body.scss */
       body #content #body-content-container .view-container {
         position: relative;
         min-height: 300px; }
@@ -484,34 +486,47 @@ footer {
         border: none; }
 
 /* line 4, components/_monthpane.scss */
+ul.datepicker-legend {
+  display: table;
+  width: 100%; }
+  /* line 8, components/_monthpane.scss */
+  ul.datepicker-legend li {
+    display: table-cell; }
+    /* line 11, components/_monthpane.scss */
+    ul.datepicker-legend li .day {
+      position: relative;
+      top: -2px;
+      margin-right: 5px; }
+
+/* line 19, components/_monthpane.scss */
 .monthpane {
   padding: 5px;
   border: 1px solid black;
   display: inline-block; }
-  /* line 9, components/_monthpane.scss */
+  /* line 24, components/_monthpane.scss */
   .monthpane .month-header {
     border-bottom: 2px solid #ec6c49;
     position: relative; }
-    /* line 13, components/_monthpane.scss */
+    /* line 28, components/_monthpane.scss */
     .monthpane .month-header .month-name {
       font-size: 0.7em;
       line-height: 16px;
       text-transform: uppercase;
       letter-spacing: 2px;
       font-weight: bold; }
-    /* line 21, components/_monthpane.scss */
+    /* line 36, components/_monthpane.scss */
     .monthpane .month-header .year {
       position: absolute;
       right: 5px;
       bottom: 0;
       font-size: 0.5em;
       line-height: 13px; }
-  /* line 30, components/_monthpane.scss */
+  /* line 45, components/_monthpane.scss */
   .monthpane .daypane {
     width: 182px;
     height: 140px; }
 
-/* line 36, components/_monthpane.scss */
+/* line 51, components/_monthpane.scss */
 .day {
   position: relative;
   width: 24px;
@@ -521,23 +536,24 @@ footer {
   margin: 1px;
   text-align: center;
   cursor: pointer;
+  overflow: hidden;
   /* custom classes */ }
-  /* line 46, components/_monthpane.scss */
+  /* line 62, components/_monthpane.scss */
   .day.day-header {
     background-color: transparent;
     color: #ec6c49;
     cursor: default; }
-  /* line 52, components/_monthpane.scss */
+  /* line 68, components/_monthpane.scss */
   .day.empty {
     background-color: transparent;
     border: none;
     cursor: default; }
-  /* line 58, components/_monthpane.scss */
+  /* line 74, components/_monthpane.scss */
   .day.disabled {
     background-color: transparent;
     opacity: 0.5;
     cursor: default; }
-  /* line 64, components/_monthpane.scss */
+  /* line 80, components/_monthpane.scss */
   .day .bg {
     position: absolute;
     width: 100%;
@@ -545,25 +561,35 @@ footer {
     border-style: solid;
     border-color: transparent;
     border-width: 9px 12px; }
-  /* line 73, components/_monthpane.scss */
+  /* line 89, components/_monthpane.scss */
   .day .txt {
     position: absolute;
     width: 100%;
     height: 100%; }
-  /* line 81, components/_monthpane.scss */
+  /* line 97, components/_monthpane.scss */
   .day.selected {
     background-color: green; }
-  /* line 85, components/_monthpane.scss */
+  /* line 101, components/_monthpane.scss */
   .day.reserved {
     background-color: #ec6c49; }
-  /* line 89, components/_monthpane.scss */
+  /* line 105, components/_monthpane.scss */
   .day.checkout .bg {
     border-left-color: #ec6c49;
     border-top-color: #ec6c49; }
-  /* line 94, components/_monthpane.scss */
+  /* line 110, components/_monthpane.scss */
   .day.checkin .bg {
     border-bottom-color: #ec6c49;
     border-right-color: #ec6c49; }
+  /* line 115, components/_monthpane.scss */
+  .day.checkinout {
+    background-color: #ec6c49; }
+    /* line 118, components/_monthpane.scss */
+    .day.checkinout .bg {
+      border: none;
+      border-top: 4px solid #b9bbbf;
+      transform: rotate(-35.5deg);
+      width: 31px;
+      top: 34%; }
 
 /* line 4, components/_block-controls.scss */
 ul.block-controls {
@@ -1035,46 +1061,20 @@ ul.search-nav {
   white-space: pre-line; }
 /* line 87, components/_villa-details-page.scss */
 .villa-details-page ul.villa-nav {
+  display: table;
   background-color: #ec6c49;
   width: 100%;
-  margin: 0;
-  word-spacing: -5px; }
+  margin: 0; }
   /* line 93, components/_villa-details-page.scss */
   .villa-details-page ul.villa-nav li {
+    display: table-cell;
     margin: 0;
     padding: 0; }
-    @media screen and (min-width: 992px) {
-      /* line 93, components/_villa-details-page.scss */
-      .villa-details-page ul.villa-nav li {
-        width: 25%; }
-        /* line 100, components/_villa-details-page.scss */
-        .villa-details-page ul.villa-nav li:nth-child(4n+1) a.active {
-          border-left-color: transparent; }
-        /* line 103, components/_villa-details-page.scss */
-        .villa-details-page ul.villa-nav li:nth-child(4n) a.active {
-          border-right-color: transparent; } }
-    @media screen and (max-width: 992px) and (min-width: 768px) {
-      /* line 93, components/_villa-details-page.scss */
-      .villa-details-page ul.villa-nav li {
-        width: 33.33333%; }
-        /* line 111, components/_villa-details-page.scss */
-        .villa-details-page ul.villa-nav li:nth-child(3n+1) a.active {
-          border-left-color: transparent; }
-        /* line 114, components/_villa-details-page.scss */
-        .villa-details-page ul.villa-nav li:nth-child(3n) a.active {
-          border-right-color: transparent; } }
     @media screen and (max-width: 768px) {
       /* line 93, components/_villa-details-page.scss */
       .villa-details-page ul.villa-nav li {
-        width: 100%;
-        border-top: 1px solid white; }
-        /* line 123, components/_villa-details-page.scss */
-        .villa-details-page ul.villa-nav li a.active {
-          border: none; }
-        /* line 127, components/_villa-details-page.scss */
-        .villa-details-page ul.villa-nav li:first-child {
-          border: none; } }
-    /* line 132, components/_villa-details-page.scss */
+        width: 100%; } }
+    /* line 102, components/_villa-details-page.scss */
     .villa-details-page ul.villa-nav li a {
       line-height: 2rem;
       font-size: 1.2rem;
@@ -1091,37 +1091,40 @@ ul.search-nav {
       border-color: transparent;
       border-style: solid;
       border-width: 0 1px; }
-      /* line 142, components/_villa-details-page.scss */
+      /* line 112, components/_villa-details-page.scss */
       .villa-details-page ul.villa-nav li a.active {
         background-color: #e4331a;
         border-color: white; }
-/* line 150, components/_villa-details-page.scss */
+/* line 120, components/_villa-details-page.scss */
 .villa-details-page .villa-info {
   min-height: 300px;
   padding-bottom: 20px; }
-/* line 155, components/_villa-details-page.scss */
+/* line 125, components/_villa-details-page.scss */
 .villa-details-page #villa-actions {
   border-color: transparent; }
-/* line 159, components/_villa-details-page.scss */
+/* line 129, components/_villa-details-page.scss */
 .villa-details-page .floorplan, .villa-details-page .search-map {
   width: 100%; }
-/* line 163, components/_villa-details-page.scss */
+  /* line 132, components/_villa-details-page.scss */
+  .villa-details-page .floorplan.small, .villa-details-page .search-map.small {
+    cursor: pointer; }
+/* line 137, components/_villa-details-page.scss */
 .villa-details-page table.rates-table {
   width: 100%; }
-  /* line 166, components/_villa-details-page.scss */
+  /* line 140, components/_villa-details-page.scss */
   .villa-details-page table.rates-table thead {
     color: #ec6c49;
     font-weight: normal; }
-    /* line 170, components/_villa-details-page.scss */
+    /* line 144, components/_villa-details-page.scss */
     .villa-details-page table.rates-table thead td {
       padding: 5px; }
-  /* line 175, components/_villa-details-page.scss */
+  /* line 149, components/_villa-details-page.scss */
   .villa-details-page table.rates-table td {
     padding: 5px; }
-    /* line 178, components/_villa-details-page.scss */
+    /* line 152, components/_villa-details-page.scss */
     .villa-details-page table.rates-table td:first-child {
       width: 30%; }
-      /* line 181, components/_villa-details-page.scss */
+      /* line 155, components/_villa-details-page.scss */
       .villa-details-page table.rates-table td:first-child span {
         line-height: 0.9rem;
         font-size: 0.9rem;
@@ -1132,7 +1135,7 @@ ul.search-nav {
         word-spacing: 0;
         text-transform: uppercase;
         display: block; }
-/* line 189, components/_villa-details-page.scss */
+/* line 163, components/_villa-details-page.scss */
 .villa-details-page .provider {
   position: absolute;
   bottom: 0;
@@ -1201,6 +1204,13 @@ ul.search-nav {
     /* line 51, components/_reviews.scss */
     .review .rating.stars5::before {
       content: "\e006 \e006 \e006 \e006 \e006"; }
+
+/* line 58, components/_reviews.scss */
+.no-reviews {
+  text-align: center;
+  text-transform: uppercase;
+  color: #EC663B;
+  padding: 0 30%; }
 
 /* line 1, components/_masthead.scss */
 #masthead {
@@ -1896,96 +1906,157 @@ a, button {
       .booking .progress-track .steps .step.active .step-label {
         color: black; }
 /* line 69, components/_booking.scss */
-.booking .booking-box {
-  padding: 1rem;
-  border: 2px solid #b9bbbf;
-  margin-bottom: 2em;
-  font-size: 1.6rem; }
-  @media (min-width: 768px) {
-    /* line 69, components/_booking.scss */
-    .booking .booking-box {
-      padding: 2rem; } }
-  /* line 79, components/_booking.scss */
-  .booking .booking-box table {
-    width: 100%; }
-    /* line 82, components/_booking.scss */
-    .booking .booking-box table th, .booking .booking-box table td {
-      padding: 1em 0.5em; }
-    /* line 86, components/_booking.scss */
-    .booking .booking-box table th {
-      color: #ec6c49;
-      text-transform: uppercase; }
-    /* line 91, components/_booking.scss */
-    .booking .booking-box table tr.line-below {
-      border-bottom: 1px solid #b9bbbf; }
-    /* line 95, components/_booking.scss */
-    .booking .booking-box table td.total-cost {
-      font-size: 1.6em; }
-    /* line 99, components/_booking.scss */
-    .booking .booking-box table .thinner {
-      padding: 0.5em 0.5em; }
-    /* line 103, components/_booking.scss */
-    .booking .booking-box table .separate th {
-      padding-top: 2em; }
-  /* line 108, components/_booking.scss */
-  .booking .booking-box > p {
-    text-align: center;
-    line-height: 1.6em;
-    margin-bottom: 2em; }
-  /* line 114, components/_booking.scss */
-  .booking .booking-box .box-separator {
-    border-top: 1px solid grey;
-    padding-top: 1em; }
-  /* line 119, components/_booking.scss */
-  .booking .booking-box .decline-csa-form {
-    text-transform: uppercase; }
-    /* line 122, components/_booking.scss */
-    .booking .booking-box .decline-csa-form .check {
-      vertical-align: middle;
-      font-size: 1.5em; }
-    /* line 127, components/_booking.scss */
-    .booking .booking-box .decline-csa-form .txt {
-      vertical-align: middle;
-      margin-left: 0.5em;
-      line-height: 1.5em; }
-  /* line 134, components/_booking.scss */
-  .booking .booking-box input.placeheld, .booking .booking-box select.empty {
-    color: #b9bbbf; }
-  /* line 138, components/_booking.scss */
-  .booking .booking-box input.required, .booking .booking-box select.required {
-    border-left-color: #ec6c49;
-    border-left-width: 2px; }
-/* line 144, components/_booking.scss */
 .booking .terms-and-conditions {
-  padding: 3rem 15%; }
-  /* line 147, components/_booking.scss */
+  padding: 3rem 10%; }
+  /* line 72, components/_booking.scss */
   .booking .terms-and-conditions h3 {
     font-size: 1.2em;
-    margin: 2em 0 1em;
+    margin: 0 0 1em;
     font-weight: bold; }
-  /* line 153, components/_booking.scss */
+  /* line 78, components/_booking.scss */
   .booking .terms-and-conditions p {
     margin-bottom: 1.5em; }
-  /* line 157, components/_booking.scss */
+  /* line 82, components/_booking.scss */
   .booking .terms-and-conditions ul {
     list-style: none; }
-    /* line 160, components/_booking.scss */
+    /* line 85, components/_booking.scss */
     .booking .terms-and-conditions ul li {
       margin-bottom: 1.5em; }
-/* line 168, components/_booking.scss */
+/* line 92, components/_booking.scss */
+.booking .confirmation p {
+  margin-bottom: 1.5em; }
+/* line 99, components/_booking.scss */
 .booking .reservation-details .thumbnail {
   width: 100%;
   height: 170px; }
-/* line 173, components/_booking.scss */
+/* line 104, components/_booking.scss */
 .booking .reservation-details .core-details {
   text-transform: uppercase; }
-  /* line 176, components/_booking.scss */
+  /* line 107, components/_booking.scss */
   .booking .reservation-details .core-details p {
     margin: 0.6em 0; }
-/* line 181, components/_booking.scss */
+/* line 112, components/_booking.scss */
 .booking .reservation-details .booking-nav {
   border-color: transparent; }
 
+/* line 118, components/_booking.scss */
+.booking-box {
+  padding: 1rem;
+  border: 2px solid #b9bbbf;
+  background: white; }
+  @media (min-width: 768px) {
+    /* line 118, components/_booking.scss */
+    .booking-box {
+      padding: 2rem; } }
+  /* line 128, components/_booking.scss */
+  .booking-box table {
+    width: 100%; }
+    /* line 131, components/_booking.scss */
+    .booking-box table th, .booking-box table td {
+      padding: 1em 0.5em; }
+    /* line 135, components/_booking.scss */
+    .booking-box table th {
+      color: #ec6c49;
+      text-transform: uppercase; }
+    /* line 140, components/_booking.scss */
+    .booking-box table tr.line-below {
+      border-bottom: 1px solid #b9bbbf; }
+    /* line 144, components/_booking.scss */
+    .booking-box table td.total-cost {
+      font-size: 1.6em; }
+    /* line 148, components/_booking.scss */
+    .booking-box table .thinner {
+      padding: 0.5em 0.5em; }
+    /* line 152, components/_booking.scss */
+    .booking-box table .separate th {
+      padding-top: 2em; }
+  /* line 157, components/_booking.scss */
+  .booking-box > p {
+    text-align: center;
+    line-height: 1.6em;
+    margin-bottom: 2em; }
+  /* line 163, components/_booking.scss */
+  .booking-box h5 {
+    text-align: center;
+    font-weight: bold;
+    color: #EC6C49;
+    text-transform: uppercase;
+    margin-bottom: 1rem; }
+  /* line 171, components/_booking.scss */
+  .booking-box .box-separator {
+    border-top: 1px solid grey;
+    padding-top: 1em; }
+  /* line 176, components/_booking.scss */
+  .booking-box .decline-csa-form {
+    text-transform: uppercase; }
+    /* line 179, components/_booking.scss */
+    .booking-box .decline-csa-form .check {
+      vertical-align: middle;
+      font-size: 1.5em; }
+    /* line 184, components/_booking.scss */
+    .booking-box .decline-csa-form .txt {
+      vertical-align: middle;
+      margin-left: 0.5em;
+      line-height: 1.5em; }
+  /* line 191, components/_booking.scss */
+  .booking-box .form-group {
+    position: relative; }
+    /* line 194, components/_booking.scss */
+    .booking-box .form-group label {
+      position: absolute;
+      top: 10px;
+      left: 20px;
+      margin: 0;
+      color: #b9bbbf;
+      z-index: 1; }
+  /* line 204, components/_booking.scss */
+  .booking-box [placehold] {
+    padding: 0 !important; }
+  /* line 208, components/_booking.scss */
+  .booking-box .placeheld label {
+    display: none; }
+  /* line 212, components/_booking.scss */
+  .booking-box input.form-control {
+    position: relative;
+    background: transparent;
+    z-index: 2; }
+  /* line 218, components/_booking.scss */
+  .booking-box input.required, .booking-box select.required, .booking-box textarea.required {
+    border-left-color: #ec6c49;
+    border-left-width: 2px; }
+
+/* line 225, components/_booking.scss */
+.total {
+  border-top: 1px solid #b9bbbf;
+  border-bottom: 1px solid #b9bbbf;
+  padding: 15px 0; }
+  /* line 230, components/_booking.scss */
+  .total .amount {
+    line-height: 4rem;
+    font-size: 4rem;
+    font-weight: 500;
+    font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+    font-style: normal;
+    letter-spacing: 0;
+    word-spacing: 0;
+    text-transform: uppercase; }
+
+@media print {
+  /* line 238, components/_booking.scss */
+  body, html {
+    margin: 0 !important;
+    padding: 0 !important; }
+    /* line 242, components/_booking.scss */
+    body #content, html #content {
+      margin-bottom: 0; }
+
+  @page {
+    size: 210mm 297mm;
+    margin: 10mm; }
+
+  /* line 254, components/_booking.scss */
+  .print-hide, header, #masthead, footer, .thumbnail {
+    display: none !important; } }
 /* line 1, components/_tickbox.scss */
 label.tickbox {
   cursor: pointer; }
@@ -2035,3 +2106,17 @@ label.tickbox {
   /* line 51, components/_tickbox.scss */
   label.tickbox input[type=checkbox] {
     display: none; }
+
+/* line 5, components/_contact.scss */
+#contact-wrap #contact-info span.sm {
+  line-height: 1.1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+  font-style: normal;
+  letter-spacing: 1px;
+  word-spacing: 0;
+  text-transform: initial; }
+/* line 13, components/_contact.scss */
+#contact-wrap #contact-form textarea {
+  min-height: 133px; }

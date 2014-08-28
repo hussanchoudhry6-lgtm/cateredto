@@ -57,6 +57,7 @@ ul.datepicker-legend {
     margin: 1px;
     text-align: center;
     cursor: pointer;
+    overflow: hidden;
 
     &.day-header {
         background-color: transparent;
@@ -109,5 +110,17 @@ ul.datepicker-legend {
     &.checkin .bg {
         border-bottom-color: $primary;
         border-right-color: $primary;
+    }
+
+    &.checkinout {
+        background-color: $primary;
+
+        .bg {
+            border: none;
+            border-top: 4px solid $grey;
+            transform: rotate(-35.5deg);
+            width: 31px;
+            top: 34%;
+        }
     }
 }
