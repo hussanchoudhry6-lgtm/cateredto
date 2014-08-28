@@ -85,15 +85,15 @@
     }
 
     ul.villa-nav {
+        display: table;
         background-color: $primary;
         width: 100%;
         margin: 0;
 
         li {
-            width: percentage( 1 / 5 );
+            display: table-cell;
             margin: 0;
             padding: 0;
-            float: left;
 
             @media screen and (max-width: $screen-sm-min ) {
                 width: 100%;
