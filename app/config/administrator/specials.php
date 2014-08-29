@@ -33,14 +33,6 @@ return array(
 			'name' => 'Name',
 			'title' => 'Property ID'
 		),
-		'strDesc' => array(
-			'name' => 'Name',
-			'title' => 'Description'
-		),
-		'dtExpDate' => array(
-			'name' => 'Name',
-			'title' => 'Expires'
-		),
 		'created_at' => array(
 			'title' => 'Created At'
 		),
@@ -55,31 +47,57 @@ return array(
 	 * @type array
 	 */
 	'edit_fields' => array(
-		'strDesc' => array(
-			'name' => 'strDesc',
-			'type' => 'text',
-			'title' => 'Description'
-		),
 		'Property' => array(
 			'title' => 'Property',
 			'type' => 'relationship',
 			'name_field' => 'strName',
 		),
-//		'dtExpDate' => array(
-//			'name' => 'Name',
-//			'title' => 'Expires',
-//			'type' => 'datetime'
-//		),
-//		'created_at' => array(
-//			'title' => 'Created',
-//			'type' => 'datetime',
-//			'editable' => false,
-//		),
-//		'updated_at' => array(
-//			'title' => 'Updated',
-//			'type' => 'datetime',
-//			'editable' => false,
-//		),
+		'coupon' => array(
+			'type' => 'text',
+			'title' => 'Coupon'
+		),
+		'description' => array(
+			'type' => 'textarea',
+			'title' => 'Description'
+		),
+		'type' => array(
+			'type' => 'enum',
+			'title' => 'Type',
+			'options' => array('percent', 'fixed'),
+		),
+		'amount_fixed' => array(
+			'type' => 'number',
+			'title' => 'Amount Fixed'
+		),
+		'amount_percent' => array(
+			'type' => 'number',
+			'title' => 'Amount Percentage'
+		),
+		'book_from' => array(
+			'type' => 'date',
+			'title' => 'Book From'
+		),
+		'book_thro' => array(
+			'type' => 'date',
+			'title' => 'Book Through'
+		),
+		'arrival_from' => array(
+			'type' => 'date',
+			'title' => 'Arrival From'
+		),
+		'arrival_thro' => array(
+			'type' => 'date',
+			'title' => 'Arrival Through'
+		),
+		'min_nights' => array(
+			'type' => 'number',
+			'title' => 'Minimum Nights'
+		),
+		'max_nights' => array(
+			'type' => 'number',
+			'title' => 'Maximum Nights'
+		),
+
 	),
 
 	/**
@@ -88,9 +106,9 @@ return array(
 	 * @type array
 	 */
 	'filters' => array(
-		'name' => array(
-			'title' => 'Name',
-		),
+//		'name' => array(
+//			'title' => 'Name',
+//		),
 	),
 
 	/**
@@ -106,7 +124,7 @@ return array(
 	 * @type array
 	 */
 	'rules' => array(
-		'strDesc' => 'required',
+		//'strDesc' => 'required',
 	),
 
 	/**

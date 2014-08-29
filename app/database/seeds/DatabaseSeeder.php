@@ -11,12 +11,11 @@ class DatabaseSeeder extends Seeder {
 	{
 		Eloquent::unguard();
 
-		// $this->call('CircuitBreakerSeeder');
 		$this->call('PropertySeeder');
 		$this->call('ImageFileSeeder');
-		$this->call('SpecialSeeder');
 		$this->call('UserSeeder');
 		$this->call('BlogSeeder');
+
 
 		sleep(1);
 

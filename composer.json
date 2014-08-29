@@ -8,10 +8,10 @@
 	        "type": "vcs",
 	        "url": "git@bitbucket.org:designwerk/laravel-commons.git"
 	    },
-	    {
-	    	"type": "vcs",
-	    	"url": "git@bitbucket.org:designwerk/laravel-administrator.git"
-	    }
+        {
+            "url": "git@bitbucket.org:designwerk/laravel-administrator.git",
+            "type": "vcs"
+        }
 	],
 	"require": {
 		"laravel/framework": "4.*",
