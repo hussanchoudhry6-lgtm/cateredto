@@ -3,17 +3,19 @@
 angular.module('cateredTo')
 .controller('VillaCtrl', [
 
-        '$scope', '$state',  '$modal', 'villa', 'Booking', '$filter', 'Favorite', '$rootScope',
-function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,   $rootScope) {
+        '$scope', '$state',  '$modal', 'villa', 'Booking', '$filter', 'Favorite',
+function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite) {
 
     function init()
     {
         recalcDetails();
     }
 
-    $rootScope.headerTitle = villa.strName;
-    $rootScope.ogImage = villa.pictures[0].strURL;
-    $rootScope.ogUrl = location.href;
+    $scope.head.set({
+        title: 'Catered To - ' + villa.strName,
+        description: villa.strDesc,
+        ogImage: villa.pictures[0].strURL
+    });
 
     $scope.villa = villa;
     $scope.selected = {

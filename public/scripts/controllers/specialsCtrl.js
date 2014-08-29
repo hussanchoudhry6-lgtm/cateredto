@@ -8,4 +8,8 @@ function($scope,   specials) {
 
     $scope.specials = specials;
 
+    $scope.head.set({
+        title: 'Catered To - Specials'
+    });
+
 }]);

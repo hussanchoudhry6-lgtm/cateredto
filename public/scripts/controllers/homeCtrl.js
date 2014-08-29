@@ -10,6 +10,8 @@ function($scope,   properties,   posts,   reviews)
     $scope.posts = posts;
     $scope.reviews = reviews;
 
+    $scope.head.set({});
+
     $scope.selected = {
         offset: 0
     };
