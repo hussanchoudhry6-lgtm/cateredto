@@ -21,7 +21,7 @@ return array(
 	 *
 	 * @type string
 	 */
-	'model' => 'SpecialsInfo',
+	'model' => 'Specials',
 
 	/**
 	 * The columns array

@@ -28,7 +28,7 @@ class CreatePropertySpecialsInfoTable extends Migration {
 	 */
 	public function down()
 	{
-		Schema::drop('property_specials_info');
+		Schema::drop('property_special');
 	}
 
 }
