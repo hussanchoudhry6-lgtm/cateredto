@@ -126,12 +126,9 @@ return array(
 	 * @type array
 	 */
 	'rules' => array(
-		'Property' => 'required',
 		'coupon' => 'required',
 		'description' => 'required',
 		'type' => 'required',
-		'amount_fixed' => 'required',
-		'amount_percent' => 'required',
 		'book_from' => 'required',
 		'book_thro' => 'required',
 		'arrival_from' => 'required',
