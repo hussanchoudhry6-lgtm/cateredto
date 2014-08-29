@@ -15,7 +15,6 @@ class CreateCmsSpecialsTable extends Migration {
 		Schema::create('specials', function(Blueprint $table)
 		{
 			$table->increments('id');
-            $table->string('strPropId', 3);
             $table->char('coupon', 15);
             $table->text('description');
             $table->string('type');

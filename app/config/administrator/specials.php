@@ -29,9 +29,11 @@ return array(
 	 * @type array
 	 */
 	'columns' => array(
-		'strPropId' => array(
-			'name' => 'Name',
-			'title' => 'Property ID'
+		'coupon' => array(
+			'title' => 'Coupon'
+		),
+		'description' => array(
+			'title' => 'Description'
 		),
 		'created_at' => array(
 			'title' => 'Created At'
@@ -106,9 +108,9 @@ return array(
 	 * @type array
 	 */
 	'filters' => array(
-//		'name' => array(
-//			'title' => 'Name',
-//		),
+		'coupon' => array(
+			'title' => 'Coupon',
+		),
 	),
 
 	/**
@@ -124,7 +126,18 @@ return array(
 	 * @type array
 	 */
 	'rules' => array(
-		//'strDesc' => 'required',
+		'Property' => 'required',
+		'coupon' => 'required',
+		'description' => 'required',
+		'type' => 'required',
+		'amount_fixed' => 'required',
+		'amount_percent' => 'required',
+		'book_from' => 'required',
+		'book_thro' => 'required',
+		'arrival_from' => 'required',
+		'arrival_thro' => 'required',
+		'min_nights' => 'required',
+		'max_nights' => 'required',
 	),
 
 	/**
