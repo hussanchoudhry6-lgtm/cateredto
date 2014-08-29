@@ -96,7 +96,7 @@ function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
     function mailingList()
     {
         var modalInstance = $modal.open({
-            templateUrl: 'views/modals/mailing-list.html',
+            templateUrl: 'views/home/mailing-list.html',
         });
     }
 
