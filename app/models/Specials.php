@@ -1,6 +1,6 @@
 <?php
 
-class SpecialsInfo extends UniqueRefModel
+class Specials extends UniqueRefModel
 {
     protected $table = 'specials';
     protected $guarded = array('id');

@@ -16,24 +16,15 @@ function($scope,   post,   $sce,   $http)
         ogImage: post.links.image
     });
 
+    $scope.next = false;
+    $scope.previous = false;
 
-    $http.get("/posts").success(function(data){
+    if(post.navigation.next){
+        $scope.next = '/#blog/' + post.navigation.next;
+    }
 
-        var total = data.length;
-        var current_index  = parseInt(post.id - 1);
-        var next = current_index + 1;
-        var previous = current_index - 1;
-
-        $scope.next = false;
-        $scope.previous = false;
-
-        if(next < total){
-            $scope.next = 'http://' + location.host + '#/blog/' + data[current_index + 1].slug;
-        }
-
-        if(previous >= 0){
-            $scope.previous = 'http://' + location.host + '#/blog/' + data[current_index - 1].slug;
-        }
-    });
+    if(post.navigation.previous){
+        $scope.previous = '/#blog/' + post.navigation.previous;
+    }
 
 }]);
