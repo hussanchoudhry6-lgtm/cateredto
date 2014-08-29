@@ -1,52 +1,62 @@
 'use strict';
 
 angular.module('cateredTo')
-    .controller('FavoriteCtrl', [
+.controller('FavoriteCtrl', [
 
-                '$scope', 'favorites', '$modal', '$http',
-        function($scope,   favorites,   $modal,   $http) {
+        '$scope', 'favorites', '$modal', '$http',
+function($scope,   favorites,   $modal,   $http)
+{
+    $scope.favorites = favorites;
+    $scope.selected = {};
 
-        $scope.favorites = favorites;
-        $scope.selected = {};
+    $scope.head.set({
+        title: 'Catered To - Favorites'
+    });
 
-        $scope.isSelected = function(villa)
-        {
-            return $scope.selected[villa.strPropId] != undefined;
+
+    $scope.isSelected = function(villa)
+    {
+        return $scope.selected[villa.strPropId] != undefined;
+    }
+
+    $scope.toggleSelected = function(villa)
+    {
+        if ($scope.selected[villa.strPropId]) {
+            delete $scope.selected[villa.strPropId];
+        } else {
+            $scope.selected[villa.strPropId] = true;
         }
+    }
 
-        $scope.toggleSelected = function(villa)
-        {
-            if ($scope.selected[villa.strPropId]) {
-                delete $scope.selected[villa.strPropId];
-            } else {
-                $scope.selected[villa.strPropId] = true;
-            }
-        }
+    $scope.shareUrl = 'http://' + location.host + '/#/favorites/' + $scope.favorites[0].pivot.id;
 
-        $scope.shareUrl = 'http://' + location.host + '/#/favorites/' + $scope.favorites[0].pivot.id;
-
-        $scope.shareFavorites = function() {
-            var modalInstance = $modal.open({
-                templateUrl: 'views/modals/share.html',
-                controller: ModalInstanceCtrl,
-                resolve: {
-                    shareUrl: function () {
-                        return $scope.shareUrl;
-                    },
-                    http: function(){
-                        return $http;
-                    },
-                    favorite: function(){
-                        return  $scope.favorites[0].pivot.id;
-                    }
+    $scope.shareFavorites = function()
+    {
+        var modalInstance = $modal.open({
+            templateUrl: 'views/modals/share.html',
+            controller: 'FavoriteModalCtrl',
+            resolve: {
+                shareUrl: function () {
+                    return $scope.shareUrl;
+                },
+                http: function(){
+                    return $http;
+                },
+                favorite: function(){
+                    return  $scope.favorites[0].pivot.id;
                 }
-            });
-        }
+            }
+        });
+    }
 }]);
 
 
-var ModalInstanceCtrl = function ($scope, $modalInstance, shareUrl, http, favorite) {
+angular.module('cateredTo')
+.controller('FavoriteModalCtrl', [
 
+        '$scope', '$modalInstance', 'shareUrl', 'http', 'favorite',
+function($scope,   $modalInstance,   shareUrl,   http,   favorite)
+{
     $scope.shareUrl = shareUrl;
 
     $scope.send = function(){
@@ -70,10 +80,7 @@ var ModalInstanceCtrl = function ($scope, $modalInstance, shareUrl, http, favori
         });
     };
 
-
     $scope.cancel = function () {
         $modalInstance.dismiss('cancel');
     };
-
-
-};
+}]);

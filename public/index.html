@@ -2,10 +2,10 @@
 <html ng-app="cateredTo" ng-controller="IndexCtrl">
     <head>
         <meta name="fragment" content="!">
-        <title>{{ (headerTitle) ? headerTitle : 'Catered To Vacation Homes' }}</title>
+        <title ng-bind="head.title">Catered To Vacation Homes</title>
         <meta charset="UTF-8">
-        <meta name="description" content="{{ metaDescription }}">
-        <meta name="keywords" content="{{ metaKeywords }}">
+        <meta name="description" content="{{ head.description }}">
+        <meta name="keywords" content="{{ head.keywords }}">
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
         <link rel="icon" href="favicon.ico" type="image/x-icon">
         <link rel="stylesheet" type="text/css" href="components/ng-tags-input/ng-tags-input.min.css">
@@ -17,10 +17,10 @@
 
         <!-- facebook og tags -->
         <meta property="og:site_name" content="Catered To Vacation Homes" />
-        <meta property="og:title" content="{{ (headerTitle) ? headerTitle : 'Catered To Vacation Homes' }}" />
-        <meta property="og:url" content="{{ ogUrl }}" />
-        <meta property="og:image" content="{{ ogImage }}" />
-        <meta property="og:description" content="{{ metaDescription }}" />
+        <meta property="og:title" content="{{ (head.title) ? head.title : 'Catered To Vacation Homes' }}" />
+        <meta property="og:url" content="{{ head.ogUrl }}" />
+        <meta property="og:image" content="{{ head.ogImage }}" />
+        <meta property="og:description" content="{{ head.description }}" />
     </head>
     <body>
         <!-- header content footer -->

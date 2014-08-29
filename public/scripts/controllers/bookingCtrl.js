@@ -19,6 +19,10 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms)
     $scope.terms = $sce.trustAsHtml(terms);
     $scope.step = null;
 
+    $scope.head.set({
+        title: 'Catered To - Booking'
+    });
+
     var steps = {
         'booking.details': {
             name: 'details',

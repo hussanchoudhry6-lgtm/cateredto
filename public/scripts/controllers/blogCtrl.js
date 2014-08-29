@@ -16,6 +16,10 @@ function($scope,   categories,   $state)
         page: 1,
     };
 
+    $scope.head.set({
+        title: 'Catered To - Blog'
+    });
+
     $scope.searchBlog = function()
     {
         $state.go('blog.list', {

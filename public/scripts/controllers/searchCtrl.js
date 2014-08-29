@@ -17,6 +17,11 @@ function($scope,   $state,   options,   Search) {
 
     $scope.options = options;
 
+    $scope.head.set({
+        title: 'Catered To - Search'
+    });
+
+
     $scope.toggleMap = function toggleMap()
     {
         var state = ($state.current.name == 'villas') ;

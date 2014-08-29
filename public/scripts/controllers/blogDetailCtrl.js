@@ -3,18 +3,18 @@
 angular.module('cateredTo')
 .controller('BlogDetailCtrl', [
 
-        '$scope', 'post', '$sce', '$rootScope', '$http',
-function($scope,   post,   $sce, $rootScope, $http)
+        '$scope', 'post', '$sce', '$http',
+function($scope,   post,   $sce,   $http)
 {
     $scope.post = post;
     $scope.post.trustedHtml = $sce.trustAsHtml(post.content);
 
-    $rootScope.headerTitle = post.title;
-    $rootScope.metaDescription = post.meta_description;
-    $rootScope.metaKeywords = post.meta_keywords;
-
-    $rootScope.ogImage = post.links.image;
-    $rootScope.ogUrl = location.href;
+    $scope.head.set({
+        title: 'Catered To - ' + post.title,
+        description: post.meta_description,
+        keywords: post.meta_keywords,
+        ogImage: post.links.image
+    });
 
 
     $http.get("/posts").success(function(data){
