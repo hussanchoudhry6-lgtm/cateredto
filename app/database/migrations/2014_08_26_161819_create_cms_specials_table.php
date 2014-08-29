@@ -27,6 +27,8 @@ class CreateCmsSpecialsTable extends Migration {
             $table->integer('min_nights');
             $table->integer('max_nights');
 			$table->timestamps();
+
+            $table->index('book_from');
 		});
 	}
 

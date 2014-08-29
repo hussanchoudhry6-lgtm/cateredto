@@ -1,11 +1,14 @@
 <?php
 
+/**
+ * This class is seeded from the Home Away API, the name of the class matters!
+ */
 class Property extends UniqueRefModel
 {
     protected $table = 'properties';
     protected $guarded = array('id');
-    protected $hidden = array('dblLongitude', 'dblLatitude', 'rates');
-    protected $appends = array('coords', 'lowestRate', 'dblBeds', 'dblBaths');
+    protected $hidden = array('dblLongitude', 'dblLatitude', 'rates', 'hiddenSpecials');
+    protected $appends = array('coords', 'lowestRate', 'dblBeds', 'dblBaths', 'specialsCount');
     protected $uniqueKey = array('strPropId');
 
 
@@ -39,7 +42,7 @@ class Property extends UniqueRefModel
     public function scopeVague($query)
     {
         $query->select('id', 'strPropId', 'strName', 'slug', 'dblBeds', 'dblBaths', 'intOccu', 'dblLongitude', 'dblLatitude', 'strState', 'strCity', 'strZip', 'strAddress1', 'strAddress2')
-                ->with('firstPic', 'specialsCount', 'rates');
+                ->with('firstPic', 'rates');
     }
 
     /**
@@ -209,14 +212,17 @@ class Property extends UniqueRefModel
 
     public function specials()
     {
-        return $this->hasMany('SpecialsInfo', 'strPropId', 'strPropId');
+        return $this->hiddenSpecials();
     }
 
-    public function specialsCount()
+    public function hiddenSpecials()
     {
-        return $this->hasOne('SpecialsInfo', 'strPropId', 'strPropId')
-                    ->selectRaw('strPropId, count(*) as count')
-                    ->groupBy('strPropId');
+        return $this->belongsToMany('Special');
+    }
+
+    public function getSpecialsCountAttribute()
+    {
+        return $this->hiddenSpecials()->count();
     }
 
     public function getHasSpecialAttribute()

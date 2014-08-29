@@ -1,6 +1,6 @@
 <?php
 
-class SpecialsInfo extends UniqueRefModel
+class Special extends UniqueRefModel
 {
     protected $table = 'specials';
     protected $guarded = array('id');
@@ -8,7 +8,7 @@ class SpecialsInfo extends UniqueRefModel
 
 	public function property()
 	{
-		return $this->belongsToMany('Property', 'property_special');
+		return $this->belongsToMany('Property');
 	}
 
 }
