@@ -4,6 +4,16 @@
  */
 
 CKEDITOR.editorConfig = function( config ) {
+
+    config.uiColor = '#FFFFFF';
+    // kcfinder config
+    config.filebrowserBrowseUrl = '/packages/frozennode/administrator/js/kcfinder/browse.php?opener=ckeditor&type=files';
+    config.filebrowserImageBrowseUrl = '/packages/frozennode/administrator/js/kcfinder/browse.php?opener=ckeditor&type=images';
+    config.filebrowserFlashBrowseUrl = '/packages/frozennode/administrator/js/kcfinder/browse.php?opener=ckeditor&type=flash';
+    config.filebrowserUploadUrl = '/packages/frozennode/administrator/js/kcfinder/upload.php?opener=ckeditor&type=files';
+    config.filebrowserImageUploadUrl = '/packages/frozennode/administrator/js/kcfinder/upload.php?opener=ckeditor&type=images';
+    config.filebrowserFlashUploadUrl = '/packages/frozennode/administrator/js/kcfinder/upload.php?opener=ckeditor&type=flash';
+
 	// Define changes to default configuration here.
 	// For the complete reference:
 	// http://docs.ckeditor.com/#!/api/CKEDITOR.config
@@ -30,4 +40,5 @@ CKEDITOR.editorConfig = function( config ) {
 	// need to have in the Standard(s) toolbar.
 	config.removeButtons = 'Underline,Subscript,Superscript';
 	config.extraPlugins='onchange';
+
 };

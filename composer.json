@@ -18,7 +18,7 @@
 		"designwerk/laravel-commons": "1.0.*",
         "fbf/laravel-blog": "dev-master",
         "thujohn/rss": "dev-master",
-        "frozennode/administrator": "~4.9.1",
+        "frozennode/administrator": "~1.0.0",
         "guzzlehttp/guzzle": "~4.0"
 	},
     "require-dev": {
