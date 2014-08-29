@@ -121,7 +121,7 @@
 
             <ul>
                 <li ng-repeat="p in villa.pictures" ng-style="feedStyle($index)">
-                    <picture info="p" ng-mouseover="selected.picture = p"></picture>
+                    <picture info="p" ng-click="selected.picture = p"></picture>
                 </li>
             </ul>
 
