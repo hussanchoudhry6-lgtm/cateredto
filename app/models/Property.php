@@ -8,7 +8,7 @@ class Property extends UniqueRefModel
     protected $table = 'properties';
     protected $guarded = array('id');
     protected $hidden = array('dblLongitude', 'dblLatitude', 'rates', 'hiddenSpecials');
-    protected $appends = array('coords', 'lowestRate', 'dblBeds', 'dblBaths', 'specialsCount');
+    protected $appends = array('coords', 'lowestRate', 'dblBeds', 'dblBaths', 'specials_count');
     protected $uniqueKey = array('strPropId');
 
 

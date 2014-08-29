@@ -28,7 +28,7 @@ function($scope,   favorites,   $modal,   $http)
         }
     }
 
-    $scope.shareUrl = 'http://' + location.host + '/#/favorites/' + $scope.favorites[0].pivot.id;
+    $scope.shareUrl = ''; //'http://' + location.host + '/#/favorites/' + $scope.favorites[0].pivot.id;
 
     $scope.shareFavorites = function()
     {
