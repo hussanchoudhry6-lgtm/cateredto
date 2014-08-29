@@ -3,7 +3,7 @@
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreatePropertySpecialsInfoTable extends Migration {
+class CreatePropertySpecialTable extends Migration {
 
 	/**
 	 * Run the migrations.
@@ -16,8 +16,11 @@ class CreatePropertySpecialsInfoTable extends Migration {
 		{
 			$table->increments('id');
 			$table->integer('property_id');
-			$table->integer('specials_info_id');
+			$table->integer('special_id');
 			$table->timestamps();
+
+			$table->index('property_id');
+			$table->index('special_id');
 		});
 	}
 

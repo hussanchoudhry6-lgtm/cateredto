@@ -36,13 +36,8 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
 
     $scope.openFloorplan = function (argument) {
         var modalInstance = $modal.open({
-            templateUrl: 'views/modals/floorplan.html',
-            scope: $scope,
-            resolve: {
-                floorplan: function () {
-                    return $scope.villa.floorplan;
-                }
-            }
+            templateUrl: 'views/villa/floorplan.html',
+            scope: $scope
         });
     }
 

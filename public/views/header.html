@@ -136,18 +136,16 @@
                                     </ul>
                                 </li>
 
-                                <li dropdown is-open="search.isopen.name">
-                                    <a class="dropdown-toggle button arrow white" ng-class="{active: search.specific}">
+                                <li>
+                                    <a class="button arrow white" ng-class="{active: search.specific}" ng-click="search.isopen.name = true;">
                                         Villa Name
                                         <tiny>{{ search.specific.strName }}</tiny>
                                     </a>
-                                    <div class="dropdown-menu" role="menu" aria-label="villa name">
-                                        <input type="text" ng-click="prevent($event)"
-                                                ng-model="search.specific"
-                                                typeahead="villa as villa.strName for villa in search.results.list | filter:{strName: $viewValue} | limitTo:5"
-                                                placeholder="Enter villa name" focus-me="search.isopen.name" />
+                                    <input type="text" ng-model="search.specific" style="position: absolute;" ng-show="search.isopen.name"
+                                            ng-blur="search.isopen.name = false;"
+                                            typeahead="villa as villa.strName for villa in search.results.list | filter:{strName: $viewValue} | limitTo:5"
+                                            placeholder="Enter villa name" focus-me="search.isopen.name" />
 
-                                    </div>
                                 </li>
                             </ul>
                         </li>

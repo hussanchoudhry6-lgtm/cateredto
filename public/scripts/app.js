@@ -141,23 +141,11 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider) {
     $stateProvider
     .state('favorites',{
         url: '/favorites',
-        templateUrl: 'views/favorites/index.html',
+        templateUrl: 'views/favorites/favorites.html',
         controller: 'FavoriteCtrl',
         resolve: {
             favorites: function(Favorite) {
                 return Favorite.query().$promise.then(function(data) {
-                    return data;
-                });
-            }
-        }
-    })
-    .state('favorites-show',{
-        url: '/favorites/{id}',
-        templateUrl: 'views/favorites/index.html',
-        controller: 'FavoriteCtrl',
-        resolve: {
-            favorites: function(Favorite, $stateParams) {
-                return Favorite.query({id: $stateParams.id}).$promise.then(function(data) {
                     return data;
                 });
             }

@@ -1,5 +1,8 @@
 <?php
 
+/**
+ * This class is seeded from the Home Away API, the name of the class matters!
+ */
 class MinNightsInfo extends UniqueRefModel
 {
     protected $table = 'min_nights_info';

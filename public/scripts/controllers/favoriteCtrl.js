@@ -28,12 +28,12 @@ function($scope,   favorites,   $modal,   $http)
         }
     }
 
-    $scope.shareUrl = 'http://' + location.host + '/#/favorites/' + $scope.favorites[0].pivot.id;
+    $scope.shareUrl = ''; //'http://' + location.host + '/#/favorites/' + $scope.favorites[0].pivot.id;
 
     $scope.shareFavorites = function()
     {
         var modalInstance = $modal.open({
-            templateUrl: 'views/modals/share.html',
+            templateUrl: 'views/favorites/share.html',
             controller: 'FavoriteModalCtrl',
             resolve: {
                 shareUrl: function () {
