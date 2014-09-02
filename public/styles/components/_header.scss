@@ -98,8 +98,11 @@ header {
                 > li {
                     padding: 0 !important;
                     margin: 0;
-                    margin-left: 35px;
+                    margin-left: 45px;
 
+                    @media screen and (max-width: $screen-lg-min) {
+                        margin-left: 20px;
+                    }
                     @media screen and (max-width: $screen-md-min) {
                         margin-left: 10px;
                     }

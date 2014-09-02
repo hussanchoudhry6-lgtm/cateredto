@@ -1,5 +1,7 @@
 html {
 
+    -webkit-font-smoothing: antialiased !important;
+
     @media screen and (max-width: $screen-md-min) {
         font-size: 9px;
     }
@@ -13,7 +15,7 @@ body {
     background: url('../images/bground.jpg');
 
     @include font-body;
-    color: $black;
+    color: lighten($black, 20%);
 
     #content {
         position: relative;

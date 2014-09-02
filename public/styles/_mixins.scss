@@ -60,7 +60,7 @@
 }
 // VACATION VILLAS of ST. JOHN, USVI
 @mixin font-h1 {
-    @include fonts($size:2.5rem, $upper:true, $ls:0.5px);
+    @include fonts($size:2.2rem, $upper:true, $ls:1.5px);
 }
 // Whatever your Holiday desires, we cater to you.
 @mixin strapline {
