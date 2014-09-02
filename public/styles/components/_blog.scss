@@ -85,3 +85,16 @@
         }
     }
 }
+
+.home-page {
+
+    .thumbnail-blog {
+
+        .thumbnail-column {
+
+            @media screen and (max-width: $screen-sm-min) {
+                text-align: center;
+            }
+        }
+    }
+}

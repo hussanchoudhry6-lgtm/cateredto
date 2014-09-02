@@ -1599,6 +1599,10 @@ a, button {
     text-transform: uppercase;
     color: #ec6c49; }
 
+@media screen and (max-width: 768px) {
+  .home-page .thumbnail-blog .thumbnail-column {
+    text-align: center; } }
+
 .booking h1 {
   font-size: 3rem;
   margin-bottom: 1rem;

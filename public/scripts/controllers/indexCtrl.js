@@ -8,6 +8,8 @@ function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
 {
     function init()
     {
+        calcIsMobile();
+
         if (!localStorage.getItem('cateredTo')) {
             localStorage.setItem('cateredTo', true);
             mailingList();
@@ -73,10 +75,17 @@ function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
     var timeout = null;
     $window.onresize = function()
     {
+        calcIsMobile();
+
         lastResize = new Date().getTime();
         if (!timeout) {
             timeout = checkLastResize();
         }
+    }
+
+    function calcIsMobile()
+    {
+        $rootScope.isMobile = getWindowWidth() < 768;
     }
 
     function checkLastResize()
@@ -91,6 +100,21 @@ function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
                 timeout = checkLastResize();
             }
         }, 150)
+    }
+
+    function getWindowWidth()
+    {
+        if (window.innerWidth) {
+            return self.innerWidth;
+        }
+        else if (document.documentElement && document.documentElement.clientHeight) {
+            return document.documentElement.clientWidth;
+        }
+        else if (document.body) {
+            return document.body.clientWidth;
+        }
+
+        throw 'Unable to get window width.';
     }
 
     function mailingList()
