@@ -10,6 +10,7 @@
     "dw-ng-commons": "git@bitbucket.org:designwerk/angular-commons.git#~1.0.4",
     "ng-tags-input": "*",
     "angular-google-maps": "~1.1.11",
-    "angular-seo": "*"
+    "angular-seo": "*",
+    "angular-touch": "~1.2.23"
   }
 }

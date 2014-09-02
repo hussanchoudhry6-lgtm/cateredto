@@ -1,6 +1,6 @@
 'use strict';
 
-angular.module('cateredTo', ['ui.router', 'restfulResource', 'ui.bootstrap', 'dw-ng-commons', 'ngTagsInput', 'google-maps', 'seo'])
+angular.module('cateredTo', ['ui.router', 'restfulResource', 'ui.bootstrap', 'dw-ng-commons', 'ngTagsInput', 'google-maps', 'seo', 'ngTouch'])
 .config([
 
          '$stateProvider', '$urlRouterProvider', '$httpProvider',

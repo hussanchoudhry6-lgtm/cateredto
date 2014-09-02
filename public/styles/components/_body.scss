@@ -1,15 +1,11 @@
 html {
 
-    @media screen and (max-width: $screen-lg-min) {
-        font-size: 9.5px;
-    }
-
     @media screen and (max-width: $screen-md-min) {
         font-size: 9px;
     }
 
     @media screen and (max-width: $screen-sm-min) {
-        font-size: 8.5px;
+        font-size: 10px;
     }
 }
 
