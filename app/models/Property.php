@@ -57,7 +57,8 @@ class Property extends UniqueRefModel
             'nonAvailDates',
             'seasonRates',
             'reviews',
-            'specials'
+            'specials',
+            'favorite'
         );
     }
 
@@ -225,8 +226,10 @@ class Property extends UniqueRefModel
         return $this->hiddenSpecials()->count();
     }
 
-    public function getHasSpecialAttribute()
+    public function favorite()
     {
-        return $this->countSpecialsRelation->count > 0;
+        return $this->hasOne('Favorite')->mine()
+                ->select('id', 'property_id');
     }
+
 }

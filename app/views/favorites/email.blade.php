@@ -1,9 +1,9 @@
 <body>
 <p>Hi there,</p>
 
-<p>{{ $share_message }}</p>
+<p>{{ $message }}</p>
 
-<p><a href="{{ url('/#/favorites/'.$favorite_id ) }}">{{ url('/#/favorites/'.$favorite_id ) }}</a></p>
+<p><a href="{{ $url }}">{{ $url }}</a></p>
 
 <p>Regards</p>
 

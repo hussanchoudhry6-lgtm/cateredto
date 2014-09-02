@@ -21,6 +21,7 @@ a, button {
     padding: 0 5px;
     cursor: pointer;
     position: relative;
+    border: 1px solid transparent;
 
     &.disabled {
         cursor: default;
@@ -65,7 +66,7 @@ a, button {
 
     &.white {
         @include font-button-white;
-        border: 1px solid $grey;
+        border-color: $grey;
         background-color: rgba($white, 0.8);
         color: $black;
 
@@ -91,7 +92,7 @@ a, button {
         @include font-button-orange;
         background-color: $primary;
         color: $white;
-        border: 0;
+        border-color: $primary;
         text-align: center;
 
         &.arrow-left::after {
@@ -103,6 +104,7 @@ a, button {
         }
 
         &:hover {
+            border-color: $primary-dark;
             background-color: $primary-dark;
         }
     }
@@ -110,11 +112,26 @@ a, button {
     &.grey {
         @include font-button-grey;
         background-color: $lightgrey;
-        border: 1px solid $grey;
+        border-color: $grey;
         color: $black;
 
         &:hover {
             background-color: $grey;
+        }
+
+        &.toggled {
+            border-color: $primary;
+            background-color: $primary;
+            color: $white;
+
+            &:hover {
+                border-color: $primary-dark;
+                background-color: $primary-dark;
+            }
+
+            .glyphicon  {
+                color: $white;
+            }
         }
 
         .glyphicon  {

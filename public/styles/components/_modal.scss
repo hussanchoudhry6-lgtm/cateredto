@@ -1,14 +1,85 @@
+.modal {
 
-.modal-content {
-    padding: 20px;
-    border: 2px solid $grey;
-    border-radius: 0;
-    background: $lightgrey;
+    .modal-content {
+        padding: 0;
+        border: 2px solid $grey;
+        border-radius: 0;
+        background: $lightgrey;
 
-    label {
-        width: 22%;
-        margin-top: 7px;
-        text-align: right;
-        margin-right: 10px;
+        label {
+            width: 22%;
+            margin-top: 7px;
+            text-align: right;
+            margin-right: 10px;
+        }
+
+        .modal-header {
+            padding: 0;
+
+            .modal-title {
+                @include font-sub-headings;
+                display: inline-block;
+                padding: 20px 15px 20px 10px;
+                border-right: 2px solid $primary;
+                text-transform: uppercase;
+            }
+
+            .glyphicon {
+                color: $primary;
+                font-size: 1.5em;
+            }
+
+            .close-button {
+                position: absolute;
+                top: 0;
+                right: 0;
+                font-size: 3rem;
+                padding: 20px 20px;
+                color: $grey;
+                border-left: 2px solid $primary;
+
+                &:hover {
+                    color: $black;
+                }
+            }
+        }
+    }
+
+    &.favorites-send {
+        .input-line {
+            border-bottom: 1px solid $grey;
+            margin-bottom: 1rem;
+
+            input {
+                border: none;
+                display: inline;
+                background: transparent;
+                width: 300px;
+                height: auto;
+                margin: 0;
+            }
+
+        }
+
+        textarea {
+            width: 100%;
+            display: block;
+            border: none;
+            background: transparent;
+            min-height: 6em;
+            margin-bottom: 0.5rem;
+        }
+
+        .button {
+            display: inline-block;
+            width: auto;
+            float: right;
+            line-height: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .bottom-line {
+            font-size: 0.8em;
+        }
     }
 }

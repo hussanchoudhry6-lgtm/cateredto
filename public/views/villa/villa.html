@@ -83,14 +83,14 @@
         </div>
 
         <ul class="block-controls clearfix">
-            <li class="wide" ng-hide="saved">
+            <li class="wide" ng-hide="villa.favorite">
                 <a class="button grey" ng-click="saveFavorite()">
                     <span class="glyphicon glyphicon-heart"></span>
                     Save property
                 </a>
             </li>
-            <li class="wide" ng-show="saved">
-                <a class="button grey">
+            <li class="wide" ng-show="villa.favorite">
+                <a class="button grey toggled" ng-click="deleteFavorite()">
                     <span class="glyphicon glyphicon-heart"></span>
                     Property Saved
                 </a>

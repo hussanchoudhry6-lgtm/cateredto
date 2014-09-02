@@ -13,13 +13,21 @@
 
 Route::get('/', function()
 {
-    return file_get_contents(public_path('index.html'));
+    return Response::make(file_get_contents(public_path('index.html')));
 });
 
+
+////
+// Properties
 Route::resource('properties', 'PropertyController', array(
     'only' => array('index', 'show'),
 ));
 
+Route::get('search/options', 'PropertyController@searchOptions');
+
+
+////
+// Bookings
 Route::resource('bookings', 'BookingController', array(
     'only' => array('show', 'store', 'update'),
 ));
@@ -27,28 +35,57 @@ Route::resource('bookings', 'BookingController', array(
 Route::put('bookings/{id}/requote', 'BookingController@requotePromotionCode');
 Route::put('bookings/{id}/finalize', 'BookingController@finalize');
 
+
+////
+// Specials
 Route::resource('specials', 'SpecialController', array(
     'only' => array('index'),
 ));
 
+
+////
+// Favorites
 Route::resource('favorites', 'FavoriteController', array(
-    'only' => array('index', 'show', 'store', 'delete'),
+    'only' => array('index', 'store', 'destroy'),
 ));
 
+Route::post('favorites-url', 'FavoriteController@url');
+Route::post('favorites-send', 'FavoriteController@send');
+Route::get('favorites/{id}', [
+    'as' => 'favorites-login',
+    'uses' => 'FavoriteController@login',
+]);
+
+////
+// Reviews
 Route::resource('reviews', 'ReviewController', array(
     'only' => array('index', 'show')
 ));
 
+
+////
+// Blog Posts
 Route::resource('posts', 'BlogController', array(
     'only' => array('index', 'show')
 ));
 
 Route::get('/categories', 'BlogController@categories');
 
+
+////
+// About pages
 Route::resource('pages', 'PageController', array(
     'only' => array('index', 'show')
 ));
 
+
+////
+// Misc (tnc's, policies)
+Route::get('content/{name}', 'ContentController@show');
+
+
+////
+// Admin
 Route::get('login', function(){
 	return View::make('admin.login');
 });
@@ -70,11 +107,6 @@ Route::post('login', function(){
 });
 
 
-Route::get('content/{name}', 'ContentController@show');
-Route::get('search/options', 'PropertyController@searchOptions');
-
-Route::post('favorite-status', 'FavoriteController@status');
-
-Route::post('share', 'ShareController@send');
-
+////
+// Testing
 Route::get('test/{method}', 'TestController@test');

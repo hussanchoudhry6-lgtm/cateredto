@@ -17,6 +17,7 @@ class CreateUsersTable extends Migration {
 			$table->string('username');
 			$table->string('password');
 			$table->string('remember_token')->nullable();
+			$table->string('login_string')->nullable();
 			$table->timestamps();
 		});
 	}

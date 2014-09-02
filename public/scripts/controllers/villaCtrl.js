@@ -44,8 +44,17 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
     $scope.saveFavorite = function() {
         var favorite = new Favorite();
         favorite.property_id = $scope.villa.id;
-        favorite.$save(function(){
-            $scope.saved = true;
+        favorite.$save(function()
+        {
+            $scope.villa.favorite = favorite;
+        });
+    }
+
+    $scope.deleteFavorite = function() {
+        var favorite = new Favorite($scope.villa.favorite);
+        favorite.$delete(function()
+        {
+            $scope.villa.favorite = null;
         });
     }
 

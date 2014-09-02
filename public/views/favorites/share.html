@@ -1,23 +1,24 @@
 <div class="modal-header">
-    <h3 class="modal-title">Share via email</h3>
+    <a class="close-button" ng-click="cancel()">&times;</a>
+    <h3 class="modal-title">
+        <span class="glyphicon glyphicon-envelope"></span>
+        Share via email
+    </h3>
 </div>
+
 <div class="modal-body">
+    <div class="input-line">To: <input ng-model="email.to"></div>
+    <div class="input-line">From: <input type="text" ng-model="email.from"></div>
+    <div class="input-line">Subject: <input type="text" ng-model="email.subject"></div>
 
-  <div ng-hide="sent">
-    <div>To:<tags-input ng-model="emails" placeholder="Enter email address" /></div>
-    <div>From: <input type="text" ng-model="from" ></div>
-    <div>Subject: <input type="text" ng-model="subject" ></div>
-    <div>Message:<textarea ng-model="message"></textarea></div>
-    <br />
-    <div>URL: <a href="{{ shareUrl }}" target="_blank">{{ shareUrl }}</a></div>
- </div>
+    <div>Message: <textarea ng-model="message"></textarea></div>
 
- <div ng-show="sent">
-        <p>Your message has been sent</p>
- </div>
+    <div class="clearfix">
+        <button class="button orange" ng-click="send()">Send</button>
+    </div>
 
-</div>
-<div class="modal-footer">
-    <button class="btn btn-primary" ng-click="send()" ng-hide="sent">Send</button>
-    <button class="btn btn-warning" ng-click="cancel()">Close</button>
+    <div class="input-line bottom-line">
+        URL: <a href="{{ email.url }}" target="_blank">{{ email.url }}</a>
+        <span class="pull-right">MAX 255 WORDS</span>
+    </div>
 </div>

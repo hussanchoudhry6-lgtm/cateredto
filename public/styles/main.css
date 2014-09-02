@@ -147,7 +147,7 @@ sup {
     font-size: 9px; } }
 @media screen and (max-width: 768px) {
   html {
-    font-size: 10px; } }
+    font-size: 9px; } }
 
 body {
   background: url("../images/bground.jpg");
@@ -1503,16 +1503,69 @@ a, button {
   height: 10px; }
 
 /* SVG icons css - iconizr.com - ends  */
-.modal-content {
-  padding: 20px;
+.modal .modal-content {
+  padding: 0;
   border: 2px solid #b9bbbf;
   border-radius: 0;
   background: #e9e9ea; }
-  .modal-content label {
+  .modal .modal-content label {
     width: 22%;
     margin-top: 7px;
     text-align: right;
     margin-right: 10px; }
+  .modal .modal-content .modal-header {
+    padding: 0; }
+    .modal .modal-content .modal-header .modal-title {
+      line-height: 1.5rem;
+      font-size: 1.5rem;
+      font-weight: 500;
+      font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
+      font-style: italic;
+      letter-spacing: 2.5px;
+      word-spacing: 0;
+      text-transform: uppercase;
+      display: inline-block;
+      padding: 20px 15px 20px 10px;
+      border-right: 2px solid #ec6c49;
+      text-transform: uppercase; }
+    .modal .modal-content .modal-header .glyphicon {
+      color: #ec6c49;
+      font-size: 1.5em; }
+    .modal .modal-content .modal-header .close-button {
+      position: absolute;
+      top: 0;
+      right: 0;
+      font-size: 3rem;
+      padding: 20px 20px;
+      color: #b9bbbf;
+      border-left: 2px solid #ec6c49; }
+      .modal .modal-content .modal-header .close-button:hover {
+        color: black; }
+.modal.favorites-send .input-line {
+  border-bottom: 1px solid #b9bbbf;
+  margin-bottom: 1rem; }
+  .modal.favorites-send .input-line input {
+    border: none;
+    display: inline;
+    background: transparent;
+    width: 300px;
+    height: auto;
+    margin: 0; }
+.modal.favorites-send textarea {
+  width: 100%;
+  display: block;
+  border: none;
+  background: transparent;
+  min-height: 6em;
+  margin-bottom: 0.5rem; }
+.modal.favorites-send .button {
+  display: inline-block;
+  width: auto;
+  float: right;
+  line-height: 2.5rem;
+  margin-bottom: 0.5rem; }
+.modal.favorites-send .bottom-line {
+  font-size: 0.8em; }
 
 .blog-page .search-field {
   position: relative;
