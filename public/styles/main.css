@@ -307,6 +307,11 @@ header {
         padding: 0 !important;
         margin: 0;
         margin-left: 20px; }
+        @media screen and (max-width: 767px) {
+          header .navbar #header-navigation .navbar-nav > li {
+            margin-left: 0;
+            border-top: 1px solid white;
+            margin-top: -1px; } }
         header .navbar #header-navigation .navbar-nav > li a {
           line-height: 1.3rem;
           font-size: 1.3rem;
