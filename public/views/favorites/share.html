@@ -1,5 +1,5 @@
 <div class="modal-header">
-    <a class="close-button" ng-click="cancel()">&times;</a>
+    <a class="close" ng-click="cancel()">&times;</a>
     <h3 class="modal-title">
         <span class="glyphicon glyphicon-envelope"></span>
         Share via email
@@ -11,7 +11,7 @@
     <div class="input-line">From: <input type="text" ng-model="email.from"></div>
     <div class="input-line">Subject: <input type="text" ng-model="email.subject"></div>
 
-    <div>Message: <textarea ng-model="message"></textarea></div>
+    <div>Message: <textarea ng-model="email.content"></textarea></div>
 
     <div class="clearfix">
         <button class="button orange" ng-click="send()">Send</button>

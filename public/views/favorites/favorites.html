@@ -16,14 +16,13 @@
 </div>
 
 <div class="row villa-grid">
-    <div class="col-md-3 thumbnail-villa" ng-repeat="fav in favorites">
+    <div class="col-md-3 col-sm-6 thumbnail-villa" ng-repeat="fav in favorites">
 
         <picture info="fav.property.first_pic" has-special="fav.property.specials_count"
-                selectable="1" selected="isSelected(fav)"
-                ng-click="toggleSelected(fav)">
+                ui-sref="villa.description({slug: fav.property.slug})">
         </picture>
         <h3>
-            <a ui-sref="fav.property.description({slug: fav.property.slug})" title="{{fav.property.strName}}">{{fav.property.strName}}</a>
+            <a ui-sref="villa.description({slug: fav.property.slug})">{{fav.property.strName}}</a>
         </h3>
         <p>{{fav.property.dblBeds}} bed | {{fav.property.dblBaths}} bath | sleeps {{fav.property.intOccu}}</p>
     </div>

@@ -1,12 +1,9 @@
-<body>
-<p>Hi there,</p>
+Hi there,
 
-<p>{{ $message }}</p>
+{{ $content }}
 
-<p><a href="{{ $url }}">{{ $url }}</a></p>
+Click the link below or copy and paste it into your broswer address bar to view my favorite villas.
+{{ $url }}
 
-<p>Regards</p>
-
-<p>{{ $from }}</p>
-
-</body>
+Regards,
+{{ $from }}

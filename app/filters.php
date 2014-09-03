@@ -33,15 +33,23 @@ App::after(function($request, $response)
 |
 */
 
-Route::filter('auth', function()
+Route::filter('cleanupFavorites', function()
 {
-	if (Auth::guest()) return Redirect::guest('login');
-});
+    // A 1 in 100 chance to delete favorites older than 3 months
+	$rand = rand(1, 100);
+    if ($rand == 1) {
+        $lastMonth = new DateTime();
+        $lastMonth->sub(new DateInterval('P3M'));
+        $lastMonth = $lastMonth->format('Y-m-d H:i:s');
 
+        DB::table('users')
+                ->where('created_at', '<', $lastMonth)
+                ->delete();
 
-Route::filter('auth.basic', function()
-{
-	return Auth::basic();
+        DB::table('favorites')
+                ->where('created_at', '<', $lastMonth)
+                ->delete();
+    }
 });
 
 /*

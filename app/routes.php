@@ -45,16 +45,19 @@ Route::resource('specials', 'SpecialController', array(
 
 ////
 // Favorites
-Route::resource('favorites', 'FavoriteController', array(
-    'only' => array('index', 'store', 'destroy'),
-));
+Route::group(['before' => 'cleanupFavorites'], function()
+{
+    Route::resource('favorites', 'FavoriteController', array(
+        'only' => array('index', 'store', 'destroy'),
+    ));
 
-Route::post('favorites-url', 'FavoriteController@url');
-Route::post('favorites-send', 'FavoriteController@send');
-Route::get('favorites/{id}', [
-    'as' => 'favorites-login',
-    'uses' => 'FavoriteController@login',
-]);
+    Route::post('favorites-url', 'FavoriteController@url');
+    Route::post('favorites-send', 'FavoriteController@send');
+    Route::get('favorites/{id}', [
+        'as' => 'favorites-login',
+        'uses' => 'FavoriteController@login',
+    ]);
+});
 
 ////
 // Reviews

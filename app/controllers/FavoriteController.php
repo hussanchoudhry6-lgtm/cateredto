@@ -1,6 +1,7 @@
 <?php
 
 use Designwerk\Common\ResourceController;
+use Designwerk\Common\AlertException;
 
 class FavoriteController extends ResourceController
 {
@@ -64,25 +65,20 @@ class FavoriteController extends ResourceController
 	{
 		$user = Auth::user();
 		if (!$user) {
-			return Response::make('No favorites to share.', 409);
+			throw new AlertException('No favorites to share.');
 		}
 
 		$selection = Input::get('selection');
-		if (empty($selection)) {
-			if (empty($user->login_string)) {
-				$user->login_string = $this->randomString(8);
-				$user->save();
-			}
 
-			return $this->favoritesLogin($user);
+		$query = Favorite::where('user_id', $user->id);
+		if (!empty($selection)) {
+			$query->whereIn('id', explode(',', $selection));
 		}
 
-		$favorites = Favorite::whereIn('id', $selection)
-				->where('user_id', $user->id)
-				->get();
+		$favorites = $query->get();
 
 		if (empty($favorites)) {
-			return Response::make('No favorites in selection.', 409);
+			throw new AlertException('No favorites in selection.');
 		}
 
 		$newUser = new User();
@@ -108,33 +104,49 @@ class FavoriteController extends ResourceController
 	{
 		$url = Input::get('url');
 
-		$to = explode(',', Input::get('to'));
-		$message = Input::get('message');
-		$subject = Input::get('subject');
-		$from = Input::get('from');
+		$input = Input::all();
+		$rules = [
+			'to' => 'required|email',
+			'subject' => 'required',
+			'from' => 'required',
+		];
 
-		foreach ($to as $emailAddress) {
-			Mail::send('favorites.email', [
-				'url' => $url,
-				'message' => $message,
-				'from' => $from,
-			],
-			function($email) use ($emailAddress, $subject)
-			{
-				$email->to($emailAddress)->subject($subject);
-			});
+		$v = Validator::make($input, $rules);
+		$v->setAttributeNames([
+			'to' => 'To',
+			'subject' => 'Subject',
+			'from' => 'From',
+		]);
+
+		if ($v->fails()) {
+			$messages = $v->messages()->all();
+			throw new AlertException(implode("\n", $messages));
 		}
+
+		Mail::send(['text' => 'favorites.email'], [
+			'url' => $input->url,
+			'content' => $input->content,
+			'from' => $input->from,
+		],
+		function($email) use ($input)
+		{
+			$email->to($input->to)->subject($input->subject)->from('info@cateredto.com', 'Catered To');
+		});
 
 		return Response::make('Email sent');
 	}
 
-	public function login()
+	public function login($id)
 	{
-		$user = User::where('login_string', Input::get('u'));
+		$user = User::where('login_string', $id)
+				->first();
+
 		if ($user) {
 			Auth::login($user);
-			return Redirect::url('/#!/favorites');
+			return Redirect::to('/#!/favorites');
 		}
+
+		return Redirect::to('/');
 	}
 
 	protected function randomString($length)

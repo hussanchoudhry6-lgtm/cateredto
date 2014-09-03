@@ -1,3 +1,11 @@
+.modal-button {
+    display: inline-block;
+    width: auto;
+    float: right;
+    line-height: 2.5rem !important;
+    margin-bottom: 0.5rem;
+}
+
 .modal {
 
     .modal-content {
@@ -16,36 +24,60 @@
         .modal-header {
             padding: 0;
 
-            .modal-title {
-                @include font-sub-headings;
+            h3 {
+                font-family: $fontSexyBold;
+                font-size: 2rem;
+                line-height: 2rem;
+                font-style: italic;
                 display: inline-block;
-                padding: 20px 15px 20px 10px;
+                padding: 15px;
                 border-right: 2px solid $primary;
                 text-transform: uppercase;
             }
 
             .glyphicon {
                 color: $primary;
-                font-size: 1.5em;
+                font-size: 1.8em;
+                line-height: 2rem;
+                position: relative;
+                top: 8px;
+                margin-right: 10px;
             }
 
-            .close-button {
-                position: absolute;
-                top: 0;
-                right: 0;
-                font-size: 3rem;
+            .close {
+                font-family: $fontSexy;
+                font-size: 8rem;
+                line-height: 2rem;
                 padding: 20px 20px;
                 color: $grey;
                 border-left: 2px solid $primary;
+
+                text-shadow: none !important;
+                opacity: 1;
+                filter: none;
 
                 &:hover {
                     color: $black;
                 }
             }
         }
+
+        .btn {
+            @extend .button;
+            @extend .modal-button;
+
+            &.btn-primary {
+                @extend .button.orange;
+            }
+        }
+
+        .button {
+            @extend .modal-button;
+        }
     }
 
     &.favorites-send {
+
         .input-line {
             border-bottom: 1px solid $grey;
             margin-bottom: 1rem;
@@ -54,7 +86,7 @@
                 border: none;
                 display: inline;
                 background: transparent;
-                width: 300px;
+                width: 240px;
                 height: auto;
                 margin: 0;
             }
@@ -67,14 +99,6 @@
             border: none;
             background: transparent;
             min-height: 6em;
-            margin-bottom: 0.5rem;
-        }
-
-        .button {
-            display: inline-block;
-            width: auto;
-            float: right;
-            line-height: 2.5rem;
             margin-bottom: 0.5rem;
         }
 

@@ -39,7 +39,7 @@ function($scope,   favorites,   $modal,   $http,   $q)
                     return $http({
                         url: '/favorites-url',
                         method: 'post',
-                        params: {selection: Object.keys($scope.selected)}
+                        params: {selection: Object.keys($scope.selected).join(',')}
                     });
                 }
             }

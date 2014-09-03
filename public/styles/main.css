@@ -218,7 +218,7 @@ header {
   background-color: #EC6C49;
   z-index: 1;
   height: 36px; }
-  @media screen and (min-width: 992px) {
+  @media screen and (min-width: 768px) {
     header {
       height: 24px; } }
   header .navbar {
@@ -307,12 +307,6 @@ header {
         padding: 0 !important;
         margin: 0;
         margin-left: 20px; }
-        @media screen and (max-width: 992px -1) {
-          header .navbar #header-navigation .navbar-nav > li {
-            margin-left: 10px; } }
-        @media screen and (max-width: 768px -1) {
-          header .navbar #header-navigation .navbar-nav > li {
-            margin-left: 0; } }
         header .navbar #header-navigation .navbar-nav > li a {
           line-height: 1.3rem;
           font-size: 1.3rem;
@@ -356,9 +350,11 @@ header {
             header .navbar #header-navigation .navbar-nav .dropdown-menu li a:hover {
               background: #EC6C49;
               color: white; }
-      @media screen and (max-width: 768px -1) {
-        header .navbar #header-navigation.in {
-          max-height: 2000px; } }
+      header .navbar #header-navigation.in {
+        max-height: 2000px; }
+        @media screen and (min-width: 768px) {
+          header .navbar #header-navigation.in {
+            max-height: none; } }
 
 footer {
   position: relative;
@@ -728,8 +724,7 @@ ul.search-nav {
     opacity: 1; }
 
 .thumbnail-villa {
-  margin-bottom: 2rem;
-  padding: 0 10px; }
+  margin-bottom: 2rem; }
   .thumbnail-villa h3 {
     text-align: center;
     margin: .5rem 0;
@@ -808,6 +803,7 @@ ul.search-nav {
       -webkit-transition: left 1s ease;
       transition: left 1s ease;
       position: absolute;
+      padding: 0 10px;
       width: 25%;
       margin: 0;
       left: 0; }
@@ -822,15 +818,20 @@ ul.search-nav {
   height: 80%; }
 .home-page .villa-slideshow .picture-feed-component ul {
   height: 206px; }
+  @media screen and (min-width: 992px) {
+    .home-page .villa-slideshow .picture-feed-component ul {
+      height: 166px; } }
 .home-page .villa-slideshow .picture-feed-component .icon-previous-arrow, .home-page .villa-slideshow .picture-feed-component .carousel .carousel-control.left:before, .carousel .home-page .villa-slideshow .picture-feed-component .carousel-control.left:before, .home-page .villa-slideshow .picture-feed-component .icon-next-arrow, .home-page .villa-slideshow .picture-feed-component .carousel .carousel-control.right:before, .carousel .home-page .villa-slideshow .picture-feed-component .carousel-control.right:before {
   top: 40%; }
-.home-page .villa-slideshow .thumbnail {
-  height: 160px !important;
-  max-width: 240px; }
+.home-page .villa-slideshow .picture-feed-component .thumbnail {
+  height: 120px; }
+  @media screen and (min-width: 992px) {
+    .home-page .villa-slideshow .picture-feed-component .thumbnail {
+      height: 160px; } }
 
 .carousel .carousel-control {
   background-image: none !important;
-  bottom: 20%; }
+  bottom: 15%; }
   .carousel .carousel-control:before {
     position: absolute;
     content: ' ';
@@ -855,13 +856,25 @@ ul.search-nav {
 .carousel .thumbnail-villa {
   margin-bottom: 0; }
   .carousel .thumbnail-villa .thumbnail {
-    width: 90%; }
+    width: 90%;
+    height: 210px;
+    max-width: 335px; }
 
 .villa-grid .thumbnail {
   display: block;
   width: 100%;
-  height: 160px;
-  margin: 0 auto; }
+  margin: 0 auto;
+  max-width: 335px;
+  height: 240px; }
+  @media screen and (min-width: 768px) {
+    .villa-grid .thumbnail {
+      height: 200px; } }
+  @media screen and (min-width: 992px) {
+    .villa-grid .thumbnail {
+      height: 160px; } }
+  @media screen and (min-width: 1200px) {
+    .villa-grid .thumbnail {
+      height: 180px; } }
 
 #villa-rate span {
   display: inline-block; }
@@ -1248,33 +1261,36 @@ a, button {
     text-decoration: none;
     outline: 0; }
 
-.button {
+.button, .modal .modal-content .btn {
   display: block;
   width: 100%;
   height: 100%;
   padding: 0 5px;
   cursor: pointer;
   position: relative;
-  border: 1px solid transparent; }
-  .button.disabled {
+  border: 1px solid transparent;
+  border-radius: 0;
+  -moz-border-radius: 0;
+  -webkit-border-radius: 0; }
+  .button.disabled, .modal .modal-content .disabled.btn {
     cursor: default; }
-    .button.disabled:hover {
+    .button.disabled:hover, .modal .modal-content .disabled.btn:hover {
       background-color: inherit !important; }
-  .button.arrow-left::after, .button.arrow-right::after {
+  .button.arrow-left::after, .modal .modal-content .arrow-left.btn::after, .button.arrow-right::after, .modal .modal-content .arrow-right.btn::after {
     content: ' ';
     position: absolute;
     top: 50%;
     margin-top: -0.5em;
     border: 0.5em solid transparent; }
-  .button.arrow-left::after {
+  .button.arrow-left::after, .modal .modal-content .arrow-left.btn::after {
     border-right-color: #ec6c49;
     left: 0; }
-  .button.arrow-right::after {
+  .button.arrow-right::after, .modal .modal-content .arrow-right.btn::after {
     border-left-color: #ec6c49;
     right: 0; }
-  .button.arrow {
+  .button.arrow, .modal .modal-content .arrow.btn {
     padding-right: 25px !important; }
-    .button.arrow::after {
+    .button.arrow::after, .modal .modal-content .arrow.btn::after {
       content: '';
       position: absolute;
       right: 0.5em;
@@ -1283,7 +1299,7 @@ a, button {
       border: 0.5em solid transparent;
       border-right-color: #ec6c49;
       border-bottom-color: #ec6c49; }
-  .button.white {
+  .button.white, .modal .modal-content .white.btn {
     line-height: 3.8rem;
     font-size: 1.5rem;
     font-weight: 500;
@@ -1295,21 +1311,21 @@ a, button {
     border-color: #b9bbbf;
     background-color: rgba(255, 255, 255, 0.8);
     color: #191919; }
-    .button.white.active {
+    .button.white.active, .modal .modal-content .white.active.btn {
       background-color: #ec6c49;
       color: white;
       border-color: #ec6c49; }
-      .button.white.active.arrow:after {
+      .button.white.active.arrow:after, .modal .modal-content .white.active.arrow.btn:after {
         border-right-color: white;
         border-bottom-color: white; }
-      .button.white.active:hover {
+      .button.white.active:hover, .modal .modal-content .white.active.btn:hover {
         background-color: #e4331a;
         border-color: #e4331a; }
-    .button.white:hover {
+    .button.white:hover, .modal .modal-content .white.btn:hover {
       background: #e9e9ea; }
-    .button.white.small {
+    .button.white.small, .modal .modal-content .white.small.btn {
       line-height: 2rem; }
-  .button.orange {
+  .button.orange, .modal .modal-content .orange.btn, .modal .modal-content .btn.btn-primary {
     line-height: 3.8rem;
     font-size: 1.7rem;
     font-weight: 500;
@@ -1322,14 +1338,14 @@ a, button {
     color: white;
     border-color: #ec6c49;
     text-align: center; }
-    .button.orange.arrow-left::after {
+    .button.orange.arrow-left::after, .modal .modal-content .orange.arrow-left.btn::after, .modal .modal-content .arrow-left.btn.btn-primary::after {
       border-right-color: white; }
-    .button.orange.arrow-right::after {
+    .button.orange.arrow-right::after, .modal .modal-content .orange.arrow-right.btn::after, .modal .modal-content .arrow-right.btn.btn-primary::after {
       border-left-color: white; }
-    .button.orange:hover {
+    .button.orange:hover, .modal .modal-content .orange.btn:hover, .modal .modal-content .btn.btn-primary:hover {
       border-color: #e4331a;
       background-color: #e4331a; }
-  .button.grey {
+  .button.grey, .modal .modal-content .grey.btn {
     line-height: 3.8rem;
     font-size: 2rem;
     font-weight: 500;
@@ -1341,24 +1357,24 @@ a, button {
     background-color: #e9e9ea;
     border-color: #b9bbbf;
     color: #191919; }
-    .button.grey:hover {
+    .button.grey:hover, .modal .modal-content .grey.btn:hover {
       background-color: #b9bbbf; }
-    .button.grey.toggled {
+    .button.grey.toggled, .modal .modal-content .grey.toggled.btn {
       border-color: #ec6c49;
       background-color: #ec6c49;
       color: white; }
-      .button.grey.toggled:hover {
+      .button.grey.toggled:hover, .modal .modal-content .grey.toggled.btn:hover {
         border-color: #e4331a;
         background-color: #e4331a; }
-      .button.grey.toggled .glyphicon {
+      .button.grey.toggled .glyphicon, .modal .modal-content .grey.toggled.btn .glyphicon {
         color: white; }
-    .button.grey .glyphicon {
+    .button.grey .glyphicon, .modal .modal-content .grey.btn .glyphicon {
       color: #ec6c49;
       margin-left: 5px;
       margin-right: 10px; }
-  .button .glyphicon + tiny {
+  .button .glyphicon + tiny, .modal .modal-content .btn .glyphicon + tiny {
     left: 25px; }
-  .button tiny {
+  .button tiny, .modal .modal-content .btn tiny {
     line-height: 0.9rem;
     font-size: 0.9rem;
     font-weight: 500;
@@ -1529,6 +1545,13 @@ a, button {
   height: 10px; }
 
 /* SVG icons css - iconizr.com - ends  */
+.modal-button, .modal .modal-content .btn, .modal .modal-content .button {
+  display: inline-block;
+  width: auto;
+  float: right;
+  line-height: 2.5rem !important;
+  margin-bottom: 0.5rem; }
+
 .modal .modal-content {
   padding: 0;
   border: 2px solid #b9bbbf;
@@ -1541,31 +1564,33 @@ a, button {
     margin-right: 10px; }
   .modal .modal-content .modal-header {
     padding: 0; }
-    .modal .modal-content .modal-header .modal-title {
-      line-height: 1.5rem;
-      font-size: 1.5rem;
-      font-weight: 500;
-      font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
+    .modal .modal-content .modal-header h3 {
+      font-family: Farnham Text Semibold, Helvetica, Arial, sans-serif;
+      font-size: 2rem;
+      line-height: 2rem;
       font-style: italic;
-      letter-spacing: 2.5px;
-      word-spacing: 0;
-      text-transform: uppercase;
       display: inline-block;
-      padding: 20px 15px 20px 10px;
+      padding: 15px;
       border-right: 2px solid #ec6c49;
       text-transform: uppercase; }
     .modal .modal-content .modal-header .glyphicon {
       color: #ec6c49;
-      font-size: 1.5em; }
-    .modal .modal-content .modal-header .close-button {
-      position: absolute;
-      top: 0;
-      right: 0;
-      font-size: 3rem;
+      font-size: 1.8em;
+      line-height: 2rem;
+      position: relative;
+      top: 8px;
+      margin-right: 10px; }
+    .modal .modal-content .modal-header .close {
+      font-family: Farnham Display Light, Helvetica, Arial, sans-serif;
+      font-size: 8rem;
+      line-height: 2rem;
       padding: 20px 20px;
       color: #b9bbbf;
-      border-left: 2px solid #ec6c49; }
-      .modal .modal-content .modal-header .close-button:hover {
+      border-left: 2px solid #ec6c49;
+      text-shadow: none !important;
+      opacity: 1;
+      filter: none; }
+      .modal .modal-content .modal-header .close:hover {
         color: #191919; }
 .modal.favorites-send .input-line {
   border-bottom: 1px solid #b9bbbf;
@@ -1574,7 +1599,7 @@ a, button {
     border: none;
     display: inline;
     background: transparent;
-    width: 300px;
+    width: 240px;
     height: auto;
     margin: 0; }
 .modal.favorites-send textarea {
@@ -1583,12 +1608,6 @@ a, button {
   border: none;
   background: transparent;
   min-height: 6em;
-  margin-bottom: 0.5rem; }
-.modal.favorites-send .button {
-  display: inline-block;
-  width: auto;
-  float: right;
-  line-height: 2.5rem;
   margin-bottom: 0.5rem; }
 .modal.favorites-send .bottom-line {
   font-size: 0.8em; }
