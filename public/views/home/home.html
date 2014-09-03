@@ -20,7 +20,7 @@
         </div>
 
         <div ng-if="isMobile">
-            <carousel interval="corousel.interval">
+            <carousel interval="carousel.interval">
                 <slide class="thumbnail-villa" ng-repeat="villa in search.results.list">
                     <picture info="villa.first_pic" has-special="villa.specials_count" ui-sref="villa.description({slug: villa.slug})"></picture>
                     <h3><a ui-sref="villa.description({slug: villa.slug})" title="{{villa.strName}}">{{villa.strName}}</a></h3>

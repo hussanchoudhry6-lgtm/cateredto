@@ -554,6 +554,11 @@ ul.block-controls {
     transform: translateY(-50%);
     margin: 0; }
 
+@media screen and (max-width: 767px) {
+  #advanced-search .depart .dropdown-menu {
+    left: auto !important;
+    right: 3%; } }
+
 #amenities-form {
   margin-bottom: 2rem; }
   #amenities-form label {
@@ -752,7 +757,11 @@ ul.search-nav {
     width: 100%;
     margin-bottom: 0;
     text-align: center;
-    height: 2rem; }
+    height: 2rem;
+    letter-spacing: 0; }
+    @media screen and (min-width: 992px) {
+      .thumbnail-villa p {
+        letter-spacing: 0.1rem; } }
     .thumbnail-villa p span {
       padding: 0 3%;
       border-left: 1px solid #191919; }
@@ -817,10 +826,10 @@ ul.search-nav {
 .home-page .villa-slideshow .left-nav, .home-page .villa-slideshow .right-nav {
   height: 80%; }
 .home-page .villa-slideshow .picture-feed-component ul {
-  height: 206px; }
+  height: 166px; }
   @media screen and (min-width: 992px) {
     .home-page .villa-slideshow .picture-feed-component ul {
-      height: 166px; } }
+      height: 206px; } }
 .home-page .villa-slideshow .picture-feed-component .icon-previous-arrow, .home-page .villa-slideshow .picture-feed-component .carousel .carousel-control.left:before, .carousel .home-page .villa-slideshow .picture-feed-component .carousel-control.left:before, .home-page .villa-slideshow .picture-feed-component .icon-next-arrow, .home-page .villa-slideshow .picture-feed-component .carousel .carousel-control.right:before, .carousel .home-page .villa-slideshow .picture-feed-component .carousel-control.right:before {
   top: 40%; }
 .home-page .villa-slideshow .picture-feed-component .thumbnail {
@@ -1207,6 +1216,13 @@ ul.search-nav {
     #masthead #details #quick-search {
       padding-right: 1.6rem;
       border-right: 2px solid #ec6c49; }
+      #masthead #details #quick-search .depart .dropdown-menu {
+        left: auto !important;
+        right: 3%; }
+      #masthead #details #quick-search #specific-villa-search {
+        position: absolute;
+        height: 2.5em;
+        z-index: 1; }
       #masthead #details #quick-search #home-search-button {
         margin-top: 0.6rem; }
       @media screen and (min-width: 768px) {
@@ -1261,6 +1277,9 @@ a, button {
     text-decoration: none;
     outline: 0; }
 
+.btn.btn-success, .btn.btn-info, .btn.btn-danger {
+  line-height: 1.5 !important; }
+
 .button, .modal .modal-content .btn {
   display: block;
   width: 100%;
@@ -1299,7 +1318,7 @@ a, button {
       border: 0.5em solid transparent;
       border-right-color: #ec6c49;
       border-bottom-color: #ec6c49; }
-  .button.white, .modal .modal-content .white.btn {
+  .button.white, .btn.btn-success, .btn.btn-info, .btn.btn-danger, .modal .modal-content .white.btn {
     line-height: 3.8rem;
     font-size: 1.5rem;
     font-weight: 500;
@@ -1311,19 +1330,19 @@ a, button {
     border-color: #b9bbbf;
     background-color: rgba(255, 255, 255, 0.8);
     color: #191919; }
-    .button.white.active, .modal .modal-content .white.active.btn {
+    .button.white.active, .active.btn.btn-success, .active.btn.btn-info, .active.btn.btn-danger, .modal .modal-content .white.active.btn {
       background-color: #ec6c49;
       color: white;
       border-color: #ec6c49; }
-      .button.white.active.arrow:after, .modal .modal-content .white.active.arrow.btn:after {
+      .button.white.active.arrow:after, .active.arrow.btn.btn-success:after, .active.arrow.btn.btn-info:after, .active.arrow.btn.btn-danger:after, .modal .modal-content .white.active.arrow.btn:after {
         border-right-color: white;
         border-bottom-color: white; }
-      .button.white.active:hover, .modal .modal-content .white.active.btn:hover {
+      .button.white.active:hover, .active.btn.btn-success:hover, .active.btn.btn-info:hover, .active.btn.btn-danger:hover, .modal .modal-content .white.active.btn:hover {
         background-color: #e4331a;
         border-color: #e4331a; }
-    .button.white:hover, .modal .modal-content .white.btn:hover {
+    .button.white:hover, .btn.btn-success:hover, .btn.btn-info:hover, .btn.btn-danger:hover, .modal .modal-content .white.btn:hover {
       background: #e9e9ea; }
-    .button.white.small, .modal .modal-content .white.small.btn {
+    .button.white.small, .small.btn.btn-success, .small.btn.btn-info, .small.btn.btn-danger, .modal .modal-content .white.small.btn {
       line-height: 2rem; }
   .button.orange, .modal .modal-content .orange.btn, .modal .modal-content .btn.btn-primary {
     line-height: 3.8rem;

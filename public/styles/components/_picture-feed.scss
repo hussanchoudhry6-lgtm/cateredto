@@ -76,10 +76,10 @@
     .picture-feed-component {
 
         ul {
-            height: 206px;
+            height: 166px;
 
             @media screen and (min-width: $screen-md-min) {
-                height: 166px;
+                height: 206px;
             }
         }
 

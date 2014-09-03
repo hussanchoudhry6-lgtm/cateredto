@@ -4,7 +4,7 @@ angular.module('cateredTo')
 .controller('PageCtrl', [
 
         '$scope', '$sce', 'properties', 'page', '$rootScope',
-function($scope,   $sce,   properties,   page, $rootScope)
+function($scope,   $sce,   properties,   page,   $rootScope)
 {
     $scope.page = page;
     $scope.page.trustedHtml = $sce.trustAsHtml(page.content);

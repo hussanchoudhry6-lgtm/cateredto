@@ -34,7 +34,18 @@
     }
 }
 
-#amenities-form{
+#advanced-search {
+
+    @media screen and (max-width: $screen-sm-min - 1) {
+
+        .depart .dropdown-menu {
+            left: auto !important;
+            right: 3%;
+        }
+    }
+}
+
+#amenities-form {
     margin-bottom: 2rem;
 
     label {

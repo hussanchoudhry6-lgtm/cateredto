@@ -147,6 +147,19 @@
             padding-right: 1.6rem;
             border-right: 2px solid $primary;
 
+            .depart {
+                .dropdown-menu {
+                    left: auto !important;
+                    right: 3%;
+                }
+            }
+
+            #specific-villa-search {
+                position: absolute;
+                height: 2.5em;
+                z-index: 1;
+            }
+
             #home-search-button {
                 margin-top: 0.6rem;
             }

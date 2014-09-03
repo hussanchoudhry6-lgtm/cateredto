@@ -118,7 +118,7 @@
                                     </a>
                                 </li>
 
-                                <li>
+                                <li class="depart">
                                     <a ng-click="search.open($event, 'checkout')" class="button arrow white" ng-class="{active: search.args.checkout}"
                                             datepicker-popup="dd-MMMM-yyyy" ng-model="search.args.checkout"
                                             is-open="search.isopen.checkout" datepicker-options="search.dateOptions" min-date="search.tomorrow" close-text="Close">
@@ -142,7 +142,8 @@
                                         Villa Name
                                         <tiny>{{ search.specific.strName }}</tiny>
                                     </a>
-                                    <input type="text" ng-model="search.specific" style="position: absolute;" ng-show="search.isopen.name"
+                                    <input type="text" ng-model="search.specific" ng-show="search.isopen.name"
+                                            id="specific-villa-search"
                                             ng-blur="search.isopen.name = false;"
                                             typeahead="villa as villa.strName for villa in search.results.list | filter:{strName: $viewValue} | limitTo:5"
                                             typeahead-editable="false"
