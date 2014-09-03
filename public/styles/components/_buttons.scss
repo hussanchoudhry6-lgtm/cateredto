@@ -72,10 +72,17 @@ a, button {
 
         &.active {
             background-color: $primary;
+            color: $white;
+            border-color: $primary;
 
             &.arrow:after {
                 border-right-color: $white;
                 border-bottom-color: $white
+            }
+
+            &:hover {
+                background-color: $primary-dark;
+                border-color: $primary-dark;
             }
         }
 

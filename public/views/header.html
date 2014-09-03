@@ -16,7 +16,7 @@
                <span class="icon-bar"></span>
                <span class="icon-bar"></span>
             </button >
-            <a class="brand hidden-xs" href="#">On island experts since 1989</a>
+            <a class="brand hidden-xs" href="#">On island experts since 1<drop>9</drop>8<drop>9</drop></a>
             <a class="brand visible-xs" href="#">Catered To - st. John</a>
         </div>
 
@@ -56,7 +56,7 @@
 <!-- masthead -->
 <section id="masthead" class="contain-padding transition push-bottom">
     <!-- row -->
-    <div class="row">
+    <div class="clearfix">
         <div class="logo hidden-xs">
             <a ui-sref="home">
                 <h1 class="icon icon-catered-to-logo icon-catered-to-logo-dims">Catered to, st.John</h1>
@@ -64,7 +64,7 @@
         </div>
 
         <!-- pull-right -->
-        <div id="details" class="col-md-6 col-md-offset-6">
+        <div id="details">
 
             <h2 class="lg hidden-xs">VACATION VILLAS <span>of</span> ST. JOHN, USVI</h2>
 
@@ -78,7 +78,7 @@
                     <div id="contacts">
                         <p class="tel">800-424-6641</p>
                         <p class="tel">340-776-6641</p>
-                        <a href="mailto:info@cateredto.com">info@cateredto.com</a>
+                        <a class="mailto" href="mailto:info@cateredto.com">info@cateredto.com</a>
                     </div>
                 </div>
 
@@ -102,8 +102,9 @@
             <div ng-show="isHome" class="search-block">
                 <!-- row -->
                 <h2 class="sub-heading">SEARCH OUR VACATION VILLAS</h2>
+
                 <div id="quick-search" class="orange-border left clearfix">
-                    <ul class="row list-unstyled list-inline">
+                    <ul class="row list-unstyled">
                         <li class="col-sm-8 col-xs-12">
 
                             <ul class="block-controls clearfix">
@@ -127,7 +128,7 @@
                                 </li>
 
                                 <li dropdown is-open="search.isopen.beds">
-                                    <a class="dropdown-toggle button arrow white" ng-class="{active: search.args.beds}">{{ search.args.beds }} Beds</a>
+                                    <a class="dropdown-toggle button arrow white" ng-class="{active: search.args.beds}">{{ search.args.beds }} Bedrooms</a>
                                     <ul class="dropdown-menu" role="menu" aria-label="number of bedrooms">
                                         <li><a ng-click="search.args.beds = null; search.isopen.beds = false;">Any</a></li>
                                         <li ng-repeat="n in [] | range : 1 : 6">
@@ -144,13 +145,14 @@
                                     <input type="text" ng-model="search.specific" style="position: absolute;" ng-show="search.isopen.name"
                                             ng-blur="search.isopen.name = false;"
                                             typeahead="villa as villa.strName for villa in search.results.list | filter:{strName: $viewValue} | limitTo:5"
+                                            typeahead-editable="false"
                                             placeholder="Enter villa name" focus-me="search.isopen.name" />
 
                                 </li>
                             </ul>
                         </li>
                         <li class="col-sm-4 col-xs-12">
-                            <a class="button orange" ng-click="searchOrGo()">{{search.specific.slug ? 'Go' : 'Search'}}</a>
+                            <a class="button orange" id="home-search-button" ng-click="searchOrGo()">{{search.specific.slug ? 'Go' : 'Search'}}</a>
                         </li>
                     </ul>
                     <!-- <ul id="search" class="block-controls">

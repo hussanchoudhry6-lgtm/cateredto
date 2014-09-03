@@ -4,8 +4,8 @@ h1, h2, h3, h4, h5, p, address {
   margin: 0; }
 
 h1 {
-  line-height: 2.5rem;
-  font-size: 2.5rem;
+  line-height: 2.4rem;
+  font-size: 2.4rem;
   font-weight: 500;
   font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -142,12 +142,8 @@ sup {
     padding-right: 1em !important;
     letter-spacing: 0.3rem; }
 
-@media screen and (max-width: 992px) {
-  html {
-    font-size: 9px; } }
-@media screen and (max-width: 768px) {
-  html {
-    font-size: 9px; } }
+html {
+  font-size: 9px; }
 
 body {
   background: url("../images/bground.jpg");
@@ -159,7 +155,7 @@ body {
   letter-spacing: 1px;
   word-spacing: 0;
   text-transform: initial;
-  color: black; }
+  color: #191919; }
   body #content {
     position: relative;
     margin-bottom: 200px;
@@ -167,12 +163,13 @@ body {
     background-color: #FFF;
     background-repeat: no-repeat;
     background-size: contain;
+    background-position-y: -110px;
     -webkit-box-shadow: 0px 0px 38px 5px rgba(163, 162, 161, 0.9);
     -moz-box-shadow: 0px 0px 38px 5px rgba(163, 162, 161, 0.9);
     box-shadow: 0px 0px 38px 5px rgba(163, 162, 161, 0.9); }
-    @media screen and (max-width: 992px) {
+    @media screen and (min-width: 992px) {
       body #content {
-        background-position-y: -110px; } }
+        background-position-y: 0; } }
     body #content > div {
       min-height: 260px; }
     body #content #body-content-container {
@@ -218,12 +215,12 @@ body {
 
 header {
   position: relative;
-  height: 24px;
   background-color: #EC6C49;
-  z-index: 1; }
-  @media screen and (max-width: 992px) {
+  z-index: 1;
+  height: 36px; }
+  @media screen and (min-width: 992px) {
     header {
-      height: 36px; } }
+      height: 24px; } }
   header .navbar {
     height: 100%;
     margin: 0;
@@ -233,7 +230,7 @@ header {
       line-height: 1.5rem;
       font-size: 1.5rem;
       font-weight: 500;
-      font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
+      font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
       font-style: italic;
       letter-spacing: 1.6px;
       word-spacing: 0;
@@ -246,7 +243,14 @@ header {
       transform: translateY(-50%);
       margin: 0;
       padding: 0;
-      position: absolute; }
+      position: absolute;
+      letter-spacing: 0.6px; }
+      @media screen and (min-width: 992px) {
+        header .navbar .brand {
+          letter-spacing: 1.6px; } }
+      header .navbar .brand drop {
+        position: relative;
+        top: 0.15em; }
     header .navbar .navbar-header button {
       margin: 0;
       padding: 7px;
@@ -266,12 +270,13 @@ header {
       line-height: 0;
       text-align: right;
       float: right;
+      width: 470px;
       -webkit-transition: max-height 300ms ease-in-out;
       -moz-transition: max-height 300ms ease-in-out;
       -ms-transition: max-height 300ms ease-in-out;
       -o-transition: max-height 300ms ease-in-out;
       transition: max-height 300ms ease-in-out; }
-      @media screen and (max-width: 768px) {
+      @media screen and (max-width: 767px) {
         header .navbar #header-navigation {
           position: absolute;
           top: 36px;
@@ -279,6 +284,7 @@ header {
           right: -31px;
           background: #EC6C49;
           max-height: 0;
+          width: auto;
           -webkit-transform: none; }
           header .navbar #header-navigation ul {
             width: 100%;
@@ -300,11 +306,11 @@ header {
       header .navbar #header-navigation .navbar-nav > li {
         padding: 0 !important;
         margin: 0;
-        margin-left: 35px; }
-        @media screen and (max-width: 992px) {
+        margin-left: 20px; }
+        @media screen and (max-width: 992px -1) {
           header .navbar #header-navigation .navbar-nav > li {
             margin-left: 10px; } }
-        @media screen and (max-width: 768px) {
+        @media screen and (max-width: 768px -1) {
           header .navbar #header-navigation .navbar-nav > li {
             margin-left: 0; } }
         header .navbar #header-navigation .navbar-nav > li a {
@@ -350,7 +356,7 @@ header {
             header .navbar #header-navigation .navbar-nav .dropdown-menu li a:hover {
               background: #EC6C49;
               color: white; }
-      @media screen and (max-width: 768px) {
+      @media screen and (max-width: 768px -1) {
         header .navbar #header-navigation.in {
           max-height: 2000px; } }
 
@@ -630,7 +636,7 @@ ul.search-nav {
       font-size: 0.7em;
       line-height: 1.8;
       background-color: #e9e9ea;
-      color: black;
+      color: #191919;
       padding: 0 5px; }
       ul.search-nav li a:hover {
         background-color: #b9bbbf; }
@@ -722,7 +728,8 @@ ul.search-nav {
     opacity: 1; }
 
 .thumbnail-villa {
-  margin-bottom: 2rem; }
+  margin-bottom: 2rem;
+  padding: 0 10px; }
   .thumbnail-villa h3 {
     text-align: center;
     margin: .5rem 0;
@@ -736,7 +743,7 @@ ul.search-nav {
       letter-spacing: 0;
       word-spacing: 0;
       text-transform: initial;
-      color: black; }
+      color: #191919; }
   .thumbnail-villa p {
     line-height: 1rem;
     font-size: 1rem;
@@ -753,7 +760,7 @@ ul.search-nav {
     height: 2rem; }
     .thumbnail-villa p span {
       padding: 0 3%;
-      border-left: 1px solid black; }
+      border-left: 1px solid #191919; }
       .thumbnail-villa p span:first-child {
         border-left: 0; }
 
@@ -805,11 +812,10 @@ ul.search-nav {
       margin: 0;
       left: 0; }
       .picture-feed-component ul li .thumbnail {
-        width: 90%;
+        width: 100%;
         display: block;
         margin: 0 auto;
         padding: 0.5rem;
-        width: 90%;
         height: 100px; }
 
 .home-page .villa-slideshow .left-nav, .home-page .villa-slideshow .right-nav {
@@ -893,7 +899,7 @@ ul.search-nav {
   letter-spacing: 1px;
   word-spacing: 0;
   text-transform: initial;
-  color: #4d4d4d; }
+  color: #666666; }
 
 .villa-details-page .villa-name {
   line-height: 3rem;
@@ -918,7 +924,7 @@ ul.search-nav {
   display: inline-block; }
   .villa-details-page .villa-stats span {
     padding: 1px 10px;
-    border-left: 1px solid black; }
+    border-left: 1px solid #191919; }
     .villa-details-page .villa-stats span:first-child {
       border: none; }
       @media screen and (max-width: 768px) {
@@ -1066,9 +1072,8 @@ ul.search-nav {
   #masthead .logo {
     position: absolute;
     top: 0;
-    left: 50%;
-    margin-left: -25%; }
-    @media screen and (min-width: 993px) {
+    left: 50%; }
+    @media screen and (min-width: 992px) {
       #masthead .logo {
         left: 0;
         margin: 0; } }
@@ -1076,145 +1081,161 @@ ul.search-nav {
       width: 236px;
       height: 145px;
       margin-top: 21px;
-      margin-left: 0;
+      margin-left: -50%;
       text-indent: -9999px; }
       @media screen and (min-width: 992px) {
         #masthead .logo .icon-catered-to-logo-dims {
-          margin-left: 23px; } }
-  @media screen and (max-width: 992px) {
-    #masthead #details {
-      margin-top: 30rem; } }
-  @media screen and (max-width: 768px) {
-    #masthead #details {
-      margin-top: 12rem; } }
-  #masthead #details .lg {
-    line-height: 2.5rem;
-    font-size: 2.5rem;
-    font-weight: 500;
-    font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
-    font-style: normal;
-    letter-spacing: 0.5px;
-    word-spacing: 0;
-    text-transform: uppercase;
-    margin: 32px 0 28px 0; }
-    #masthead #details .lg span {
-      font-variant: small-caps;
-      text-transform: initial; }
-    @media screen and (max-width: 1200px) {
-      #masthead #details .lg {
-        text-align: center;
-        font-size: 2.2rem; } }
-  #masthead #details .unit .top-wrap {
-    float: left;
-    width: 60%; }
-    #masthead #details .unit .top-wrap #temperature {
-      line-height: 5rem;
-      font-size: 5rem;
+          margin-left: 50px; } }
+  #masthead #details {
+    width: 100%;
+    margin-top: 12rem;
+    float: right; }
+    @media screen and (min-width: 768px) {
+      #masthead #details {
+        width: 470px;
+        margin-top: 24rem; } }
+    @media screen and (min-width: 992px) {
+      #masthead #details {
+        margin-top: 0; } }
+    #masthead #details .lg {
+      line-height: 2.4rem;
+      font-size: 2.4rem;
       font-weight: 500;
       font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
       font-style: normal;
-      letter-spacing: 0;
-      word-spacing: 0;
-      text-transform: initial;
-      margin-top: -4px !important;
-      margin-bottom: 2px !important; }
-      #masthead #details .unit .top-wrap #temperature span {
-        line-height: 1;
-        font-size: 12px; }
-    #masthead #details .unit .top-wrap #weather {
-      width: 33%;
-      display: inline-block;
-      padding: 0;
-      margin: 0; }
-    #masthead #details .unit .top-wrap #contacts {
-      line-height: 2rem;
-      font-size: 1.4rem;
-      font-weight: 500;
-      font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
-      font-style: normal;
-      letter-spacing: 1.5px;
-      word-spacing: 0;
-      text-transform: initial;
-      position: relative;
-      width: 60%;
-      height: 100%;
-      display: inline-block;
-      vertical-align: top; }
-      #masthead #details .unit .top-wrap #contacts p {
-        margin: 0; }
-      #masthead #details .unit .top-wrap #contacts a {
-        display: inline-block;
-        margin-top: 10px; }
-  #masthead #details .unit #social {
-    float: left;
-    width: 40%;
-    margin-right: 0px !important; }
-    #masthead #details .unit #social #share {
-      margin-bottom: 6px;
-      display: inline-block; }
-    #masthead #details .unit #social .full-width {
-      margin: 5px 0;
-      overflow: auto; }
-      #masthead #details .unit #social .full-width div {
-        float: left;
-        margin-right: 2px; }
-    #masthead #details .unit #social #subscribe {
-      line-height: 1.1rem;
-      font-size: 1rem;
-      font-weight: 600;
-      font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
-      font-style: normal;
-      letter-spacing: 1px;
-      word-spacing: 0;
-      text-transform: initial;
-      position: relative;
-      display: block;
-      width: 100%;
-      padding: 4px;
-      background-color: #fff;
-      border: 1px solid #3C3C3B; }
-      #masthead #details .unit #social #subscribe:hover {
-        color: #fff;
-        background-color: #EC6C49; }
-      #masthead #details .unit #social #subscribe .icon-crosshair-dims {
-        position: absolute;
-        right: 3px;
-        top: 3px; }
-      #masthead #details .unit #social #subscribe .icon-social-count {
-        margin-right: 5px !important; }
-  #masthead #details #masthead-strapline {
-    line-height: 4rem;
-    font-size: 4rem;
-    font-weight: 500;
-    font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
-    font-style: italic;
-    letter-spacing: 1.5px;
-    word-spacing: 0;
-    text-transform: initial;
-    margin-top: 12.6rem;
-    margin-bottom: 4.5rem;
-    display: block; }
-    @media screen and (max-width: 1200px) {
-      #masthead #details #masthead-strapline {
-        margin-top: 3.6rem;
-        margin-bottom: 0.5rem; } }
-    @media screen and (max-width: 768px) {
-      #masthead #details #masthead-strapline {
-        display: none; } }
-    #masthead #details #masthead-strapline small {
-      line-height: 1.8rem;
-      font-size: 1.8rem;
-      font-weight: 500;
-      font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
-      font-style: italic;
-      letter-spacing: 1.3px;
+      letter-spacing: 0.5px;
       word-spacing: 0;
       text-transform: uppercase;
-      margin-top: 1.5rem;
-      display: block;
-      text-align: right; }
-    #masthead #details #masthead-strapline::before, #masthead #details #masthead-strapline::after {
-      content: ''; }
+      margin: 32px 0 28px 0;
+      border-left: 2px solid transparent; }
+      #masthead #details .lg span {
+        font-variant: small-caps;
+        text-transform: initial; }
+    #masthead #details .unit .top-wrap {
+      float: left;
+      width: 60%; }
+      #masthead #details .unit .top-wrap #temperature {
+        line-height: 5rem;
+        font-size: 5rem;
+        font-weight: 500;
+        font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+        font-style: normal;
+        letter-spacing: 0;
+        word-spacing: 0;
+        text-transform: initial;
+        margin-top: -4px !important;
+        margin-bottom: 2px !important; }
+        #masthead #details .unit .top-wrap #temperature span {
+          line-height: 1;
+          font-size: 12px; }
+      #masthead #details .unit .top-wrap #weather {
+        width: 33%;
+        display: inline-block;
+        padding: 0;
+        margin: 0; }
+      #masthead #details .unit .top-wrap #contacts {
+        line-height: 2rem;
+        font-size: 1.4rem;
+        font-weight: 500;
+        font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+        font-style: normal;
+        letter-spacing: 1.5px;
+        word-spacing: 0;
+        text-transform: initial;
+        position: relative;
+        width: 60%;
+        height: 100%;
+        display: inline-block;
+        vertical-align: top; }
+        #masthead #details .unit .top-wrap #contacts p {
+          margin: 0; }
+        #masthead #details .unit .top-wrap #contacts a {
+          display: inline-block;
+          margin-top: 10px; }
+          #masthead #details .unit .top-wrap #contacts a.mailto {
+            letter-spacing: 0; }
+    #masthead #details .unit #social {
+      float: left;
+      width: 40%;
+      margin-right: 0px !important; }
+      #masthead #details .unit #social #share {
+        margin-bottom: 6px;
+        display: inline-block; }
+      #masthead #details .unit #social .full-width {
+        margin: 5px 0;
+        overflow: auto; }
+        #masthead #details .unit #social .full-width div {
+          float: left;
+          margin-right: 2px; }
+      #masthead #details .unit #social #subscribe {
+        line-height: 1.1rem;
+        font-size: 1rem;
+        font-weight: 600;
+        font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+        font-style: normal;
+        letter-spacing: 1px;
+        word-spacing: 0;
+        text-transform: initial;
+        position: relative;
+        display: block;
+        width: 100%;
+        padding: 4px;
+        background-color: #fff;
+        border: 1px solid #3C3C3B; }
+        #masthead #details .unit #social #subscribe:hover {
+          color: #fff;
+          background-color: #EC6C49; }
+        #masthead #details .unit #social #subscribe .icon-crosshair-dims {
+          position: absolute;
+          right: 3px;
+          top: 3px; }
+        #masthead #details .unit #social #subscribe .icon-social-count {
+          margin-right: 5px !important; }
+    #masthead #details #quick-search {
+      padding-right: 1.6rem;
+      border-right: 2px solid #ec6c49; }
+      #masthead #details #quick-search #home-search-button {
+        margin-top: 0.6rem; }
+      @media screen and (min-width: 768px) {
+        #masthead #details #quick-search {
+          padding-right: 0;
+          border-right: 0; }
+          #masthead #details #quick-search #home-search-button {
+            margin-top: 0; } }
+    #masthead #details #masthead-strapline {
+      line-height: 3.6rem;
+      font-size: 3.6rem;
+      font-weight: 500;
+      font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
+      font-style: italic;
+      letter-spacing: 2.5px;
+      word-spacing: 0;
+      text-transform: initial;
+      color: #3c3c3c;
+      display: none;
+      margin-top: 3.6rem;
+      margin-bottom: 0.5rem; }
+      @media screen and (min-width: 768px) {
+        #masthead #details #masthead-strapline {
+          display: block; } }
+      @media screen and (min-width: 1200px) {
+        #masthead #details #masthead-strapline {
+          margin-top: 12.6rem;
+          margin-bottom: 4.5rem; } }
+      #masthead #details #masthead-strapline small {
+        line-height: 1.8rem;
+        font-size: 1.8rem;
+        font-weight: 500;
+        font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+        font-style: italic;
+        letter-spacing: 1.3px;
+        word-spacing: 0;
+        text-transform: uppercase;
+        margin-top: 1.5rem;
+        display: block;
+        text-align: right; }
+      #masthead #details #masthead-strapline::before, #masthead #details #masthead-strapline::after {
+        content: ''; }
 
 a, button {
   color: #EC6C49;
@@ -1273,12 +1294,17 @@ a, button {
     text-transform: uppercase;
     border-color: #b9bbbf;
     background-color: rgba(255, 255, 255, 0.8);
-    color: black; }
+    color: #191919; }
     .button.white.active {
-      background-color: #ec6c49; }
+      background-color: #ec6c49;
+      color: white;
+      border-color: #ec6c49; }
       .button.white.active.arrow:after {
         border-right-color: white;
         border-bottom-color: white; }
+      .button.white.active:hover {
+        background-color: #e4331a;
+        border-color: #e4331a; }
     .button.white:hover {
       background: #e9e9ea; }
     .button.white.small {
@@ -1314,7 +1340,7 @@ a, button {
     text-transform: uppercase;
     background-color: #e9e9ea;
     border-color: #b9bbbf;
-    color: black; }
+    color: #191919; }
     .button.grey:hover {
       background-color: #b9bbbf; }
     .button.grey.toggled {
@@ -1540,7 +1566,7 @@ a, button {
       color: #b9bbbf;
       border-left: 2px solid #ec6c49; }
       .modal .modal-content .modal-header .close-button:hover {
-        color: black; }
+        color: #191919; }
 .modal.favorites-send .input-line {
   border-bottom: 1px solid #b9bbbf;
   margin-bottom: 1rem; }
@@ -1571,7 +1597,7 @@ a, button {
   position: relative;
   display: inline-block;
   background: white;
-  border: 1px solid black;
+  border: 1px solid #191919;
   padding: 5px;
   margin-bottom: 2rem !important; }
   .blog-page .search-field input {
@@ -1585,9 +1611,9 @@ a, button {
     color: #ec6c49;
     cursor: pointer; }
     .blog-page .search-field .glyphicon:hover {
-      color: black; }
+      color: #191919; }
 .blog-page .category-filter a {
-  color: black; }
+  color: #191919; }
   .blog-page .category-filter a:hover, .blog-page .category-filter a.active {
     color: #ec6c49; }
 .blog-page .thumbnail-blog.listings {
@@ -1702,7 +1728,7 @@ a, button {
         background-color: #ec6c49;
         border-color: #ec6c49; }
       .booking .progress-track .steps .step.active .step-label {
-        color: black; }
+        color: #191919; }
 .booking .terms-and-conditions {
   padding: 3rem 10%; }
   .booking .terms-and-conditions h3 {

@@ -55,16 +55,16 @@
 
 // On island experts since 1989
 @mixin header-strapline {
-    @include fonts($font:'Farnham Text Semibold', $size:1.5rem, $ls:1.6px, $i:italic);
+    @include fonts($size:1.5rem, $ls:1.6px, $i:italic);
     color: $white;
 }
 // VACATION VILLAS of ST. JOHN, USVI
-@mixin font-h1 {
-    @include fonts($size:2.5rem, $upper:true, $ls:0.5px);
+@mixin font-h1 () {
+    @include fonts($size: 2.4rem, $upper:true, $ls:0.5px);
 }
 // Whatever your Holiday desires, we cater to you.
 @mixin strapline {
-    @include fonts($font:'Farnham Text Semibold', $size:4rem, $i:italic, $ls:1.5px);
+    @include fonts($font:'Farnham Text Semibold', $size:3.6rem, $i:italic, $ls:2.5px);
 }
 @mixin strapline-small {
     @include fonts($size:1.8rem, $upper:true, $i:italic, $ls:1.3px);
