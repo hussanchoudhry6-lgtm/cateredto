@@ -86,6 +86,7 @@ Route::resource('pages', 'PageController', array(
 ////
 // Misc (tnc's, policies)
 Route::get('content/{name}', 'ContentController@show');
+Route::post('contact', 'ContactController@sendContactEmail');
 
 
 ////

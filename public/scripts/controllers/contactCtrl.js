@@ -6,22 +6,21 @@ angular.module('cateredTo')
         '$scope', '$http',
 function($scope,   $http)
 {
-    $scope.form = {};
+    $scope.sent = false;
+    $scope.form = {
+        name: null,
+        phone: null,
+        email: null,
+        comment: null,
+    };
 
-    $scope.sendForm = function () {
-
-        var now = new Date();
-        var subject = 'Contact form [' + now.format("m/dd/yy") + ']' ;
-        var from = $scope.form.strName;
-        var message = $scope.form.strComment;
-        var email = $scope.form.strEmail;
-
-        // var data = { form: from, email: email, subject: subject, message: message };
-
-        // $http.post('url', data).success(function () {
-        //     $scope.sent = true;
-        // })
+    $scope.sendEmail = function ()
+    {
+        $http.post('/contact', $scope.form)
+        .success(function()
+        {
+            $scope.sent = true;
+        });
     }
-
 
 }]);

@@ -123,14 +123,14 @@ class FavoriteController extends ResourceController
 			throw new AlertException(implode("\n", $messages));
 		}
 
-		Mail::send(['text' => 'favorites.email'], [
+		Mail::send(['text' => 'email.favorites'], [
 			'url' => $input->url,
 			'content' => $input->content,
 			'from' => $input->from,
 		],
 		function($email) use ($input)
 		{
-			$email->to($input->to)->subject($input->subject)->from('info@cateredto.com', 'Catered To');
+			$email->to($input->to)->subject($input->subject);
 		});
 
 		return Response::make('Email sent');
