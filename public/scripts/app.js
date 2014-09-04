@@ -103,7 +103,7 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
                 });
             },
             images: function($http) {
-                return $http.get('/villa-images?n=5').then(function(response)
+                return $http.get('/villa-images?n=3').then(function(response)
                 {
                     return response.data;
                 });

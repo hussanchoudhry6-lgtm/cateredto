@@ -214,7 +214,8 @@ body {
         padding-left: 20px;
         text-indent: -20px; }
       body #content #body-content-container .wysiwyg-wrap ul {
-        padding-left: 30px; }
+        padding-left: 30px;
+        margin-bottom: 20px; }
       body #content #body-content-container .view-container {
         position: relative;
         min-height: 300px; }
