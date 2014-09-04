@@ -3,8 +3,8 @@
 angular.module('cateredTo')
 .controller('VillaCtrl', [
 
-        '$scope', '$state',  '$modal', 'villa', 'Booking', '$filter', 'Favorite',
-function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite) {
+        '$scope', '$state',  '$modal', 'villa', 'Booking', '$filter', 'Favorite', 'ErrorHandler',
+function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,   ErrorHandler) {
 
     function init()
     {
@@ -18,6 +18,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
     });
 
     $scope.villa = villa;
+    $scope.errorHandler = ErrorHandler;
     $scope.selected = {
         picture: villa.pictures[0],
         offset: 0
@@ -31,7 +32,8 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
         checkin: $scope.search.args.checkin,
         checkout: $scope.search.args.checkout,
         intAdults: $scope.search.args.adults,
-        intChildren: $scope.search.args.children
+        intChildren: $scope.search.args.children,
+        intNights: 0
     };
 
     $scope.openFloorplan = function (argument) {
@@ -44,8 +46,17 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
     $scope.saveFavorite = function() {
         var favorite = new Favorite();
         favorite.property_id = $scope.villa.id;
-        favorite.$save(function(){
-            $scope.saved = true;
+        favorite.$save(function()
+        {
+            $scope.villa.favorite = favorite;
+        });
+    }
+
+    $scope.deleteFavorite = function() {
+        var favorite = new Favorite($scope.villa.favorite);
+        favorite.$delete(function()
+        {
+            $scope.villa.favorite = null;
         });
     }
 
@@ -58,9 +69,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
         booking.intNights   = $scope.details.intNights;
         booking.intAdults   = $scope.details.intAdults;
         booking.intChildren = $scope.details.intChildren;
-        booking.strPromotionCode = $scope.details.strPromotionCode;
 
-        $scope.loading(true);
         return booking.$create(
             function()
             {
@@ -213,6 +222,15 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
         return false;
     }
 
+    $scope.dateDisabled = function(date, mode)
+    {
+        if (mode != 'day') {
+            return false;
+        }
+
+        return bookedType(date) == 'reserved';
+    }
+
     function isWithinSelection(date)
     {
         var d = $scope.details;
@@ -234,7 +252,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
     function daysBetween(checkin, checkout)
     {
         if (!checkin || !checkout) {
-            return null;
+            return 0;
         }
 
         var one = new Date(checkin.getFullYear(), checkin.getMonth(), checkin.getDate());

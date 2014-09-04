@@ -5,15 +5,20 @@ class Favorite extends Eloquent
 	protected $fillable = ['id', 'property_id'];
 
 
-	public function isSaved($property_id, $session_id)
+	public function scopeMine($query)
 	{
-		return $this->where('property_id', $property_id)
-					->where('id', $session_id)
-					->count();
+		$user = Auth::user();
+		if ($user) {
+			$query->where('user_id', $user->id);
+		}
+		else {
+			$query->whereRaw('1=2');
+		}
 	}
 
-	public function properties()
+	public function property()
 	{
-		return $this->belongsToMany('Property', 'favorites', 'id', 'property_id');
+		return $this->belongsTo('Property')
+				->vague();
 	}
 }

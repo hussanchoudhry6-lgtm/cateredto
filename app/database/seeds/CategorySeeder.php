@@ -4,7 +4,7 @@ class CategorySeeder extends Seeder {
 
     public function run()
     {
-        $date = date('Y-m-d H:i:s');
+        DB::table('categories')->truncate();
 
         $models = [
             [

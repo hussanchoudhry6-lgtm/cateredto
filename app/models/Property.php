@@ -57,7 +57,8 @@ class Property extends UniqueRefModel
             'nonAvailDates',
             'seasonRates',
             'reviews',
-            'specials'
+            'specials',
+            'favorite'
         );
     }
 
@@ -129,14 +130,15 @@ class Property extends UniqueRefModel
     public function pictures()
     {
         return $this->picList()
-                ->where('strImageName', 'not like', '%Floorplan%');
+                ->standard()
+                ->floorplan(false);
     }
 
     public function firstPic()
     {
         return $this->hasOne('PictureInfo')
-                ->select('property_id', 'thumbURL')
-                ->where('strImageName', 'not like', '%Floorplan%')
+                ->standard()
+                ->floorplan(false)
                 ->orderBy('id', 'desc')
                 ->groupBy('property_id');
     }
@@ -144,7 +146,8 @@ class Property extends UniqueRefModel
     public function floorplan()
     {
         return $this->hasOne('PictureInfo')
-                ->where('strImageName', 'like', '%Floorplan%');
+                ->standard()
+                ->floorplan(true);
     }
 
     public function seasonAddons()
@@ -225,8 +228,10 @@ class Property extends UniqueRefModel
         return $this->hiddenSpecials()->count();
     }
 
-    public function getHasSpecialAttribute()
+    public function favorite()
     {
-        return $this->countSpecialsRelation->count > 0;
+        return $this->hasOne('Favorite')->mine()
+                ->select('id', 'property_id');
     }
+
 }

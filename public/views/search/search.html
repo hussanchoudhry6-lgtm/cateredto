@@ -3,11 +3,11 @@
     <div id="villa-header" class="col-lg-offset-4 col-lg-8 col-md-offset-5 col-md-7">
         <h2 >YOUR VILLA SELECTION</h2>
 
-        <div id="sort-by" class="clearfix push-bottom-half">
-            <div>
+        <div id="sort-by" class="clearfix">
+            <div class="push-bottom-half">
                 <p>SORT BY</p>
             </div>
-            <div dropdown is-open="isopen.sort" class="">
+            <div dropdown is-open="isopen.sort" class="push-bottom-half">
                 <a class="dropdown-toggle button white arrow small">{{search.args.sort.label}}</a>
                 <ul class="dropdown-menu" role="menu" aria-label="sort by">
                     <li ng-repeat="s in search.sortable">
@@ -15,10 +15,10 @@
                     </li>
                 </ul>
             </div>
-            <div >
+            <div class="push-bottom-half">
                 <a class="button white small" ng-click="search.flipSortDirection()">{{search.args.sortDirection}}ending</a>
             </div>
-            <div class="pull-right">
+            <div class="pull-right push-bottom-half">
                 <a class="button white small" ng-click="toggleMap()">
                     <i class="glyphicon glyphicon-map-marker" ></i>
                     {{ mapToggle }} map</a>
@@ -44,7 +44,7 @@
                     </a>
                 </li>
 
-                <li>
+                <li class="depart">
                     <a ng-click="search.open($event, 'checkout')" class="button arrow white" ng-class="{active: search.args.checkout}"
                             datepicker-popup="dd-MMMM-yyyy" ng-model="search.args.checkout"
                             is-open="search.isopen.checkout" datepicker-options="search.dateOptions" min-date="search.tomorrow" close-text="Close">

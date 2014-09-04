@@ -68,6 +68,19 @@ class PropertyController extends ResourceController
     }
 
     /**
+     * Get a number of random images
+     */
+    public function randomImages()
+    {
+        $number = Input::get('n', 3);
+
+        $pics = PictureInfo::random($number)
+                ->get();
+
+        return $pics;
+    }
+
+    /**
      * Given an associative array of filters, add conditions to the query
      */
     protected function filter($query, $input)

@@ -41,36 +41,44 @@
         </div>
     </div>
 
-    <div id="contact-form" class="col-md-8">
-        <form class="booking-box clearfix">
-            <div class="col-sm-6">
-                <div form-group="strName" >
-                     <div placehold="Name">
-                        <input type="text" ng-model="Something.strFName" class="form-control required">
+    <form id="contact-form" class="col-md-8">
+        <div class="booking-box" ng-hide="sent">
+            <div class="row">
+                <div class="col-sm-6">
+                    <div form-group="name" >
+                         <div placehold="Name">
+                            <input type="text" ng-model="form.name" class="form-control required">
+                        </div>
                     </div>
-                </div>
-                <div form-group="strHPhone">
-                    <div placehold="Phone">
-                        <input type="text" ng-model="Something.strHPhone" class="form-control required">
+                    <div form-group="phone">
+                        <div placehold="Phone">
+                            <input type="text" ng-model="form.phone" class="form-control required">
+                        </div>
                     </div>
-                </div>
 
-                <div form-group="strEmail">
-                    <div placehold="Email">
-                        <input type="text" ng-model="Something.strEmail" class="form-control required">
+                    <div form-group="email">
+                        <div placehold="Email">
+                            <input type="text" ng-model="form.email" class="form-control required">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div form-group="comment">
+                        <div placehold="Comment here...">
+                            <textarea ng-model="form.comment" class="form-control required"></textarea>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="col-sm-6">
-                <div form-group="strComment">
-                    <div placehold="Comment here...">
-                        <textarea ng-model="Something.strComment" class="form-control required"></textarea>
-                    </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <a class="button orange" ng-click="sendEmail()">Send</a>
                 </div>
             </div>
-            <div class="col-md-6">
-                <a class="button orange">Send</a>
-            </div>
-        </form>
-    </div>
+        </div>
+
+        <div class="booking-box" ng-show="sent">
+            <h2>Thankyou, we will contact you shortly.</h2>
+        </div>
+    </form>
 </div>

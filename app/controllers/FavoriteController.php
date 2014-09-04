@@ -1,71 +1,165 @@
 <?php
 
-class FavoriteController extends \BaseController {
+use Designwerk\Common\ResourceController;
+use Designwerk\Common\AlertException;
 
-	/**
-	 * Display a listing of the resource.
-	 *
-	 * @return Response
-	 */
+class FavoriteController extends ResourceController
+{
+	public function __construct(Favorite $model)
+	{
+		parent::__construct($model);
+	}
+
 	public function index()
 	{
-		$favorites = Favorite::find(Session::get('session_id'));
-		if($favorites){
-			return $favorites->properties()->with('pictures')->get();
-		}
+		return Favorite::mine()
+			->with('property')
+			->get();
 	}
 
 	public function store()
 	{
-		if(!Session::get('session_id')){
-			Session::put('session_id', str_random(16));
-			$session_id = Session::get('session_id');
-		}else{
-			$session_id = Session::get('session_id');
+		$user = Auth::user();
+		if (!$user) {
+			$user = new User();
+			$user->save();
+			Auth::login($user);
+		}
+
+		$property = Property::find(Input::get('property_id'));
+		if (!$property) {
+			return Response::make('Invalid property id.', 400);
+		}
+
+		$favorite = Favorite::where('user_id', $user->id)
+				->where('property_id', $property->id)
+				->first();
+
+		if ($favorite) {
+			return $favorite;
 		}
 
 		$favorite = new Favorite();
-		$property = Property::find(Input::get('property_id'));
+		$favorite->user_id = $user->id;
+		$favorite->property_id = $property->id;
+		$favorite->save();
 
-		if($property){
-			if($favorite->isSaved($property->id, $session_id)){
-				return Response::json(['message' => 'Property already saved.']);
-			}else{
-				$favorite->id = $session_id;
-				$favorite->property_id = $property->id;
-				$favorite->save();
-
-				return $favorite;
-			}
-		}
-	}
-
-	public function show($id)
-	{
-		$favorite = Favorite::find($id);
-
-		return $favorite->properties()->with('pictures')->get();
+		return $favorite;
 	}
 
 	public function destroy($id)
 	{
-		$favorite = Favorite::find($id);
-		if($favorite){
-			$favorite->delete();
-			return Response::json(['message' => 'Favorite deleted.']);
+		$user = Auth::user();
+		if (!$user) {
+			return;
 		}
+
+		$favorite = Favorite::where('id', $id)
+				->where('user_id', $user->id)
+				->firstOrFail();
+
+		return $this->ok();
 	}
 
-	public function status()
+	public function url()
 	{
-		$favorite_id = Input::get('favorite_id');
-		$property_id = Input::get('property_id');
-		$favorite = new Favorite();
-
-		if($favorite->isSaved($property_id, $favorite_id)){
-			return Response::json(['true']);
-		}else{
-			return Response::json(['false']);
+		$user = Auth::user();
+		if (!$user) {
+			throw new AlertException('No favorites to share.');
 		}
+
+		$selection = Input::get('selection');
+
+		$query = Favorite::where('user_id', $user->id);
+		if (!empty($selection)) {
+			$query->whereIn('id', explode(',', $selection));
+		}
+
+		$favorites = $query->get();
+
+		if (empty($favorites)) {
+			throw new AlertException('No favorites in selection.');
+		}
+
+		$newUser = new User();
+		$newUser->login_string = $this->randomString(8);
+		$newUser->save();
+
+		foreach ($favorites as $fav) {
+			$newFav = new Favorite();
+			$newFav->user_id = $newUser->id;
+			$newFav->property_id = $fav->property_id;
+			$newFav->save();
+		}
+
+		return $this->favoritesLogin($newUser);
 	}
+
+	protected function favoritesLogin($user)
+	{
+		return route('favorites-login', ['id' => $user->login_string]);
+	}
+
+	public function send()
+	{
+		$url = Input::get('url');
+
+		$input = Input::all();
+		$rules = [
+			'to' => 'required|email',
+			'subject' => 'required',
+			'from' => 'required',
+		];
+
+		$v = Validator::make($input, $rules);
+		$v->setAttributeNames([
+			'to' => 'To',
+			'subject' => 'Subject',
+			'from' => 'From',
+		]);
+
+		if ($v->fails()) {
+			$messages = $v->messages()->all();
+			throw new AlertException(implode("\n", $messages));
+		}
+
+		Mail::send(['text' => 'email.favorites'], [
+			'url' => $input->url,
+			'content' => $input->content,
+			'from' => $input->from,
+		],
+		function($email) use ($input)
+		{
+			$email->to($input->to)->subject($input->subject);
+		});
+
+		return Response::make('Email sent');
+	}
+
+	public function login($id)
+	{
+		$user = User::where('login_string', $id)
+				->first();
+
+		if ($user) {
+			Auth::login($user);
+			return Redirect::to('/#!/favorites');
+		}
+
+		return Redirect::to('/');
+	}
+
+	protected function randomString($length)
+	{
+		$chars = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+		$nChars = strlen($chars);
+
+    	$str = '';
+		for ($i = 0; $i < $length; $i++) {
+			$str .= $chars[rand(0, $nChars - 1)];
+		}
+
+		return $str;
+	}
+
 }

@@ -5,9 +5,8 @@
         position: absolute;
         top: 0;
         left: 50%;
-        margin-left: -25%;
 
-        @media screen and (min-width: $screen-md-min + 1) {
+        @media screen and (min-width: $screen-md-min) {
             left: 0;
             margin: 0;
         }
@@ -16,36 +15,38 @@
             width:236px;
             height:145px;
             margin-top: 21px;
-            margin-left: 0;
+            margin-left: -50%;
             text-indent: -9999px;
 
             @media screen and (min-width: $screen-md-min) {
-                margin-left: 23px;
+                margin-left: 50px;
             }
         }
 
     }
 
     #details {
-        @media screen and (max-width: $screen-md-min) {
-            margin-top: 30rem;
+        width: 100%;
+        margin-top: 12rem;
+        float: right;
+
+        @media screen and (min-width: $screen-sm-min) {
+            width: 470px;
+            margin-top: 24rem;
         }
-        @media screen and (max-width: $screen-sm-min) {
-            margin-top: 12rem;
+
+        @media screen and (min-width: $screen-md-min) {
+            margin-top: 0;
         }
 
         .lg {
-            @include font-h1;
+            @include font-h1();
             margin: 32px 0 28px 0;
+            border-left: 2px solid transparent;
 
             span {
                 font-variant: small-caps;
                 text-transform: initial;
-            }
-
-            @media screen and (max-width: $screen-lg-min) {
-                text-align: center;
-                font-size: 2.2rem;
             }
         }
 
@@ -87,6 +88,10 @@
                     a {
                         display: inline-block;
                         margin-top: 10px;
+
+                        &.mailto {
+                            letter-spacing: 0;
+                        }
                     }
                 }
             }
@@ -139,29 +144,51 @@
         }
 
         #quick-search {
+            padding-right: 1.6rem;
+            border-right: 2px solid $primary;
 
-            #search-filters {
-                // margin: 0;
-                // margin-bottom: -0.6rem;
+            .depart {
+                .dropdown-menu {
+                    left: auto !important;
+                    right: 3%;
+                }
+            }
 
-                > li {
-                    // margin: 0;
+            #specific-villa-search {
+                position: absolute;
+                height: 2.5em;
+                z-index: 1;
+            }
+
+            #home-search-button {
+                margin-top: 0.6rem;
+            }
+
+            @media screen and (min-width: $screen-sm-min) {
+                padding-right: 0;
+                border-right: 0;
+
+                #home-search-button {
+                    margin-top: 0;
                 }
             }
         }
 
         #masthead-strapline {
             @include strapline;
-            margin-top: 12.6rem;
-            margin-bottom: 4.5rem;
-            display: block;
+            color: $weakBlack;
 
-            @media screen and (max-width: $screen-lg-min) {
-                margin-top: 3.6rem;
-                margin-bottom: 0.5rem;
+            display: none;
+            margin-top: 3.6rem;
+            margin-bottom: 0.5rem;
+
+            @media screen and (min-width: $screen-sm-min) {
+                display: block;
             }
-            @media screen and (max-width: $screen-sm-min) {
-                display: none;
+
+            @media screen and (min-width: $screen-lg-min) {
+                margin-top: 12.6rem;
+                margin-bottom: 4.5rem;
             }
 
             small {

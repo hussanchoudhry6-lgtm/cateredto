@@ -4,9 +4,11 @@ class PageSeeder extends Seeder
 {
     public function run()
     {
+        DB::table('pages')->truncate();
+
         $models = [
             [
-                'name' => 'St. John',
+                'name' => 'About St. John',
                 'content' => file_get_contents(app_path('database/data/about_st_john.html')),
             ],
             [

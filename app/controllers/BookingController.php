@@ -13,9 +13,7 @@ class BookingController extends ResourceController
 
     public function store()
     {
-        $booking = parent::createEntity(Input::all(), [
-            'only' => Booking::$basicFields
-        ]);
+        $booking = parent::createEntity(Input::all(), Booking::$basicFields);
 
         $booking->checkForAutomaticPromotions();
 
@@ -49,16 +47,17 @@ class BookingController extends ResourceController
         $booking = $this->getBookingForUpdate($id);
 
         $input = array_only(Input::all(), Booking::$detailsFields);
-		$booking = $this->updateEntity($id, $input, [
-            'only' => Booking::$detailsFields,
-            'validate' => function($v)
-            {
-                $v->sometimes(array('strState', 'strProvince'), 'required', function($input)
-                {
-                    return empty($input['strState']) && empty($input['strProvince']);
-                });
-            }
-        ]);
+        $booking = $this->updateEntity($id, $input, Booking::$detailsFields);
+		// $booking = $this->updateEntity($id, $input, [
+  //           'only' => Booking::$detailsFields,
+  //           'validate' => function($v)
+  //           {
+  //               $v->sometimes(array('strState', 'strProvince'), 'required', function($input)
+  //               {
+  //                   return empty($input['strState']) && empty($input['strProvince']);
+  //               });
+  //           }
+  //       ]);
 
         $card = array_only(Input::all(), Booking::$cardFields);
         $booking->validateCard($card);
@@ -71,16 +70,17 @@ class BookingController extends ResourceController
         $booking = $this->getBookingForUpdate($id);
 
         $input = array_only(Input::all(), Booking::$detailsFields);
-        $booking = $this->updateEntity($id, $input, [
-            'only' => Booking::$detailsFields,
-            'validate' => function($v)
-            {
-                $v->sometimes(array('strState', 'strProvince'), 'required', function($input)
-                {
-                    return empty($input['strState']) && empty($input['strProvince']);
-                });
-            }
-        ]);
+        $booking = $this->updateEntity($id, $input, Booking::$detailsFields);
+        // $booking = $this->updateEntity($id, $input, [
+        //     'only' => Booking::$detailsFields,
+        //     'validate' => function($v)
+        //     {
+        //         $v->sometimes(array('strState', 'strProvince'), 'required', function($input)
+        //         {
+        //             return empty($input['strState']) && empty($input['strProvince']);
+        //         });
+        //     }
+        // ]);
 
         $card = array_only(Input::all(), Booking::$cardFields);
         $booking->placeReservation($card);

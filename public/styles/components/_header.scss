@@ -1,11 +1,11 @@
 header {
     position: relative;
-    height: 24px;
     background-color: #EC6C49;
     z-index: 1;
 
-    @media screen and (max-width: $screen-md-min) {
-        height: 36px;
+    height: 36px;
+    @media screen and (min-width: $screen-sm-min) {
+        height: 24px;
     }
 
     .navbar {
@@ -20,6 +20,16 @@ header {
             margin: 0;
             padding: 0;
             position: absolute;
+
+            letter-spacing: 0.6px;
+            @media screen and (min-width: $screen-md-min) {
+                letter-spacing: 1.6px;
+            }
+
+            drop {
+                position: relative;
+                top: 0.15em;
+            }
         }
 
         .navbar-header {
@@ -46,14 +56,16 @@ header {
             line-height: 0;
             text-align: right;
             float: right;
+            width: 470px;
 
-            @media screen and (max-width: $screen-sm-min) {
+            @media screen and (max-width: $screen-sm-min - 1) {
                 position: absolute;
                 top: 36px;
                 left: -31px;
                 right: -31px;
                 background: #EC6C49;
                 max-height: 0;
+                width: auto;
                 -webkit-transform: none;
 
                 ul {
@@ -98,16 +110,12 @@ header {
                 > li {
                     padding: 0 !important;
                     margin: 0;
-                    margin-left: 45px;
+                    margin-left: 20px;
 
-                    @media screen and (max-width: $screen-lg-min) {
-                        margin-left: 20px;
-                    }
-                    @media screen and (max-width: $screen-md-min) {
-                        margin-left: 10px;
-                    }
-                    @media screen and (max-width: $screen-sm-min) {
+                    @media screen and (max-width: $screen-sm-min - 1) {
                         margin-left: 0;
+                        border-top: 1px solid $white;
+                        margin-top: -1px;
                     }
 
                     a {
@@ -167,8 +175,10 @@ header {
             }
 
             &.in {
-                @media screen and (max-width: $screen-sm-min) {
-                    max-height: 2000px;
+                max-height: 2000px;
+
+                @media screen and (min-width: $screen-sm-min) {
+                    max-height: none;
                 }
             }
         }

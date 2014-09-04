@@ -3,10 +3,14 @@
 angular.module('cateredTo', ['ui.router', 'restfulResource', 'ui.bootstrap', 'dw-ng-commons', 'ngTagsInput', 'google-maps', 'seo', 'ngTouch'])
 .config([
 
-         '$stateProvider', '$urlRouterProvider', '$httpProvider',
-function ($stateProvider,   $urlRouterProvider,   $httpProvider) {
+         '$stateProvider', '$urlRouterProvider', '$httpProvider', '$locationProvider',
+function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProvider)  {
 
     $httpProvider.interceptors.push('DwHttpInterceptor');
+
+    $locationProvider
+        .html5Mode(false)
+        .hashPrefix('!');
 
     $urlRouterProvider.otherwise('/');
 
@@ -96,6 +100,12 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider) {
             page: function(Page, $stateParams) {
                 return Page.get({id: $stateParams.id}).$promise.then(function(data) {
                     return data;
+                });
+            },
+            images: function($http) {
+                return $http.get('/villa-images?n=3').then(function(response)
+                {
+                    return response.data;
                 });
             },
             properties: function(Property) {

@@ -16,6 +16,10 @@ function($scope,   properties,   posts,   reviews)
         offset: 0
     };
 
+    $scope.carousel = {
+        interval: 0
+    };
+
 
     $scope.feedStyle = function(index)
     {

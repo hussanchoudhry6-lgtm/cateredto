@@ -3,8 +3,8 @@
 angular.module('cateredTo')
 .controller('FavoriteCtrl', [
 
-        '$scope', 'favorites', '$modal', '$http',
-function($scope,   favorites,   $modal,   $http)
+        '$scope', 'favorites', '$modal', '$http', '$q',
+function($scope,   favorites,   $modal,   $http,   $q)
 {
     $scope.favorites = favorites;
     $scope.selected = {};
@@ -13,37 +13,38 @@ function($scope,   favorites,   $modal,   $http)
         title: 'Catered To - Favorites'
     });
 
-
-    $scope.isSelected = function(villa)
+    $scope.isSelected = function(fav)
     {
-        return $scope.selected[villa.strPropId] != undefined;
+        return $scope.selected[fav.id] != undefined;
     }
 
-    $scope.toggleSelected = function(villa)
+    $scope.toggleSelected = function(fav)
     {
-        if ($scope.selected[villa.strPropId]) {
-            delete $scope.selected[villa.strPropId];
+        if ($scope.selected[fav.id]) {
+            delete $scope.selected[fav.id];
         } else {
-            $scope.selected[villa.strPropId] = true;
+            $scope.selected[fav.id] = true;
         }
     }
-
-    $scope.shareUrl = ''; //'http://' + location.host + '/#/favorites/' + $scope.favorites[0].pivot.id;
 
     $scope.shareFavorites = function()
     {
         var modalInstance = $modal.open({
             templateUrl: 'views/favorites/share.html',
             controller: 'FavoriteModalCtrl',
+            windowClass: 'favorites-send',
             resolve: {
-                shareUrl: function () {
-                    return $scope.shareUrl;
-                },
-                http: function(){
-                    return $http;
-                },
-                favorite: function(){
-                    return  $scope.favorites[0].pivot.id;
+                shareUrl: function($http)
+                {
+                    return $http({
+                        url: '/favorites-url',
+                        method: 'post',
+                        params: {selection: Object.keys($scope.selected).join(',')}
+                    })
+                    .then(function(response)
+                    {
+                        return response.data;
+                    });
                 }
             }
         });
@@ -54,29 +55,23 @@ function($scope,   favorites,   $modal,   $http)
 angular.module('cateredTo')
 .controller('FavoriteModalCtrl', [
 
-        '$scope', '$modalInstance', 'shareUrl', 'http', 'favorite',
-function($scope,   $modalInstance,   shareUrl,   http,   favorite)
+        '$scope', '$modalInstance', '$http', 'shareUrl',
+function($scope,   $modalInstance,   $http,   shareUrl)
 {
-    $scope.shareUrl = shareUrl;
+    $scope.email = {
+        to: null,
+        from: null,
+        subject: 'USVI Catered To Favorites',
+        message: null,
+        url: shareUrl
+    };
 
-    $scope.send = function(){
-
-        $scope.http = http;
-        $scope.favorite = favorite;
-
-        var from = this.from;
-        var subject = this.subject;
-        var message = this.message;
-        var emails = [];
-
-        angular.forEach(this.emails, function(value){
-            emails.push(value.text);
-        });
-
-        var data = {emails: emails,favorite_id: $scope.favorite, subject: subject, message: message, from: from};
-
-        $scope.http.post("/share", data).success(function(){
-            $scope.sent = true;
+    $scope.send = function()
+    {
+        $http.post("/favorites-send", $scope.email)
+        .success(function()
+        {
+            $modalInstance.dismiss('done');
         });
     };
 
