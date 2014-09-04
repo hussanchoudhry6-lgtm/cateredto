@@ -887,6 +887,14 @@ ul.search-nav {
     .villa-grid .thumbnail {
       height: 180px; } }
 
+.reserve-controls .btn[disabled] {
+  background-color: #b9bbbf; }
+.reserve-controls .has-error > a {
+  border-left: 2px solid #ec6c49; }
+.reserve-controls .depart .dropdown-menu {
+  left: auto !important;
+  right: 3%; }
+
 #villa-rate span {
   display: inline-block; }
 #villa-rate .rate {

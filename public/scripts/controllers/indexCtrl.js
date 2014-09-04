@@ -46,6 +46,7 @@ function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
     function(event, toState, toParams, fromState, fromParams)
     {
         $rootScope.isHome = toState.name == 'home';
+        ErrorHandler.clear();
     });
 
     $rootScope.$on('$stateChangeError',

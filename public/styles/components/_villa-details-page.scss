@@ -21,6 +21,22 @@
     }
 }
 
+.reserve-controls {
+
+    .btn[disabled] {
+        background-color: $grey;
+    }
+
+    .has-error > a {
+        border-left: 2px solid $primary;
+    }
+
+    .depart .dropdown-menu {
+        left: auto !important;
+        right: 3%;
+    }
+}
+
 #villa-rate {
 
     span {
