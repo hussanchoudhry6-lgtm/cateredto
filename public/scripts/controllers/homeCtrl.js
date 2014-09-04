@@ -17,7 +17,7 @@ function($scope,   properties,   posts,   reviews)
     };
 
     $scope.carousel = {
-        interval: 0
+        interval: 5000
     };
 
 
