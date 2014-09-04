@@ -12,6 +12,31 @@ class PictureInfo extends UniqueRefModel
     protected $uniqueKey = array('property_id', 'strURL');
 
 
+    public function scopeStandard($query)
+    {
+        $query->select('property_id', 'thumbURL', 'largeURL');
+    }
+
+    public function scopeFloorplan($query, $bool)
+    {
+        $like = $bool ? 'like' : 'not like';
+        $query->where('strImageName', $like, '%Floorplan%');
+    }
+
+    public function scopeRandom($query, $number)
+    {
+        $query->standard()
+                ->floorplan(false)
+                ->orderByRaw('rand()')
+                ->limit($number)
+                ->with([
+                    'property' => function($query)
+                    {
+                        $query->vague();
+                    }
+                ]);
+    }
+
     public function property()
     {
         return $this->belongsTo('Property');

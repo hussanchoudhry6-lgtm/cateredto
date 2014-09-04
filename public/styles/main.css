@@ -207,8 +207,11 @@ body {
         background: url("../images/footer.jpg");
         background-repeat: no-repeat;
         background-position: left bottom; }
-      body #content #body-content-container .wysiwyg-wrap p {
+      body #content #body-content-container .wysiwyg-wrap h2 {
         margin-bottom: 20px; }
+      body #content #body-content-container .wysiwyg-wrap p {
+        margin-bottom: 20px;
+        padding-left: 20px; }
       body #content #body-content-container .view-container {
         position: relative;
         min-height: 300px; }
@@ -543,20 +546,9 @@ ul.block-controls {
   float: left;
   height: 22px;
   margin-right: 5px; }
-  #sort-by > div > p {
-    line-height: 1.1rem;
-    font-size: 1rem;
-    font-weight: 600;
-    font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
-    font-style: normal;
-    letter-spacing: 1px;
-    word-spacing: 0;
-    text-transform: initial;
-    position: relative;
-    top: 50%;
-    -webkit-transform: translateY(-50%);
-    -ms-transform: translateY(-50%);
-    transform: translateY(-50%);
+  #sort-by > div > a, #sort-by > div > p {
+    font-size: 12px !important;
+    line-height: 22px;
     margin: 0; }
 
 @media screen and (max-width: 767px) {
@@ -584,13 +576,7 @@ ul.block-controls {
       width: 17px;
       height: 17px;
       margin: 0;
-      -moz-box-shadow: inset 0px 1px 1px white, 0px 1px 3px rgba(0, 0, 0, 0.5);
-      background: #eaebec;
-      background: -moz-linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
-      background: -o-linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
-      background: -ms-linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
-      background: linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
-      filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#fcfff4', endColorstr='#b3bead',GradientType=0 ); }
+      background: #eaebec; }
       #amenities-form label .check:after {
         -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
         filter: alpha(opacity=0);
@@ -772,6 +758,13 @@ ul.search-nav {
       border-left: 1px solid #191919; }
       .thumbnail-villa p span:first-child {
         border-left: 0; }
+
+.thumbnail-column .thumbnail {
+  width: 100%;
+  height: 140px; }
+  @media screen and (min-width: 1200px) {
+    .thumbnail-column .thumbnail {
+      height: 160px; } }
 
 .icon-previous-arrow, .carousel .carousel-control.left:before {
   width: 17px;

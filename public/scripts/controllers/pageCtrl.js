@@ -3,14 +3,17 @@
 angular.module('cateredTo')
 .controller('PageCtrl', [
 
-        '$scope', '$sce', 'properties', 'page', '$rootScope',
-function($scope,   $sce,   properties,   page,   $rootScope)
+        '$scope', '$sce', 'properties', 'page', 'images', '$rootScope',
+function($scope,   $sce,   properties,   page,   images,   $rootScope)
 {
     $scope.page = page;
     $scope.page.trustedHtml = $sce.trustAsHtml(page.content);
     $scope.properties = properties;
+    $scope.images = images;
 
-    $rootScope.headerTitle = page.name;
+    $scope.head.set({
+        title: 'Catered To - ' + page.name
+    });
 
     $scope.selected = {
         offset: 0

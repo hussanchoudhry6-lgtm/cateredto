@@ -102,6 +102,12 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
                     return data;
                 });
             },
+            images: function($http) {
+                return $http.get('/villa-images?n=5').then(function(response)
+                {
+                    return response.data;
+                });
+            },
             properties: function(Property) {
                 return Property.query().$promise.then(function(data) {
                     return data;

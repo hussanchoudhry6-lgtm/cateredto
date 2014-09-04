@@ -125,3 +125,15 @@
         }
     }
 }
+
+.thumbnail-column {
+
+    .thumbnail {
+        width: 100%;
+        height: 140px;
+
+        @media screen and (min-width: $screen-lg-min) {
+            height: 160px;
+        }
+    }
+}

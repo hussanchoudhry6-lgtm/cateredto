@@ -40,6 +40,10 @@ function($scope,   favorites,   $modal,   $http,   $q)
                         url: '/favorites-url',
                         method: 'post',
                         params: {selection: Object.keys($scope.selected).join(',')}
+                    })
+                    .then(function(response)
+                    {
+                        return response.data;
                     });
                 }
             }
@@ -59,7 +63,7 @@ function($scope,   $modalInstance,   $http,   shareUrl)
         from: null,
         subject: 'USVI Catered To Favorites',
         message: null,
-        url: shareUrl.data
+        url: shareUrl
     };
 
     $scope.send = function()

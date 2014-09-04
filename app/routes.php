@@ -24,6 +24,7 @@ Route::resource('properties', 'PropertyController', array(
 ));
 
 Route::get('search/options', 'PropertyController@searchOptions');
+Route::get('villa-images', 'PropertyController@randomImages');
 
 
 ////
