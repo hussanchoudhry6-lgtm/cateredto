@@ -1,9 +1,9 @@
 <!-- <h2 class="orange">Reviews</h2> -->
 
 <blockquote class="review push-bottom-half" ng-repeat="r in villa.reviews">
+    <div class="rating stars{{ r.dblRating | number : 0 }} glyphicon"></div>
     <h3>{{ r.strTitle }}</h3>
     <p>{{ r.strReview }}</p>
-    <div class="rating stars{{ r.dblRating | number : 0 }} glyphicon"></div>
     <cite>{{ r.strDisplayName }}</cite>
 </blockquote>
 

@@ -57,9 +57,9 @@
     <div class="row">
         <div class="col-sm-6 push-bottom" ng-repeat="r in reviews">
             <blockquote class="review">
+                <div class="rating stars{{ r.dblRating | number : 0 }} glyphicon"></div>
                 <h3>{{ r.strTitle }}</h3>
                 <p>{{ r.strReview }}</p>
-                <div class="rating stars{{ r.dblRating | number : 0 }} glyphicon"></div>
                 <cite>{{ r.strDisplayName }}</cite>
             </blockquote>
         </div>
