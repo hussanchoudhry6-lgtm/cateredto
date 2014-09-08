@@ -94,11 +94,6 @@ class Post extends Fbf\LaravelBlog\Post
         return $this->belongsToMany('Category');
     }
 
-    public function images()
-    {
-        return $this->belongsToMany('CmsImage');
-    }
-
     public function imageFilepath()
     {
         if (empty($this->attributes['main_image'])) {
