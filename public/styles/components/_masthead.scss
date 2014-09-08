@@ -42,7 +42,6 @@
         .lg {
             @include font-h1();
             margin: 32px 0 28px 0;
-            border-left: 2px solid transparent;
 
             span {
                 font-variant: small-caps;
@@ -179,7 +178,7 @@
             color: $weakBlack;
 
             display: none;
-            margin-top: 3.6rem;
+            margin-top: 7.2rem;
             margin-bottom: 0.5rem;
 
             @media screen and (min-width: $screen-sm-min) {

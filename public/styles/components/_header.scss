@@ -18,12 +18,13 @@ header {
             @include header-strapline;
             @include vertical-align-center;
             margin: 0;
+            margin-left: 20px;
             padding: 0;
             position: absolute;
 
             letter-spacing: 0.6px;
             @media screen and (min-width: $screen-md-min) {
-                letter-spacing: 1.6px;
+                letter-spacing: 2px;
             }
 
             drop {
@@ -110,7 +111,7 @@ header {
                 > li {
                     padding: 0 !important;
                     margin: 0;
-                    margin-left: 20px;
+                    margin-left: 32px;
 
                     @media screen and (max-width: $screen-sm-min - 1) {
                         margin-left: 0;

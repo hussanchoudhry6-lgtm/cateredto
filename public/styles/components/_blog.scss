@@ -55,33 +55,33 @@
         .wrap {
             padding: 1rem 0 0 4%;
             display: inline-block;
+        }
 
-            .date {
-                @include font-blog-date;
+        .date {
+            @include font-blog-date;
+        }
+
+        h4 {
+            @include font-heading;
+            margin-top: 0;
+        }
+
+        h5 {
+            @include font-blog-slug;
+        }
+
+        .description {
+            @include font-blog-body;
+            margin-bottom: 1rem;
+
+            ul li {
+                margin-bottom: 0.6rem !important;
             }
+        }
 
-            h4 {
-                @include font-blog-heading;
-                margin-top: 0;
-            }
-
-            h5 {
-                @include font-blog-slug;
-            }
-
-            .description {
-                @include font-blog-body;
-                margin-bottom: 1rem;
-
-                ul li {
-                    margin-bottom: 0.6rem !important;
-                }
-            }
-
-            .read-more {
-                @include font-blog-more;
-                color: $primary;
-            }
+        .read-more {
+            @include font-blog-more;
+            color: $primary;
         }
     }
 }
@@ -91,9 +91,7 @@
     .thumbnail-blog {
 
         h4 {
-            font-family: $fontSexyBold;
-            font-style: italic;
-            font-size: 18px;
+            @include font-heading;
             color: $primary;
             margin-bottom: 5px;
         }
@@ -132,7 +130,13 @@
                 padding-left: $gutterWidth;
             }
 
-            p {
+            .date {
+                @include font-blog-date;
+                color: $black;
+            }
+
+            .description {
+                @include font-blog-body;
                 color: $black;
             }
         }

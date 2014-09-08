@@ -7,7 +7,7 @@ body {
     background: url('../images/bground.jpg');
 
     @include font-body;
-    color: $black;
+    color: lighten($black,15%);
 
     #content {
         position: relative;

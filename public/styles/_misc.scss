@@ -8,7 +8,7 @@ h1 {
 
 h2 {
     @include font-sub-headings;
-    margin-bottom: 5px;
+    margin-bottom: 10px;
 
     &.orange {
         color: $primary;
