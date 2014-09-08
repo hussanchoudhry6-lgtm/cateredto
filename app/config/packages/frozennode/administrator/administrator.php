@@ -53,8 +53,7 @@ return array(
 	 */
 	'menu' => array(
 		'Blog' => array('posts', 'categories'),
-		'rates',
-		'reviews',
+		'Villas' => array('rates', 'reviews', 'standardamenities'),
 		'pages',
 		'specials'
 	),

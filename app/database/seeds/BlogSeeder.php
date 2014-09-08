@@ -15,5 +15,20 @@ VALUES
 EOF;
         DB::statement($posts);
 
+        $categoryPosts = <<<EOF
+INSERT INTO `category_post` (`id`, `category_id`, `name`, `post_id`)
+VALUES
+    (1,2,'0',3),
+    (2,4,'1',3),
+    (3,8,'2',3),
+    (4,2,'0',2),
+    (5,3,'1',2),
+    (6,5,'2',2),
+    (7,2,'0',1),
+    (8,8,'1',1),
+    (9,6,'2',1);
+EOF;
+        DB::statement($categoryPosts);
+
     }
 }

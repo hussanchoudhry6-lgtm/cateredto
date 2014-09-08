@@ -7,14 +7,14 @@ return array(
 	 *
 	 * @type string
 	 */
-	'title' => 'Standard Amenity',
+	'title' => 'Standard Amenities',
 
 	/**
 	 * The singular name of your model
 	 *
 	 * @type string
 	 */
-	'single' => 'StandardAmenity',
+	'single' => 'Standard Amenity',
 
 	/**
 	 * The class name of the Eloquent model that this config represents
@@ -31,12 +31,6 @@ return array(
 	'columns' => array(
 		'name' => array(
 			'title' => 'Name'
-		),
-		'created_at' => array(
-			'title' => 'Created At'
-		),
-		'updated_at' => array(
-			'title' => 'Last Updated'
 		),
 	),
 
@@ -58,7 +52,10 @@ return array(
 	 * @type array
 	 */
 	'filters' => array(
-
+        'name' => array(
+            'type' => 'text',
+            'title' => 'Name',
+        ),
 	),
 
 	/**
@@ -74,7 +71,7 @@ return array(
 	 * @type array
 	 */
 	'rules' => array(
-
+		'name' => 'required',
 	),
 
 	/**
@@ -83,8 +80,8 @@ return array(
 	 * @type array
 	 */
 	'sort' => array(
-		'field' => 'updated_at',
-		'direction' => 'desc',
+		'field' => 'name',
+		'direction' => 'asc',
 	),
 
 	/**

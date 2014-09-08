@@ -113,7 +113,7 @@ class ImageFileSeeder extends Seeder
             if (!$exists)            echo "Doesn't exist: $filepath\n";
             else if (!$hashMatches)  echo "Hash fails: $filepath\n";
 
-            // Download the save the file
+            // Download and save the file
             echo "Downloading: $url\n";
             $contents = file_get_contents($url);
             if (!$contents) {

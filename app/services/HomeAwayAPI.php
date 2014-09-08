@@ -104,6 +104,13 @@ class HomeAwayAPI
         return $this->getSocketConnectionStatus();
     }
 
+    public function getAllProperties()
+    {
+        $response = $this->getPropertyIndexes();
+        $indexes = $response->clsPropIndex;
+        return $this->describeProperties($indexes);
+    }
+
     public function describeProperties(array $properties)
     {
         $ids = $sep = '';
