@@ -53,6 +53,8 @@ class PropertyController extends ResourceController
                 ->where('slug', $id)
                 ->firstOrFail();
 
+        $model->standard_amenities = StandardAmenity::select('name')->get();
+
         return Response::json($model);
     }
 
