@@ -44,7 +44,7 @@ class BlogController extends ResourceController
                 ->get();
 
         if (in_array($scope, ['home'])) {
-            $this->truncateField($results, 'summary', 150);
+            $this->truncateField($results, 'summary', 100);
         }
 
         return $results;
