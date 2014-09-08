@@ -1,8 +1,27 @@
 <?php
 
-class Post extends Fbf\LaravelBlog\Post {
+use Illuminate\Database\Eloquent\SoftDeletingTrait;
 
+class Post extends Fbf\LaravelBlog\Post
+{
     protected $appends = ['links', 'navigation'];
+
+
+    use SoftDeletingTrait;
+
+
+    public static function boot()
+    {
+        parent::boot();
+
+        self::saving(function($post)
+        {
+            if (!empty($page->attributes['main_image'])) {
+                $arr = getimagesize($post->imageFilePath());
+                $post->attributes['main_image_orientation'] = $arr->width > $arr->height ? 'landscape' : 'portrait';
+            }
+        });
+    }
 
     public function scopeHome()
     {
@@ -31,8 +50,8 @@ class Post extends Fbf\LaravelBlog\Post {
     public function getLinksAttribute()
     {
         return [
-            'thumb' => empty($this->attributes['main_image']) ? '' : asset('uploads/packages/fbf/laravel-blog/main_image/thumbnail/' . $this->attributes['main_image']),
-            'image' => empty($this->attributes['main_image']) ? '' : asset('uploads/packages/fbf/laravel-blog/main_image/original/'  . $this->attributes['main_image']),
+            'thumb' => $this->imageUrl($this->attributes['main_image_orientation']),
+            'image' => $this->imageUrl('original'),
         ];
     }
 
@@ -44,28 +63,30 @@ class Post extends Fbf\LaravelBlog\Post {
 		];
 	}
 
-	public function getNextSlug($current_post)
+	public function getNextSlug($currentPostId)
 	{
-		$next_post = $this->where('id', '>', $current_post)->where('status', 'APPROVED')->first();
+		$post = static::live()
+                ->where('id', '>', $currentPostId)
+                ->first();
 
-		if($next_post){
-			return $next_post->slug;
-		}else{
-			return false;
+		if ($post) {
+			return $post->slug;
 		}
+
+		return false;
 	}
 
-	public function getPreviousSlug($current_post)
+	public function getPreviousSlug($currentPostId)
 	{
-		$previous_post = $this->scopeBlog()
-				->where('id', '<', $current_post)
-				->first();
+        $post = static::live()
+                ->where('id', '<', $currentPostId)
+                ->first();
 
-		if($previous_post){
-			return $previous_post->slug;
-		}else{
-			return false;
+		if ($post) {
+			return $post->slug;
 		}
+
+		return false;
 	}
 
     public function categories()
@@ -76,6 +97,24 @@ class Post extends Fbf\LaravelBlog\Post {
     public function images()
     {
         return $this->belongsToMany('CmsImage');
+    }
+
+    public function imageFilepath()
+    {
+        if (empty($this->attributes['main_image'])) {
+            return null;
+        }
+
+        return public_path() . Config::get('laravel-blog::images.main_image.original.dir');
+    }
+
+    public function imageUrl($type)
+    {
+        if (empty($this->attributes['main_image'])) {
+            return null;
+        }
+
+        return asset("uploads/packages/fbf/laravel-blog/main_image/$type/" . $this->attributes['main_image']);
     }
 
 }

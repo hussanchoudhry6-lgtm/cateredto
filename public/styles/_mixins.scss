@@ -1,23 +1,29 @@
 @mixin transition($transition...) {
-    -moz-transition:    $transition;
-    -o-transition:      $transition;
     -webkit-transition: $transition;
-    transition:         $transition;
+       -moz-transition: $transition;
+         -o-transition: $transition;
+            transition: $transition;
 }
 
 @mixin vertical-align-center {
     position: relative;
-      top: 50%;
+    top: 50%;
 
-      -webkit-transform: translateY(-50%);
-          -ms-transform: translateY(-50%);
-              transform: translateY(-50%);
+    -webkit-transform: translateY(-50%);
+        -ms-transform: translateY(-50%);
+            transform: translateY(-50%);
 }
 
 @mixin border-radius($definition...) {
-    border-radius: $definition;
-    -moz-border-radius: $definition;
     -webkit-border-radius: $definition;
+       -moz-border-radius: $definition;
+            border-radius: $definition;
+}
+
+@mixin box-shadow($definition...) {
+    -webkit-box-shadow: $definition;
+       -moz-box-shadow: $definition;
+            box-shadow: $definition;
 }
 
 //------ font mixins ----------------//
@@ -118,7 +124,7 @@
     @include fonts($font:'Whitney SSm A', $size:1.4rem);
 }
 @mixin font-blog-heading {
-    @include fonts($font:'Farnham Text Semibold', $size:2.6rem, $i:italic, $ls:2px);
+    @include fonts($font:'Farnham Text Semibold', $size:2.2rem, $i:italic, $ls:2px);
     color: $primary;
 }
 @mixin font-blog-slug {

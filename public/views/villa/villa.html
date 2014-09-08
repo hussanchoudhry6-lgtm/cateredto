@@ -115,7 +115,7 @@
 
     <div class="col-md-8 col-md-pull-4">
         <!-- main villa picture -->
-        <picture info="selected.picture" class="main push-bottom-half" src-prop="largeURL"></picture>
+        <picture src="selected.picture.largeURL" class="main push-bottom-half"></picture>
 
         <!-- picture browser -->
         <div class="picture-feed-component villa-detail clearfix push-bottom">
@@ -123,7 +123,7 @@
 
             <ul>
                 <li ng-repeat="p in villa.pictures" ng-style="feedStyle($index)">
-                    <picture info="p" ng-click="selected.picture = p"></picture>
+                    <picture src="p.thumbURL" ng-click="selected.picture = p"></picture>
                 </li>
             </ul>
 

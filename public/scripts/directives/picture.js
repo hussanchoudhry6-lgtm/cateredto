@@ -29,12 +29,6 @@ function()
         });
     }
 
-    function compile(element, attrs){
-        if (!attrs.srcProp) { attrs.srcProp = 'thumbURL'; }
-
-        return link;
-    }
-
     function controller($scope)
     {
         $scope.classify = function()
@@ -49,20 +43,20 @@ function()
     return {
         restrict: 'E',
         scope: {
-            info: '=',
+            src: '=',
             hasSpecial: '=',
             selectable: '@',
             selected: '=',
-            srcProp: '@'
         },
         replace: true,
-        compile: compile,
         controller: controller,
+        link: link,
         template: '<span class="thumbnail" ng-class="classify()">'
                     + '<a class="clipper">'
-                        + '<img ng-src="{{info[srcProp]}}"  />'
+                        + '<img ng-src="{{src}}"  />'
                     + '</a>'
                     + '<span ng-if="selectable" class="selectable"></span>'
                 + '</span>',
     }
+
 }]);

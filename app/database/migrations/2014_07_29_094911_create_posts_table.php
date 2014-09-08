@@ -16,7 +16,8 @@ class CreatePostsTable extends Migration {
             $table->increments('id');
             $table->string('title');
             $table->string('main_image')->nullable();
-	        $table->string('main_image_alt')->nullable();
+            $table->string('main_image_alt')->nullable();
+            $table->enum('main_image_orientation', ['landscape', 'portrait']);
 	        $table->string('you_tube_video_id')->nullable();
             $table->text('summary');
             $table->text('content');

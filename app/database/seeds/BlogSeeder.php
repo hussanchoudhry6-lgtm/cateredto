@@ -5,36 +5,6 @@ class BlogSeeder extends Seeder
     public function run()
     {
         DB::table('fbf_blog_posts')->truncate();
-        DB::table('cms_images')->truncate();
-        DB::table('cms_image_post')->truncate();
-
-        DB::statement("INSERT INTO `cms_image_post` (`id`, `post_id`, `name`, `cms_image_id`, `created_at`, `updated_at`)
-VALUES
-    (19,2,'0',3,'0000-00-00 00:00:00','0000-00-00 00:00:00'),
-    (20,2,'1',4,'0000-00-00 00:00:00','0000-00-00 00:00:00'),
-    (21,2,'2',5,'0000-00-00 00:00:00','0000-00-00 00:00:00'),
-    (22,2,'3',6,'0000-00-00 00:00:00','0000-00-00 00:00:00'),
-    (23,2,'4',7,'0000-00-00 00:00:00','0000-00-00 00:00:00'),
-    (24,3,'0',11,'0000-00-00 00:00:00','0000-00-00 00:00:00'),
-    (25,3,'1',8,'0000-00-00 00:00:00','0000-00-00 00:00:00'),
-    (26,3,'2',10,'0000-00-00 00:00:00','0000-00-00 00:00:00'),
-    (27,3,'3',9,'0000-00-00 00:00:00','0000-00-00 00:00:00'),
-    (28,1,'0',1,'0000-00-00 00:00:00','0000-00-00 00:00:00'),
-    (29,1,'1',2,'0000-00-00 00:00:00','0000-00-00 00:00:00')");
-
-        DB::statement("INSERT INTO `cms_images` (`id`, `name`, `image`, `caption`, `created_at`, `updated_at`)
-VALUES
-    (1,'St John Sea Glass Pebble Beach','JrsXm9gbfOyHMFct1UzatwFjkOClZyRf.jpg',NULL,'2014-08-19 10:27:37','2014-08-19 10:48:29'),
-    (2,'St. John Sea Glass Bucket Pot','l0Vbq3ijugNMgygp3HlFOtHerLUncxw3.jpg',NULL,'2014-08-19 10:28:18','2014-08-19 10:48:03'),
-    (3,'Across the Street Cheeseburger','TTDX6Ngn5pbc91NNmmRwpYVyWOMWwxKd.jpg','Across the Street','2014-08-19 10:55:07','2014-08-19 10:56:01'),
-    (4,'Aqua Bistro Cheeseburger','iMOVCKmNVwmIWyK20qrhxp3caSsgKrA0.jpg','Aqua Bistro','2014-08-19 10:56:37','2014-08-19 10:56:37'),
-    (5,'Joe\'s Rum Hut Burger','WWlvRVjwPSwnjzVGRmgPWCeUDocCJd88.jpg','Joe\'s Rum Hut','2014-08-19 10:57:22','2014-08-19 10:57:22'),
-    (6,'Skinny Legs Burger','mU2gbs5iMqfpUEJykebNIZI6yd6vDyS1.jpg','Skinny Legs','2014-08-19 10:57:49','2014-08-19 10:57:49'),
-    (7,'Woody\'s Seafood Saloon Burger','0gSlOIfgzs3GR6GrrqKD9Sdff0SHi4hU.jpg','Woody\'s Seafood Saloon','2014-08-19 10:58:15','2014-08-19 10:58:15'),
-    (8,'Caneel Hill Trail Mountain Top','YiNlVdDg0pxCB1NBzL3WXkfcl2vuCey4.jpg','','2014-08-19 11:03:13','2014-08-19 11:03:53'),
-    (9,'Caneel Hill Trail Sea View','jZVObCzenKTaSlDZgX0cV7UWrKzyeSug.jpg','','2014-08-19 11:03:42','2014-08-19 11:03:42'),
-    (10,'Caneel Hill Trail Plant','IPXAjp83rcnytaTMKEIRC2ayrXMoHmyV.jpg','','2014-08-19 11:04:33','2014-08-19 11:04:33'),
-    (11,'Caneel Hill Trail Flowers','VZGYvZtPq7UNzG2G7rysRgue1V1Imswj.jpg','','2014-08-19 11:04:56','2014-08-19 11:04:56')");
 
         $posts = <<<EOF
             INSERT INTO `fbf_blog_posts` (`id`, `title`, `main_image`, `main_image_alt`, `you_tube_video_id`, `summary`, `content`, `link_text`, `link_url`, `in_rss`, `is_sticky`, `slug`, `page_title`, `meta_description`, `meta_keywords`, `status`, `published_date`, `created_at`, `updated_at`, `deleted_at`)

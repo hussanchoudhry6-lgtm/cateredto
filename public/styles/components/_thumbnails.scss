@@ -8,9 +8,7 @@
     vertical-align: top;
     border-radius: 0;
 
-    -webkit-box-shadow: 3px 3px 4px 0 #C2C2C2;
-       -moz-box-shadow: 3px 3px 4px 0 #c2c2c2;
-            box-shadow: 3px 3px 4px 0 #C2C2C2;
+    @include box-shadow(2px 2px 4px 0 #C2C2C2);
 
     &.main {
         width: 100%;
@@ -21,13 +19,14 @@
         }
     }
 
-    img {
+    img, a > img {
         width: 100%;
+        max-width: none;
     }
 
     &.fit-height img {
-        height: 100%;
-        width: auto;
+        height: 100% !important;
+        width: auto !important;
     }
 
     &.has-special:after {

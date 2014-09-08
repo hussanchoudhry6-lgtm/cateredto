@@ -70,17 +70,17 @@ return array(
             'size_limit' => 5,
             'sizes' => array(
                 array(
-                    Config::get('laravel-blog::images.main_image.sizes.thumbnail.width'),
-                    Config::get('laravel-blog::images.main_image.sizes.thumbnail.height'),
-                    Config::get('laravel-blog::images.main_image.sizes.thumbnail.method'),
-                    public_path() . Config::get('laravel-blog::images.main_image.sizes.thumbnail.dir'),
+                    Config::get('laravel-blog::images.main_image.sizes.landscape.width'),
+                    Config::get('laravel-blog::images.main_image.sizes.landscape.height'),
+                    Config::get('laravel-blog::images.main_image.sizes.landscape.method'),
+                    public_path() . Config::get('laravel-blog::images.main_image.sizes.landscape.dir'),
                     100
                 ),
                 array(
-                    Config::get('laravel-blog::images.main_image.sizes.resized.width'),
-                    Config::get('laravel-blog::images.main_image.sizes.resized.height'),
-                    Config::get('laravel-blog::images.main_image.sizes.resized.method'),
-                    public_path() . Config::get('laravel-blog::images.main_image.sizes.resized.dir'),
+                    Config::get('laravel-blog::images.main_image.sizes.portrait.width'),
+                    Config::get('laravel-blog::images.main_image.sizes.portrait.height'),
+                    Config::get('laravel-blog::images.main_image.sizes.portrait.method'),
+                    public_path() . Config::get('laravel-blog::images.main_image.sizes.portrait.dir'),
                     100
                 ),
             ),
@@ -93,12 +93,12 @@ return array(
         //     'title' => 'YouTube Video ID (Takes precedence over the image if it\'s populated)',
         //     'type' => 'text',
         // ),
-        // 'summary' => array(
-        //     'title' => 'Summary',
-        //     'type' => 'textarea',
-        //     'limit' => 300, //optional, defaults to no limit
-        //     'height' => 130, //optional, defaults to 100
-        // ),
+        'summary' => array(
+            'title' => 'Summary',
+            'type' => 'textarea',
+            'limit' => 300, //optional, defaults to no limit
+            'height' => 130, //optional, defaults to 100
+        ),
         'content' => array(
             'title' => 'Content',
             'type' => 'wysiwyg',
@@ -180,10 +180,10 @@ return array(
         'title' => array(
             'title' => 'Title',
         ),
-        // 'summary' => array(
-        //     'type' => 'text',
-        //     'title' => 'Summary',
-        // ),
+        'summary' => array(
+            'type' => 'text',
+            'title' => 'Summary',
+        ),
         'content' => array(
             'type' => 'text',
             'title' => 'Content',
@@ -217,7 +217,7 @@ return array(
     'rules' => array(
         'title' => 'required|max:255',
         'main_image' => 'max:255',
-        // 'main_image_alt' => 'max:255',
+        'main_image_alt' => 'max:255',
         // 'you_tube_video_id' => 'max:255',
         'status' => 'required|in:'.Fbf\LaravelBlog\Post::DRAFT.','.Fbf\LaravelBlog\Post::APPROVED,
         'published_date' => 'required|date_format:"Y-m-d H:i:s"|date',

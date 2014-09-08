@@ -30,7 +30,7 @@
 
         <div class="orange-border left right push-bottom-half">
             <h2>{{booking.property.strName}}</h2>
-            <picture info="booking.property.first_pic"></picture>
+            <picture src="booking.property.first_pic.thumbURL"></picture>
             <div class="core-details" ng-class="{'push-bottom': step.name != 'details'}">
                 <p><i class="glyphicon glyphicon-calendar"></i> Arrive: {{booking.strCheckIn | date : 'MM/dd/YY'}}</p>
                 <p><i class="glyphicon glyphicon-calendar"></i> Depart: {{booking.strCheckIn | date : 'MM/dd/YY'}}</p>

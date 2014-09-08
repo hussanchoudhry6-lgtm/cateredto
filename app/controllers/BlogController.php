@@ -22,6 +22,7 @@ class BlogController extends ResourceController
                 $query->where('slug', $category);
             });
         }
+
         if ($search) {
             $query->whereNested(function($query) use ($search)
             {
@@ -38,9 +39,15 @@ class BlogController extends ResourceController
         $page = Input::get('page', 1);
         $perPage = Input::get('perPage', 3);
 
-        return $query->limit($perPage)
+        $results = $query->limit($perPage)
                 ->offset(($page - 1) * $perPage)
                 ->get();
+
+        if (in_array($scope, ['home'])) {
+            $this->truncateField($results, 'summary', 150);
+        }
+
+        return $results;
     }
 
     public function categories()

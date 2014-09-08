@@ -39,21 +39,21 @@ return array(
 			/**
 			 * The thumbnail size is used on the list view
 			 */
-			'thumbnail' => array(
-				'dir' => '/uploads/packages/fbf/laravel-blog/main_image/thumbnail/',
-				'method' => 'crop',
-				'width' => 150,
-				'height' => 150,
+			'landscape' => array(
+				'dir' => '/uploads/packages/fbf/laravel-blog/main_image/landscape/',
+				'method' => 'landscape',
+				'width' => 240,
+				'height' => 300,
 			),
 
 			/**
 			 * The resized size is used on the details view
 			 */
-			'resized' => array(
-				'dir' => '/uploads/packages/fbf/laravel-blog/main_image/resized/',
-				'method' => 'crop',
-				'width' => 400,
-				'height' => 400,
+			'portrait' => array(
+				'dir' => '/uploads/packages/fbf/laravel-blog/main_image/portrait/',
+				'method' => 'portrait',
+				'width' => 300,
+				'height' => 240,
 			),
 		),
 	),

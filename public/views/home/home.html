@@ -12,7 +12,7 @@
 
             <ul>
                 <li class="thumbnail-villa" ng-repeat="villa in search.results.list" ng-style="feedStyle($index)">
-                    <picture info="villa.first_pic" has-special="villa.specials_count" ui-sref="villa.description({slug: villa.slug})"></picture>
+                    <picture src="villa.first_pic.thumbURL" has-special="villa.specials_count" ui-sref="villa.description({slug: villa.slug})"></picture>
                     <h3><a ui-sref="villa.description({slug: villa.slug})" title="{{villa.strName}}">{{villa.strName}}</a></h3>
                     <p><span>{{villa.dblBeds}} bed</span><span>{{villa.dblBaths}} bath</span><span>sleeps {{villa.intOccu}}</span></p>
                 </li>
@@ -22,7 +22,7 @@
         <div ng-if="isMobile">
             <carousel interval="carousel.interval">
                 <slide class="thumbnail-villa" ng-repeat="villa in search.results.list">
-                    <picture info="villa.first_pic" has-special="villa.specials_count" ui-sref="villa.description({slug: villa.slug})"></picture>
+                    <picture src="villa.first_pic.thumbURL" has-special="villa.specials_count" ui-sref="villa.description({slug: villa.slug})"></picture>
                     <h3><a ui-sref="villa.description({slug: villa.slug})" title="{{villa.strName}}">{{villa.strName}}</a></h3>
                     <p><span>{{villa.dblBeds}} bed</span><span>{{villa.dblBaths}} bath</span><span>sleeps {{villa.intOccu}}</span></p>
                 </slide>
@@ -37,17 +37,14 @@
 
         <div class="col-sm-4 thumbnail-blog push-bottom" ng-repeat="post in posts">
             <div class="row">
-                <div class="col-md-6 col-sm-12 col-xs-6 thumbnail-column">
-                    <div class="thumbnail">
-                        <a ui-sref="blog.detail({slug: post.slug})" class="clipper">
-                            <img ng-src="{{post.links.thumb}}" />
-                        </a>
-                    </div>
+                <div class="col-md-6 col-sm-12 col-xs-6 thumbnail-column" ng-class="post.main_image_orientation">
+                    <picture src="post.links.thumb" ui-sref="blog.detail({slug: post.slug})"></picture>
                 </div>
-                <div class="col-md-6 col-sm-12 col-xs-6 wrap">
-                    <time class="date">{{post.published_date}}</time>
-                    <h4>{{post.title}}</h4>
-                    <p class="description">{{post.summary}}</p>
+                <div class="col-md-6 col-sm-12 col-xs-6 text-column">
+                    <a ui-sref="blog.detail({slug: post.slug})">
+                        <h4>{{post.title}}</h4>
+                        <p class="description">{{post.summary}}</p>
+                    </a>
                 </div>
             </div>
         </div>
