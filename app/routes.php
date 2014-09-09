@@ -18,6 +18,14 @@ Route::get('/', function()
 
 
 ////
+// Startup Info
+Route::get('/startup', function()
+{
+    return StartupInfo::first();
+});
+
+
+////
 // Properties
 Route::resource('properties', 'PropertyController', array(
     'only' => array('index', 'show'),

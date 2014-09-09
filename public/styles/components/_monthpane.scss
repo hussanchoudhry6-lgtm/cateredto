@@ -1,21 +1,5 @@
 
 // For the monthpane directive
-
-ul.datepicker-legend {
-    display: table;
-    width: 100%;
-
-    li {
-        display: table-cell;
-
-        .day {
-            position: relative;
-            top: -2px;
-            margin-right: 5px;
-        }
-    }
-}
-
 .monthpane {
     padding: 5px;
     border: 1px solid black;
@@ -116,11 +100,8 @@ ul.datepicker-legend {
         background-color: $primary;
 
         .bg {
-            border: none;
-            border-top: 4px solid $grey;
-            transform: rotate(-35.5deg);
-            width: 31px;
-            top: 34%;
+            border-bottom-color: $primary-dark;
+            border-right-color: $primary-dark;
         }
     }
 }

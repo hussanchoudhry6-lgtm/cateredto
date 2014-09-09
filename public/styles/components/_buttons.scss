@@ -123,6 +123,18 @@ a, button {
             border-color: $primary-dark;
             background-color: $primary-dark;
         }
+
+        &.disabled {
+            border-color: $lightgrey;
+            background-color: $white;
+            color: $grey;
+            pointer: default;
+
+            &:hover {
+                border-color: $lightgrey;
+                background-color: $grey;
+            }
+        }
     }
 
     &.grey {

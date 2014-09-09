@@ -3,8 +3,8 @@
 angular.module('cateredTo')
 .controller('IndexCtrl', [
 
-        '$rootScope', 'Loading', 'Alert', 'ErrorHandler', '$modal', 'Search', 'Page', '$window', '$timeout', '$state',
-function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   Page,   $window,   $timeout,   $state)
+        '$rootScope', 'Loading', 'Alert', 'ErrorHandler', '$modal', 'Search', 'Page', '$window', '$timeout', 'Head', 'StartupInfo',
+function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   Page,   $window,   $timeout,   Head,   StartupInfo)
 {
     function init()
     {
@@ -16,23 +16,23 @@ function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
         }
     }
 
-    $rootScope.isHome = false;
-    $rootScope.loading = Loading;
+    $rootScope.head = Head;
     $rootScope.search = Search;
+    $rootScope.loading = Loading;
+    $rootScope.startupInfo = StartupInfo;
+
+    $rootScope.isHome = false;
     $rootScope.navCollapsed = true;
-    $rootScope.head = {
-        set: function(obj)
+
+    $rootScope.details = {
+        checkin: $rootScope.search.args.checkin,
+        checkout: $rootScope.search.args.checkout,
+        intAdults: $rootScope.search.args.adults,
+        intChildren: $rootScope.search.args.children,
+        intNights: 0,
+        missingRequired: function()
         {
-            var head = angular.copy(this._default);
-            angular.extend(head, obj);
-            angular.extend(this, head);
-        },
-        _default: {
-            title: 'Catered To Vaction Homes',
-            description: 'Holiday rental villas on the Caribbean island of St. John',
-            keywords: 'St. John, Caribbean, Virgin Islands, British Virgin Islands, Holiday, Rent, Rental, Villa, Villas, Vacation, Island, Sun, Sea, Beach, Sand, Turquoise, Water',
-            ogUrl: window.location.href,
-            ogImage: '',
+            return !this.checkin || !this.checkout || !this.intAdults;
         }
     };
 
@@ -130,16 +130,6 @@ function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
         $event.preventDefault();
         $event.stopPropagation();
     };
-
-    $rootScope.searchOrGo = function()
-    {
-        if ($rootScope.search.specific) {
-            $state.go('villa.description', {slug: $rootScope.search.specific.slug});
-        }
-        else {
-            $state.go('villas');
-        }
-    }
 
     init();
 

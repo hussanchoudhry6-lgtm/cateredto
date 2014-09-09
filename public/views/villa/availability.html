@@ -1,24 +1,33 @@
-<!-- <h2 class="orange">Availability</h2> -->
+<div class="availability">
 
-<ul class="datepicker-legend list-unstyled list-inline push-bottom-half">
-    <li><day data="{classes: 'reserved'}"></day> Reserved</li>
-    <li><day data="{classes: 'available'}"></day> Available</li>
-    <li><day data="{classes: 'checkout'}"></day> Check in avail.</li>
-    <li><day data="{classes: 'checkin'}"></day> Check out avail.</li>
-</ul>
+    <ul class="datepicker-legend push-bottom-half">
+        <li><day data="{classes: 'reserved'}"></day> Reserved</li>
+        <li><day data="{classes: 'available'}"></day> Available</li>
+        <li><day data="{classes: 'checkout'}"></day> Check in avail.</li>
+        <li><day data="{classes: 'checkin'}"></day> Check out avail.</li>
+    </ul>
 
-<div>
-    <monthpane ahead="0" classify="classifyDay"></monthpane>
-    <monthpane ahead="1" classify="classifyDay"></monthpane>
-    <monthpane ahead="2" classify="classifyDay"></monthpane>
+    <div class="clearfix">
+        <span class="monthpane-container clearfix">
+            <monthpane ahead="{{ offset }}" ng-repeat="offset in [] | range : monthOffset : monthOffset + 6" classify="classifyDay"></monthpane>
+        </span>
+    </div>
+
+    <div class="row">
+        <div class="monthpane-controls col-xs-6">
+            <a ng-click="monthOffset = monthOffset - 3" ng-class="{disabled: monthOffset == 0}">
+                <span class="glyphicon glyphicon-arrow-up"></span>
+                <span>Last Quarter</span>
+                <span class="glyphicon glyphicon-arrow-up"></span>
+            </a>
+        </div>
+        <div class="monthpane-controls col-xs-6">
+            <a ng-click="monthOffset = monthOffset + 3">
+                <span class="glyphicon glyphicon-arrow-down"></span>
+                <span>Next Quarter</span>
+                <span class="glyphicon glyphicon-arrow-down"></span>
+            </a>
+        </div>
+    </div>
+
 </div>
-<div>
-    <monthpane ahead="3" classify="classifyDay"></monthpane>
-    <monthpane ahead="4" classify="classifyDay"></monthpane>
-    <monthpane ahead="5" classify="classifyDay"></monthpane>
-</div>
-
-<div ng-show="isClashedBooking()"class="date-clash">
-    The selected dates clash with an existing booking.
-</div>
-
