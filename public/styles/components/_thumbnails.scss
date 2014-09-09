@@ -29,6 +29,10 @@
         width: auto !important;
     }
 
+    &.unclickable a {
+        cursor: default;
+    }
+
     &.has-special:after {
         position: absolute;
         top: -1px;

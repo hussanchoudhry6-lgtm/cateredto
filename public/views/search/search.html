@@ -34,20 +34,25 @@
         <div id="advanced-search" class="orange-border left right clearfix">
             <ul class="block-controls clearfix push-bottom-half">
 
-                <li>
+                <li class="datepicker">
                     <a ng-click="search.open($event, 'checkin')" class="button arrow white" ng-class="{active: search.args.checkin}"
                             datepicker-popup="dd-MMMM-yyyy" ng-model="search.args.checkin"
-                            is-open="search.isopen.checkin" datepicker-options="search.dateOptions" min-date="search.tomorrow" close-text="Close">
+                            is-open="search.isopen.checkin" datepicker-options="search.dateOptions"
+                            min-date="startupInfo.dMinStartDate" max-date="startupInfo.dMaxStartDate"
+                            close-text="Close">
 
                         <i class="glyphicon glyphicon-calendar"></i> Arrive
                         <tiny>{{search.args.checkin | date : 'dd-MMMM-yyyy'}}</tiny>
                     </a>
                 </li>
 
-                <li class="depart">
+                <li class="depart datepicker">
                     <a ng-click="search.open($event, 'checkout')" class="button arrow white" ng-class="{active: search.args.checkout}"
                             datepicker-popup="dd-MMMM-yyyy" ng-model="search.args.checkout"
-                            is-open="search.isopen.checkout" datepicker-options="search.dateOptions" min-date="search.tomorrow" close-text="Close">
+                            is-open="search.isopen.checkout" datepicker-options="search.dateOptions"
+                            min-date="details.minSearchCheckoutDate()" max-date="startupInfo.dMaxStartDate"
+                            close-text="Close">
+
                         <i class="glyphicon glyphicon-calendar"></i> Depart
                         <tiny>{{search.args.checkout | date : 'dd-MMMM-yyyy'}}</tiny>
                     </a>

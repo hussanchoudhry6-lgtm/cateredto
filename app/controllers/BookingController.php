@@ -2,6 +2,7 @@
 
 use Designwerk\Common\ResourceController;
 use Designwerk\Common\ValidationException;
+use Designwerk\Common\AlertException;
 
 class BookingController extends ResourceController
 {
@@ -13,7 +14,15 @@ class BookingController extends ResourceController
 
     public function store()
     {
-        $booking = parent::createEntity(Input::all(), Booking::$basicFields);
+        try {
+           $booking = parent::createEntity(Input::all(), Booking::$basicFields);
+        }
+        catch (ValidationException $ex) {
+            $arr = $ex->getMessageList();
+            $arr = reset($arr);
+            $msg = reset($arr);
+            throw new AlertException($msg);
+        }
 
         $booking->checkForAutomaticPromotions();
 

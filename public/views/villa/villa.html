@@ -36,7 +36,7 @@
         <h2>Book your stay</h2>
         <div class="orange-border left right push-bottom">
             <ul class="block-controls reserve-controls clearfix">
-                <li>
+                <li class="datepicker">
                     <a ng-click="search.open($event, 'checkin')" class="button arrow white"
                             ng-class="{active: details.checkin}"
                             datepicker-popup="dd-MMMM-yyyy" ng-model="details.checkin"
@@ -48,12 +48,12 @@
                         <tiny>{{details.checkin | date : 'dd-MMMM-yyyy'}}</tiny>
                     </a>
                 </li>
-                <li class="depart">
+                <li class="depart datepicker">
                     <a ng-click="search.open($event, 'checkout')" class="button arrow white"
                             ng-class="{active: details.checkout}" datepicker-popup="dd-MMMM-yyyy"
                             ng-model="details.checkout" is-open="search.isopen.checkout"
                             datepicker-options="search.dateOptions" close-text="Close"
-                            min-date="startupInfo.dMinStartDate" max-date="startupInfo.dMaxStartDate">
+                            min-date="details.minCheckoutDate()" max-date="startupInfo.dMaxStartDate">
 
                         <i class="glyphicon glyphicon-calendar"></i> Depart
                         <tiny>{{details.checkout | date : 'dd-MMMM-yyyy'}}</tiny>
@@ -117,7 +117,7 @@
 
     <div class="col-md-8 col-md-pull-4">
         <!-- main villa picture -->
-        <picture src="selected.picture.largeURL" class="main push-bottom-half"></picture>
+        <picture src="selected.picture.largeURL" class="main push-bottom-half unclickable"></picture>
 
         <!-- picture browser -->
         <div class="picture-feed-component villa-detail clearfix push-bottom">

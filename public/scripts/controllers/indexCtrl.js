@@ -33,6 +33,14 @@ function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
         missingRequired: function()
         {
             return !this.checkin || !this.checkout || !this.intAdults;
+        },
+        minCheckoutDate: function()
+        {
+            return this.checkin ? this.checkin : $rootScope.startupInfo.dMinStartDate;
+        },
+        minSearchCheckoutDate: function()
+        {
+            return $rootScope.search.args.checkin ? $rootScope.search.args.checkin : $rootScope.startupInfo.dMinStartDate;
         }
     };
 
@@ -65,10 +73,10 @@ function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
         ErrorHandler.setValidationMessages(messages);
     });
 
-    $rootScope.$watch('search.checkin', function(newValue, oldValue)
+    $rootScope.$watch('search.args.checkin', function(newValue, oldValue)
     {
-        if (newValue !== oldValue && !$scope.search.checkout) {
-            $scope.search.checkout = newValue;
+        if (!$rootScope.search.args.checkout) {
+            $rootScope.search.args.checkout = newValue;
         }
     });
 

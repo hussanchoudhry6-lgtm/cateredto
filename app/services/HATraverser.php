@@ -150,9 +150,14 @@ class HATraverser
     public function processData($obj, $data)
     {
         foreach ($data as $field => $value) {
-            if (substr($field, 0, 3) != 'arr') {
+            if (substr($field, 0, 3) == 'arr' || is_array($value) || is_object($value)) {
+                continue;
+            }
+
+            if ($obj->isFillable($field)) {
                 $obj->$field = $value;
             }
+
         }
     }
 

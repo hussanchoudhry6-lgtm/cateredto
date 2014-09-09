@@ -11,6 +11,7 @@ class DatabaseSeeder extends Seeder {
 	{
 		Eloquent::unguard();
 
+		$this->call('StartupInfoSeeder');
 		$this->call('PropertySeeder');
 		$this->call('ImageFileSeeder');
 		$this->call('UserSeeder');

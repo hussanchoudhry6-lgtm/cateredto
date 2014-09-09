@@ -9,8 +9,11 @@ class StartupInfoSeeder extends Seeder
         echo "Fetching startup info from HomeAway API.\n";
         $data = (array) HA::getStartupInfo();
 
-        $info = new StartupInfo($data);
+        $traverser = App::make('HATraverser');
+        $info = new StartupInfo();
         $info->id = 1;
+
+        $traverser->processData($info, $data);
         $info->save();
     }
 }

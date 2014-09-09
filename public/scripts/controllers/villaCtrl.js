@@ -112,7 +112,13 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
 
     // Date stuff
     // @TODO refactor into a model
-    $scope.$watch('details.checkin', watchClassify);
+    $scope.$watch('details.checkin', function()
+    {
+        if (!$scope.details.checkout) {
+            $scope.details.checkout = $scope.details.checkin;
+        }
+        watchClassify();
+    });
     $scope.$watch('details.checkout', watchClassify);
 
     function watchClassify(newValue, oldValue)
@@ -229,11 +235,12 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
         if (!d.checkin) {
             return false;
         } else if (!d.checkout) {
-            return date.getFullYear() == d.checkin.getFullYear()
-                && date.getMonth() == d.checkin.getMonth()
-                && date.getDate() == d.checkin.getDate();
+            return dateCmp(date, d.checkin) == 0;
         }
-        return date >= d.checkin && date <= d.checkout;
+        if (dateCmp(date, d.checkin)) {
+            console.log(dateCmp(date, d.checkout));
+        }
+        return dateCmp(date, d.checkin) >= 0 && dateCmp(date, d.checkout) <= 0;
     }
 
     function isOutOfRange(date)

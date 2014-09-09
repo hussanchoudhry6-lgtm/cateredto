@@ -142,6 +142,9 @@ sup {
     padding-right: 1em !important;
     letter-spacing: 0.3rem; }
 
+.datepicker .btn[disabled] {
+  background-color: #b9bbbf; }
+
 html {
   -webkit-font-smoothing: antialiased !important;
   font-size: 9px; }
@@ -250,13 +253,13 @@ header {
       -ms-transform: translateY(-50%);
       transform: translateY(-50%);
       margin: 0;
-      margin-left: 20px;
       padding: 0;
       position: absolute;
       letter-spacing: 0.6px; }
       @media screen and (min-width: 992px) {
         header .navbar .brand {
-          letter-spacing: 2px; } }
+          letter-spacing: 2px;
+          margin-left: 20px; } }
       header .navbar .brand drop {
         position: relative;
         top: 0.15em; }
@@ -480,7 +483,7 @@ footer {
     width: 100%;
     height: 100%; }
   .day.selected {
-    background-color: green; }
+    background-color: #65be02; }
   .day.reserved {
     background-color: #ec6c49; }
   .day.checkout .bg {
@@ -664,6 +667,8 @@ ul.search-nav {
   .thumbnail.fit-height img {
     height: 100% !important;
     width: auto !important; }
+  .thumbnail.unclickable a {
+    cursor: default; }
   .thumbnail.has-special:after {
     position: absolute;
     top: -1px;
@@ -877,8 +882,6 @@ ul.search-nav {
     .villa-grid .thumbnail {
       height: 180px; } }
 
-.reserve-controls .btn[disabled] {
-  background-color: #b9bbbf; }
 .reserve-controls .depart .dropdown-menu {
   left: auto !important;
   right: 3%; }
@@ -972,7 +975,7 @@ ul.search-nav {
     padding: 0; }
     .villa-details-page ul.villa-nav li a {
       line-height: 2rem;
-      font-size: 1.2rem;
+      font-size: 1.3rem;
       font-weight: 500;
       font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
       font-style: normal;
@@ -1060,13 +1063,24 @@ ul.search-nav {
       width: 50%; } }
 
 .review {
-  border: 1px solid #b9bbbf;
+  position: relative;
   margin-bottom: 0;
   padding: 1rem 10%;
-  position: relative;
+  border: 1px solid #b9bbbf;
+  height: 210px;
   -webkit-box-shadow: 3px 3px 4px 0px #c2c2c2;
   -moz-box-shadow: 3px 3px 4px 0px #c2c2c2;
   box-shadow: 3px 3px 4px 0px #c2c2c2; }
+  @media screen and (max-width: 1200px) {
+    .review {
+      min-height: 260px; } }
+  @media screen and (max-width: 992px) {
+    .review {
+      min-height: 320px; } }
+  @media screen and (max-width: 768px) {
+    .review {
+      min-height: 0;
+      height: auto; } }
   .review h3 {
     line-height: 2.2rem;
     font-size: 2.2rem;

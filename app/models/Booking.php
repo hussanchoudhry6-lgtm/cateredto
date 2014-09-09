@@ -67,6 +67,13 @@ class Booking extends Eloquent
     );
 
     public static $niceNames = array(
+        'strProperty'      => 'Property',
+        'strCheckIn'       => 'Checkin Date',
+        'intNights'        => 'Number of Nights',
+        'intAdults'        => 'Number of Adults',
+        'intChildren'      => 'Number of Children',
+        'strPromotionCode' => 'Promotion Code',
+
         'strFName'    => 'First Name',
         'strLName'    => 'Last Name',
         'strAddress1' => 'Address 1',

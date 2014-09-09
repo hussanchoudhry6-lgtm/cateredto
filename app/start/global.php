@@ -53,6 +53,7 @@ Log::useDailyFiles(storage_path() . '/logs/laravel.log', 7, Config::get('app.log
 App::error(function(Exception $ex, $code)
 {
 	Log::error($ex);
+    Log::error(DB::getQueryLog());
 });
 
 App::error(function(Designwerk\Common\AlertException $ex, $code)
