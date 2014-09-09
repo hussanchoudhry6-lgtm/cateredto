@@ -16,7 +16,8 @@ class DatabaseSeeder extends Seeder {
 		$this->call('PageSeeder');
 		$this->call('ContentSeeder');
 		$this->call('CategorySeeder');
-		$this->call('BlogSeeder');
+        $this->call('BlogSeeder');
+        $this->call('StandardAmenitySeeder');
 
 		$this->call('PropertySeeder');
 		$this->call('ImageFileSeeder');
