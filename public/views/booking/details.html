@@ -21,7 +21,9 @@
     </table>
     <div class="box-separator row">
         <div class="col-xs-8">
-            <input type="text" class="form-control" ng-model="booking.strPromotionCode" placehold="Promotion code">
+            <div placehold="Promotion code">
+                <input type="text" class="form-control" ng-model="booking.strPromotionCode">
+            </div>
         </div>
         <div class="col-xs-4">
             <a class="button orange" ng-click="requote()">Apply</a>
@@ -35,9 +37,9 @@
     <p>Unless declined, <b>${{booking.dblCSAAmount | number : 2}}</b> will be charged to your account by <b>CSA Travel Protection</b> within 24 hours. <a target="_blank" ng-href="http://www.csatravelprotection.com">Click Here</a> to learn more about <b>CSA Travel Protection</b>.</p>
     <div class="box-separator decline-csa-form">
         <label class="tickbox">
-            <input type="checkbox" ng-model="booking.declineCSA" />
-            <span class="check"></span>
-            <span class="txt">I Decline CSA Coverage</span>
+            <input type="checkbox" ng-model="booking.blnAcceptCSA" ng-true-value="1" ng-false-value="0" />
+            <span class="check" ng-class="{checked: booking.blnAcceptCSA == 1}" ></span>
+            <span class="txt">I Accept CSA Coverage</span>
         </label>
     </div>
 </div>
@@ -54,9 +56,9 @@
         <tr ng-repeat="p in booking.payments">
             <td>{{booking.payments.length == 2 && $index == 1 ? 'Deposit' : 'Balance'}}</td>
             <td>${{p.dblAmount | number : 2}}</td>
-            <td>{{p.dtDuedate | date : 'MM/dd/YYYY'}}</td>
+            <td>{{p.dtDuedate | date : 'MM/dd/yyyy'}}</td>
         </tr>
-        <tr ng-if="booking.blnHasCSA && !booking.declineCSA">
+        <tr ng-if="booking.blnHasCSA && booking.blnAcceptCSA">
             <td>CSA</td>
             <td>${{booking.dblCSAAmount | number : 2}}</td>
             <td>Will be billed separately by CSA</td>

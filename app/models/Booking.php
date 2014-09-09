@@ -97,7 +97,34 @@ class Booking extends Eloquent
     protected $guarded = array('id');
     protected $hidden = array();
     protected $with = array('charges', 'payments', 'property');
+    protected $appends = array('strCheckout', 'dblTotalCost', 'dblCSAAmount');
 
+
+    public function getStrCheckoutAttribute()
+    {
+        if (!($this->attributes['intNights'] > 0) || empty($this->attributes['strCheckIn'])) {
+            return null;
+        }
+
+        $date = date_create_from_format('m/d/Y', $this->attributes['strCheckIn']);
+        if (!$date) {
+            return null;
+        }
+
+        $n = $this->attributes['intNights'];
+        $date->add(new DateInterval("P{$n}D"));
+        return $date->format('m/d/Y');
+    }
+
+    public function getDblTotalCostAttribute()
+    {
+        return floatval($this->attributes['dblTotalCost']);
+    }
+
+    public function getDblCSAAmountAttribute()
+    {
+        return floatval($this->attributes['dblCSAAmount']);
+    }
 
     public function charges()
     {

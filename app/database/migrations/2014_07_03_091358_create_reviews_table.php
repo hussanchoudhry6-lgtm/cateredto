@@ -24,7 +24,7 @@ class CreateReviewsTable extends Migration {
 			$table->integer('intQuoteNumber');
 			$table->decimal('dblRating', 3, 1);
 			$table->text('strReview');
-			$table->datetime('dtCheckInDate');
+			$table->date('dtCheckInDate');
 			$table->integer('intNights');
 			$table->datetime('dtReviewDate');
 			$table->datetime('dtManagerResponseDate');
