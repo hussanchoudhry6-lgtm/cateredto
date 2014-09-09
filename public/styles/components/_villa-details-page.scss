@@ -160,11 +160,25 @@
         border-color: transparent;
     }
 
-    .floorplan, .search-map {
+    .search-map {
         width: 100%;
+    }
 
-        &.small {
-            cursor: pointer;
+    .floorplan {
+        display: inline-block;
+
+        img {
+            width: 70px;
+        }
+    }
+
+    .amenities {
+
+        ul {
+            li {
+                @include font-amenities;
+                margin-top: 5px;
+            }
         }
     }
 

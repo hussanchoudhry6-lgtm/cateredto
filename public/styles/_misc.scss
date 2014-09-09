@@ -1,4 +1,4 @@
-h1, h2, h3, h4, h5, p, address {
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, p, address {
     margin: 0;
 }
 
@@ -17,6 +17,11 @@ h2 {
     &.alt {
         @include font-sub-headings-v2;
     }
+}
+
+.h6 {
+    @include font-amenities;
+    color: $primary;
 }
 
 .form-control {

@@ -1,11 +1,23 @@
 <!-- <h2 class="orange">Description</h2> -->
-<div class="col-md-8 col-md-push-4 villa-description push-bottom">{{ villa.strDesc }}</div>
+<div class="col-md-8 col-md-push-4 villa-description push-bottom"><p class="h6">Description</p>{{ villa.strDesc }}</div>
 <div class="col-md-4 col-md-pull-8 amenities push-bottom">
-    <ul class="list-unstyled push-bottom-half">
-        <li ng-repeat="a in villa.property_amenities">
-            {{ a.strName }}
-        </li>
-    </ul>
-    <img class="thumbnail floorplan small" ng-click="openFloorplan()" ng-if="villa.floorplan" ng-src="{{villa.floorplan.largeURL}}" />
+    <a class="floorplan push-bottom-half" ng-click="openFloorplan()" ng-if="villa.floorplan">
+        <p class="h6">View floorplan</p>
+        <img ng-src="images/floorplan_thumb.png" />
+    </a>
+    <div class="amenities"> 
+        <p class="h6">Extra amenities</p>
+        <ul class="list-unstyled push-bottom-half">
+            <li ng-repeat="a in villa.property_amenities">
+                {{ a.strName }}
+            </li>
+        </ul>
+        <p class="h6">Standard amenities</p>
+        <ul class="list-unstyled push-bottom-half">
+            <li ng-repeat="b in villa.standard_amenities">
+                {{ b.name }}
+            </li>
+        </ul>
+    </div>
 </div>
 
