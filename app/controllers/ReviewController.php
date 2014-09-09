@@ -13,6 +13,12 @@ class ReviewController extends ResourceController
     {
         $scope = Input::get('scope', 'query');
 
-        return PropertyReview::{$scope}()->get();
+        $results = PropertyReview::{$scope}()->get();
+
+        if (in_array($scope, ['home'])) {
+            $this->truncateField($results, 'strReview', 300);
+        }
+
+        return $results;
     }
 }
