@@ -144,6 +144,15 @@ function(Property,   $filter,   $state)
         {
             this.args.sortDirection = this.args.sortDirection == 'asc' ? 'desc' : 'asc';
             this.updateResults();
+        },
+        searchOrGo: function()
+        {
+            if (this.specific) {
+                $state.go('villa.description', {slug: this.specific.slug});
+            }
+            else {
+                $state.go('villas');
+            }
         }
     }
 

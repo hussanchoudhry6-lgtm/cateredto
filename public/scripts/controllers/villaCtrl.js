@@ -3,8 +3,8 @@
 angular.module('cateredTo')
 .controller('VillaCtrl', [
 
-        '$scope', '$state',  '$modal', 'villa', 'Booking', '$filter', 'Favorite', 'ErrorHandler',
-function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,   ErrorHandler) {
+        '$scope', '$state',  '$modal', 'villa', 'Booking', '$filter', 'Favorite',
+function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite) {
 
     function init()
     {
@@ -18,7 +18,6 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
     });
 
     $scope.villa = villa;
-    $scope.errorHandler = ErrorHandler;
     $scope.selected = {
         picture: villa.pictures[0],
         offset: 0
@@ -27,14 +26,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
     $scope.saved = false;
     $scope.today = new Date();
     $scope.today.setHours(12, 0, 0);
-
-    $scope.details = {
-        checkin: $scope.search.args.checkin,
-        checkout: $scope.search.args.checkout,
-        intAdults: $scope.search.args.adults,
-        intChildren: $scope.search.args.children,
-        intNights: 0
-    };
+    $scope.monthOffset = 0;
 
     $scope.openFloorplan = function (argument) {
         var modalInstance = $modal.open({
@@ -169,7 +161,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
     {
         var cls = bookedType(date);
         var classes = {
-            disabled: isBeforeNow(date),
+            disabled: isOutOfRange(date),
             selected: isWithinSelection(date)
         }
         if (cls) {
@@ -184,7 +176,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         if (!d.checkin || ! d.checkout) {
             return false;
         }
-        return !isBeforeNow(d.checkin) && !$scope.isClashedBooking();
+        return !isOutOfRange(d.checkin) && !$scope.isClashedBooking();
     }
 
     function bookedType(date)
@@ -204,7 +196,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
             }
 
             var nxtBooking = booked[idx+1];
-            if (booked.length - 1 !== idx) {
+            if (nxtBooking) {
                 var nxtInDiff = dateCmp(date, new Date(nxtBooking.dtFromDate));
                 if (nxtInDiff == 0 && outDiff == 0) {
                     return 'checkinout';
@@ -244,9 +236,10 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         return date >= d.checkin && date <= d.checkout;
     }
 
-    function isBeforeNow(date)
+    function isOutOfRange(date)
     {
-        return date < $scope.today;
+        return date < $scope.startupInfo.dMinStartDate
+                || date > $scope.startupInfo.dMaxStartDate;
     }
 
     function daysBetween(checkin, checkout)

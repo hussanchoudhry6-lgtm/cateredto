@@ -29,8 +29,8 @@ angular.module('cateredTo')
         {
             var current = new Date();
             current.setHours(12, 0, 0);
-            current.setMonth(current.getMonth() + scope.ahead);
             current.setDate(1);
+            current.setMonth(current.getMonth() + scope.ahead);
 
             scope.first = new Date(current);
 
@@ -61,11 +61,12 @@ angular.module('cateredTo')
 
     return {
         restrict: 'E',
+        replace: true,
         scope: {
             ahead: '@',
             classify: '&'
         },
-        template: '<div class="monthpane">'
+        template: '<span class="monthpane">'
                     + '<div class="month-header">'
                         + '<span class="month-name">{{ first | date: \'MMMM\' }}</span>'
                         + '<span class="year">{{ first | date: \'yyyy\' }}</span>'
@@ -74,7 +75,7 @@ angular.module('cateredTo')
                         + '<span class="day day-header" ng-repeat="dayName in daysOfWeek">{{ dayName }}</span>'
                         + '<day ng-repeat="day in days" data="day"></day>'
                     + '</div>'
-                + '</div>',
+                + '</span>',
         link: link,
         controller: controller
     }

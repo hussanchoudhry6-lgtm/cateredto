@@ -66,7 +66,7 @@ return array(
 	 */
 	'permission'=> function()
 	{
-		if(Auth::check()){
+		if (Auth::check()) {
 			return true;
 		}
 	},
