@@ -112,13 +112,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
 
     // Date stuff
     // @TODO refactor into a model
-    $scope.$watch('details.checkin', function()
-    {
-        if (!$scope.details.checkout) {
-            $scope.details.checkout = $scope.details.checkin;
-        }
-        watchClassify();
-    });
+    $scope.$watch('details.checkin', watchClassify);
     $scope.$watch('details.checkout', watchClassify);
 
     function watchClassify(newValue, oldValue)
@@ -138,7 +132,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
 
     $scope.$on('day.click', function(event, data)
     {
-        if (data.classes.disabled) {
+        if (data.classes.disabled || data.classes.reserved) {
             return;
         }
 
@@ -236,9 +230,6 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
             return false;
         } else if (!d.checkout) {
             return dateCmp(date, d.checkin) == 0;
-        }
-        if (dateCmp(date, d.checkin)) {
-            console.log(dateCmp(date, d.checkout));
         }
         return dateCmp(date, d.checkin) >= 0 && dateCmp(date, d.checkout) <= 0;
     }

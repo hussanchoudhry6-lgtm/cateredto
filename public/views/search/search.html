@@ -47,7 +47,7 @@
                 </li>
 
                 <li class="depart datepicker">
-                    <a ng-click="search.open($event, 'checkout')" class="button arrow white" ng-class="{active: search.args.checkout}"
+                    <a ng-click="search.checkoutPopulate(); search.open($event, 'checkout')" class="button arrow white" ng-class="{active: search.args.checkout}"
                             datepicker-popup="dd-MMMM-yyyy" ng-model="search.args.checkout"
                             is-open="search.isopen.checkout" datepicker-options="search.dateOptions"
                             min-date="details.minSearchCheckoutDate()" max-date="startupInfo.dMaxStartDate"

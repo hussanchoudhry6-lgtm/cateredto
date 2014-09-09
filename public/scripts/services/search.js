@@ -153,6 +153,12 @@ function(Property,   $filter,   $state)
             else {
                 $state.go('villas');
             }
+        },
+        checkoutPopulate: function()
+        {
+            if (!this.args.checkout) {
+                this.args.checkout = this.args.checkin;
+            }
         }
     }
 
