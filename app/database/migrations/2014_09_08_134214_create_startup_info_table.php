@@ -16,8 +16,8 @@ class CreateStartupInfoTable extends Migration {
 		{
 			$table->increments('id');
 			$table->string('strName', 100);
-			$table->datetime('dMinStartDate');
-			$table->datetime('dMaxStartDate');
+			$table->date('dMinStartDate');
+			$table->date('dMaxStartDate');
 			$table->integer('intMinStay');
 			$table->integer('intMaxstay');
 			$table->integer('intMaxBeds');

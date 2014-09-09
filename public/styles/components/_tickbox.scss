@@ -40,12 +40,12 @@ label.tickbox {
             -ms-transform: rotate(-45deg);
             transform: rotate(-45deg);
         }
-    }
 
-    input[type=checkbox]:checked + .check:after {
-        -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
-            filter: alpha(opacity=100);
-        opacity: 1;
+        &.checked:after {
+            -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
+                filter: alpha(opacity=100);
+            opacity: 1;
+        }
     }
 
     input[type=checkbox] {

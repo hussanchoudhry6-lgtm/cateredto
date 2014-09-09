@@ -60,6 +60,7 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms)
         },
         'booking.confirmation': {
             name: 'confirmation',
+            printButton: true,
         },
     };
 

@@ -34,6 +34,7 @@ class CreateBookingsTable extends Migration {
 			$table->string('strHPhone', 50)->nullable();
 			$table->string('strWPhone', 50)->nullable();
 			$table->string('strZIP', 30)->nullable();
+			$table->boolean('blnAcceptCSA')->default(true);
 			$table->timestamps();
 
 			$table->string('strPromotionCode', 20)->nullable();

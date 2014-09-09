@@ -16,7 +16,7 @@ class CreatePaymentsTable extends Migration {
 		{
 			$table->increments('id');
 			$table->integer('booking_id')->unsigned();
-			$table->datetime('dtDuedate');
+			$table->date('dtDuedate');
 			$table->decimal('dblAmount', 10, 2);
 			$table->timestamps();
 
