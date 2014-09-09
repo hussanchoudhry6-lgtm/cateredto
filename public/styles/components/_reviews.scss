@@ -3,17 +3,20 @@
     margin-bottom: 0;
     padding: 1rem 10%;
     border: 1px solid $grey;
-    height: 210px;
 
-    @media screen and (max-width: $screen-lg-min){
-        min-height: 260px;
-    }
-    @media screen and (max-width: $screen-md-min){
-        min-height: 320px;
-    }
-    @media screen and (max-width: $screen-sm-min){
-        min-height: 0;
-        height: auto;
+    .home-page & {
+        height: 210px;
+
+        @media screen and (max-width: $screen-lg-min){
+            min-height: 260px;
+        }
+        @media screen and (max-width: $screen-md-min){
+            min-height: 320px;
+        }
+        @media screen and (max-width: $screen-sm-min){
+            min-height: 0;
+            height: auto;
+        }
     }
 
     @include box-shadow(3px 3px 4px 0px rgba(194, 194, 194, 1));
