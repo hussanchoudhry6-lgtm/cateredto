@@ -9,22 +9,22 @@ class DatabaseSeeder extends Seeder {
 	 */
 	public function run()
 	{
-		Eloquent::unguard();
+		// Eloquent::unguard();
 
 		$this->call('StartupInfoSeeder');
-		$this->call('PropertySeeder');
-		$this->call('ImageFileSeeder');
 		$this->call('UserSeeder');
+		$this->call('PageSeeder');
+		$this->call('ContentSeeder');
+		$this->call('CategorySeeder');
 		$this->call('BlogSeeder');
 
+		$this->call('PropertySeeder');
+		$this->call('ImageFileSeeder');
 
 		sleep(1);
 
-		$this->call('CategorySeeder');
 		$this->call('ReviewSeeder');
 		$this->call('RateSeeder');
-		$this->call('PageSeeder');
-		$this->call('ContentSeeder');
 	}
 
 }
