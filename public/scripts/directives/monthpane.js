@@ -72,7 +72,7 @@ angular.module('cateredTo')
                         + '<span class="year">{{ first | date: \'yyyy\' }}</span>'
                     + '</div>'
                     + '<div class="daypane">'
-                        + '<span class="day day-header" ng-repeat="dayName in daysOfWeek">{{ dayName }}</span>'
+                        + '<span class="day day-header" ng-repeat="dayName in daysOfWeek"><span class="txt">{{ dayName }}</span></span>'
                         + '<day ng-repeat="day in days" data="day"></day>'
                     + '</div>'
                 + '</span>',
