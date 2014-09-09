@@ -1,8 +1,12 @@
 @mixin transition($transition...) {
     -webkit-transition: $transition;
-       -moz-transition: $transition;
-         -o-transition: $transition;
             transition: $transition;
+}
+
+@mixin transform($transform...) {
+    -webkit-transform: $transform;
+        -ms-transform: $transform;
+            transform: $transform;
 }
 
 @mixin vertical-align-center {
@@ -15,15 +19,11 @@
 }
 
 @mixin border-radius($definition...) {
-    -webkit-border-radius: $definition;
-       -moz-border-radius: $definition;
-            border-radius: $definition;
+    border-radius: $definition;
 }
 
 @mixin box-shadow($definition...) {
-    -webkit-box-shadow: $definition;
-       -moz-box-shadow: $definition;
-            box-shadow: $definition;
+    box-shadow: $definition;
 }
 
 //------ font mixins ----------------//

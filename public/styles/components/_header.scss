@@ -67,7 +67,8 @@ header {
                 background: #EC6C49;
                 max-height: 0;
                 width: auto;
-                -webkit-transform: none;
+
+                @include transform(none);
 
                 ul {
                     width: 100%;
@@ -100,11 +101,7 @@ header {
                 }
             }
 
-            -webkit-transition: max-height 300ms ease-in-out;
-            -moz-transition: max-height 300ms ease-in-out;
-            -ms-transition: max-height 300ms ease-in-out;
-            -o-transition: max-height 300ms ease-in-out;
-            transition: max-height 300ms ease-in-out;
+            @include transition(max-height 300ms ease-in-out);
 
             .navbar-nav {
 
@@ -151,8 +148,7 @@ header {
                     border: 0;
                     border-radius: 0;
 
-                    -webkit-box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
-                            box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
+                    @include box-shadow(0 6px 12px rgba(0, 0, 0, .175));
 
                     li {
                         width: 100%;
