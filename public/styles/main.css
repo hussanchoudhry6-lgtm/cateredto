@@ -658,7 +658,7 @@ ul.search-nav {
   .thumbnail.main {
     width: 100%;
     height: 50rem; }
-    @media screen and (max-width: 768px) {
+    @media screen and (max-width: 767px) {
       .thumbnail.main {
         height: 25rem; } }
   .thumbnail img, .thumbnail a > img {
@@ -950,7 +950,7 @@ ul.search-nav {
     border-left: 1px solid #191919; }
     .villa-details-page .villa-stats span:first-child {
       border: none; }
-      @media screen and (max-width: 768px) {
+      @media screen and (max-width: 767px) {
         .villa-details-page .villa-stats span:first-child {
           padding-left: 0; } }
 .villa-details-page .content-container.main {
@@ -993,7 +993,7 @@ ul.search-nav {
         background-color: #e4331a;
         border-left-color: white;
         border-right-color: white; }
-  @media screen and (max-width: 768px) {
+  @media screen and (max-width: 767px) {
     .villa-details-page ul.villa-nav {
       display: block; }
       .villa-details-page ul.villa-nav li {
@@ -1051,7 +1051,7 @@ ul.search-nav {
 .villa-details-page .availability .monthpane-controls {
   margin: 10px 0;
   text-align: center; }
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   .villa-details-page .availability .monthpane-container {
     display: inline-block;
     margin: 0 auto; }
@@ -1789,23 +1789,23 @@ a, button {
   margin-bottom: 5px; }
 .home-page .thumbnail-blog .thumbnail-column {
   padding-right: 0px; }
-  @media screen and (max-width: 768px) {
+  @media screen and (max-width: 767px) {
     .home-page .thumbnail-blog .thumbnail-column {
       text-align: center; } }
-  @media screen and (max-width: 992px) {
+  @media screen and (max-width: 991px) {
     .home-page .thumbnail-blog .thumbnail-column {
       margin-bottom: 0.6rem; } }
   .home-page .thumbnail-blog .thumbnail-column.landscape .thumbnail {
     width: 100%;
     max-width: 170px;
     height: 120px; }
-    @media screen and (max-width: 768px) {
+    @media screen and (max-width: 767px) {
       .home-page .thumbnail-blog .thumbnail-column.landscape .thumbnail {
         height: 100px; } }
-    @media screen and (max-width: 992px) {
+    @media screen and (max-width: 991px) {
       .home-page .thumbnail-blog .thumbnail-column.landscape .thumbnail {
         height: 100px; } }
-    @media screen and (max-width: 1200px) {
+    @media screen and (max-width: 1199px) {
       .home-page .thumbnail-blog .thumbnail-column.landscape .thumbnail {
         height: 100px; } }
   .home-page .thumbnail-blog .thumbnail-column.portrait .thumbnail {
@@ -1813,7 +1813,7 @@ a, button {
     height: 170px; }
 .home-page .thumbnail-blog .text-column {
   padding-left: 5px; }
-  @media screen and (max-width: 992px) {
+  @media screen and (max-width: 991px) {
     .home-page .thumbnail-blog .text-column {
       padding-left: 15px; } }
   .home-page .thumbnail-blog .text-column .date {
