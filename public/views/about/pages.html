@@ -1,17 +1,14 @@
-<div class="row">
-    <div class="col-md-offset-3 col-md-9">
-        <h1 class="push-bottom">{{page.name}}</h1>
-    </div>
-</div>
+
+<h1 class="push-bottom">{{page.name}}</h1>
 
 <div class="row">
-    <div class="col-md-3 hidden-xs hidden-sm thumbnail-column">
+    <div class="col-md-push-2 col-md-6 wysiwyg-wrap" ng-bind-html="page.trustedHtml"></div>
+    <div class="col-md-push-2 col-md-2 hidden-xs hidden-sm thumbnail-column">
         <picture ng-repeat="i in images" src="i.thumbURL" class="push-bottom"
                 has-special="i.property.specials_count" ui-sref="villa.description({slug: i.property.slug})">
 
         </picture>
     </div>
-    <div class="col-md-9 wysiwyg-wrap" ng-bind-html="page.trustedHtml"></div>
 </div>
 
  <!-- picture browser -->
