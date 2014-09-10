@@ -20,7 +20,6 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
     $scope.villa = villa;
     $scope.selected = {
         picture: villa.pictures[0],
-        offset: 0
     };
 
     $scope.saved = false;
@@ -79,29 +78,6 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
             $scope.getQuote().then(function() {
                 $state.go('booking.details', {id: $scope.booking.id});
             });
-        }
-    }
-
-    $scope.feedStyle = function(index)
-    {
-        return {
-            left: (index * 25 - $scope.selected.offset * 25) + '%'
-        }
-    }
-
-    $scope.next = function()
-    {
-        $scope.selected.offset += 4;
-        if ($scope.selected.offset >= $scope.villa.pictures.length) {
-            $scope.selected.offset = $scope.villa.pictures.length - 1;
-        }
-    }
-
-    $scope.previous = function()
-    {
-        $scope.selected.offset -= 4;
-        if ($scope.selected.offset < 0) {
-            $scope.selected.offset = 0;
         }
     }
 

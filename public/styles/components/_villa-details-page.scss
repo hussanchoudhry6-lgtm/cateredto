@@ -62,6 +62,10 @@
 
 .villa-details-page {
 
+    .carousel .thumbnail {
+        height: 160px;
+    }
+
     .villa-name {
         @include font-villa-name;
         display: inline-block;

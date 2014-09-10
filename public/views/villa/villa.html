@@ -116,21 +116,24 @@
     </div>
 
     <div class="col-md-8 col-md-pull-4">
-        <!-- main villa picture -->
-        <picture src="selected.picture.largeURL" class="main push-bottom-half unclickable"></picture>
 
-        <!-- picture browser -->
-        <div class="picture-feed-component villa-detail clearfix push-bottom">
-            <a class="icon-previous-arrow" ng-click="previous()"></a>
+        <div ng-if="!isMobile">
+            <!-- main villa picture -->
+            <picture src="selected.picture.largeURL" class="main push-bottom-half unclickable"></picture>
 
-            <ul>
-                <li ng-repeat="p in villa.pictures" ng-style="feedStyle($index)">
+            <!-- picture browser -->
+            <feed class="push-bottom" slide-width="170">
+                <item ng-repeat="p in villa.pictures">
                     <picture src="p.thumbURL" ng-click="selected.picture = p"></picture>
-                </li>
-            </ul>
-
-            <a class="icon-next-arrow" ng-click="next()"></a>
+                </item>
+            </feed>
         </div>
+
+        <carousel ng-if="isMobile" class="push-bottom">
+            <slide ng-repeat="p in villa.pictures">
+                <picture src="p.thumbURL" ng-click="selected.picture = p"></picture>
+            </slide>
+        </carousel>
 
         <!-- navigation -->
         <div class="push-bottom-half">
