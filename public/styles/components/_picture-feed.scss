@@ -55,21 +55,25 @@
             width: 25%;
             margin: 0;
             left: 0;
-
-            .thumbnail {
-                width: 100%;
-                display: block;
-                margin: 0 auto;
-                padding: 0.5rem;
-                height: 100px;
-            }
         }
+    }
+
+    .thumbnail {
+        width: 100%;
+        display: block;
+        margin: 0 auto;
+        padding: 0.5rem;
+        height: 100px;
     }
 }
 
 .home-page {
 
     .feed-component {
+
+        .left-nav, .right-nav {
+            height: 80%;
+        }
 
         .feed-items-container {
             height: 166px;

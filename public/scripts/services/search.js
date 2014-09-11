@@ -23,10 +23,9 @@ function(Property,   $filter,   $state)
 
         },
         args: {
-            intAdults: 2,
-            intChildren: 0,
-            amenities: {},
-            sort: null,
+
+        },
+        _argsDefault: {
             sortDirection: 'asc'
         },
         sortable: [
@@ -159,9 +158,14 @@ function(Property,   $filter,   $state)
             if (!this.args.checkout) {
                 this.args.checkout = this.args.checkin;
             }
+        },
+        clear: function()
+        {
+            this.args = angular.copy(this._argsDefault);
         }
     }
 
+    search.clear();
     search.args.sort = search.sortable[0];
 
     return search;

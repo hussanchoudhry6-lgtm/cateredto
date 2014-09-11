@@ -59,6 +59,29 @@
     }
 }
 
+.villa-name {
+    @include font-villa-name;
+    display: inline-block;
+    margin-right: 20px;
+}
+
+.villa-stats {
+    @include font-villa-name-amenities;
+    display: inline-block;
+
+    span {
+        padding: 1px 10px;
+        border-left: 1px solid $black;
+
+        &:first-child {
+            border: none;
+
+            @media screen and (max-width: $screen-sm-min - 1) {
+                padding-left: 0;
+            }
+        }
+    }
+}
 
 .villa-details-page {
 
@@ -66,29 +89,6 @@
         height: 160px;
     }
 
-    .villa-name {
-        @include font-villa-name;
-        display: inline-block;
-        margin-right: 20px;
-    }
-
-    .villa-stats {
-        @include font-villa-name-amenities;
-        display: inline-block;
-
-        span {
-            padding: 1px 10px;
-            border-left: 1px solid $black;
-
-            &:first-child {
-                border: none;
-
-                @media screen and (max-width: $screen-sm-min - 1) {
-                    padding-left: 0;
-                }
-            }
-        }
-    }
 
     .content-container.main {
         width: 100%;

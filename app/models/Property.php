@@ -41,7 +41,7 @@ class Property extends UniqueRefModel
      */
     public function scopeVague($query)
     {
-        $query->select('id', 'strPropId', 'strName', 'slug', 'dblBeds', 'dblBaths', 'intOccu', 'dblLongitude', 'dblLatitude', 'strState', 'strCity', 'strZip', 'strAddress1', 'strAddress2')
+        $query->select('properties.id', 'strPropId', 'strName', 'slug', 'dblBeds', 'dblBaths', 'intOccu', 'dblLongitude', 'dblLatitude')
                 ->with('firstPic', 'rates');
     }
 

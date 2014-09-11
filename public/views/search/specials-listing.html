@@ -1,0 +1,20 @@
+<h3>Current Specials</h3>
+
+<a class="special clearfix" ng-repeat="s in specials" ui-sref="specials.detail({slug: s.slug})">
+    <div class="row">
+        <div class="col-sm-4 col-md-3">
+            <picture src="s.links.thumb" has-special="1"></picture>
+        </div>
+
+        <div class="special-description col-sm-8 col-md-9">
+            <div class="special-heading">
+                <h3 class="villa-name">{{ s.title }}</h3>
+                <span class="villa-stats" ng-if="s.all_properties">All Villas</span>
+                <span class="villa-stats" ng-if="!s.all_properties">{{ s.properties.length}} Villa{{ s.properties.length == 1 ? '' : 's' }}</span>
+            </div>
+
+            <p>{{ s.description }}</p>
+
+        </div>
+    </div>
+</div>

@@ -158,13 +158,33 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
     $stateProvider
     .state('specials', {
         url: '/specials',
-        templateUrl: 'views/search/specials.html',
+        abstract: true,
+        template: '<div ui-view></div>',
         controller: 'SpecialsCtrl',
         resolve: {
             specials: function(Special) {
                 return Special.query().$promise.then(function(data) {
                     return data;
                 });
+            },
+            properties: function(Property) {
+                return Property.query().$promise.then(function(data) {
+                    return data;
+                });
+            }
+        }
+    })
+    .state('specials.listing', {
+        url: '',
+        templateUrl: 'views/search/specials-listing.html'
+    })
+    .state('specials.detail', {
+        url: '/{slug:.+}',
+        templateUrl: 'views/search/specials-detail.html',
+        controller: 'SpecialsDetailCtrl',
+        resolve: {
+            slug: function(Special, $stateParams) {
+                return $stateParams.slug;
             }
         }
     });

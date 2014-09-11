@@ -1,5 +1,6 @@
 .special {
     margin: 20px 0;
+    color: $black;
 
     .thumbnail {
         margin-right: 20px;
@@ -7,8 +8,27 @@
         height: 130px;
     }
 
-    > span {
-        display: inline-block;
+    .special-heading {
+        padding-right: 250px;
+    }
+
+    .special-description {
+        position: relative;
+        min-height: 100%;
+        padding-bottom: 20px;
+    }
+
+    .price {
+        color: $primary;
+        position: absolute;
+        top: 0;
+        right: 0;
+    }
+
+    .villa-description {
+        white-space: pre-line;
+        max-height: 80px;
+        overflow: hidden;
     }
 
 }

@@ -30,6 +30,7 @@ function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
         intAdults: $rootScope.search.args.adults,
         intChildren: $rootScope.search.args.children,
         intNights: 0,
+        strPromotionCode: null,
         missingRequired: function()
         {
             return !this.checkin || !this.checkout || !this.intAdults;

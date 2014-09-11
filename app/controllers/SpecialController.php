@@ -6,7 +6,7 @@ class SpecialController extends ResourceController
 {
 
 
-    public function __construct(PropertyAmenity $model)
+    public function __construct(Special $model)
     {
         parent::__construct($model);
     }
@@ -18,12 +18,9 @@ class SpecialController extends ResourceController
      */
     public function index()
     {
-        $models = SpecialsInfo::with(array(
-                    'property' => function($query) {
-                        $query->vague();
-                    }
-                ))
-                ->orderBy('dtExpDate', 'desc')
+        $models = Special::vague()
+                ->orderBy('book_thru', 'asc')
+                ->with('properties')
                 ->get();
 
         return Response::json($models);
