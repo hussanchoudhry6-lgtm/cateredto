@@ -1,4 +1,25 @@
 .blog-page {
+
+    .next, .prev {
+        width: 70px;
+        text-align: center;
+        float: right;
+
+        .glyphicon {
+            color: $primary;
+        }
+    }
+    .next {float: right;}
+    .prev {float: left; }
+
+    .expanded-row {
+        position: relative;
+        width: 133.33333333%;
+        padding-top: 30px;
+        margin-top: 30px;
+        border-top: 1px solid $black;
+    }
+
     .search-field {
         position: relative;
         display: inline-block;
@@ -53,7 +74,6 @@
         }
 
         .wrap {
-            padding: 1rem 0 0 4%;
             display: inline-block;
         }
 
@@ -63,11 +83,18 @@
 
         h4 {
             @include font-heading;
-            margin-top: 0;
+        }
+
+        &#blog-details h4 {
+            @include font-blog-heading-large;
         }
 
         h5 {
             @include font-blog-slug;
+        }
+
+        &#blog-details h5 {
+            @include font-blog-slug-large;
         }
 
         .description {
