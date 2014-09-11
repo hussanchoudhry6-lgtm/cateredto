@@ -52,9 +52,15 @@ class BlogController extends ResourceController
 
     public function firstStickyPost()
     {
-        return Post::blog()
+        $post = Post::blog()
                 ->where('is_sticky', '=', 1)
                 ->first();
+
+        if (empty($post)) {
+            $post = Post::blog()->first();
+        }
+
+        return $post;
     }
 
     public function categories()
