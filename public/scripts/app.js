@@ -52,8 +52,26 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
             }
         }
     })
+    .state('blog.main', {
+        url: '',
+        templateUrl: 'views/blog/detail.html',
+        controller: 'BlogDetailCtrl',
+        resolve: {
+            post: function(Post, $stateParams) {
+                return Post.firstSticky().$promise.then(function(data) {
+                    return data;
+                });
+            },
+            recent: function(Post, $stateParams) {
+                var args = {scope: 'blog', category: $stateParams.category, search: $stateParams.search, page: $stateParams.page};
+                return Post.query(args).$promise.then(function(data) {
+                    return data;
+                });
+            }
+        }
+    })
     .state('blog.list', {
-        url: '?page&category&search',
+        url: '/search?page&category&search',
         templateUrl: 'views/blog/listing.html',
         controller: 'BlogListCtrl',
         resolve: {
@@ -72,7 +90,7 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
         }
     })
     .state('blog.detail', {
-        url: '/{slug}',
+        url: '/{slug:.+}',
         templateUrl: 'views/blog/detail.html',
         controller: 'BlogDetailCtrl',
         resolve: {
@@ -81,6 +99,9 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
                     return data;
                 });
             },
+            recent: function () {
+                return false;
+            }
         }
     });
 

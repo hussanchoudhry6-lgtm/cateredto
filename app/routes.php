@@ -81,6 +81,8 @@ Route::resource('posts', 'BlogController', array(
     'only' => array('index', 'show')
 ));
 
+Route::get('post-first', 'BlogController@firstStickyPost');
+
 Route::get('/categories', 'BlogController@categories');
 
 

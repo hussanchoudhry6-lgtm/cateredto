@@ -50,6 +50,13 @@ class BlogController extends ResourceController
         return $results;
     }
 
+    public function firstStickyPost()
+    {
+        return Post::blog()
+                ->where('is_sticky', '=', 1)
+                ->first();
+    }
+
     public function categories()
     {
         return Category::select('name', 'slug')->get();

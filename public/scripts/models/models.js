@@ -77,7 +77,14 @@ angular.module('cateredTo')
 .factory('Post', ['restfulResource', function($resource) {
     return $resource(
         '/posts/:id',
-        {id: '@id'}
+        {id: '@id'},
+        { 
+            firstSticky: {
+                method: 'GET',
+                url: 'post-first',
+                isArray: false
+            },
+        }
     );
 }]);
 
