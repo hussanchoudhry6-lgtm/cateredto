@@ -7,11 +7,19 @@
 	    {
 	        "type": "vcs",
 	        "url": "git@bitbucket.org:designwerk/laravel-commons.git"
-	    }
+	    },
+        {
+            "url": "git@bitbucket.org:designwerk/laravel-administrator.git",
+            "type": "vcs"
+        }
 	],
 	"require": {
 		"laravel/framework": "4.*",
-		"designwerk/laravel-commons": "1.0.*"
+		"designwerk/laravel-commons": "1.0.*",
+        "fbf/laravel-blog": "dev-master",
+        "thujohn/rss": "dev-master",
+        "frozennode/administrator": "~1.0.0",
+        "guzzlehttp/guzzle": "~4.0"
 	},
     "require-dev": {
         "itsgoingd/clockwork": "dev-master"
@@ -30,11 +38,13 @@
 	"scripts": {
 		"post-install-cmd": [
 			"php artisan clear-compiled",
-			"php artisan optimize"
+			"php artisan optimize",
+        	"php artisan asset:publish frozennode/administrator"
 		],
 		"post-update-cmd": [
 			"php artisan clear-compiled",
-			"php artisan optimize"
+			"php artisan optimize",
+        	"php artisan asset:publish frozennode/administrator"
 		],
 		"post-create-project-cmd": [
 			"php artisan key:generate"

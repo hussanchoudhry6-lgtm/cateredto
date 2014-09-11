@@ -1,6 +1,7 @@
 /bootstrap/compiled.php
 /vendor
 /public/components
+/public/uploads
 /app/config/local
 /app/storage
 composer.phar
@@ -10,3 +11,4 @@ composer.lock
 .DS_Store
 .sass-cache
 Thumbs.db
+.gitattributes

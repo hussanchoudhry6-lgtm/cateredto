@@ -1,82 +1,62 @@
+<div class="home-page">
 
-<!-- row -->
-<h2 class="alt">OUR VILLA COLLECTION</h2>
-<div class="row push-bottom">
+    <!-- row -->
+    <h2 class="sub-heading">OUR VILLA COLLECTION</h2>
+    <div class="push-bottom">
 
-    <div class="col-sm-12 picture-feed-component home-page">
-        <a class="icon-previous-arrow" ng-click="previous()"></a>
-        <a class="icon-next-arrow" ng-click="next()"></a>
+        <feed slide-width="270" ng-if="!isMobile">
+            <item class="thumbnail-villa" ng-repeat="villa in search.results.list">
+                <picture src="villa.first_pic.thumbURL" has-special="villa.specials_count" ui-sref="villa.description({slug: villa.slug})"></picture>
+                <h3><a ui-sref="villa.description({slug: villa.slug})" title="{{villa.strName}}">{{villa.strName}}</a></h3>
+                <p><span>{{villa.dblBeds}} bed</span><span>{{villa.dblBaths}} bath</span><span>sleeps {{villa.intOccu}}</span></p>
+            </item>
+        </div>
 
-        <ul>
-            <li class="thumbnail-villa" ng-repeat="villa in properties">
-                <span class="thumbnail has-special">
-                    <a class="clipper" ui-sref="villa.description({strId: villa.strPropId})">
-                        <img ng-src="{{villa.pictures[0].thumbURL}}"  />
+        <div ng-if="isMobile">
+            <carousel>
+                <slide class="thumbnail-villa" ng-repeat="villa in search.results.list">
+                    <picture src="villa.first_pic.thumbURL" has-special="villa.specials_count" ui-sref="villa.description({slug: villa.slug})"></picture>
+                    <h3><a ui-sref="villa.description({slug: villa.slug})" title="{{villa.strName}}">{{villa.strName}}</a></h3>
+                    <p><span>{{villa.dblBeds}} bed</span><span>{{villa.dblBaths}} bath</span><span>sleeps {{villa.intOccu}}</span></p>
+                </slide>
+            </carousel>
+        </div>
+    </div>
+    <!-- row end -->
+
+    <!-- row -->
+    <h2 class="sub-heading">BLOG ON ST.JOHN</h2>
+    <div class="row">
+
+        <div class="col-sm-4 thumbnail-blog push-bottom" ng-repeat="post in posts">
+            <div class="row">
+                <div class="col-md-6 col-sm-12 col-xs-6 thumbnail-column" ng-class="post.main_image_orientation">
+                    <picture src="post.links.thumb" ui-sref="blog.detail({slug: post.slug})"></picture>
+                </div>
+                <div class="col-md-6 col-sm-12 col-xs-6 text-column">
+                    <a ui-sref="blog.detail({slug: post.slug})">
+                        <h4>{{post.title}}</h4>
+                        <p class="description">{{post.summary}}</p>
                     </a>
-                </span>
-                <h3>
-                    <a ui-sref="villa.description({strId: villa.strPropId})" title="{{villa.strName}}">{{villa.strName}}</a>
-                </h3>
-                <p>{{villa.dblBeds}} bed | {{villa.dblBaths}} bath | sleeps {{villa.intOccu}}</p>
-            </li>
-        </ul>
-    </div>
-</div>
-<!-- row end -->
+                </div>
+            </div>
+        </div>
 
-<!-- row -->
-    <h2>BLOG ON ST.JOHN</h2>
-<div class="row push-bottom">
+    </div>
+    <!-- row end -->
 
-    <div class="col-sm-4 thumbnail-blog">
-        <div class="thumbnail">
-            <a href="#"><img src="http://www.placehold.it/130x170" /></a>
-        </div>
-        <div class="wrap">
-            <time class="date">24.05.2014</time>
-            <h4>Party on St.John</h4>
-            <p class="description">Maecenas euis sodales lacinia. Suspendisse at vel ut. Cras molestie mi ac justo.</p>
-        </div>
-    </div>
-    <div class="col-sm-4 thumbnail-blog">
-        <div class="thumbnail">
-            <a href="#"><img src="http://www.placehold.it/130x170" /></a>
-        </div>
-        <div class="wrap">
-            <time class="date">02.12.2014</time>
-            <h4>I do. I really do</h4>
-            <p class="description">Maecenas euis sodales lacinia. Suspendisse at vel ut. Cras molestie mi ac justo.</p>
+    <!-- row -->
+    <h2 class="sub-heading">Reviews</h2>
+    <div class="row">
+        <div class="col-sm-6 push-bottom" ng-repeat="r in reviews">
+            <blockquote class="review">
+                <div class="rating stars{{ r.dblRating | number : 0 }} glyphicon"></div>
+                <h3>{{ r.strTitle }}</h3>
+                <p>{{ r.strReview }}</p>
+                <cite>{{ r.strDisplayName }}</cite>
+            </blockquote>
         </div>
     </div>
-    <div class="col-sm-4 thumbnail-blog">
-        <div class="thumbnail">
-            <a href="#"><img src="http://www.placehold.it/130x170" /></a>
-        </div>
-        <div class="wrap">
-            <time class="date">01.04.2014</time>
-            <h4>OH BOYS' NIGHT!</h4>
-            <p class="description">Maecenas euis sodales lacinia. Suspendisse at vel ut. Cras molestie mi ac justo.</p>
-        </div>
-    </div>
-</div>
-<!-- row end -->
+    <!-- row end -->
 
-<!-- row -->
-<h2>Reviews</h2>
-<div class="row push-bottom">
-    <div class="col-sm-6">
-        <blockquote class="review">
-            <p>"Halvah chupa chups jujubes marshmallow tart dessert chocolate. Unerdwear.com brownie pastry jelly-o candy canes macaroon. Jelly beans cheesecake powder brownie pastry bear claw."</p>
-            <hr />
-            <cite >Jennifer L. &ndash; Baltimore , MD</cite>
-        </blockquote>
-    </div>
-    <div class="col-sm-6">
-        <blockquote class="review">
-            <p>"Halvah chupa chups jujubes marshmallow tart dessert chocolate. Unerdwear.com brownie pastry jelly-o candy canes macaroon. Jelly beans cheesecake powder brownie pastry bear claw."</p>
-            <hr />
-            <cite >Jennifer L. &ndash; Baltimore , MD</cite>
-        </blockquote>
-    </div>
 </div>
-<!-- row end -->

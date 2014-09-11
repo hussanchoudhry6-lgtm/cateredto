@@ -104,6 +104,13 @@ class HomeAwayAPI
         return $this->getSocketConnectionStatus();
     }
 
+    public function getAllProperties()
+    {
+        $response = $this->getPropertyIndexes();
+        $indexes = $response->clsPropIndex;
+        return $this->describeProperties($indexes);
+    }
+
     public function describeProperties(array $properties)
     {
         $ids = $sep = '';
@@ -134,7 +141,7 @@ class HomeAwayAPI
         return $res->getReservationQueryResult;
     }
 
-    public function createBooking(CreditCard $card, Booking $booking)
+    public function createBooking(Booking $booking, array $card)
     {
         if (!$this->isConnected()) {
             throw new AlertException('Sorry, we are unable to place your booking at this time.', 101);
@@ -151,9 +158,9 @@ class HomeAwayAPI
 
         ////
         // BUILD CREDIT CARD DATA
-        $data = $card->toArray();
-        $data = array_only($data, array('strToken', 'strName', 'strCCType', 'intExpMonth', 'intExpYear', 'strEmail'));
-        $data['objBillingAddress'] = array(
+        $card = array_only($card, array('strToken', 'strName', 'strCCType', 'intExpMonth', 'intExpYear'));
+        $card['strEmail'] = $booking->strEmail;
+        $card['objBillingAddress'] = array(
             'strAddress1'   => $booking->strAddress1,
             'strAddress2'   => $booking->strAddress2,
             'strCity'       => $booking->strCity,
@@ -172,7 +179,7 @@ class HomeAwayAPI
             throw new AlertException(print_r(DateTime::getLastErrors(), true));
         }
 
-        $res = $this->makeCall('createBooking', array(
+        return $this->makeCall('createBooking', array(
             'objBookingRequest' => array(
                 'strCOID'       => $this->strCOID,
                 'dtCheckIn'     => $checkIn->format('Y-m-d'),
@@ -186,7 +193,7 @@ class HomeAwayAPI
                 'blnCleaning'   => false,
 
                 'strPromotionCode'      => $booking->strPromotionCode,
-                'objCreditCardDetails'  => $data,
+                'objCreditCardDetails'  => $card,
 
                 'objGuestDetails'       => array(
                     'strFirstName'      => $booking->strFName,

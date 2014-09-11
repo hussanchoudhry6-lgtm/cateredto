@@ -1,52 +1,43 @@
 'use strict';
 
 angular.module('cateredTo')
-.controller('SearchCtrl', function($scope, properties, amenities, Property) {
+.controller('SearchCtrl', [
 
-    $scope.properties = properties;
-    $scope.amenities = amenities;
+        '$scope', '$state', 'options', 'Search',
+function($scope,   $state,   options,   Search) {
 
-    $scope.search = {
-        amenities: {}
-    };
-
-    $scope.results = {
-        idx: 0,
-        prev: function() {
-            this.idx--;
-            if (this.idx < 0) {
-                this.idx = $scope.properties.length - 1;
-            }
-            return $scope.properties[idx].strPropId;
-        },
-        next: function() {
-            this.idx++;
-            if (this.idx >= $scope.properties.length) {
-                this.idx = 0;
-            }
-            return $scope.properties[idx].strPropId;
-        }
-    }
-
-    $scope.updateResults = function()
+    function init()
     {
-        var args = angular.copy($scope.search);
+        $scope.search.updateResults();
 
-        var amenities = [];
-        for (var am in args.amenities) {
-            if (args.amenities[am] == true) {
-                amenities.push(am);
-            }
-        }
-
-        delete args.amenities;
-        if (amenities.length) {
-            args.amenities = amenities.join(',');
-        }
-
-        Property.query(args).$promise.then(function(data) {
-            $scope.properties = data;
-        });
+        var state = ($state.current.name !== 'villas') ;
+        mapState(state, true);
     }
 
-});
+
+    $scope.options = options;
+
+    $scope.head.set({
+        title: 'Catered To - Search'
+    });
+
+
+    $scope.toggleMap = function toggleMap()
+    {
+        var state = ($state.current.name == 'villas') ;
+        mapState(state);
+    }
+
+    function mapState (state, init) {
+        if (!state) {
+            $scope.mapToggle = 'Show';
+            if (!init) $state.go('villas');
+        } else {
+            $scope.mapToggle = 'Hide';
+            if (!init) $state.go('villas.map');
+        }
+    }
+
+    init();
+
+}]);

@@ -34,6 +34,7 @@ class CreateBookingsTable extends Migration {
 			$table->string('strHPhone', 50)->nullable();
 			$table->string('strWPhone', 50)->nullable();
 			$table->string('strZIP', 30)->nullable();
+			$table->boolean('blnAcceptCSA')->default(true);
 			$table->timestamps();
 
 			$table->string('strPromotionCode', 20)->nullable();
@@ -45,6 +46,10 @@ class CreateBookingsTable extends Migration {
 			$table->decimal('dblCSAAmount', 10, 2)->nullable();
 			$table->decimal('dblDues', 10, 2)->nullable();
 
+			$table->string('booking_ref', 30)->nullable();
+
+            $table->string('cardType', 5)->nullable();
+            $table->integer('lastFour')->unsigned();
 
 			$table->index(array('strProperty', 'strCheckin'));
 			$table->index('strCheckin');
@@ -66,5 +71,4 @@ class CreateBookingsTable extends Migration {
 	{
 		Schema::drop('bookings');
 	}
-
 }

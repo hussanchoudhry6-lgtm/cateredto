@@ -1,0 +1,109 @@
+.modal-button {
+    display: inline-block;
+    width: auto;
+    float: right;
+    line-height: 2.5rem !important;
+    margin-bottom: 0.5rem;
+}
+
+.modal {
+
+    .modal-content {
+        padding: 0;
+        border: 2px solid $grey;
+        border-radius: 0;
+        background: $lightgrey;
+
+        label {
+            width: 22%;
+            margin-top: 7px;
+            text-align: right;
+            margin-right: 10px;
+        }
+
+        .modal-header {
+            padding: 0;
+
+            h3 {
+                font-family: $fontSexyBold;
+                font-size: 2rem;
+                line-height: 2rem;
+                font-style: italic;
+                display: inline-block;
+                padding: 15px;
+                border-right: 2px solid $primary;
+                text-transform: uppercase;
+            }
+
+            .glyphicon {
+                color: $primary;
+                font-size: 1.8em;
+                line-height: 2rem;
+                position: relative;
+                top: 8px;
+                margin-right: 10px;
+            }
+
+            .close {
+                font-family: $fontSexy;
+                font-size: 8rem;
+                line-height: 2rem;
+                padding: 20px 20px;
+                color: $grey;
+                border-left: 2px solid $primary;
+
+                text-shadow: none !important;
+                opacity: 1;
+                filter: none;
+
+                &:hover {
+                    color: $black;
+                }
+            }
+        }
+
+        .btn {
+            @extend .button;
+            @extend .modal-button;
+
+            &.btn-primary {
+                @extend .button.orange;
+            }
+        }
+
+        .button {
+            @extend .modal-button;
+        }
+    }
+
+    &.favorites-send {
+
+        .input-line {
+            border-bottom: 1px solid $grey;
+            margin-bottom: 1rem;
+
+            input {
+                border: none;
+                display: inline;
+                background: transparent;
+                width: 240px;
+                height: auto;
+                margin: 0;
+            }
+
+        }
+
+        textarea {
+            width: 100%;
+            display: block;
+            border: none;
+            background: transparent;
+            min-height: 6em;
+            margin-bottom: 0.5rem;
+        }
+
+        .bottom-line {
+            font-size: 0.8em;
+        }
+    }
+}

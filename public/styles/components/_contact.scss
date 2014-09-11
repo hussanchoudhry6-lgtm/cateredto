@@ -1,0 +1,17 @@
+#contact-wrap {
+
+    #contact-info {
+
+        span.sm {
+            @include font-small;
+        }
+
+    }
+
+    #contact-form {
+
+        textarea {
+            min-height: 133px;
+        }
+    }
+}

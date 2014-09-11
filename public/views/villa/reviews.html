@@ -1,10 +1,14 @@
-<div class="section-title">Reviews</div>
+<blockquote class="review push-bottom-half" ng-repeat="r in villa.reviews">
+    <div class="rating stars{{ r.dblRating | number : 0 }} glyphicon"></div>
+    <h3>{{ r.strTitle }}</h3>
+    <p>{{ r.strReview }}</p>
+    <cite>{{ r.strDisplayName }}</cite>
+</blockquote>
 
-<div class="review" ng-repeat="r in villa.reviews">
-    <div class="txt">{{ r.strReview }}</div>
-    <div class="tiny-hr"></div>
-    <div class="author">{{ r.strDisplayName }}</div>
-    <div class="provider">
-        <img src="images/powered_by_flipkey.png" />
-    </div>
+<div class="no-reviews push-bottom" ng-show="villa.reviews == false">
+    This Villa currently hasn't had any reviews. Check back soon!
+</div>
+
+<div class="provider">
+    <img src="images/flipkey_large.jpg" />
 </div>

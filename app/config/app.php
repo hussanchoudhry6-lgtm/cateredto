@@ -121,6 +121,9 @@ return array(
 		'Illuminate\View\ViewServiceProvider',
 		'Illuminate\Workbench\WorkbenchServiceProvider',
 
+		'Fbf\LaravelBlog\LaravelBlogServiceProvider',
+		'Frozennode\Administrator\AdministratorServiceProvider',
+
 		'HomeAwayServiceProvider',
 
 	),

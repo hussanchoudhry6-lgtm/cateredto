@@ -24,7 +24,7 @@ class CreateReviewsTable extends Migration {
 			$table->integer('intQuoteNumber');
 			$table->decimal('dblRating', 3, 1);
 			$table->text('strReview');
-			$table->datetime('dtCheckInDate');
+			$table->date('dtCheckInDate');
 			$table->integer('intNights');
 			$table->datetime('dtReviewDate');
 			$table->datetime('dtManagerResponseDate');
@@ -54,6 +54,10 @@ class CreateReviewsTable extends Migration {
 			$table->string('strRecommendToFamilyWithKids', 1);
 			$table->string('strRecommendToFamilyWithTeenagers', 1);
 			$table->string('strGuestRecommendation');
+
+			$table->boolean('show_on_property');
+			$table->boolean('show_on_homepage');
+
 			$table->timestamps();
 
 

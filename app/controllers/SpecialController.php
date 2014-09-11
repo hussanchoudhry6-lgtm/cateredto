@@ -20,12 +20,7 @@ class SpecialController extends ResourceController
     {
         $models = SpecialsInfo::with(array(
                     'property' => function($query) {
-                        $query->select('id', 'strPropId', 'strName', 'dblBeds', 'dblBaths', 'intOccu')
-                                ->with(array(
-                                'picList' => function($query) {
-                                    $query->select('property_id', 'thumbURL', 'intWidth', 'intHeight')
-                                            ->groupBy('property_id');
-                                }));
+                        $query->vague();
                     }
                 ))
                 ->orderBy('dtExpDate', 'desc')

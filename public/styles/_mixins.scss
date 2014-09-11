@@ -1,67 +1,198 @@
 @mixin transition($transition...) {
-    -moz-transition:    $transition;
-    -o-transition:      $transition;
     -webkit-transition: $transition;
-    transition:         $transition;
+            transition: $transition;
+}
+
+@mixin transform($transform...) {
+    -webkit-transform: $transform;
+        -ms-transform: $transform;
+            transform: $transform;
+}
+
+@mixin vertical-align-center {
+    position: relative;
+    top: 50%;
+
+    -webkit-transform: translateY(-50%);
+        -ms-transform: translateY(-50%);
+            transform: translateY(-50%);
+}
+
+@mixin border-radius($definition...) {
+    border-radius: $definition;
+}
+
+@mixin box-shadow($definition...) {
+    box-shadow: $definition;
 }
 
 //------ font mixins ----------------//
 
-@mixin fonts ($font: "Farnham Display", $size:16px, $line:$size, $weight:500, $upper:false, $i:normal, $ls:0){
+@mixin fonts ($font:"Farnham Display Light", $size:1.6rem, $line:$size, $weight:500, $upper:false, $i:normal, $ls:0){
     line-height: $line;
     font-size: $size;
     font-weight: $weight;
-    font-family: $font, Helvetica, Arial, sans-serif;
+    @if $font == 'Whitney SSm A' {
+        font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+    } @else {
+        font-family: $font, Helvetica, Arial, sans-serif;
+    }
     font-style: $i;
     letter-spacing: $ls;
+    word-spacing: 0;
     @if $upper {
         text-transform: uppercase;
     } @else {
-        text-transform: normal;
+        text-transform: initial;
     }
 }
 
-@mixin h1 {
-    @include fonts($size:20px);
+@mixin font-body {
+    @include fonts($font:'Whitney SSm A', $size:1.3rem, $line:1.9rem, $ls:1px);
 }
+
+@mixin nav-menu {
+    @include fonts($font:'Whitney SSm A', $size:1.3rem, $upper:true, $ls:2px, $weight:900);
+}
+
+@mixin dropdown-menu {
+    @include fonts($font:'Whitney SSm A', $size:1.3rem, $upper:true, $ls:2px);
+}
+
+// On island experts since 1989
+@mixin header-strapline {
+    @include fonts($font:'Farnham Text Semibold', $size:1.6rem, $ls:1.6px, $i:italic);
+    color: $white;
+}
+// VACATION VILLAS of ST. JOHN, USVI
+@mixin font-h1 () {
+    @include fonts($size: 2.4rem, $upper:true, $ls:1px, $weight:900);
+}
+// Whatever your Holiday desires, we cater to you.
+@mixin strapline {
+    @include fonts($font:'Farnham Text Semibold', $size:3.5rem, $i:italic, $ls:2.5px);
+}
+@mixin strapline-small {
+    @include fonts($size:1.8rem, $upper:true, $i:italic, $ls:1.3px);
+}
+
+@mixin temperature {
+    @include fonts($size:5rem);
+}
+@mixin font-contacts {
+    @include fonts($font:'Whitney SSm A', $size:1.2rem, $ls:1px);
+}
+
 
 @mixin font-sub-headings {
-    @include fonts($size:15px, $upper:true, $weight:bold, $i:italic);
+    @include fonts($font:'Farnham Text Semibold', $size:1.7rem, $upper:true, $i:italic, $ls:2.5px);
+}
+@mixin font-sub-headings-v2 {
+    @include fonts($font:'Whitney SSm A', $size:1.5rem, $upper:true, $ls:2px);
 }
 
+
 @mixin font-button-white {
-    @include fonts($size:15px, $upper:true);
+    @include fonts($font:'Whitney SSm A', $size:1.5rem, $line:3.8rem, $upper:true, $ls:1.5px);
 }
 @mixin font-button-grey {
-    @include fonts($size:18px, $upper:true, $font:'Farnham Display Light');
+    @include fonts($size:2rem, $line:3.8rem, $ls:2px, $upper:true);
 }
 @mixin font-button-orange {
-    @include fonts($size:15px, $upper:true);
+    @include fonts($font:'Whitney SSm A', $size:1.7rem, $line:3.8rem, $upper:true, $ls:4px);
+}
+@mixin font-button-tiny {
+    @include fonts($font:'Whitney SSm A', $size:0.9rem, $upper:true);
+}
+@mixin font-black-underline {
+    @include fonts($font:'Whitney SSm A', $size:1.5rem, $upper:true, $ls:4px);
+    color: $black;
 }
 
 
 @mixin font-thumb-title {
-    @include fonts($size:16px);
+    @include fonts($size:1.6rem);
+    color: $black;
 }
 @mixin font-thumb-spec {
-    @include fonts($size:16px, $upper:true);
+    @include fonts($font:'Farnham Text Semibold', $size:1rem, $upper:true, $ls:0.1rem);
+    height: 2rem;
+}
+
+
+// Blog and review header
+@mixin font-heading {
+    @include fonts($font:'Farnham Text Semibold', $size:2.2rem, $i:italic, $ls:2px);
+    color: $primary;
 }
 
 
 @mixin font-blog-date {
-    @include fonts($size:14px, $font:'Farnham Display Light');
+    @include fonts($font:'Whitney SSm A', $size:1.6rem, $line:2.5rem);
 }
-@mixin font-blog-heading {
-    @include fonts($size:26px);
+@mixin font-blog-slug {
+    @include fonts($size:2rem);
 }
 @mixin font-blog-body {
-    @include fonts($size:13px, $line:16px);
+    @include fonts($size:1.4rem, $line:1.8rem, $ls:1.2px);
+}
+@mixin font-blog-more {
+    @include fonts($size:1.3rem, $upper:true);
+}
+
+
+@mixin font-filter-items {
+    @include fonts($font:'Whitney SSm A', $size:1.5rem, $upper:true, $weight:600);
 }
 
 
 @mixin font-review {
-    @include fonts($size:11px, $line:14pt);
+    @include fonts($font:'Whitney SSm A', $size:1.2rem, $line:1.8rem);
 }
 @mixin font-review-footer {
-    @include fonts($size:14px, $line:16px);
+    @include fonts($size:1.4rem, $line:1.6rem);
 }
+
+
+@mixin font-amenities {
+    @include fonts($font:'Whitney SSm A', $size:1.2rem, $line:1.6rem);
+}
+
+
+@mixin font-small {
+    @include fonts($font:'Whitney SSm A', $size:1rem, $ls:1px, $line:1.1rem, $weight:600);
+}
+@mixin font-medium {
+    @include fonts($font:'Whitney SSm A', $size:1.4rem, $line:2rem, $ls:1.5px);
+}
+
+@mixin font-rate {
+    @include fonts($size:4rem, $upper:true);
+}
+@mixin font-rate-info {
+    @include fonts($font:'Whitney SSm A', $size:1rem, $upper:true);
+}
+
+
+@mixin font-footer {
+    @include fonts($size:1.4rem, $line:1.8rem, $upper:true, $ls:1.4px);
+}
+@mixin font-footer-small {
+    @include fonts($size:1rem, $line:1.8rem, $upper:true, $ls:1.4px);
+}
+@mixin font-footer-links {
+    @include fonts($size:1.2rem, $upper:true, $ls:0.3px);
+}
+
+
+@mixin font-villa-name {
+    @include fonts($size:3rem, $ls:0.6px);
+}
+@mixin font-villa-name-amenities {
+    @include fonts($size:1.5rem, $line:3rem, $ls:2.4px);
+}
+@mixin font-villa-nav {
+    @include fonts($size:1.3rem, $line:2rem, $upper:true, $ls:0.2px);
+}
+
+

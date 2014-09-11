@@ -13,28 +13,113 @@
 
 Route::get('/', function()
 {
-    return file_get_contents(public_path('index.html'));
+    return Response::make(file_get_contents(public_path('index.html')));
 });
 
+
+////
+// Startup Info
+Route::get('/startup', function()
+{
+    return StartupInfo::first();
+});
+
+
+////
+// Properties
 Route::resource('properties', 'PropertyController', array(
     'only' => array('index', 'show'),
 ));
+
+Route::get('search/options', 'PropertyController@searchOptions');
+Route::get('villa-images', 'PropertyController@randomImages');
+
+
+////
+// Bookings
 Route::resource('bookings', 'BookingController', array(
     'only' => array('show', 'store', 'update'),
 ));
-Route::resource('cards', 'CreditCardController', array(
-    'only' => array('store'),
-));
-Route::resource('amenities', 'AmenityController', array(
-    'only' => array('index'),
-));
+
+Route::put('bookings/{id}/requote', 'BookingController@requotePromotionCode');
+Route::put('bookings/{id}/finalize', 'BookingController@finalize');
+
+
+////
+// Specials
 Route::resource('specials', 'SpecialController', array(
     'only' => array('index'),
 ));
-Route::resource('favorites', 'FavoriteController');
 
-Route::post('share', 'ShareController@send');
-Route::get('test/env', 'TestController@env');
-Route::get('test/schema', 'TestController@schema');
-Route::get('test/seed', 'TestController@seed');
+
+////
+// Favorites
+Route::group(['before' => 'cleanupFavorites'], function()
+{
+    Route::resource('favorites', 'FavoriteController', array(
+        'only' => array('index', 'store', 'destroy'),
+    ));
+
+    Route::post('favorites-url', 'FavoriteController@url');
+    Route::post('favorites-send', 'FavoriteController@send');
+    Route::get('favorites/{id}', [
+        'as' => 'favorites-login',
+        'uses' => 'FavoriteController@login',
+    ]);
+});
+
+////
+// Reviews
+Route::resource('reviews', 'ReviewController', array(
+    'only' => array('index', 'show')
+));
+
+
+////
+// Blog Posts
+Route::resource('posts', 'BlogController', array(
+    'only' => array('index', 'show')
+));
+
+Route::get('/categories', 'BlogController@categories');
+
+
+////
+// About pages
+Route::resource('pages', 'PageController', array(
+    'only' => array('index', 'show')
+));
+
+
+////
+// Misc (tnc's, policies)
+Route::get('content/{name}', 'ContentController@show');
+Route::post('contact', 'ContactController@sendContactEmail');
+
+
+////
+// Admin
+Route::get('login', function(){
+	return View::make('admin.login');
+});
+
+Route::get('logout', function(){
+	Auth::logout();
+	return Redirect::to('/');
+});
+
+Route::post('login', function(){
+
+	$username = Input::get('username');
+	$password = Input::get('password');
+
+	if (Auth::attempt(array('username' => $username, 'password' => $password), true))
+	{
+		return Redirect::intended('/admin/posts');
+	}
+});
+
+
+////
+// Testing
 Route::get('test/{method}', 'TestController@test');

@@ -1,135 +1,92 @@
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, p, address {
+    margin: 0;
+}
+
+h1 {
+    @include font-h1;
+}
+
 h2 {
     @include font-sub-headings;
+    margin-bottom: 10px;
+
+    &.orange {
+        color: $primary;
+    }
+
+    &.alt {
+        @include font-sub-headings-v2;
+    }
+}
+
+.h6 {
+    @include font-amenities;
+    color: $primary;
+}
+
+.form-control {
+    border-radius: 0;
+    -webkit-appearance: none;
+
+    &:focus {
+        box-shadow: none;
+        border: 2px solid #EC6C49;
+
+    }
+}
+
+.small {
+    @include font-small;
+    margin: 0;
+}
+
+.contain-padding {
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
+.pagination {
+    display: block;
+    margin: 0;
+    text-align: right;
+
+    p {
+        display: inline-block;
+        margin: 0;
+        margin-right: 10px;
+    }
+
+    ul {
+        display: inline-block;
+        margin: 0;
+
+        li {
+            padding: 0;
+
+            span {
+                padding: 0 5px;
+            }
+
+            &:last-child span {
+                display: none;
+            }
+        }
+    }
 }
 
 ul {
-    padding-left: 0;
-}
-
-a {
-    color: #EC6C49;
-    cursor: pointer;
-
-    &:hover {
-        text-decoration: none;
-        color: #e1342b;
-    }
-
-    &:focus {
-        outline-offset: 0;
-        text-decoration: none;
-        outline: 0;
-    }
-}
-
-#social {
-    margin-right: 0px !important;
-
-    .full-width {
-        margin: 5px 0;
-        overflow: auto;
-
-        div {
-            float: left;
-            margin-right: 2px;
-        }
-    }
-
-    #subscribe {
-        width: 100%;
-        background-color: #fff;
-        border: 1px solid #3C3C3B;
-        font-size: 12px !important;
-        float: left;
-        padding: 5px 3px 3px 5px;
-        line-height: 0.9;
-        background-position: right 2px center;
-        position: relative;
-
-        &:hover {
-            color: #fff;
-            background-color: #EC6C49;
-        }
-
-        .icon-crosshair-dims {
-            position: absolute;
-            right: 3px;
-            top: 3px;
-        }
-    }
-}
-
-.icon-social-count {
-    margin-right: 5px !important;
-}
-
-h2 {
-    font-size: 15px;
-    letter-spacing: 3.1px;
-    margin:0 0 7px 0;
-    padding: 0;
-    text-transform: uppercase;
-    line-height: 1;
-
-    &.alt {
-        margin-bottom: 3px;
-    }
-
-    &.lg {
-        font-size: 20px;
-        letter-spacing: 1.4px;
-        text-transform: none;
-    }
-}
-
-#masthead h2.alt {
-    margin-top: 30px;
-}
-
-#masthead h2.lg {
-    margin: 32px 0 28px 0;
-}
-
-h3 {
-    font-size: 16px;
-    margin: 0;
-}
-
-h4 {
-    color: #EC6C49;
-    font-size: 26px;
-    margin: 0 0 3px 0;
-    line-height: 1.1;
-    letter-spacing: 1px;
-}
-
-#masthead .small {
-    font-size: 12px !important;
-}
-
-#weather .small {
-    letter-spacing: 0;
-    line-height: 0.9;
-}
-
-#temperature {
-    font-size: 50px !important;
-    line-height: 0.9;
-    margin-top: -4px !important;
-    margin-bottom: 2px !important;
-}
-
-#weather p {
     margin: 0;
     padding: 0;
 }
 
-#temperature span {
-    line-height: 1;
-    font-size: 12px;
+
+.push-bottom {
+    margin-bottom: $push-bottom !important;
+}
+.push-bottom-half {
+    margin-bottom: $push-bottom / 2 !important;
 }
 
-// mainly wraps images inside a fixed size container that has padding to stop overflow
 .clipper {
     display: block;
     width: 100%;
@@ -146,73 +103,58 @@ h4 {
     margin-left: -52px;
 }
 
-.side-arrow {
-    position: absolute;
-    height: 100%;
-    top: 0;
-
-    .icon {
-        position: absolute;
-        top: 50%;
-        margin-top: -8px;
-    }
-}
-
-.description {
-    white-space: pre-line;
-}
-
 sup {
-    top: -.2em;
-    font-size: 80%;
-}
-
-ul.datepicker-legend {
-    display: table;
-    width: 100%;
-    list-style: none;
-    margin: 10px 20px;
-
-    li {
-        display: table-cell;
-    }
-}
-
-.block-title {
-    text-transform: uppercase;
-    margin: 20px 0 10px 5px;
     font-weight: bold;
-    font-size: 0.9em;
+    top: -0.6em;
+    font-size: 60%;
 }
 
 .orange-border {
     border-color: $primary;
     border-style: solid;
     border-width: 0;
-    padding: 5px;
+    padding-top: .5rem;
+    padding-bottom: .5rem;
 
     &.left {
-        padding-left: 10px;
+        padding-left: 1.6rem;
         border-left-width: 2px;
     }
 
     &.right {
-        padding-right: 10px;
+        padding-right: 1.6rem;
         border-right-width: 2px;
     }
-}
-
-.section-container {
-    padding-left: 16px;
-    padding-right: 16px;
 }
 
 .right-align {
     text-align: right;
 }
 
-.arrow-down-right {
-    border: 5px solid transparent;
-    border-right-color: $primary;
-    border-bottom-color: $primary;
+.dropdown-menu {
+    border-radius: 0;
+    border-top-width: 0px;
+    min-width: 100%;
+    margin-top: -1px;
+
+    input[type=text] {
+        width: auto;
+        margin: 0 3px;
+    }
+
+    a {
+        @include dropdown-menu;
+        color: $primary;
+        text-transform: uppercase;
+        padding-left: 1em !important;
+        padding-right: 1em !important;
+        letter-spacing: 0.3rem;
+    }
+}
+
+.datepicker {
+
+    .btn[disabled] {
+        background-color: $grey;
+    }
 }

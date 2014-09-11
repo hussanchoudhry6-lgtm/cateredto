@@ -1,0 +1,135 @@
+<div class="booking row">
+    <div class="col-md-8 col-lg-8">
+        <h1 class="print-hide">Reservation process</h1>
+        <h1 class="print-show">Reservation details</h1>
+
+        <div class="print-hide progress-track">
+            <div class="line"></div>
+            <div class="steps">
+                <span class="step" ng-class="{active: step.name == 'details'}">
+                    <span class="step-circle">1</span>
+                    <div class="step-label">Details</div>
+                </span>
+                <span class="step" ng-class="{active: step.name == 'summary'}">
+                    <span class="step-circle">2</span>
+                    <div class="step-label">Summary</div>
+                </span>
+                <span class="step" ng-class="{active: step.name == 'confirmation'}">
+                    <span class="step-circle">3</span>
+                    <div class="step-label">Confirmation</div>
+                </span>
+            </div>
+        </div>
+
+        <div ui-view></div>
+
+        <div class="row">
+            <div class="print-hide push-bottom col-sm-6 col-sm-push-6" ng-if="step.nextButton">
+                <a class="button orange arrow-right text-center" ng-click="step.next()">{{step.nextButton}}</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-4 reservation-details">
+        <h2 class="hidden-md print-hide">Your reservation details</h2>
+        <h2 class="visible-md">Your reservation</h2>
+
+        <div class="orange-border left right push-bottom-half">
+
+            <div class="row print-show push-bottom">
+                <div class="col-xs-6">
+                    <img class="company-logo" src="/images/cateredto.svg">
+                </div>
+
+                <div class="col-xs-6">
+                    <address class="vcard">
+                        <div class="push-bottom-half">
+                            <span><b>Email:</b> info@cateredto.com</span>
+                        </div>
+
+                        <div class="push-bottom-half">
+                            <h2>Phone</h2>
+                            <span>1-800-424-6641</span>
+                            <span class="sm">(Toll free in the UK)</span><br />
+                            <span>800-424-6641</span><br />
+                            <span>340-776-6641</span>
+                        </div>
+
+                        <div class="">
+                            <span><b>Fax:</b> 340-693-8191</span>
+                        </div>
+                    </address>
+                </div>
+            </div>
+
+            <h3 class="villa-name">{{booking.property.strName}}</h3>
+            <picture src="booking.property.first_pic.thumbURL"></picture>
+            <div class="core-details" ng-class="{'push-bottom': step.name != 'details'}">
+                <p><i class="glyphicon glyphicon-calendar"></i> Arrive: {{booking.strCheckIn }}</p>
+                <p><i class="glyphicon glyphicon-calendar"></i> Depart: {{booking.strCheckout }}</p>
+                <p><i class="glyphicon glyphicon-calendar"></i> Nights: {{booking.intNights}}</p>
+                <ul class="block-controls clearfix">
+                    <li><span class="button white disabled">Adults: {{booking.intAdults}}</span></li>
+                    <li><span class="button white disabled">Children: {{booking.intChildren}}</span></li>
+                </ul>
+            </div>
+
+            <div class="booking-nav" ng-if="step.name != 'details'">
+                <ul ng-show="step.name == 'confirmation'" class="list-unstyled push-bottom-half">
+                    <li><h2>Booking reference</h2></li>
+                    <li>{{booking.booking_ref}}</li>
+                </ul>
+                <ul class="list-unstyled push-bottom-half">
+                    <li><h2>Booking details</h2></li>
+                    <li>{{booking.strFName}} {{booking.strLName}}</li>
+                    <li>{{booking.strAddress1}}</li>
+                    <li>{{booking.strAddress2}}</li>
+                    <li>{{booking.strProvince}}</li>
+                    <li>{{booking.strState}}</li>
+                    <li>{{booking.strCountry}}</li>
+                    <li>{{booking.strCity}}</li>
+                    <li>{{booking.strZip}}</li>
+                    <li>{{booking.strEmail}}</li>
+                    <li>{{booking.strHPhone}}</li>
+                </ul>
+                <ul class="list-unstyled push-bottom-half">
+                    <li><h2>Card details</h2></li>
+                    <li>{{booking.cardType}}</li>
+                    <li>**** **** **** {{booking.lastFour}}</li>
+                </ul>
+            </div>
+        </div>
+        <ul class="total list-unstyled push-bottom-half" ng-if="step.name != 'details'">
+            <table class="payment-schedule push-bottom-half">
+                <tr>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Due</th>
+                </tr>
+                <tr ng-repeat="p in booking.payments">
+                    <td>{{booking.payments.length == 2 && $index == 1 ? 'Deposit' : 'Balance'}}</td>
+                    <td>${{p.dblAmount | number : 2}}</td>
+                    <td>{{p.dtDuedate | date : 'MM/dd/yyyy'}}</td>
+                </tr>
+                <tr ng-if="booking.blnHasCSA && booking.blnAcceptCSA">
+                    <td>CSA</td>
+                    <td>${{booking.dblCSAAmount | number : 2}}</td>
+                    <td>Billed separately</td>
+                </tr>
+            </table>
+            <li><h2>Total Cost</h2></li>
+            <li class="amount">${{ booking.dblTotalCost }}</li>
+
+        </ul>
+        <ul class="print-hide block-controls clearfix push-bottom">
+            <li class="wide" ng-if="step.backButton">
+                <a class="button grey arrow-left text-center" ng-click="step.back()">{{step.backButton}}</a>
+            </li>
+            <li class="wide" ng-if="step.nextButton">
+                <a class="button orange arrow-right text-center" ng-click="step.next()">{{step.nextButton}}</a>
+            </li>
+            <li class="wide" ng-if="step.printButton">
+                <a class="button grey text-center" href="javascript:window.print()" >Print</a>
+            </li>
+        </ul>
+    </div>
+</div>

@@ -14,4 +14,24 @@ class BaseController extends Controller
 			$this->layout = View::make($this->layout);
 		}
 	}
+
+	protected function truncateField($objects, $field, $maxLen)
+	{
+        foreach ($objects as $obj) {
+            if (strlen($obj->$field) <= $maxLen) {
+                continue;
+            }
+
+            for ($i = $maxLen - 1; $i >= 0; $i--) {
+                if (!preg_match('/\s/', substr($obj->$field, $i, 1))) {
+                	continue;
+                }
+
+            	$obj->$field = substr($obj->$field, 0, $i);
+            	$obj->$field = preg_replace('/[^a-zA-Z0-9]*$/', '', $obj->$field);
+            	$obj->$field .= '...';
+            	break;
+            }
+        }
+	}
 }

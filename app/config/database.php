@@ -26,7 +26,7 @@ return array(
 	|
 	*/
 
-	'default' => 'sqlite',
+	'default' => 'mysql',
 
 	/*
 	|--------------------------------------------------------------------------
@@ -45,12 +45,6 @@ return array(
 	*/
 
 	'connections' => array(
-
-		'sqlite' => array(
-            'driver'   => 'sqlite',
-            'database' => '/var/sqlite/cateredto-dev.sqlite',
-            'prefix'   => '',
-        ),
 
 	),
 

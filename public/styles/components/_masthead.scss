@@ -4,19 +4,45 @@
     .logo {
         position: absolute;
         top: 0;
-        left: 0;
+        left: 50%;
+
+        @media screen and (min-width: $screen-md-min) {
+            left: 0;
+            margin: 0;
+        }
+
+        .icon-catered-to-logo-dims {
+            margin-top: 21px;
+            margin-left: -50%;
+
+            @media screen and (min-width: $screen-md-min) {
+                margin-left: 50px;
+            }
+        }
+
     }
 
     #details {
+        width: 100%;
+        margin-top: 12rem;
+        float: right;
+
+        @media screen and (min-width: $screen-sm-min) {
+            width: 470px;
+            margin-top: 24rem;
+        }
+
+        @media screen and (min-width: $screen-md-min) {
+            margin-top: 0;
+        }
 
         .lg {
+            @include font-h1();
             margin: 32px 0 28px 0;
-            font-size: 20px;
-            letter-spacing: 1.4px;
-            text-transform: none;
 
             span {
-                white-space: nowrap;
+                font-variant: small-caps;
+                text-transform: initial;
             }
         }
 
@@ -25,12 +51,26 @@
                 float: left;
                 width: 60%;
 
+                #temperature {
+                    @include temperature;
+                    margin-top: -4px !important;
+                    margin-bottom: 2px !important;
+
+                        span {
+                            line-height: 1;
+                            font-size: 12px;
+                        }
+                    }
+
                 #weather {
                     width: 33%;
                     display: inline-block;
+                    padding: 0;
+                    margin: 0;
                 }
 
                 #contacts {
+                    @include font-medium;
                     position: relative;
                     width: 60%;
                     height: 100%;
@@ -39,11 +79,15 @@
 
                     p {
                         margin: 0;
-                        line-height: 16px;
                     }
 
                     a {
-                        margin-top: 14px;
+                        display: inline-block;
+                        margin-top: 10px;
+
+                        &.mailto {
+                            letter-spacing: 0;
+                        }
                     }
                 }
             }
@@ -51,41 +95,101 @@
             #social {
                 float: left;
                 width: 40%;
+                margin-right: 0px !important;
+
+                #share {
+                    margin-bottom: 6px;
+                    display: inline-block;
+                }
+
+                .full-width {
+                    margin: 5px 0;
+                    overflow: auto;
+
+                    div {
+                        float: left;
+                        margin-right: 2px;
+                    }
+                }
+
+                #subscribe {
+                    @include font-small;
+                    position: relative;
+                    display: block;
+                    width: 100%;
+                    padding: 4px;
+                    background-color: #fff;
+                    border: 1px solid #3C3C3B;
+
+                    &:hover {
+                        color: #fff;
+                        background-color: #EC6C49;
+                    }
+
+                    .icon-crosshair-dims {
+                        position: absolute;
+                        right: 3px;
+                        top: 3px;
+                    }
+
+                    .icon-social-count {
+                        margin-right: 5px !important;
+                    }
+                }
             }
         }
 
         #quick-search {
+            padding-right: 1.6rem;
+            border-right: 2px solid $primary;
 
-            #search-filters {
-                width: 65%;
-                margin-bottom: -15px;
-                display: inline-block;
-            }
-
-            #search {
-                width: 34%;
-                display: inline-block;
-                vertical-align: top;
-
-                button, a {
-                    display: block;
-                    width: 100%;
+            .depart {
+                .dropdown-menu {
+                    left: auto !important;
+                    right: 3%;
                 }
             }
 
+            #specific-villa-search {
+                position: absolute;
+                height: 2.5em;
+                z-index: 1;
+            }
+
+            #home-search-button {
+                margin-top: 0.6rem;
+            }
+
+            @media screen and (min-width: $screen-sm-min) {
+                padding-right: 0;
+                border-right: 0;
+
+                #home-search-button {
+                    margin-top: 0;
+                }
+            }
         }
 
         #masthead-strapline {
-            margin-top: 65px;
-            display: block;
-            font-size: 28px;
-            letter-spacing: 3px;
-            line-height: 1.1;
+            @include strapline;
+            color: $weakBlack;
+
+            display: none;
+            margin-top: 7.2rem;
+            margin-bottom: 0.5rem;
+
+            @media screen and (min-width: $screen-sm-min) {
+                display: block;
+            }
+
+            @media screen and (min-width: $screen-lg-min) {
+                margin-top: 12.6rem;
+                margin-bottom: 4.5rem;
+            }
 
             small {
-                text-transform: uppercase;
-                font-size: 12px;
-                margin-top: 10px;
+                @include strapline-small;
+                margin-top: 1.5rem;
                 display: block;
                 text-align: right;
             }

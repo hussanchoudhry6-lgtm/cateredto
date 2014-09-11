@@ -1,0 +1,168 @@
+'use strict';
+
+angular.module('cateredTo')
+.factory('Search', [
+
+        'Property', '$filter', '$state',
+function(Property,   $filter,   $state)
+{
+    function tomorrow()
+    {
+        var d = new Date();
+        d.setDate(d.getDate() + 1);
+        d.setHours(12, 0, 0);
+        return d;
+    }
+
+    var search = {
+        dateOptions: {
+            'show-weeks': false
+        },
+        tomorrow: tomorrow(),
+        isopen: {
+
+        },
+        args: {
+            intAdults: 2,
+            intChildren: 0,
+            amenities: {},
+            sort: null,
+            sortDirection: 'asc'
+        },
+        sortable: [
+            {field: 'dblBeds',    label: 'Bedrooms'},
+            {field: 'dblBaths',   label: 'Bathrooms'},
+            {field: 'strName',    label: 'Name'},
+            {field: 'intOccu',    label: 'Occupants'},
+            {field: 'lowestRate', label: 'Price'}
+        ],
+        results: {
+            list: [],
+            prev: function(villa, dontRetry) {
+                // If the list was never populated, try populating it once
+                if (this.list.length == 0 && !dontRetry) {
+                    search.updateResults(function()
+                    {
+                        search.results.prev(villa, true);
+                    });
+                    return;
+                }
+
+                var idx = this.getIndex(villa);
+
+                idx--;
+                if (idx < 0) {
+                    idx = this.list.length - 1;
+                }
+
+                $state.go('villa.description', {slug: this.list[idx].slug});;
+            },
+            next: function(villa, dontRetry) {
+                // If the list was never populated, try populating it once
+                if (this.list.length == 0 && !dontRetry) {
+                    search.updateResults(function()
+                    {
+                        search.results.next(villa, true);
+                    });
+                    return;
+                }
+
+                var idx = this.getIndex(villa);
+
+                idx++;
+                if (idx >= this.list.length) {
+                    idx = 0;
+                }
+
+                $state.go('villa.description', {slug: this.list[idx].slug});;
+            },
+            getIndex: function(villa) {
+                for (var idx = 0; idx < this.list.length; idx++) {
+                    if (this.list[idx].strPropId == villa.strPropId) {
+                        return idx;
+                    }
+                }
+
+                throw 'Villa not found in results list';
+            }
+        },
+        open: function($event, name)
+        {
+            $event.preventDefault();
+            $event.stopPropagation();
+
+            for (var other in this.isopen) {
+                this.isopen[other] = false;
+            }
+
+            this.isopen[name] = true;
+        },
+        updateResults: function(callback)
+        {
+            var args = angular.copy(this.args);
+
+            var amenities = [];
+            for (var am in args.amenities) {
+                if (args.amenities[am] == true) {
+                    amenities.push(am);
+                }
+            }
+
+            delete args.amenities;
+            if (amenities.length) {
+                args.amenities = amenities.join(',');
+            }
+
+            if (args.checkin) {
+                args.checkin = $filter('date')(args.checkin, "yyyy-MM-dd");
+            }
+
+            if (args.checkout) {
+                args.checkout = $filter('date')(args.checkout, "yyyy-MM-dd");
+            }
+
+            if (args.sort) {
+                args.sort = args.sort.field + ' ' + args.sortDirection;
+                delete args.sortDirection;
+            }
+
+            Property.query(args).$promise.then(function(data) {
+                search.results.list = data;
+
+                if (typeof callback == 'function') {
+                    callback();
+                }
+            });
+        },
+        sortBy: function(sort)
+        {
+            this.args.sort = sort;
+            this.isopen.sort = false;
+            this.updateResults();
+        },
+        flipSortDirection: function()
+        {
+            this.args.sortDirection = this.args.sortDirection == 'asc' ? 'desc' : 'asc';
+            this.updateResults();
+        },
+        searchOrGo: function()
+        {
+            if (this.specific) {
+                $state.go('villa.description', {slug: this.specific.slug});
+            }
+            else {
+                $state.go('villas');
+            }
+        },
+        checkoutPopulate: function()
+        {
+            if (!this.args.checkout) {
+                this.args.checkout = this.args.checkin;
+            }
+        }
+    }
+
+    search.args.sort = search.sortable[0];
+
+    return search;
+}]);

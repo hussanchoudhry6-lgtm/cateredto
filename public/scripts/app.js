@@ -1,10 +1,16 @@
 'use strict';
 
-angular.module('cateredTo', ['ui.router', 'restfulResource', 'ui.bootstrap', 'dw-ng-commons'])
+angular.module('cateredTo', ['ui.router', 'restfulResource', 'ui.bootstrap', 'dw-ng-commons', 'ngTagsInput', 'google-maps', 'seo', 'ngTouch'])
 .config([
 
-         '$stateProvider', '$urlRouterProvider',
-function ($stateProvider,   $urlRouterProvider) {
+         '$stateProvider', '$urlRouterProvider', '$httpProvider', '$locationProvider',
+function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProvider)  {
+
+    $httpProvider.interceptors.push('DwHttpInterceptor');
+
+    $locationProvider
+        .html5Mode(false)
+        .hashPrefix('!');
 
     $urlRouterProvider.otherwise('/');
 
@@ -19,33 +25,116 @@ function ($stateProvider,   $urlRouterProvider) {
                     return data;
                 });
             },
+            posts: function(Post) {
+                return Post.query({scope: 'home'}).$promise.then(function(data) {
+                    return data;
+                });
+            },
+            reviews: function(Review) {
+                return Review.query({scope: 'home'}).$promise.then(function(data) {
+                    return data;
+                });
+            }
         }
     });
 
     $stateProvider
     .state('blog', {
         url: '/blog',
-        templateUrl: 'views/blog/blog-listing.html'
+        abstract: true,
+        templateUrl: 'views/blog/menu.html',
+        controller: 'BlogCtrl',
+        resolve: {
+            categories: function($http) {
+                return $http.get('/categories').then(function(response) {
+                    return response.data;
+                });
+            }
+        }
+    })
+    .state('blog.list', {
+        url: '?page&category&search',
+        templateUrl: 'views/blog/listing.html',
+        controller: 'BlogListCtrl',
+        resolve: {
+            posts: function(Post, $stateParams) {
+                var args = {scope: 'blog', category: $stateParams.category, search: $stateParams.search, page: $stateParams.page};
+                return Post.query(args).$promise.then(function(data) {
+                    return data;
+                });
+            },
+            count: function($http, $stateParams) {
+                var args = {count: true, page: $stateParams.page, category: $stateParams.category, search: $stateParams.search};
+                return $http({url: '/posts', params: args}).then(function(response) {
+                    return response.data;
+                });
+            }
+        }
+    })
+    .state('blog.detail', {
+        url: '/{slug}',
+        templateUrl: 'views/blog/detail.html',
+        controller: 'BlogDetailCtrl',
+        resolve: {
+            post: function(Post, $stateParams) {
+                return Post.get({id: $stateParams.slug}).$promise.then(function(data) {
+                    return data;
+                });
+            },
+        }
+    });
+
+    $stateProvider
+    .state('contact', {
+        url: '/contact',
+        templateUrl: 'views/contacts/contact.html',
+        controller: 'ContactCtrl'
+    });
+
+    $stateProvider
+    .state('page', {
+        url: '/about/{id}',
+        templateUrl: 'views/about/pages.html',
+        controller: 'PageCtrl',
+        resolve: {
+            page: function(Page, $stateParams) {
+                return Page.get({id: $stateParams.id}).$promise.then(function(data) {
+                    return data;
+                });
+            },
+            images: function($http) {
+                return $http.get('/villa-images?n=3').then(function(response)
+                {
+                    return response.data;
+                });
+            },
+            properties: function(Property) {
+                return Property.query().$promise.then(function(data) {
+                    return data;
+                });
+            }
+        }
     });
 
     $stateProvider
     .state('villas', {
         url: '/villas',
-        templateUrl: 'views/search/villas.html',
+        templateUrl: 'views/search/search.html',
         controller: 'SearchCtrl',
         resolve: {
-            properties: function(Property) {
-                return Property.query().$promise.then(function(data) {
-                    return data;
-                });
-            },
-            amenities: function(Amenity) {
-                return Amenity.query().$promise.then(function(data) {
-                    return data;
+            options: function($http) {
+                return $http.get('/search/options').then(function(response) {
+                    return response.data;
                 });
             }
         }
-    })
+    }).state('villas.map', {
+        url: '/map',
+        templateUrl: 'views/search/map.html',
+        controller: 'MapCtrl'
+    });
+
+    $stateProvider
     .state('specials', {
         url: '/specials',
         templateUrl: 'views/search/specials.html',
@@ -62,23 +151,11 @@ function ($stateProvider,   $urlRouterProvider) {
     $stateProvider
     .state('favorites',{
         url: '/favorites',
-        templateUrl: 'views/favorites/index.html',
+        templateUrl: 'views/favorites/favorites.html',
         controller: 'FavoriteCtrl',
         resolve: {
             favorites: function(Favorite) {
                 return Favorite.query().$promise.then(function(data) {
-                    return data;
-                });
-            }
-        }
-    })
-    .state('favorites-show',{
-        url: '/favorites/{id}',
-        templateUrl: 'views/favorites/index.html',
-        controller: 'FavoriteCtrl',
-        resolve: {
-            favorites: function(Favorite, $stateParams) {
-                return Favorite.query({id: $stateParams.id}).$promise.then(function(data) {
                     return data;
                 });
             }
@@ -88,12 +165,12 @@ function ($stateProvider,   $urlRouterProvider) {
     $stateProvider
     .state('villa', {
         abstract: true,
-        url: '/{strId}',
+        url: '/{slug}',
         templateUrl: 'views/villa/villa.html',
         controller: 'VillaCtrl',
         resolve: {
             villa: function(Property, $stateParams) {
-                return Property.get({id: $stateParams.strId}).$promise.then(function(data) {
+                return Property.get({id: $stateParams.slug}).$promise.then(function(data) {
                     return data;
                 });
             }
@@ -105,7 +182,8 @@ function ($stateProvider,   $urlRouterProvider) {
     })
     .state('villa.map', {
         url: '/map',
-        templateUrl: 'views/villa/map.html'
+        templateUrl: 'views/villa/map.html',
+        controller: 'MapCtrl'
     })
     .state('villa.floorplans', {
         url: '/floorplans',
@@ -133,28 +211,32 @@ function ($stateProvider,   $urlRouterProvider) {
     .state('booking', {
         abstract: true,
         url: '/booking/{id}',
-        template: '<div ui-view />',
+        templateUrl: 'views/booking/booking.html',
         controller: 'BookingCtrl',
         resolve: {
             booking: function(Booking, $stateParams) {
                 return Booking.get({id: $stateParams.id}).$promise.then(function(data) {
                     return data;
                 });
+            },
+            terms: function($http) {
+                return $http.get('/content/Terms and Conditions').then(function(response) {
+                    return response.data;
+                });
             }
         }
     })
     .state('booking.details', {
         url: '/details',
-        templateUrl: 'views/booking/details.html',
-        controller: 'DetailsCtrl'
+        templateUrl: 'views/booking/details.html'
     })
-    .state('booking.charges', {
-        url: '/charges',
-        templateUrl: 'views/booking/charges.html'
+    .state('booking.summary', {
+        url: '/summary',
+        templateUrl: 'views/booking/summary.html'
     })
-    .state('booking.payment', {
-        url: '/payment',
-        templateUrl: 'views/booking/payment.html',
+    .state('booking.confirmation', {
+        url: '/confirmation',
+        templateUrl: 'views/booking/confirmation.html',
     });
 
 }]);

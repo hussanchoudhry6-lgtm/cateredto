@@ -3,21 +3,52 @@
 angular.module('cateredTo')
 .controller('VillaCtrl', [
 
-        '$scope', 'ErrorHandler', '$state', 'villa', 'Booking', '$filter', 'Favorite',
-function($scope,   ErrorHandler,   $state,   villa,   Booking,   $filter,   Favorite) {
+        '$scope', '$state',  '$modal', 'villa', 'Booking', '$filter', 'Favorite',
+function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite) {
 
-    console.log(villa);
+    function init()
+    {
+        recalcDetails();
+    }
+
+    $scope.head.set({
+        title: 'Catered To - ' + villa.strName,
+        description: villa.strDesc,
+        ogImage: villa.pictures[0].strURL
+    });
 
     $scope.villa = villa;
     $scope.selected = {
         picture: villa.pictures[0],
-        offset: 0
     };
+
+    $scope.saved = false;
+    $scope.today = new Date();
+    $scope.today.setHours(12, 0, 0);
+    $scope.monthOffset = 0;
+
+    $scope.openFloorplan = function (argument) {
+        var modalInstance = $modal.open({
+            templateUrl: 'views/villa/floorplan.html',
+            scope: $scope
+        });
+    }
 
     $scope.saveFavorite = function() {
         var favorite = new Favorite();
         favorite.property_id = $scope.villa.id;
-        favorite.$save();
+        favorite.$save(function()
+        {
+            $scope.villa.favorite = favorite;
+        });
+    }
+
+    $scope.deleteFavorite = function() {
+        var favorite = new Favorite($scope.villa.favorite);
+        favorite.$delete(function()
+        {
+            $scope.villa.favorite = null;
+        });
     }
 
     $scope.getQuote = function()
@@ -29,16 +60,12 @@ function($scope,   ErrorHandler,   $state,   villa,   Booking,   $filter,   Favo
         booking.intNights   = $scope.details.intNights;
         booking.intAdults   = $scope.details.intAdults;
         booking.intChildren = $scope.details.intChildren;
-        booking.strPromotionCode = $scope.details.strPromotionCode;
 
-        $scope.loading(true);
         return booking.$create(
             function()
             {
-                $scope.loading(false);
                 $scope.booking = booking;
-            },
-            ErrorHandler.response
+            }
         );
     }
 
@@ -54,29 +81,6 @@ function($scope,   ErrorHandler,   $state,   villa,   Booking,   $filter,   Favo
         }
     }
 
-    $scope.feedStyle = function(index)
-    {
-        return {
-            left: (index * 25 - $scope.selected.offset * 25) + '%'
-        }
-    }
-
-    $scope.next = function()
-    {
-        $scope.selected.offset += 4;
-        if ($scope.selected.offset >= $scope.villa.pictures.length) {
-            $scope.selected.offset = $scope.villa.pictures.length - 1;
-        }
-    }
-
-    $scope.previous = function()
-    {
-        $scope.selected.offset -= 4;
-        if ($scope.selected.offset < 0) {
-            $scope.selected.offset = 0;
-        }
-    }
-
     $scope.strToDate = function(str)
     {
         return new Date(str);
@@ -84,14 +88,27 @@ function($scope,   ErrorHandler,   $state,   villa,   Booking,   $filter,   Favo
 
     // Date stuff
     // @TODO refactor into a model
+    $scope.$watch('details.checkin', watchClassify);
+    $scope.$watch('details.checkout', watchClassify);
 
-    $scope.today = new Date();
-    $scope.today.setHours(12, 0, 0);
+    function watchClassify(newValue, oldValue)
+    {
+        recalcDetails();
+        if (newValue != oldValue) {
+            $scope.$broadcast('monthpane.reclassify');
+        }
+    }
 
+    function recalcDetails()
+    {
+        var d = $scope.details;
+        d.strCheckIn = $filter('date')(d.checkin, "MM/dd/yyyy");
+        d.intNights = daysBetween(d.checkin, d.checkout);
+    }
 
     $scope.$on('day.click', function(event, data)
     {
-        if (data.classes.disabled) {
+        if (data.classes.disabled || data.classes.reserved) {
             return;
         }
 
@@ -109,22 +126,18 @@ function($scope,   ErrorHandler,   $state,   villa,   Booking,   $filter,   Favo
             else {
                 d.checkout = date;
             }
-            d.strCheckIn = $filter('date')(d.checkin, "MM/dd/yyyy");
-            d.intNights = daysBetween(d.checkin, d.checkout);
         }
         else {
             d.checkin = date;
             d.checkout = null;
         }
-
-        $scope.$broadcast('monthpane.reclassify');
     });
 
     $scope.classifyDay = function(date)
     {
         var cls = bookedType(date);
         var classes = {
-            disabled: isBeforeNow(date),
+            disabled: isOutOfRange(date),
             selected: isWithinSelection(date)
         }
         if (cls) {
@@ -139,7 +152,7 @@ function($scope,   ErrorHandler,   $state,   villa,   Booking,   $filter,   Favo
         if (!d.checkin || ! d.checkout) {
             return false;
         }
-        return !isBeforeNow(d.checkin) && !$scope.isClashedBooking();
+        return !isOutOfRange(d.checkin) && !$scope.isClashedBooking();
     }
 
     function bookedType(date)
@@ -158,6 +171,13 @@ function($scope,   ErrorHandler,   $state,   villa,   Booking,   $filter,   Favo
                 continue;
             }
 
+            var nxtBooking = booked[idx+1];
+            if (nxtBooking) {
+                var nxtInDiff = dateCmp(date, new Date(nxtBooking.dtFromDate));
+                if (nxtInDiff == 0 && outDiff == 0) {
+                    return 'checkinout';
+                }
+            }
             if (inDiff == 0) {
                 return 'checkin';
             }
@@ -170,26 +190,38 @@ function($scope,   ErrorHandler,   $state,   villa,   Booking,   $filter,   Favo
         return false;
     }
 
+    $scope.dateDisabled = function(date, mode)
+    {
+        if (mode != 'day') {
+            return false;
+        }
+
+        return bookedType(date) == 'reserved';
+    }
+
     function isWithinSelection(date)
     {
         var d = $scope.details;
         if (!d.checkin) {
             return false;
         } else if (!d.checkout) {
-            return date.getFullYear() == d.checkin.getFullYear()
-                && date.getMonth() == d.checkin.getMonth()
-                && date.getDate() == d.checkin.getDate();
+            return dateCmp(date, d.checkin) == 0;
         }
-        return date >= d.checkin && date <= d.checkout;
+        return dateCmp(date, d.checkin) >= 0 && dateCmp(date, d.checkout) <= 0;
     }
 
-    function isBeforeNow(date)
+    function isOutOfRange(date)
     {
-        return date < $scope.today;
+        return date < $scope.startupInfo.dMinStartDate
+                || date > $scope.startupInfo.dMaxStartDate;
     }
 
     function daysBetween(checkin, checkout)
     {
+        if (!checkin || !checkout) {
+            return 0;
+        }
+
         var one = new Date(checkin.getFullYear(), checkin.getMonth(), checkin.getDate());
         var two = new Date(checkout.getFullYear(), checkout.getMonth(), checkout.getDate());
 
@@ -237,5 +269,6 @@ function($scope,   ErrorHandler,   $state,   villa,   Booking,   $filter,   Favo
         return a.getDate() - b.getDate();
     }
 
+    init();
 
 }]);

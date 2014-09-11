@@ -3,37 +3,86 @@
 angular.module('cateredTo')
 .controller('BookingCtrl', [
 
-        '$scope', 'ErrorHandler', 'Alert', 'booking', 'Card',
-function($scope,   ErrorHandler,   Alert,   booking,   Card)
+        '$scope', 'booking', 'UsStates', 'Countries', '$state', '$sce', 'terms',
+function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms)
 {
+    function init()
+    {
+        $scope.step = currentStep();
+    }
+
+
     $scope.booking = booking;
-    $scope.card = new Card();
-    $scope.sameBillingAddress = true;
+    $scope.card = {};
+    $scope.UsStates = UsStates;
+    $scope.Countries = Countries;
+    $scope.terms = $sce.trustAsHtml(terms);
+    $scope.step = null;
 
-    var testData = {
-        card: 4111111111111111,
-        strName: "Mr Digital AT Designwerk",
-        intExpMonth: "9",
-        intExpYear: "2015",
-        strEmail: "digital@designwerk.co.uk"
-    };
-    angular.extend($scope.card, testData);
+    $scope.head.set({
+        title: 'Catered To - Booking'
+    });
 
-
-    $scope.pay = function()
-    {
-        $scope.loading(true);
-        $scope.card.$create(
-            function()
+    var steps = {
+        'booking.details': {
+            name: 'details',
+            nextButton: 'Next',
+            backButton: 'Edit Booking',
+            next: function()
             {
-                $scope.loading(false);
+                $scope.booking = angular.extend($scope.booking, $scope.card);
+                $scope.booking.$update(function()
+                {
+                    $state.go('booking.summary');
+                });
             },
-            ErrorHandler.response
-        );
+            back: function()
+            {
+                $state.go('villa.description', {slug: booking.property.slug});
+            }
+        },
+        'booking.summary': {
+            name: 'summary',
+            nextButton: 'Finalize',
+            backButton: 'Edit Details',
+            next: function()
+            {
+                $scope.booking = angular.extend($scope.booking, $scope.card);
+                $scope.booking.$finalize(function()
+                {
+                    $state.go('booking.confirmation');
+                });
+            },
+            back: function()
+            {
+                $state.go('booking.details', {slug: booking.property.slug});
+            }
+        },
+        'booking.confirmation': {
+            name: 'confirmation',
+            printButton: true,
+        },
+    };
+
+    $scope.$on('$stateChangeSuccess',
+    function(event, toState, toParams, fromState, fromParams)
+    {
+        $scope.step = currentStep();
+    });
+
+    $scope.requote = function()
+    {
+        $scope.booking.$requote();
     }
 
-    $scope.resetCard = function()
+    $scope.stepName = function()
     {
-        $scope.card = new Card();
+        return $state.current.name;
+    };
+
+    function currentStep()
+    {
+        return steps[$state.current.name];
     }
+
 }]);

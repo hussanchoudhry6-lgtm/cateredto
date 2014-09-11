@@ -20,6 +20,10 @@ ClassLoader::addDirectories(array(
 
 ));
 
+App::bind('Fbf\LaravelBlog\PostsController', function() {
+    return new Fbf\LaravelBlog\PostsController(new Post);
+});
+
 /*
 |--------------------------------------------------------------------------
 | Application Error Logger
@@ -49,13 +53,14 @@ Log::useDailyFiles(storage_path() . '/logs/laravel.log', 7, Config::get('app.log
 App::error(function(Exception $ex, $code)
 {
 	Log::error($ex);
+    Log::error(DB::getQueryLog());
 });
 
 App::error(function(Designwerk\Common\AlertException $ex, $code)
 {
     return Response::json(array(
         'alert' => $ex->getMessage(),
-    ), 500);
+    ), 400);
 });
 
 App::error(function(Designwerk\Common\ValidationException $ex, $code)

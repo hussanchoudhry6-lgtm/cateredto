@@ -1,5 +1,8 @@
 <?php
 
+/**
+ * This class is seeded from the Home Away API, the name of the class matters!
+ */
 class Charge extends Eloquent
 {
     protected $guarded = array('id');

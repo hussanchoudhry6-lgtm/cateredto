@@ -1,0 +1,19 @@
+<div class="row">
+    <div class="col-md-12">
+        <a href="{{ previous }}" ng-if="previous">&laquo; Previous</a>
+        <a href="{{ next }}" ng-if="next">Next &raquo;</a>
+    </div>
+</div>
+<div class="row thumbnail-blog">
+    <div class="col-sm-3 thumbnail">
+        <a><img ng-src="{{post.links.thumb}}" /></a>
+    </div>
+    <div class="col-sm-9 wrap">
+        <time class="date">{{post.published_date}}</time>
+        <h4>{{post.title}}</h4>
+        <h5>{{post.summary}}</h5>
+        <div class="description" ng-bind-html="post.trustedHtml"></div>
+    </div>
+</div>
+
+

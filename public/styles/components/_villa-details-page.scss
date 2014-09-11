@@ -1,14 +1,93 @@
+.villa-grid {
+
+    .thumbnail {
+        display: block;
+        width: 100%;
+        margin: 0 auto;
+        max-width: 335px;
+        height: 200px;
+
+        @media screen and (min-width: $screen-sm-min) {
+            height: 200px;
+        }
+
+        @media screen and (min-width: $screen-md-min) {
+            height: 160px;
+        }
+
+        @media screen and (min-width: $screen-lg-min) {
+            height: 140px;
+        }
+    }
+}
+
+.reserve-controls {
+
+    .depart .dropdown-menu {
+        left: auto !important;
+        right: 3%;
+    }
+}
+
+#villa-rate {
+
+    span {
+        display: inline-block;
+    }
+
+    .rate {
+        @include font-rate;
+        margin: 0;
+    }
+
+    .rate-info {
+        @include font-rate-info;
+        margin: 0;
+        padding: 0 20%;
+    }
+}
+
+.villa-icon {
+    .icon {
+        margin-left: 15px;
+        margin-right: 5px;
+    }
+
+    a {
+        @include font-small;
+        color: lighten($black,30%);
+    }
+}
+
+
 .villa-details-page {
 
+    .carousel .thumbnail {
+        height: 160px;
+    }
+
     .villa-name {
-        font-size: 2.2em;
+        @include font-villa-name;
+        display: inline-block;
+        margin-right: 20px;
     }
 
     .villa-stats {
-        font-size: 1.2em;
-        letter-spacing: 0.1em;
-        margin-left: 10px;
+        @include font-villa-name-amenities;
         display: inline-block;
+
+        span {
+            padding: 1px 10px;
+            border-left: 1px solid $black;
+
+            &:first-child {
+                border: none;
+
+                @media screen and (max-width: $screen-sm-min - 1) {
+                    padding-left: 0;
+                }
+            }
+        }
     }
 
     .content-container.main {
@@ -26,35 +105,51 @@
         }
     }
 
+    .villa-description {
+        white-space: pre-line;
+    }
 
     ul.villa-nav {
-        list-style: none;
-        background-color: $primary;
-        margin-bottom: 20px;
-        width: 100%;
         display: table;
+        background-color: $primary;
+        width: 100%;
+        margin: 0;
 
         li {
             display: table-cell;
+            margin: 0;
+            padding: 0;
 
             a {
+                @include font-villa-nav;
                 display: block;
-                height: 100%;
                 color: $white;
-                padding: 0 10px;
-
-                font-size: 0.85em;
-                line-height: 1.8em;
-                text-transform: uppercase;
                 text-align: center;
-
+                padding: 0 10px;
                 border-color: transparent;
                 border-style: solid;
-                border-width: 0 1px;
+                border-width: 1px;
 
                 &.active {
                     background-color: $primary-dark;
-                    border-color: $white;
+                    border-left-color: $white;
+                    border-right-color: $white;
+                }
+            }
+        }
+
+        @media screen and (max-width: $screen-sm-min - 1) {
+            display: block;
+
+            li {
+                display: block;
+
+                a.active {
+                    font-size: 1.3rem;
+                    border-top-color: $white;
+                    border-bottom-color: $white;
+                    border-left-color: transparent;
+                    border-right-color: transparent;
                 }
             }
         }
@@ -65,38 +160,102 @@
         padding-bottom: 20px;
     }
 
-    .section-title {
-        font-size: 1.8em;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        font-style: italic;
-        color: $primary;
-        margin-bottom: 10px;
+    #villa-actions {
+        border-color: transparent;
     }
 
-    .reserve-now {
-        background-color: $primary-dark;
-        color: $white;
-        text-align: center;
+    .search-map {
+        width: 100%;
+    }
 
-        &:hover {
-            background-color: $primary;
+    .floorplan {
+        display: inline-block;
+
+        img {
+            width: 70px;
         }
     }
 
-    .actions {
+    .amenities {
 
-        .block-controls {
+        ul {
+            li {
+                @include font-amenities;
+                margin-top: 5px;
+            }
+        }
+    }
+
+    table.rates-table {
+        width: 100%;
+
+        thead {
+            color: $primary;
+            font-weight: normal;
+
+            td {
+                padding: 5px;
+            }
+        }
+
+        td {
+            padding: 5px;
+
+            &:first-child {
+                width: 30%;
+
+                span {
+                     @include font-button-tiny;
+                     display: block;
+                }
+            }
+        }
+    }
+
+    .provider {
+        position: absolute;
+        bottom: 0;
+        right: -40%;
+    }
+
+    .availability {
+
+        .datepicker-legend {
+            display: table;
+            width: 100%;
+            list-style: none;
+
+            li {
+                display: table-cell;
+
+                .day {
+                    position: relative;
+                    top: -2px;
+                    margin-right: 5px;
+                }
+            }
+        }
+
+        .monthpane-controls {
             margin: 10px 0;
+            text-align: center;
         }
 
-        a {
-            background-color: $lightgrey;
-            font-size: 1.2em;
-            letter-spacing: 0.1em;
+        @media screen and (max-width: $screen-sm-min - 1) {
 
-            .glyphicon {
-                color: $primary;
+            .monthpane-container {
+                display: inline-block;
+                margin: 0 auto;
+            }
+
+            .datepicker-legend {
+                display: block;
+
+                li {
+                    display: inline-block;
+                    float: left;
+                    width: 50%;
+                }
             }
         }
     }

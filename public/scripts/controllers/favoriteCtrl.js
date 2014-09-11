@@ -1,16 +1,81 @@
 'use strict';
 
 angular.module('cateredTo')
-    .controller('FavoriteCtrl', [
+.controller('FavoriteCtrl', [
 
-                '$scope', 'favorites',
-                'Alert',
-        function($scope,   favorites, Alert) {
+        '$scope', 'favorites', '$modal', '$http', '$q',
+function($scope,   favorites,   $modal,   $http,   $q)
+{
+    $scope.favorites = favorites;
+    $scope.selected = {};
 
-        $scope.favorites = favorites;
+    $scope.head.set({
+        title: 'Catered To - Favorites'
+    });
 
-        $scope.shareFavorites = function() {
-            Alert('Your share link is - http://catered-to/#/favorites/' + $scope.favorites[0].favorite_id);
+    $scope.isSelected = function(fav)
+    {
+        return $scope.selected[fav.id] != undefined;
+    }
+
+    $scope.toggleSelected = function(fav)
+    {
+        if ($scope.selected[fav.id]) {
+            delete $scope.selected[fav.id];
+        } else {
+            $scope.selected[fav.id] = true;
         }
+    }
 
+    $scope.shareFavorites = function()
+    {
+        var modalInstance = $modal.open({
+            templateUrl: 'views/favorites/share.html',
+            controller: 'FavoriteModalCtrl',
+            windowClass: 'favorites-send',
+            resolve: {
+                shareUrl: function($http)
+                {
+                    return $http({
+                        url: '/favorites-url',
+                        method: 'post',
+                        params: {selection: Object.keys($scope.selected).join(',')}
+                    })
+                    .then(function(response)
+                    {
+                        return response.data;
+                    });
+                }
+            }
+        });
+    }
+}]);
+
+
+angular.module('cateredTo')
+.controller('FavoriteModalCtrl', [
+
+        '$scope', '$modalInstance', '$http', 'shareUrl',
+function($scope,   $modalInstance,   $http,   shareUrl)
+{
+    $scope.email = {
+        to: null,
+        from: null,
+        subject: 'USVI Catered To Favorites',
+        message: null,
+        url: shareUrl
+    };
+
+    $scope.send = function()
+    {
+        $http.post("/favorites-send", $scope.email)
+        .success(function()
+        {
+            $modalInstance.dismiss('done');
+        });
+    };
+
+    $scope.cancel = function () {
+        $modalInstance.dismiss('cancel');
+    };
 }]);

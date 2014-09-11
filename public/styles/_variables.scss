@@ -3,10 +3,18 @@ $primary-dark: #e4331a;
 $white: #ffffff;
 $grey: #b9bbbf;
 $lightgrey: #e9e9ea;
-$black: #000000;
-$green: green;
+$black: rgb(25, 25, 25);
+$weakBlack: rgb(60, 60, 60);
+$green: #95B336; //#65BE02
 
+$screen-tiny-min: 500px;
+$screen-sm-min: 768px;
+$screen-md-min: 992px;
+$screen-lg-min: 1200px;
 
-$screen-sm-min: 768;
-$screen-md-min: 922;
-$screen-lg-min: 1200;
+$push-bottom: 3rem;
+$gutterWidth: 15px;
+
+$fontSexy: Farnham Display Light, Helvetica, Arial, sans-serif;
+$fontSexyBold: Farnham Text Semibold, Helvetica, Arial, sans-serif;
+$fontFormal: Whitney SSm A, Whitney SSm B, Helvetica, Arial, sans-serif;

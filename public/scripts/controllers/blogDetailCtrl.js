@@ -1,0 +1,30 @@
+'use strict';
+
+angular.module('cateredTo')
+.controller('BlogDetailCtrl', [
+
+        '$scope', 'post', '$sce', '$http',
+function($scope,   post,   $sce,   $http)
+{
+    $scope.post = post;
+    $scope.post.trustedHtml = $sce.trustAsHtml(post.content);
+
+    $scope.head.set({
+        title: 'Catered To - ' + post.title,
+        description: post.meta_description,
+        keywords: post.meta_keywords,
+        ogImage: post.links.image
+    });
+
+    $scope.next = false;
+    $scope.previous = false;
+
+    if(post.navigation.next){
+        $scope.next = '/#blog/' + post.navigation.next;
+    }
+
+    if(post.navigation.previous){
+        $scope.previous = '/#blog/' + post.navigation.previous;
+    }
+
+}]);

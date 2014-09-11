@@ -1,100 +1,195 @@
-<form class="form-horizontal" role="form">
+<h1>Quote</h1>
 
-    <div>Checkin: {{ booking.strCheckIn }}</div>
-    <div>Nights: {{ booking.intNights }}</div>
-    <div>Adults: {{ booking.intAdults }}</div>
-    <div>Children: {{ booking.intChildren }}</div>
-
-    <div form-group="strFName">
-        <label class="col-sm-2 control-label">First Name</label>
-        <div class="col-sm-10">
-            <input type="text" class="form-control" ng-model="booking.strFName">
+<div class="booking-box push-bottom" >
+    <table>
+        <tr>
+            <th>Description</th>
+            <th>Amount</th>
+            <th>Tax</th>
+        </tr>
+        <tr class="line-below" ng-repeat="c in booking.charges">
+            <td>{{c.strDesc}}</td>
+            <td>${{c.dblAmount | number : 2}}</td>
+            <td>${{c.dblTax | number : 2}}</td>
+        </tr>
+        <tr class="separate">
+            <th coslpan="3">Total Due</th>
+        </tr>
+        <tr>
+            <td coslpan="3" class="total-cost">${{booking.dblTotalCost}}</td>
+        </tr>
+    </table>
+    <div class="box-separator row">
+        <div class="col-xs-8">
+            <div placehold="Promotion code">
+                <input type="text" class="form-control" ng-model="booking.strPromotionCode">
+            </div>
+        </div>
+        <div class="col-xs-4">
+            <a class="button orange" ng-click="requote()">Apply</a>
         </div>
     </div>
+</div>
 
-    <div form-group="strLName">
-        <label class="col-sm-2 control-label">Last Name</label>
-        <div class="col-sm-10">
-            <input type="text" class="form-control" ng-model="booking.strLName">
+<div class="booking-box push-bottom" ng-if="booking.blnHasCSA">
+    <p>By Clicking FINALIZE RESERVATION on the next page, you are agreeing to rent <b>{{booking.property.strName}}</b> for <b>{{booking.intNights}} nights</b> beginning on <b>{{booking.strCheckIn}}</b>. You also understand that the total reservation amount is <b>${{booking.dblTotalCost | number : 2}}</b>. You also understand that <b>${{booking.dblDues | number : 2}}</b> may be charged to the credit card listed above in accordance with our online reservation policy and the outlined payment schedule.</p>
+    <h5>Travel Insurance &dash; CSA</h5>
+    <p>Unless declined, <b>${{booking.dblCSAAmount | number : 2}}</b> will be charged to your account by <b>CSA Travel Protection</b> within 24 hours. <a target="_blank" ng-href="http://www.csatravelprotection.com">Click Here</a> to learn more about <b>CSA Travel Protection</b>.</p>
+    <div class="box-separator decline-csa-form">
+        <label class="tickbox">
+            <input type="checkbox" ng-model="booking.blnAcceptCSA" ng-true-value="1" ng-false-value="0" />
+            <span class="check" ng-class="{checked: booking.blnAcceptCSA == 1}" ></span>
+            <span class="txt">I Accept CSA Coverage</span>
+        </label>
+    </div>
+</div>
+
+<h1>Payment schedule</h1>
+
+<div class="booking-box push-bottom">
+    <table>
+        <tr>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Due</th>
+        </tr>
+        <tr ng-repeat="p in booking.payments">
+            <td>{{booking.payments.length == 2 && $index == 1 ? 'Deposit' : 'Balance'}}</td>
+            <td>${{p.dblAmount | number : 2}}</td>
+            <td>{{p.dtDuedate | date : 'MM/dd/yyyy'}}</td>
+        </tr>
+        <tr ng-if="booking.blnHasCSA && booking.blnAcceptCSA">
+            <td>CSA</td>
+            <td>${{booking.dblCSAAmount | number : 2}}</td>
+            <td>Will be billed separately by CSA</td>
+        </tr>
+    </table>
+</div>
+
+<h1>Details</h1>
+
+<form class="booking-box push-bottom" method="Post">
+    <fieldset class="row">
+        <div class="col-sm-6">
+            <div form-group="strFName">
+                <div placehold="First Name">
+                    <input id="" type="text" name="firstname" ng-model="booking.strFName" class="form-control required">
+                </div>
+            </div>
+            <div form-group="strLName">
+                <div placehold="Last name">
+                    <input type="text" name="lastname" ng-model="booking.strLName"  class="form-control required">
+                </div>
+            </div>
+
+            <div form-group="strAddress1">
+                <div placehold="Billing address line 1">
+                    <input type="text" name="address-line-1" ng-model="booking.strAddress1" class="form-control required">
+                </div>
+            </div>
+            <div form-group="strAddress2">
+                <div placehold="Billing address line 2">
+                    <input type="text" name="address-line-2" ng-model="booking.strAddress2" class="form-control">
+                </div>
+            </div>
+
+            <div form-group="strCity">
+                <div placehold="City">
+                    <input type="text" name="city" ng-model="booking.strCity" class="form-control required">
+                </div>
+            </div>
+            <div form-group="strState" ng-show="!booking.strProvince.length">
+                <div placehold="State" class="button arrow">
+                    <select ng-model="booking.strState" name="state" ng-options="s.a2 as s.name for s in UsStates"
+                            class="form-control required" ng-class="{empty: !booking.strState}">
+                        <option value=""></option>
+                    </select>
+                </div>
+            </div>
         </div>
-    </div>
 
-    <div form-group="strAddress1">
-        <label class="col-sm-2 control-label">Address 1</label>
-        <div class="col-sm-10">
-            <input type="text" class="form-control" ng-model="booking.strAddress1">
+        <div class="col-sm-6">
+            <div form-group="strZIP">
+                <div placehold="ZIP Code">
+                    <input type="text" name="zip" ng-model="booking.strZIP" class="form-control required">
+                </div>
+            </div>
+            <div form-group="strProvince" ng-show="!booking.strState.length">
+                <div placehold="Province/Region">
+                    <input type="text" name="province county" ng-model="booking.strProvince" class="form-control required">
+                </div>
+            </div>
+
+            <div form-group="strCountry">
+                <div placehold="Country" class="button arrow">
+                    <select ng-model="booking.strCountry" name="country" ng-options="c.a2 as c.name for c in Countries"
+                            class="form-control required" ng-class="{empty: !booking.strCountry}">
+                        <option value=""></option>
+                    </select>
+                </div>
+            </div>
+            <div form-group="strHPhone">
+                <div placehold="Phone">
+                    <input type="text" name="phone" ng-model="booking.strHPhone" class="form-control required">
+                </div>
+            </div>
+
+            <div form-group="strWPhone">
+                <div placehold="Work Phone">
+                    <input type="text" name="workphone" ng-model="booking.strWPhone" class="form-control">
+                </div>
+            </div>
+            <div form-group="strEmail">
+                <div placehold="Email">
+                    <input type="text" name="useremail" ng-model="booking.strEmail" class="form-control required">
+                </div>
+            </div>
         </div>
-    </div>
-
-    <div form-group="strAddress2">
-        <label class="col-sm-2 control-label">Address 2</label>
-        <div class="col-sm-10">
-            <input type="text" class="form-control" ng-model="booking.strAddress2">
-        </div>
-    </div>
-
-    <div form-group="strCity">
-        <label class="col-sm-2 control-label">City</label>
-        <div class="col-sm-10">
-            <input type="text" class="form-control" ng-model="booking.strCity">
-        </div>
-    </div>
-
-    <div form-group="strState">
-        <label class="col-sm-2 control-label">State</label>
-        <div class="col-sm-10">
-            <select class="form-control" ng-model="booking.strState" ng-options="s.a2 as s.name for s in UsStates">
-                <option value="">Not Applicable</option>
-            </select>
-        </div>
-    </div>
-
-    <div form-group="strProvince">
-        <label class="col-sm-2 control-label">Province/Region Abbreviation</label>
-        <div class="col-sm-10">
-            <input type="text" class="form-control" ng-model="booking.strProvince">
-        </div>
-    </div>
-
-    <div form-group="strZIP">
-        <label class="col-sm-2 control-label">ZIP Code</label>
-        <div class="col-sm-10">
-            <input type="text" class="form-control" ng-model="booking.strZIP">
-        </div>
-    </div>
-
-    <div form-group="strCountry">
-        <label class="col-sm-2 control-label">Country</label>
-        <div class="col-sm-10">
-            <select class="form-control" ng-model="booking.strCountry" ng-options="c.a2 as c.name for c in Countries">
-                <option value="">Not Applicable</option>
-            </select>
-        </div>
-    </div>
-
-    <div form-group="strHPhone">
-        <label class="col-sm-2 control-label">Phone</label>
-        <div class="col-sm-10">
-            <input type="text" class="form-control" ng-model="booking.strHPhone">
-        </div>
-    </div>
-
-    <div form-group="strWPhone">
-        <label class="col-sm-2 control-label">Work Phone</label>
-        <div class="col-sm-10">
-            <input type="text" class="form-control" ng-model="booking.strWPhone">
-        </div>
-    </div>
-
-    <div form-group="strEmail">
-        <label class="col-sm-2 control-label">Email</label>
-        <div class="col-sm-10">
-            <input type="text" class="form-control" ng-model="booking.strEmail">
-        </div>
-    </div>
-
-    <div class="clearfix">
-        <a class="btn btn-primary pull-right" ng-click="saveDetails()">Submit</a>
-    </div>
-
+    </fieldset>
 </form>
+
+<h1>Credit card details</h1>
+
+<div class="booking-box push-bottom">
+    <div class="row">
+        <div class="col-sm-6">
+            <div form-group="strCCType">
+                <div placehold="Card type" class="button arrow">
+                    <select ng-model="card.strCCType" class="form-control required" ng-class="{empty: !card.strCCType}">
+                        <option value=""></option>
+                        <option value="VISA">Visa</option>
+                        <option value="MC">Mastercard</option>
+                        <!-- <option value="DISC">Discover</option>
+                        <option value="AMEX">American Express</option> -->
+                    </select>
+                </div>
+            </div>
+            <div form-group="strCardNo">
+                <div placehold="Card number">
+                    <input type="text" ng-model="card.strCardNo" class="form-control required">
+                </div>
+            </div>
+            <div form-group="strName">
+                 <div placehold="Name on card">
+                    <input type="text" ng-model="card.strName" class="form-control required">
+                </div>
+            </div>
+
+            <p>Expiration date</p>
+            <div form-group="intExpMonth,intExpYear">
+                <div class="row">
+                    <div class="col-xs-6">
+                        <div placehold="MM">
+                            <input type="text" class="form-control required" ng-model="card.intExpMonth" >
+                        </div>
+                    </div>
+                    <div class="col-xs-6">
+                        <div placehold="YYYY">
+                            <input type="text" class="form-control required" ng-model="card.intExpYear">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

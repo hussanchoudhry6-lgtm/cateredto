@@ -1,18 +1,38 @@
-<div class="section-title">Rates</div>
-
-<table class="table table-striped table-bordered table-condensed">
+<table class="rates-table push-bottom">
     <thead>
-        <th>Start Date</th>
-        <th>End Date</th>
-        <th>Charge Basis</th>
-        <th>Rate</th>
-    </thead>
-    <tbody>
-        <tr class="season-rate" ng-repeat="r in villa.season_rates">
-            <td>{{ strToDate(r.dtBeginDate) | date : 'fullDate' }}</td>
-            <td>{{ strToDate(r.dtEndDate) | date : 'fullDate' }}</td>
-            <td>{{ r.strChargeBasis }}</td>
-            <td>$ {{ r.dblRate }}</td>
+        <tr ng-init="r = villa.season_rates[0]">
+            <td>Dates</td>
+            <td ng-if="r.rate_2">2 Persons</td>
+            <td ng-if="r.rate_4">4 Persons</td>
+            <td ng-if="r.rate_6">6 Persons</td>
+            <td ng-if="r.rate_8">8 Persons</td>
+            <td ng-if="r.rate_10">10 Persons</td>
+            <td ng-if="r.rate_12">12 Persons</td>
         </tr>
-    </tbody>
+    </thead>
+    <tr class="season-rate" ng-repeat="r in villa.season_rates | filter : {isHoliday: false}">
+        <td>{{ r.type + ' ' + r.year}} <span> {{ '(' + r.dates + ')' }}</span></td>
+        <td ng-if="r.rate_2">${{ r.rate_2 | number }}</td>
+        <td ng-if="r.rate_4">${{ r.rate_4 | number }}</td>
+        <td ng-if="r.rate_6">${{ r.rate_6 | number }}</td>
+        <td ng-if="r.rate_8">${{ r.rate_8 | number }}</td>
+        <td ng-if="r.rate_10">${{ r.rate_10 | number }}</td>
+        <td ng-if="r.rate_12">${{ r.rate_12 | number }}</td>
+    </tr>
 </table>
+<table class="rates-table">
+    <thead>
+        <tr>
+            <td>Holidays (Flat Rate)</td>
+            <td></td>
+        </tr>
+    </thead>
+    <tr class="season-rate" ng-repeat="r in villa.season_rates | filter : {isHoliday: true}">
+        <td>{{ r.type }} {{ r.type == 'Christmas/New Years' ? '' : r.year }} <span> {{ '(' + r.dates + ')' }}</span></td>
+        <td>- ${{ r.rate_2 | number }} -</td>
+    </tr>
+</table>
+
+<div ng-repeat="s in villa.specials">
+    {{ s.strDesc }}
+</div>

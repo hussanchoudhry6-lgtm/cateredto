@@ -1,0 +1,24 @@
+<div class="modal-header">
+    <a class="close" ng-click="cancel()">&times;</a>
+    <h3 class="modal-title">
+        <span class="glyphicon glyphicon-envelope"></span>
+        Share via email
+    </h3>
+</div>
+
+<div class="modal-body">
+    <div class="input-line">To: <input ng-model="email.to"></div>
+    <div class="input-line">From: <input type="text" ng-model="email.from"></div>
+    <div class="input-line">Subject: <input type="text" ng-model="email.subject"></div>
+
+    <div>Message: <textarea ng-model="email.content"></textarea></div>
+
+    <div class="clearfix">
+        <button class="button orange" ng-click="send()">Send</button>
+    </div>
+
+    <div class="input-line bottom-line">
+        URL: <a href="{{ email.url }}" target="_blank">{{ email.url }}</a>
+        <span class="pull-right">MAX 255 WORDS</span>
+    </div>
+</div>

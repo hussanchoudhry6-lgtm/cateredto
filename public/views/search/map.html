@@ -1,0 +1,33 @@
+
+<div class="search-map thumbnail">
+    <google-map center="map.center"
+                zoom="map.zoom"
+                bounds="map.bounds"
+                options="map.options"
+                draggable="true">
+
+        <marker ng-repeat="villa in search.results.list"
+            coords="villa.coords"
+            click="villa.showWindow = true; $apply();">
+
+            <window show="villa.showWindow"
+                coords="villa.coords"
+                closeClick="villa.showWindow = false; $apply();"
+                templateParameter="villa"
+                isIconVisibleOnClick="false"
+                ng-cloak>
+
+                <div class="thumbnail-villa">
+                    <picture src="villa.first_pic.thumbURL" has-special="villa.specials_count"></picture>
+                    <h3>
+                        <a title="{{villa.strName}}" ng-href="#/{{villa.slug}}">{{villa.strName}}</a>
+                    </h3>
+                    <p>{{villa.dblBeds}} bed | {{villa.dblBaths}} bath | sleeps {{villa.intOccu}}</p>
+                </div>
+
+            </window>
+
+        </marker>
+
+    </google-map>
+</div>
