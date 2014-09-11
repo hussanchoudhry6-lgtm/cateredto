@@ -122,7 +122,12 @@
 
 // Blog and review header
 @mixin font-heading {
-    @include fonts($font:'Farnham Text Semibold', $size:2.2rem, $i:italic, $ls:2px);
+    @include fonts($font:'Farnham Text Semibold', $size:2.3rem, $i:italic, $ls:2px);
+    color: $primary;
+}
+
+@mixin font-blog-heading-large {
+    @include fonts($font:'Farnham Text Semibold', $size:4.5rem, $i:italic, $ls:2px);
     color: $primary;
 }
 
@@ -131,7 +136,10 @@
     @include fonts($font:'Whitney SSm A', $size:1.6rem, $line:2.5rem);
 }
 @mixin font-blog-slug {
-    @include fonts($size:2rem);
+    @include fonts($size:1.6rem, $line:2.3rem);
+}
+@mixin font-blog-slug-large {
+    @include fonts($size:2.6rem, $line:3rem);
 }
 @mixin font-blog-body {
     @include fonts($size:1.4rem, $line:1.8rem, $ls:1.2px);
