@@ -43,7 +43,7 @@ class BlogController extends ResourceController
                 ->offset(($page - 1) * $perPage)
                 ->get();
 
-        if (in_array($scope, ['home'])) {
+        if (in_array($scope, ['home']) || in_array($scope, ['blog']) ) {
             $this->truncateField($results, 'summary', 100);
         }
 

@@ -21,17 +21,19 @@
 </div>
 
 <!-- Blog listings -->
-<div ng-show="recent" class="expanded-row row col-md-pull-4 push-bottom">
-    <div class="col-md-4 thumbnail-blog " ng-repeat="post in recent">
-        <div class="col-md-6 thumbnail">
-            <a ui-sref="blog.detail({slug: post.slug})"><img ng-src="{{post.links.thumb}}" /></a>
-        </div>
-        <div class="col-sm-6 wrap">
-            <h4>{{post.title}}</h4>
-            <h5>{{post.summary}}</h5>
-            <a class="read-more" ui-sref="blog.detail({slug: post.slug})">Read more</a>
+<div ng-show="recent" class="expanded-row row col-md-pull-4">
+
+    <div class="col-sm-4 thumbnail-blog push-bottom" ng-repeat="post in recent">
+        <div class="row">
+            <div class="col-md-6 col-sm-12 col-xs-6 thumbnail-column" ng-class="post.main_image_orientation">
+                <picture src="post.links.thumb" ui-sref="blog.detail({slug: post.slug})"></picture>
+            </div>
+            <div class="col-md-6 col-sm-12 col-xs-6 text-column">
+                <h4>{{post.title}}</h4>
+                <h5>{{post.summary}}</h5>
+                <a class="read-more" ui-sref="blog.detail({slug: post.slug})">Read more</a>
+            </div>
         </div>
     </div>
 </div>
-
 
