@@ -10,24 +10,26 @@
             <div class="col-sm-3">
                 <picture src="p.first_pic.thumbURL" has-special="1" ui-sref="villa.description({slug: p.slug})"></picture>
             </div>
-
+        
             <div class="special-description col-sm-6">
                 <a ui-sref="villa.description({slug: p.slug})">
                     <div class="special-heading">
                         <h3 class="villa-name">{{ p.strName }}</h3>
                         <span class="villa-stats">{{ p.dblBeds }} BED | {{ p.dblBaths }} BATH | SLEEPS {{ p.intOccu }}</span>
                     </div>
-
-
+                    
+                    
                     <div class="villa-description" ng-bind="p.strDesc"></div>
                     <div class="fader-50"></div>
                 </a>
             </div>
-
-            <div class="col-sm-3">
-                <a ui-sref="villa.description({slug: p.slug})">
+        
+            <div class="col-sm-3 price-save-col">
+                <a class="price-save-wrap" ui-sref="villa.description({slug: p.slug})">
                     <h3 class="price" ng-if="special.type == 'percent'"><small class="block-sm">from</small> ${{ p.lowestRate * (100 - special.amount) / 100 }} <small>/week</small></h3>
+                    <h3 class="save" ng-if="special.type == 'percent'">Book now and save <strong>${{ p.lowestRate * special.amount / 100 }}</strong></h3>
                     <h3 class="price" ng-if="special.type == 'fixes'"><small class="block-sm">from</small> ${{ p.lowestRate - special.amount }} <small>/week</small></h3>
+                    <h3 class="save" ng-if="special.type == 'fixes'">Book now and save <strong>${{ special.amount }}</strong></h3>
                 </a>
             </div>
         </div>

@@ -12,6 +12,20 @@
     }
 
     .special {
+        cursor: pointer;
+        border-left: 2px solid transparent;
+        border-right: 2px solid transparent;
+        padding: 3px 5px;
+
+
+        &:hover {
+            border-left: 2px solid #EC6C49;
+            border-right: 2px solid #EC6C49;
+
+            .villa-description {
+                color: $primary;
+            }
+        }
 
         /**
          * Fix the specials listing page on mobile
@@ -36,10 +50,6 @@
 
         a {
             color: $black;
-
-            &:hover {
-                color: $primary;
-            }
         }
 
         .thumbnail {
@@ -86,12 +96,33 @@
 
         .price {
             color: $primary;
+            text-align: center;
 
             .block-sm {
                 display: inline;
                 @media screen and (min-width: $screen-sm-min) { display: block; }
                 @media screen and (min-width: $screen-md-min) { display: inline; }
             }
+        }
+
+        .save {
+            line-height: 1.5rem;
+            font-size: 1.3rem;
+            color: $white;
+            margin-top: 5px;
+            padding: 5px;
+            background: $primary;
+            display: block;
+            text-align: center;
+        }
+
+        .price-save-wrap {
+            display: block;
+            @include vertical-align-center;
+        }
+
+        .price-save-col {
+            height: 140px;
         }
 
         .villa-description {
