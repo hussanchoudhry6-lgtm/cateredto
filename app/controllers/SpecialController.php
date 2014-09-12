@@ -18,13 +18,14 @@ class SpecialController extends ResourceController
      */
     public function index()
     {
-        $models = Special::vague()
-                ->orderBy('book_thru', 'asc')
-                ->with('properties')
-                ->get();
-
-        return Response::json($models);
+        return Special::vague()->get();
     }
 
+    public function show($id)
+    {
+        return Special::detailed()
+                ->where('slug', $id)
+                ->firstOrFail();
+    }
 
 }

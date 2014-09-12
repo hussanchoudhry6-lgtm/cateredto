@@ -1,34 +1,101 @@
-.special {
-    margin: 20px 0;
-    color: $black;
+.specials-page {
 
-    .thumbnail {
-        margin-right: 20px;
-        width: 190px;
-        height: 130px;
+    .special-text {
+        font-size: 1.5rem;
+        margin: 20px 0;
     }
 
-    .special-heading {
-        padding-right: 250px;
+    .back-to-specials {
+        width: 220px;
+        text-align: center;
+        margin-bottom: 20px;
     }
 
-    .special-description {
-        position: relative;
-        min-height: 100%;
-        padding-bottom: 20px;
-    }
+    .special {
 
-    .price {
-        color: $primary;
-        position: absolute;
-        top: 0;
-        right: 0;
-    }
+        /**
+         * Fix the specials listing page on mobile
+         */
+        @media screen and (max-width: $screen-sm-min - 1) {
+            &.special-only .special-description {
+                height: auto;
+                padding-bottom: 10px;
 
-    .villa-description {
-        white-space: pre-line;
-        max-height: 80px;
-        overflow: hidden;
-    }
+                .fader-50 {
+                    display: none;
+                }
+            }
+        }
 
+        margin: 20px 0 50px;
+        color: $black;
+
+        @media screen and (min-width: $screen-sm-min) {
+            margin: 20px 0;
+        }
+
+        a {
+            color: $black;
+
+            &:hover {
+                color: $primary;
+            }
+        }
+
+        .thumbnail {
+            margin-right: 20px;
+            height: 180px;
+            max-width: 335px;
+
+            @media screen and (min-width: $screen-sm-min) {
+                height: 100px;
+            }
+
+            @media screen and (min-width: $screen-md-min) {
+                height: 130px;
+            }
+        }
+
+
+        .special-description {
+            position: relative;
+            height: 130px;
+            padding-bottom: 20px;
+            overflow: hidden;
+
+            .special-heading {
+                text-transform: capitalize;
+            }
+
+            .villa-stats {
+                color: $black !important;
+            }
+        }
+
+        @media screen and (min-width: $screen-lg-min) {
+
+            .thumbnail {
+                width: 210px;
+                height: 140px;
+            }
+
+            .special-description {
+                height: 140px;
+            }
+        }
+
+        .price {
+            color: $primary;
+
+            .block-sm {
+                display: inline;
+                @media screen and (min-width: $screen-sm-min) { display: block; }
+                @media screen and (min-width: $screen-md-min) { display: inline; }
+            }
+        }
+
+        .villa-description {
+            white-space: pre-line;
+        }
+    }
 }
