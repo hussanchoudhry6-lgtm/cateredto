@@ -1,13 +1,14 @@
-<div>
-    <a ui-sref="blog.main">Main</a>
-    <a ui-sref="blog.list"></a>
+<div class="back-btn">
+    <a ui-sref="blog.main" class="button white small push-bottom"><i class="glyphicon glyphicon-chevron-left"></i>All blog</a>
 </div>
 <div class="row thumbnail-blog listings" ng-repeat="post in blog.posts">
-    <div class="col-sm-3 thumbnail">
-        <a><img ng-src="{{post.links.thumb}}" /></a>
+    <div class="col-sm-3">
+        <div class="thumbnail">
+            <a><img ng-src="{{post.links.thumb}}" /></a>
+        </div>
     </div>
     <div class="col-sm-9 wrap">
-        <time class="date">{{post.published_date | limitTo:10 }}</time>
+        <time class="date">{{post.published_date | limitTo:10 | date:'MM/dd/yyyy'}}</time>
         <h4>{{post.title}}</h4>
         <h5>{{post.summary}}</h5>
         <a class="read-more" ui-sref="blog.detail({slug: post.slug})">Read more</a>

@@ -1,5 +1,9 @@
 .blog-page {
 
+    .back-btn {
+        display: inline-block;
+    }
+
     .next, .prev {
         width: 70px;
         text-align: center;
@@ -23,10 +27,10 @@
     .search-field {
         position: relative;
         display: inline-block;
+        padding: 0 5px;
+        line-height: 20px;
         background: $white;
         border: 1px solid $black;
-        padding: 5px;
-        margin-bottom: 2rem !important;
 
         input {
             border: 0;
@@ -99,11 +103,28 @@
 
         .description {
             @include font-blog-body;
-            margin-bottom: 1rem;
 
-            ul li {
-                margin-bottom: 0.6rem !important;
+            h3 {
+                margin-bottom: 1.5rem;
             }
+
+            p {
+                margin-bottom: 1.5rem;
+
+                img {
+                    width: 100% !important;
+                    height: auto !important;
+                    border: 0.5rem solid white;
+                    outline: 1px solid #ACACAC;
+                    @include box-shadow(2px 2px 4px 0 #C2C2C2);
+                }
+            }
+
+            ul {
+                padding-left: 16px;
+            }
+
+
         }
 
         .read-more {

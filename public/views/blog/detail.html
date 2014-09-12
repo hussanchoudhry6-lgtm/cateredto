@@ -1,26 +1,30 @@
 
 <div id="blog-details" class="row thumbnail-blog">
     <div class="col-lg-8 col-md-10 wrap">
+
         <div ng-hide="recent" class="push-bottom-half clearfix">
             <a class="prev button white small" ui-sref="blog.detail({slug: post.navigation.previous})" ng-if="previous"><i class="glyphicon glyphicon-chevron-left"></i>Prev</a>
             <a class="next button white small" ui-sref="blog.detail({slug: post.navigation.next})" ng-if="next">Next<i class="glyphicon glyphicon-chevron-right"></i></a>
         </div>
-        <time ng-hide="recent" class="date">{{post.published_date | limitTo:10 }}</time>
+
+        <time ng-hide="recent" class="date">{{post.published_date | limitTo:10 | date : 'MM/dd/yyyy' }}</time>
         <h4 class="push-bottom-half">{{post.title}}</h4>
+
         <div class="thumbnail push-bottom-half">
-            <img ng-src="{{post.links.thumb}}" />
+            <a ui-sref="blog.detail({slug: post.slug})"><img ng-src="{{post.links.thumb}}" /></a>
         </div>
+
         <h5 class="push-bottom-half">{{post.summary}}</h5>
-        <div class="description" ng-hide="recent" ng-bind-html="post.trustedHtml"></div>
+        <div class="description push-bottom clearfix" ng-hide="recent" ng-bind-html="post.trustedHtml"></div>
         <a ng-show="recent" class="read-more" ui-sref="blog.detail({slug: post.slug})">Read more</a>
     </div>
 </div>
 
 <!-- Blog listings -->
-<div class="expanded-row row col-md-pull-4">
+<div ng-show="recent" class="expanded-row row col-md-pull-4 push-bottom">
     <div class="col-md-4 thumbnail-blog " ng-repeat="post in recent">
         <div class="col-md-6 thumbnail">
-            <a><img ng-src="{{post.links.thumb}}" /></a>
+            <a ui-sref="blog.detail({slug: post.slug})"><img ng-src="{{post.links.thumb}}" /></a>
         </div>
         <div class="col-sm-6 wrap">
             <h4>{{post.title}}</h4>
