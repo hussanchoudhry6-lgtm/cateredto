@@ -2,6 +2,8 @@
 
 class TestCase extends Illuminate\Foundation\Testing\TestCase {
 
+	protected $env = 'testing';
+
 	/**
 	 * Creates the application.
 	 *
@@ -11,7 +13,7 @@ class TestCase extends Illuminate\Foundation\Testing\TestCase {
 	{
 		$unitTesting = true;
 
-		$testEnvironment = 'testing';
+		$testEnvironment = $this->env;
 
 		return require __DIR__.'/../../bootstrap/start.php';
 	}

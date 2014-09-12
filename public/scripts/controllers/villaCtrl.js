@@ -60,6 +60,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
         booking.intNights   = $scope.details.intNights;
         booking.intAdults   = $scope.details.intAdults;
         booking.intChildren = $scope.details.intChildren;
+        booking.strPromotionCode = $scope.details.strPromotionCode;
 
         return booking.$create(
             function()

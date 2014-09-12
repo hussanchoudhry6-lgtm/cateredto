@@ -48,7 +48,12 @@ class RateSeeder extends Seeder
         }
 
         fclose($fh);
-        DB::table('rates')->insert($models);
+
+
+        foreach ($models as $data) {
+            $m = new Rate($data);
+            $m->save();
+        }
     }
 
     protected function seasonRow(&$models, $row, $year, $type)

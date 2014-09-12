@@ -87,6 +87,34 @@
             </ul>
         </div>
 
+        <div class="specials-controls">
+            <div ng-show="details.strPromotionCode">
+                <h2>Selected Special</h2>
+                <div class="orange-border left right push-bottom">
+                    <div class="selected-special">
+                        <span>{{ details.strPromotionCode }}</span>
+                        <span class="cancel" ng-click="details.strPromotionCode = null">&times;</span>
+                    </div>
+                </div>
+            </div>
+
+            <div ng-if="villa.specials.length || villa.global_specials.length">
+                <h2>Available Specials</h2>
+                <div class="orange-border left right push-bottom">
+                    <div class="special-summary clearfix" ng-repeat="s in villa.specials.concat(villa.global_specials)"
+                            ng-class="{'push-bottom-half': !$last}" ng-click="details.strPromotionCode = s.coupon"
+                            title="{{ s.description }}">
+                        <img src="/images/special_banner.png">
+                        <span>
+                            <div>{{ s.title }}</div>
+                            <div class="price" ng-if="s.type == 'percent'">{{ s.amount }}% <small>off</small></div>
+                            <div class="price" ng-if="s.type == 'fixes'">${{ s.amount }} <small>off</small></div>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <ul class="block-controls clearfix">
             <li class="wide" ng-hide="villa.favorite">
                 <a class="button grey" ng-click="saveFavorite()">
@@ -119,7 +147,9 @@
 
         <div ng-if="!isMobile">
             <!-- main villa picture -->
-            <picture src="selected.picture.largeURL" class="main push-bottom-half unclickable"></picture>
+            <picture src="selected.picture.largeURL" class="main push-bottom-half unclickable"
+                    has-special="villa.specials.length">
+            </picture>
 
             <!-- picture browser -->
             <feed class="push-bottom" slide-width="170">

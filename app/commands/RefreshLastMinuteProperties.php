@@ -37,12 +37,25 @@ class RefreshLastMinuteProperties extends Command {
 	 */
 	public function fire()
 	{
+
 		$special = Special::where('coupon', Config::get('cms.specials.last_minute'))->first();
 		if (!$special) {
 			echo 'No special with coupon [' . Config::get('cms.specials.last_minute') . '].' . PHP_EOL;
 			return;
 		}
 
+		// Update valid dates
+		$today = date('Y-m-d');
+		$nextMonth = new Datetime();
+		$nextMonth->add(new DateInterval('P30D'));
+		$tomorrow = new Datetime();
+		$tomorrow->add(new DateInterval('P1D'));
+		$special->book_from = $today;
+		$special->book_thru = $tomorrow;
+		$special->arrival_from = $today;
+		$special->arrival_thru = $nextMonth->format('Y-m-d');
+
+		// Refresh applicable properties
 		$list = Property::whereHas('nonAvailDates', function($query)
 		{
 			$oneMonth = new DateTime();

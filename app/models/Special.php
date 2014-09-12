@@ -5,7 +5,6 @@ class Special extends UniqueRefModel
     protected $table = 'specials';
     protected $guarded = array('id');
     protected $hidden = array();
-    protected $appends = ['links'];
 
 
     public static function boot()
@@ -32,10 +31,15 @@ class Special extends UniqueRefModel
         return $sanitized;
     }
 
+    public function scopeBasicFields($query)
+    {
+        $query->select('id', 'title', 'slug', 'description', 'coupon', 'main_image', 'all_properties', 'type', 'amount');
+    }
+
     public function scopeVague($query)
     {
         $query->live()
-                ->select('id', 'title', 'slug', 'description', 'coupon', 'main_image', 'all_properties', 'type', 'amount')
+                ->basicFields()
                 ->orderBy('book_thru', 'desc')
                 ->with('propertySpecials');
     }
@@ -90,6 +94,21 @@ class Special extends UniqueRefModel
         }
 
         return null;
+    }
+
+    public function validate($propertyId, Datetime $bookDate, Datetime $arrivalDate)
+    {
+        $prop = $this->properties()
+                ->where('id', $propertyId)
+                ->first();
+
+        $valid = $prop
+                && $bookDate >= new Datetime($this->book_from)
+                && $bookDate <= new Datetime($this->book_thru)
+                && $arrivalDate >= new Datetime($this->arrival_from)
+                && $arrivalDate <= new Datetime($this->arrival_true);
+
+        return $valid;
     }
 
     public function properties()

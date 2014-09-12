@@ -18,7 +18,10 @@ class SpecialController extends ResourceController
      */
     public function index()
     {
-        return Special::vague()->get();
+        $models = Special::vague()->get();
+        $this->setAppends($models, ['links']);
+
+        return $models;
     }
 
     public function show($id)

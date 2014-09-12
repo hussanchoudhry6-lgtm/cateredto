@@ -197,8 +197,11 @@ class Booking extends Eloquent
 
     public function checkForAutomaticPromotions()
     {
-        $promotions = Config::get('promotions');
-        foreach ($promotions as $deal) {
+        $list = Special::live()
+                ->forProperty($this->property_id)
+                ->get();
+
+        foreach ($list as $special) {
             if (empty($deal['auto'])) {
                 continue;
             }
@@ -210,7 +213,7 @@ class Booking extends Eloquent
         }
     }
 
-    public function checkPromotionIsValid()
+    public function checkPromotionIsValid($special)
     {
         if (empty($this->attributes['strPromotionCode'])) {
             return true;

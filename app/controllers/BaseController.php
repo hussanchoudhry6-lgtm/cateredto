@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Database\Eloquent\Collection;
+
 class BaseController extends Controller
 {
 	/**
@@ -15,7 +17,7 @@ class BaseController extends Controller
 		}
 	}
 
-	protected function truncateField($objects, $field, $maxLen)
+	protected function truncateField(Collection $objects, $field, $maxLen)
 	{
         foreach ($objects as $obj) {
             if (strlen($obj->$field) <= $maxLen) {
@@ -34,4 +36,11 @@ class BaseController extends Controller
             }
         }
 	}
+
+    protected function setAppends(Collection $objects, array $appends)
+    {
+        foreach ($objects as $obj) {
+            $obj->setAppends($appends);
+        }
+    }
 }

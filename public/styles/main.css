@@ -675,11 +675,20 @@ ul.search-nav {
   text-align: center;
   margin-bottom: 20px; }
 .specials-page .special {
+  cursor: pointer;
+  border-left: 2px solid transparent;
+  border-right: 2px solid transparent;
+  padding: 3px 5px;
   /**
    * Fix the specials listing page on mobile
    */
   margin: 20px 0 50px;
   color: #191919; }
+  .specials-page .special:hover {
+    border-left: 2px solid #EC6C49;
+    border-right: 2px solid #EC6C49; }
+    .specials-page .special:hover .villa-description {
+      color: #ec6c49; }
   @media screen and (max-width: 767px) {
     .specials-page .special.special-only .special-description {
       height: auto;
@@ -691,8 +700,6 @@ ul.search-nav {
       margin: 20px 0; } }
   .specials-page .special a {
     color: #191919; }
-    .specials-page .special a:hover {
-      color: #ec6c49; }
   .specials-page .special .thumbnail {
     margin-right: 20px;
     height: 180px;
@@ -719,7 +726,8 @@ ul.search-nav {
     .specials-page .special .special-description {
       height: 140px; } }
   .specials-page .special .price {
-    color: #ec6c49; }
+    color: #ec6c49;
+    text-align: center; }
     .specials-page .special .price .block-sm {
       display: inline; }
       @media screen and (min-width: 768px) {
@@ -728,6 +736,24 @@ ul.search-nav {
       @media screen and (min-width: 992px) {
         .specials-page .special .price .block-sm {
           display: inline; } }
+  .specials-page .special .save {
+    line-height: 1.5rem;
+    font-size: 1.3rem;
+    color: white;
+    margin-top: 5px;
+    padding: 5px;
+    background: #ec6c49;
+    display: block;
+    text-align: center; }
+  .specials-page .special .price-save-wrap {
+    display: block;
+    position: relative;
+    top: 50%;
+    -webkit-transform: translateY(-50%);
+    -ms-transform: translateY(-50%);
+    transform: translateY(-50%); }
+  .specials-page .special .price-save-col {
+    height: 140px; }
   .specials-page .special .villa-description {
     white-space: pre-line; }
 
@@ -967,6 +993,27 @@ ul.search-nav {
 .reserve-controls .depart .dropdown-menu {
   left: auto !important;
   right: 3%; }
+
+.specials-controls .selected-special {
+  font-size: 1.8rem; }
+  .specials-controls .selected-special .cancel {
+    cursor: pointer;
+    font-size: 2.8rem;
+    margin-left: 15px; }
+    .specials-controls .selected-special .cancel:hover {
+      color: #ec6c49; }
+.specials-controls .special-summary {
+  font-size: 1.5rem;
+  cursor: pointer; }
+  .specials-controls .special-summary:hover {
+    color: #ec6c49; }
+  .specials-controls .special-summary > * {
+    float: left; }
+  .specials-controls .special-summary > span {
+    min-height: 47px;
+    padding-left: 10px; }
+    .specials-controls .special-summary > span .price {
+      font-size: 2.3rem; }
 
 #villa-rate span {
   display: inline-block; }
@@ -1801,10 +1848,13 @@ a, button {
   float: left; }
 .blog-page .expanded-row {
   position: relative;
-  width: 133.33333333%;
   padding-top: 30px;
+  margin-left: -10px;
   margin-top: 30px;
   border-top: 1px solid #191919; }
+  @media screen and (min-width: 992px) {
+    .blog-page .expanded-row {
+      width: 134.6%; } }
 .blog-page .search-field {
   position: relative;
   display: inline-block;

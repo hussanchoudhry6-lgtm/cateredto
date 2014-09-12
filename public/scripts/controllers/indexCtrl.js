@@ -4,7 +4,7 @@ angular.module('cateredTo')
 .controller('IndexCtrl', [
 
         '$rootScope', 'Loading', 'Alert', 'ErrorHandler', '$modal', 'Search', 'Page', '$window', '$timeout', 'Head', 'StartupInfo',
-function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   Page,   $window,   $timeout,   Head,   StartupInfo)
+function($scope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   Page,   $window,   $timeout,   Head,   StartupInfo)
 {
     function init()
     {
@@ -16,19 +16,19 @@ function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
         }
     }
 
-    $rootScope.head = Head;
-    $rootScope.search = Search;
-    $rootScope.loading = Loading;
-    $rootScope.startupInfo = StartupInfo;
+    $scope.head = Head;
+    $scope.search = Search;
+    $scope.loading = Loading;
+    $scope.startupInfo = StartupInfo;
 
-    $rootScope.isHome = false;
-    $rootScope.navCollapsed = true;
+    $scope.isHome = false;
+    $scope.navCollapsed = true;
 
-    $rootScope.details = {
-        checkin: $rootScope.search.args.checkin,
-        checkout: $rootScope.search.args.checkout,
-        intAdults: $rootScope.search.args.adults,
-        intChildren: $rootScope.search.args.children,
+    $scope.details = {
+        checkin: $scope.search.args.checkin,
+        checkout: $scope.search.args.checkout,
+        intAdults: $scope.search.args.adults,
+        intChildren: $scope.search.args.children,
         intNights: 0,
         strPromotionCode: null,
         missingRequired: function()
@@ -37,11 +37,11 @@ function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
         },
         minCheckoutDate: function()
         {
-            return this.checkin ? this.checkin : $rootScope.startupInfo.dMinStartDate;
+            return this.checkin ? this.checkin : $scope.startupInfo.dMinStartDate;
         },
         minSearchCheckoutDate: function()
         {
-            return $rootScope.search.args.checkin ? $rootScope.search.args.checkin : $rootScope.startupInfo.dMinStartDate;
+            return $scope.search.args.checkin ? $scope.search.args.checkin : $scope.startupInfo.dMinStartDate;
         },
         checkoutPopulate: function()
         {
@@ -54,28 +54,35 @@ function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
 
     Page.query().$promise.then(function(data)
     {
-        $rootScope.pages = data;
+        $scope.pages = data;
     });
 
-    $rootScope.$on('$stateChangeSuccess',
+    $scope.$on('$stateChangeSuccess',
     function(event, toState, toParams, fromState, fromParams)
     {
-        $rootScope.isHome = toState.name == 'home';
+        $scope.isHome = toState.name == 'home';
         ErrorHandler.clear();
+
+        if (fromState.name == 'villas' || fromState.name == 'villas.map') {
+            $scope.details.checkin = $scope.search.args.checkin;
+            $scope.details.checkout = $scope.search.args.checkout;
+            $scope.details.intAdults = $scope.search.args.adults;
+            $scope.details.intChildren = $scope.search.args.children;
+        }
     });
 
-    $rootScope.$on('$stateChangeError',
+    $scope.$on('$stateChangeError',
     function(event, toState, toParams, fromState, fromParams, error)
     {
         if (console) console.log('Error changing state', toState, toParams, fromState, fromParams, error);
     });
 
-    $rootScope.$on('alert', function(event, msg)
+    $scope.$on('alert', function(event, msg)
     {
         Alert(msg);
     });
 
-    $rootScope.$on('validation', function(event, messages)
+    $scope.$on('validation', function(event, messages)
     {
         ErrorHandler.setValidationMessages(messages);
     });
@@ -94,7 +101,7 @@ function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
 
     function calcIsMobile()
     {
-        $rootScope.isMobile = getWindowWidth() < 768;
+        $scope.isMobile = getWindowWidth() < 768;
     }
 
     function checkLastResize()
@@ -104,7 +111,7 @@ function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
             var time = new Date().getTime();
             if (time - lastResize >= 100) {
                 timeout = null;
-                $rootScope.$broadcast('window.resize');
+                $scope.$broadcast('window.resize');
             } else {
                 timeout = checkLastResize();
             }
@@ -133,7 +140,7 @@ function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
         });
     }
 
-    $rootScope.prevent = function($event)
+    $scope.prevent = function($event)
     {
         $event.preventDefault();
         $event.stopPropagation();

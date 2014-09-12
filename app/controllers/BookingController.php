@@ -24,7 +24,9 @@ class BookingController extends ResourceController
             throw new AlertException($msg);
         }
 
-        $booking->checkForAutomaticPromotions();
+        if (empty($booking->strPromotionCode)) {
+            $booking->checkForAutomaticPromotions();
+        }
 
         $booking->fetchQuote();
         Session::set('booking_id', $booking->id);
@@ -100,7 +102,7 @@ class BookingController extends ResourceController
     protected function getBookingForUpdate($id)
     {
         if ($id != Session::get('booking_id')) {
-            return Response::make("Invalid booking ID. Your session may have expired, please try again.", 400);
+            throw new AlertException('Invalid booking ID. Your session may have expired, please try again.');
         }
 
         $booking = Booking::findOrFail($id);

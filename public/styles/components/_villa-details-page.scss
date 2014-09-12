@@ -29,6 +29,45 @@
     }
 }
 
+.specials-controls {
+
+    .selected-special {
+        font-size: 1.8rem;
+
+        .cancel {
+            cursor: pointer;
+            font-size: 2.8rem;
+            margin-left: 15px;
+
+            &:hover {
+                color: $primary;
+            }
+        }
+    }
+
+    .special-summary {
+        font-size: 1.5rem;
+        cursor: pointer;
+
+        &:hover {
+            color: $primary;
+        }
+
+        > * {
+            float: left;
+        }
+
+        > span {
+            min-height: 47px;
+            padding-left: 10px;
+
+            .price {
+                font-size: 2.3rem;
+            }
+        }
+    }
+}
+
 #villa-rate {
 
     span {

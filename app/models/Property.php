@@ -215,7 +215,8 @@ class Property extends UniqueRefModel
 
     public function specials()
     {
-        return $this->hiddenSpecials();
+        return $this->hiddenSpecials()
+                ->where('all_properties', false);
     }
 
     public function hiddenSpecials()
