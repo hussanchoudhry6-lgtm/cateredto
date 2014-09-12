@@ -1,25 +1,37 @@
-<h3>{{ special.title }}</h3>
+<div class="specials-page">
+    <a class="button white arrow-left back-to-specials" ui-sref="specials.listing">Back to specials</a>
 
-<p>{{ special.description }}</p>
+    <h1>{{ special.title }}</h1>
 
-<a ui-sref="specials.listing">Back to specials</a>
+    <p class="special-text">{{ special.description }}</p>
 
-<a class="special clearfix" ng-repeat="p in properties" ui-sref="villa.description({slug: p.slug})">
-    <div class="row">
-        <div class="col-sm-4 col-md-3">
-            <picture src="p.first_pic.thumbURL" has-special="1"></picture>
-        </div>
-
-        <div class="special-description col-sm-8 col-md-9">
-            <div class="special-heading">
-                <h3 class="villa-name">{{ p.strName }}</h3>
-                <span class="villa-stats">{{ p.dblBeds }} BED | {{ p.dblBaths }} BATH | SLEEPS {{ p.intOccu }}</span>
+    <div class="special" ng-repeat="p in properties">
+        <div class="row">
+            <div class="col-sm-3">
+                <picture src="p.first_pic.thumbURL" has-special="1" ui-sref="villa.description({slug: p.slug})"></picture>
             </div>
 
-            <h3 class="price" ng-if="special.type == 'percent'"><small>from</small> ${{ p.lowestRate * (100 - special.amount) / 100 }} /week</h3>
-            <h3 class="price" ng-if="special.type == 'fixes'"><small>from</small> ${{ p.lowestRate - special.amount }} /week</h3>
+            <div class="special-description col-sm-6">
+                <a ui-sref="villa.description({slug: p.slug})">
+                    <div class="special-heading">
+                        <h3 class="villa-name">{{ p.strName }}</h3>
+                        <span class="villa-stats">{{ p.dblBeds }} BED | {{ p.dblBaths }} BATH | SLEEPS {{ p.intOccu }}</span>
+                    </div>
 
-            <div class="villa-description" ng-bind="p.strDesc"></div>
+
+                    <div class="villa-description" ng-bind="p.strDesc"></div>
+                    <div class="fader-50"></div>
+                </a>
+            </div>
+
+            <div class="col-sm-3">
+                <a ui-sref="villa.description({slug: p.slug})">
+                    <h3 class="price" ng-if="special.type == 'percent'"><small class="block-sm">from</small> ${{ p.lowestRate * (100 - special.amount) / 100 }} <small>/week</small></h3>
+                    <h3 class="price" ng-if="special.type == 'fixes'"><small class="block-sm">from</small> ${{ p.lowestRate - special.amount }} <small>/week</small></h3>
+                </a>
+            </div>
         </div>
     </div>
+
+    <a class="button white arrow-left back-to-specials" ui-sref="specials.listing">Back to specials</a>
 </div>

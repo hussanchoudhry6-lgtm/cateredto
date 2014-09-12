@@ -40,7 +40,7 @@ class RefreshLastMinuteProperties extends Command {
 		$special = Special::where('coupon', Config::get('cms.specials.last_minute'))->first();
 		if (!$special) {
 			echo 'No special with coupon [' . Config::get('cms.specials.last_minute') . '].' . PHP_EOL;
-			exit(1);
+			return;
 		}
 
 		$list = Property::whereHas('nonAvailDates', function($query)

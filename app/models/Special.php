@@ -34,7 +34,30 @@ class Special extends UniqueRefModel
 
     public function scopeVague($query)
     {
-        $query->select('id', 'title', 'slug', 'description', 'coupon', 'main_image', 'all_properties', 'type', 'amount');
+        $query->live()
+                ->select('id', 'title', 'slug', 'description', 'coupon', 'main_image', 'all_properties', 'type', 'amount')
+                ->orderBy('book_thru', 'desc')
+                ->with('propertySpecials');
+    }
+
+    public function scopeDetailed($query)
+    {
+        $query->live()
+                ->with('propertySpecials');
+    }
+
+    public function scopeLive($query)
+    {
+        $query->whereNested(function($query)
+        {
+            $query->whereNull('book_from')
+                    ->orWhere('book_from', '<=', date('Y-m-d'));
+        })
+        ->whereNested(function($query)
+        {
+            $query->whereNull('book_thru')
+                    ->orWhere('book_thru', '>=', date('Y-m-d'));
+        });
     }
 
     public function getLinksAttribute()
@@ -58,6 +81,14 @@ class Special extends UniqueRefModel
             return $villa->first_pic->thumbURL;
         }
 
+        if ($this->all_properties) {
+            $property = Property::with('firstPic')
+                    ->orderByRaw('rand()')
+                    ->first();
+
+            return $property->first_pic->thumbURL;
+        }
+
         return null;
     }
 
@@ -67,10 +98,17 @@ class Special extends UniqueRefModel
                 ->vague();
     }
 
-    public function pic()
+    public function propertySpecials()
     {
-        return $this->hasManyThrough('PictureInfo', 'Property')
-                ->vague();
+        return $this->hasMany('PropertySpecial')
+                ->select('property_id', 'special_id');
+    }
+
+    public function propertiesCount()
+    {
+        return $this->hasMany('PropertySpecial')
+                ->groupBy('special_id')
+                ->select('special_id', DB::raw('count(*) as count'));
     }
 
 }

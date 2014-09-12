@@ -76,7 +76,7 @@ a, button {
     &.white {
         @include font-button-white;
         border-color: $grey;
-        background-color: rgba($white, 0.8);
+        background-color: $white;
         color: $black;
 
         &.active {
