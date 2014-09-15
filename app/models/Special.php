@@ -42,7 +42,7 @@ class Special extends UniqueRefModel
     {
         $query->live()
                 ->basicFields()
-                ->orderBy('book_thru', 'desc')
+                ->orderBy('book_thru', 'asc')
                 ->with('propertySpecials');
     }
 

@@ -105,6 +105,25 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
         var d = $scope.details;
         d.strCheckIn = $filter('date')(d.checkin, "MM/dd/yyyy");
         d.intNights = daysBetween(d.checkin, d.checkout);
+
+        removeUnavailablePromotionCode();
+    }
+
+    function removeUnavailablePromotionCode()
+    {
+        var d = $scope.details;
+        if (!d.strPromotionCode) {
+            return;
+        }
+
+        var specials = villa.specials.concat(villa.global_specials);
+        for (var i = 0; i < specials.length; i++) {
+            if (d.strPromotionCode == specials[i].coupon) {
+                return;
+            }
+        }
+
+        d.strPromotionCode = null;
     }
 
     $scope.$on('day.click', function(event, data)
