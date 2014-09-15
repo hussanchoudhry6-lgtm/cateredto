@@ -3,6 +3,7 @@
 use Designwerk\Common\ResourceController;
 use Designwerk\Common\ValidationException;
 use Designwerk\Common\AlertException;
+use Illuminate\Support\MessageBag;
 
 class BookingController extends ResourceController
 {
@@ -25,7 +26,10 @@ class BookingController extends ResourceController
         }
 
         if (empty($booking->strPromotionCode)) {
-            $booking->checkForAutomaticPromotions();
+            $booking->checkForAutomaticPromotions(new Datetime());
+        }
+        else {
+            $this->validateSpecial($booking);
         }
 
         $booking->fetchQuote();
@@ -48,6 +52,7 @@ class BookingController extends ResourceController
         $booking = $this->getBookingForUpdate($id);
 
         $booking->strPromotionCode = Input::get('strPromotionCode');
+        $this->validateSpecial($booking);
         $booking->fetchQuote();
 
         return $this->show($booking->id);
@@ -111,6 +116,14 @@ class BookingController extends ResourceController
         }
 
         return $booking;
+    }
+
+    protected function validateSpecial($booking)
+    {
+        $reason = $booking->checkSpecialIsInvalid(new DateTime());
+        if ($reason) {
+            throw new AlertException('Invalid promotion: ' . $reason);
+        }
     }
 
     // protected function validator(array $input, array $only=null)

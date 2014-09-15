@@ -1,8 +1,9 @@
 <?php
 
-class ApiGetTest extends TestCase {
+class ApiGetTest extends TestCase
+{
+	// protected $env = null;
 
-	protected $env = null;
 
 	protected function check($route)
 	{

@@ -17,6 +17,7 @@ class CreateSpecialsTable extends Migration {
 			$table->increments('id');
             $table->string('title');
             $table->string('slug');
+            $table->boolean('auto');
             $table->text('description');
             $table->string('main_image')->nullable();
             $table->boolean('all_properties');

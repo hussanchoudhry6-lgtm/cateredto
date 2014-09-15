@@ -15,7 +15,9 @@
                         <span class="villa-stats" ng-if="!s.all_properties">{{ s.property_specials.length}} Villa{{ s.property_specials.length == 1 ? '' : 's' }}</span>
                     </div>
 
-                    <p>{{ s.description }}</p>
+                    <p class="special-description-text">{{ s.description }}</p>
+
+                    <div class="coupon">Promotion code: <span class="code">{{ s.coupon }}</span></div>
                 </a>
             </div>
 

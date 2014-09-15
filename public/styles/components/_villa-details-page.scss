@@ -46,6 +46,7 @@
     }
 
     .special-summary {
+        position: relative;
         font-size: 1.5rem;
         cursor: pointer;
 
@@ -53,17 +54,35 @@
             color: $primary;
         }
 
-        > * {
-            float: left;
+        img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 33px;
+            height: 47px;
         }
 
-        > span {
+        .text {
             min-height: 47px;
-            padding-left: 10px;
+            padding-left: 40px;
+            padding-right: 20px;
 
             .price {
                 font-size: 2.3rem;
             }
+
+            .arrival {
+                font-size: 1.4rem;
+                letter-spacing: 0.1px;
+            }
+        }
+
+        .check {
+            position: absolute;
+            font-size: 1.8rem;
+            top: 50%;
+            right: 5px;
+            margin-top: -0.9rem;
         }
     }
 }

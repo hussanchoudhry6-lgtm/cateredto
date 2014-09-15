@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\MessageBag;
+
 class Special extends UniqueRefModel
 {
     protected $table = 'specials';
@@ -33,7 +35,7 @@ class Special extends UniqueRefModel
 
     public function scopeBasicFields($query)
     {
-        $query->select('id', 'title', 'slug', 'description', 'coupon', 'main_image', 'all_properties', 'type', 'amount');
+        $query->select('id', 'title', 'slug', 'description', 'coupon', 'main_image', 'all_properties', 'type', 'amount', 'arrival_from', 'arrival_thru');
     }
 
     public function scopeVague($query)
@@ -96,19 +98,44 @@ class Special extends UniqueRefModel
         return null;
     }
 
-    public function validate($propertyId, Datetime $bookDate, Datetime $arrivalDate)
+    public function invalidReason($propertyId, Datetime $bookDate, Datetime $arrivalDate)
     {
-        $prop = $this->properties()
-                ->where('id', $propertyId)
-                ->first();
+        if (!$this->validateProperty($propertyId)) {
+            return 'This villa is not included in the promotion.';
+        }
 
-        $valid = $prop
-                && $bookDate >= new Datetime($this->book_from)
-                && $bookDate <= new Datetime($this->book_thru)
-                && $arrivalDate >= new Datetime($this->arrival_from)
-                && $arrivalDate <= new Datetime($this->arrival_true);
+        $from = new Datetime($this->book_from);
+        $thru = new Datetime($this->book_thru);
+        if (!$this->validateDate($bookDate, $from, $thru)) {
+            return "Date of booking is not between [{$from->format('m/d/Y')}] and [{$thru->format('m/d/Y')}].";
+        }
 
-        return $valid;
+        $from = new Datetime($this->arrival_from);
+        $thru = new Datetime($this->arrival_thru);
+        if (!$this->validateDate($arrivalDate, $from, $thru)) {
+            return "Date of arrival is not between [{$from->format('m/d/Y')}] and [{$thru->format('m/d/Y')}].";
+        }
+    }
+
+    protected function validateProperty($propertyId)
+    {
+        return $this->all_properties || $this->findAssociatedPropertyById($propertyId);
+    }
+
+    protected function validateDate(Datetime $date, Datetime $from, Datetime $thru)
+    {
+        return $date >= $from && $date <= $thru;
+    }
+
+    protected function findAssociatedPropertyById($propertyId)
+    {
+        foreach ($this->properties as $prop) {
+            if ($prop->id == $propertyId) {
+                return $prop;
+            }
+        }
+
+        return null;
     }
 
     public function properties()

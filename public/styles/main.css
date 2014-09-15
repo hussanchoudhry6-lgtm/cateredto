@@ -669,7 +669,8 @@ ul.search-nav {
 
 .specials-page .special-text {
   font-size: 1.5rem;
-  margin: 20px 0; }
+  margin: 20px 0 40px;
+  max-width: 640px; }
 .specials-page .back-to-specials {
   width: 220px;
   text-align: center;
@@ -679,22 +680,16 @@ ul.search-nav {
   border-left: 2px solid transparent;
   border-right: 2px solid transparent;
   padding: 3px 5px;
+  margin: 20px 0 50px;
+  color: #191919;
   /**
    * Fix the specials listing page on mobile
-   */
-  margin: 20px 0 50px;
-  color: #191919; }
+   */ }
   .specials-page .special:hover {
     border-left: 2px solid #EC6C49;
     border-right: 2px solid #EC6C49; }
-    .specials-page .special:hover .villa-description {
+    .specials-page .special:hover .special-description-text, .specials-page .special:hover .villa-description {
       color: #ec6c49; }
-  @media screen and (max-width: 767px) {
-    .specials-page .special.special-only .special-description {
-      height: auto;
-      padding-bottom: 10px; }
-      .specials-page .special.special-only .special-description .fader-50 {
-        display: none; } }
   @media screen and (min-width: 768px) {
     .specials-page .special {
       margin: 20px 0; } }
@@ -713,7 +708,7 @@ ul.search-nav {
   .specials-page .special .special-description {
     position: relative;
     height: 130px;
-    padding-bottom: 20px;
+    padding-bottom: 10px;
     overflow: hidden; }
     .specials-page .special .special-description .special-heading {
       text-transform: capitalize; }
@@ -736,6 +731,10 @@ ul.search-nav {
       @media screen and (min-width: 992px) {
         .specials-page .special .price .block-sm {
           display: inline; } }
+  .specials-page .special .coupon {
+    margin-top: 10px; }
+    .specials-page .special .coupon .code {
+      color: #ec6c49; }
   .specials-page .special .save {
     line-height: 1.5rem;
     font-size: 1.3rem;
@@ -756,6 +755,20 @@ ul.search-nav {
     height: 140px; }
   .specials-page .special .villa-description {
     white-space: pre-line; }
+  @media screen and (max-width: 991px) {
+    .specials-page .special.special-only .special-description {
+      height: auto; } }
+  @media screen and (max-width: 767px) {
+    .specials-page .special .villa-name {
+      margin-top: 10px; }
+    .specials-page .special .price-save-col {
+      height: auto; }
+      .specials-page .special .price-save-col .price-save-wrap {
+        -webkit-transform: none;
+        -ms-transform: none;
+        transform: none; }
+      .specials-page .special .price-save-col .price {
+        text-align: left; } }
 
 .thumbnail {
   position: relative;
@@ -1003,17 +1016,32 @@ ul.search-nav {
     .specials-controls .selected-special .cancel:hover {
       color: #ec6c49; }
 .specials-controls .special-summary {
+  position: relative;
   font-size: 1.5rem;
   cursor: pointer; }
   .specials-controls .special-summary:hover {
     color: #ec6c49; }
-  .specials-controls .special-summary > * {
-    float: left; }
-  .specials-controls .special-summary > span {
+  .specials-controls .special-summary img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 33px;
+    height: 47px; }
+  .specials-controls .special-summary .text {
     min-height: 47px;
-    padding-left: 10px; }
-    .specials-controls .special-summary > span .price {
+    padding-left: 40px;
+    padding-right: 20px; }
+    .specials-controls .special-summary .text .price {
       font-size: 2.3rem; }
+    .specials-controls .special-summary .text .arrival {
+      font-size: 1.4rem;
+      letter-spacing: 0.1px; }
+  .specials-controls .special-summary .check {
+    position: absolute;
+    font-size: 1.8rem;
+    top: 50%;
+    right: 5px;
+    margin-top: -0.9rem; }
 
 #villa-rate span {
   display: inline-block; }
@@ -2206,13 +2234,13 @@ a, button {
 
   .print-show {
     display: block; } }
-label.tickbox {
+.tickbox {
   cursor: pointer; }
-  label.tickbox:hover .check::after {
+  .tickbox:hover .check::after {
     -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=30)";
     filter: alpha(opacity=30);
     opacity: 0.5; }
-  label.tickbox .check {
+  .tickbox .check {
     position: relative;
     display: inline-block;
     width: 1em;
@@ -2224,7 +2252,7 @@ label.tickbox {
     background: -ms-linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
     background: linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
     filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#fcfff4', endColorstr='#b3bead',GradientType=0 ); }
-    label.tickbox .check:after {
+    .tickbox .check:after {
       -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
       filter: alpha(opacity=0);
       opacity: 0;
@@ -2241,11 +2269,11 @@ label.tickbox {
       -webkit-transform: rotate(-45deg);
       -ms-transform: rotate(-45deg);
       transform: rotate(-45deg); }
-    label.tickbox .check.checked:after {
+    .tickbox .check.checked:after {
       -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
       filter: alpha(opacity=100);
       opacity: 1; }
-  label.tickbox input[type=checkbox] {
+  .tickbox input[type=checkbox] {
     display: none; }
 
 #contact-wrap #contact-info span.sm {

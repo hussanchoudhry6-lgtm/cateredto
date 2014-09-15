@@ -12,4 +12,4 @@
 */
 
 Artisan::add(new ApplyChangeLog());
-Artisan::add(new RefreshLastMinuteProperties());
+Artisan::add(new RefreshLastMinuteSpecial());

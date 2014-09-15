@@ -4,7 +4,7 @@ use Illuminate\Console\Command;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Input\InputArgument;
 
-class RefreshLastMinuteProperties extends Command {
+class RefreshLastMinuteSpecial extends Command {
 
 	/**
 	 * The console command name.
@@ -54,6 +54,7 @@ class RefreshLastMinuteProperties extends Command {
 		$special->book_thru = $tomorrow;
 		$special->arrival_from = $today;
 		$special->arrival_thru = $nextMonth->format('Y-m-d');
+		$special->save();
 
 		// Refresh applicable properties
 		$list = Property::whereHas('nonAvailDates', function($query)

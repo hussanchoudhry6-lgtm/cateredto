@@ -18,6 +18,12 @@
             transform: translateY(-50%);
 }
 
+@mixin vertical-align-cancel {
+    -webkit-transform: none;
+        -ms-transform: none;
+            transform: none;
+}
+
 @mixin border-radius($definition...) {
     border-radius: $definition;
 }

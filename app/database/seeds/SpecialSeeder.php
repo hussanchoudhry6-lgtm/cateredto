@@ -10,6 +10,7 @@ class SpecialSeeder extends Seeder
 
         $s = new Special([
             'title' => 'Last Minute Deals',
+            'auto' => true,
             'description' => 'Last minute deal. Book to arrive within the next month for 10% off!',
             'main_image' => '',
             'all_properties' => 0,
@@ -25,12 +26,12 @@ class SpecialSeeder extends Seeder
         ]);
 
         $s->save();
-        $cmd = new RefreshLastMinuteProperties();
-        $cmd->fire();
+        Artisan::call('lastmin:refresh');
 
 
         $s = new Special([
             'title' => 'Altagracia Autumn Extravaganza!',
+            'auto' => false,
             'description' => 'Book to stay during Fall at Altagracia to receive 15% discount.',
             'main_image' => '',
             'all_properties' => 0,
@@ -56,6 +57,7 @@ class SpecialSeeder extends Seeder
 
         $s = new Special([
             'title' => 'Advance Holiday Specials',
+            'auto' => true,
             'description' => 'Save 10% off Christmas & New Years rates. Available for stays of 7 nights or more from December 20th - January 1st 2015. Must be booked by August 1st 2015.',
             'main_image' => '',
             'all_properties' => 1,

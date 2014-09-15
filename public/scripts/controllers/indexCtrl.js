@@ -48,6 +48,22 @@ function($scope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   Page,
             if (!this.checkout) {
                 this.checkout = this.checkin;
             }
+        },
+        toggleCoupon: function(coupon)
+        {
+            if (this.strPromotionCode == coupon) {
+                this.strPromotionCode = null;
+            } else {
+                this.strPromotionCode = coupon;
+            }
+        },
+        setCoupon: function(coupon)
+        {
+            this.strPromotionCode = coupon;
+        },
+        isCouponSelected: function(coupon)
+        {
+            return this.strPromotionCode == coupon;
         }
     };
 

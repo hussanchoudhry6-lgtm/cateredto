@@ -87,30 +87,20 @@
             </ul>
         </div>
 
-        <div class="specials-controls">
-            <div ng-show="details.strPromotionCode">
-                <h2>Selected Special</h2>
-                <div class="orange-border left right push-bottom">
-                    <div class="selected-special">
-                        <span>{{ details.strPromotionCode }}</span>
-                        <span class="cancel" ng-click="details.strPromotionCode = null">&times;</span>
+        <div class="specials-controls" ng-if="villa.specials.length || villa.global_specials.length">
+            <h2>Villa Specials</h2>
+            <div class="orange-border left right push-bottom">
+                <div class="special-summary tickbox clearfix" ng-repeat="s in villa.specials.concat(villa.global_specials)"
+                        ng-class="{'push-bottom-half': !$last}" ng-click="details.toggleCoupon(s.coupon);"
+                        title="{{ s.description }}">
+                    <img src="/images/special_banner.png">
+                    <div class="text">
+                        <div>{{ s.title }}</div>
+                        <div class="price" ng-if="s.type == 'percent'">{{ s.amount }}% <small>off</small></div>
+                        <div class="price" ng-if="s.type == 'fixes'">${{ s.amount }} <small>off</small></div>
+                        <div class="arrival">Arrival {{ s.arrival_from | date:'MM/dd/yyyy' }} to {{ s.arrival_thru | date:'MM/dd/yyyy' }}</div>
                     </div>
-                </div>
-            </div>
-
-            <div ng-if="villa.specials.length || villa.global_specials.length">
-                <h2>Available Specials</h2>
-                <div class="orange-border left right push-bottom">
-                    <div class="special-summary clearfix" ng-repeat="s in villa.specials.concat(villa.global_specials)"
-                            ng-class="{'push-bottom-half': !$last}" ng-click="details.strPromotionCode = s.coupon"
-                            title="{{ s.description }}">
-                        <img src="/images/special_banner.png">
-                        <span>
-                            <div>{{ s.title }}</div>
-                            <div class="price" ng-if="s.type == 'percent'">{{ s.amount }}% <small>off</small></div>
-                            <div class="price" ng-if="s.type == 'fixes'">${{ s.amount }} <small>off</small></div>
-                        </span>
-                    </div>
+                    <span class="check" ng-class="{checked: details.isCouponSelected(s.coupon)}"></span>
                 </div>
             </div>
         </div>

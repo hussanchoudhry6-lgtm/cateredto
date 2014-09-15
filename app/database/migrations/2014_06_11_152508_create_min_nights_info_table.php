@@ -23,7 +23,7 @@ class CreateMinNightsInfoTable extends Migration {
 			$table->timestamps();
 
 			$table->index(array('property_id', 'dtBeginDate'));
-			$table->unique(array('property_id', 'dtBeginDate', 'dtEndDate'), 'ref');
+			$table->unique(array('property_id', 'dtBeginDate', 'dtEndDate'), 'uniq_ref');
 		});
 	}
 
