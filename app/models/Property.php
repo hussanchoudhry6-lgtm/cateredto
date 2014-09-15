@@ -231,7 +231,7 @@ class Property extends UniqueRefModel
 
     public function specialsCount()
     {
-        return $this->hasMany('PropertySpecial')
+        return $this->hasOne('PropertySpecial')
                 ->groupBy('property_id')
                 ->select('property_id', DB::raw('count(*) as count'));
     }

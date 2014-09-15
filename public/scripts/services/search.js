@@ -98,6 +98,16 @@ function(Property,   $filter,   $state)
         },
         updateResults: function(callback)
         {
+            this.fetchResults().$promise.then(function(data) {
+                search.results.list = data;
+
+                if (typeof callback == 'function') {
+                    callback();
+                }
+            });
+        },
+        fetchResults: function()
+        {
             var args = angular.copy(this.args);
 
             var amenities = [];
@@ -125,13 +135,7 @@ function(Property,   $filter,   $state)
                 delete args.sortDirection;
             }
 
-            Property.query(args).$promise.then(function(data) {
-                search.results.list = data;
-
-                if (typeof callback == 'function') {
-                    callback();
-                }
-            });
+            return Property.query(args);
         },
         sortBy: function(sort)
         {

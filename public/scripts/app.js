@@ -147,6 +147,11 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
                 return $http.get('/search/options').then(function(response) {
                     return response.data;
                 });
+            },
+            properties: function(Search) {
+                return Search.fetchResults().$promise.then(function(data) {
+                    return data;
+                });
             }
         }
     }).state('villas.map', {
