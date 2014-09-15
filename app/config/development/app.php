@@ -29,7 +29,7 @@ return array(
     'url' => 'http://dev.cateredto.designwerk.co.uk',
     'google_analytics' => [
         'id' => 'UA-725869-3',
-    ];
+    ],
 
     /*
     |--------------------------------------------------------------------------
