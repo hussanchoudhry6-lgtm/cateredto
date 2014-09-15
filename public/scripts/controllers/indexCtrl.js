@@ -3,69 +3,26 @@
 angular.module('cateredTo')
 .controller('IndexCtrl', [
 
-        '$rootScope', 'Loading', 'Alert', 'ErrorHandler', '$modal', 'Search', 'Page', '$window', '$timeout', 'Head', 'StartupInfo',
-function($scope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   Page,   $window,   $timeout,   Head,   StartupInfo)
+        '$rootScope', 'Loading', 'Alert', 'ErrorHandler', '$modal', 'Search', 'Page',
+        '$window', '$timeout', 'Head', 'Details', 'MailingList',
+
+function($scope,       Loading,   Alert,   ErrorHandler,   $modal,   Search,   Page,
+         $window,   $timeout,   Head,   Details,   MailingList)
 {
     function init()
     {
         calcIsMobile();
-
-        if (!localStorage.getItem('cateredTo')) {
-            localStorage.setItem('cateredTo', true);
-            mailingList();
-        }
     }
 
     $scope.head = Head;
     $scope.search = Search;
     $scope.loading = Loading;
-    $scope.startupInfo = StartupInfo;
+    $scope.details = Details;
+    $scope.mailingList = MailingList;
 
     $scope.isHome = false;
     $scope.navCollapsed = true;
 
-    $scope.details = {
-        checkin: $scope.search.args.checkin,
-        checkout: $scope.search.args.checkout,
-        intAdults: $scope.search.args.adults,
-        intChildren: $scope.search.args.children,
-        intNights: 0,
-        strPromotionCode: null,
-        missingRequired: function()
-        {
-            return !this.checkin || !this.checkout || !this.intAdults;
-        },
-        minCheckoutDate: function()
-        {
-            return this.checkin ? this.checkin : $scope.startupInfo.dMinStartDate;
-        },
-        minSearchCheckoutDate: function()
-        {
-            return $scope.search.args.checkin ? $scope.search.args.checkin : $scope.startupInfo.dMinStartDate;
-        },
-        checkoutPopulate: function()
-        {
-            if (!this.checkout) {
-                this.checkout = this.checkin;
-            }
-        },
-        toggleCoupon: function(coupon)
-        {
-            if (this.strPromotionCode == coupon) {
-                this.strPromotionCode = null;
-            } else {
-                this.strPromotionCode = coupon;
-            }
-        },
-        setCoupon: function(coupon)
-        {
-            this.strPromotionCode = coupon;
-        },
-        isCouponSelected: function(coupon)
-        {
-            return this.strPromotionCode == coupon;
-        }
-    };
 
 
     Page.query().$promise.then(function(data)
@@ -77,8 +34,14 @@ function($scope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   Page,
     function(event, toState, toParams, fromState, fromParams)
     {
         $scope.isHome = toState.name == 'home';
+
+        // Decide whether to show the mailing list popup
+        MailingList.decideToPopup();
+
+        // Clear any validation errors from previous form submits
         ErrorHandler.clear();
 
+        // If we transition from a search state to villa detail, copy some search critera over to details
         if (fromState.name == 'villas' || fromState.name == 'villas.map') {
             $scope.details.checkin = $scope.search.args.checkin;
             $scope.details.checkout = $scope.search.args.checkout;
@@ -90,7 +53,7 @@ function($scope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   Page,
     $scope.$on('$stateChangeError',
     function(event, toState, toParams, fromState, fromParams, error)
     {
-        if (console) console.log('Error changing state', toState, toParams, fromState, fromParams, error);
+        Alert(error);
     });
 
     $scope.$on('alert', function(event, msg)
@@ -149,12 +112,6 @@ function($scope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   Page,
         throw 'Unable to get window width.';
     }
 
-    function mailingList()
-    {
-        var modalInstance = $modal.open({
-            templateUrl: 'views/home/mailing-list.html',
-        });
-    }
 
     $scope.prevent = function($event)
     {
