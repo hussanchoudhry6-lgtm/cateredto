@@ -44,50 +44,31 @@
         </section>
         <!-- header content footer ends -->
 
+        <!-- Google Analytics -->
+        <script>
+        (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+        m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+        })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
 
-        <script type="text/javascript">
-            document.onkeypress = function(e)
-            {
-                e = e || window.event;
-                var charCode = e.charCode || e.keyCode;
-                if (charCode != 92) { // backslash \
-                    return;
-                }
-
-                var links = document.getElementsByTagName("link");
-                var time = new Date().getTime();
-                for (var i = 0; i < links.length;i++) {
-                    var link = links[i];
-                    if (link.rel === "stylesheet") {
-                        link.href += "?" + time;
-                    }
-                }
-            };
+        ga('create', 'UA-725869-3', 'auto');
         </script>
+        <!-- End Google Analytics -->
 
-        <!-- fontdeck fonts script -->
-        <script type="text/javascript">
-            // WebFontConfig = { fontdeck: { id: '46210' } };
 
-            // (function() {
-            //   var wf = document.createElement('script');
-            //   wf.src = ('https:' == document.location.protocol ? 'https' : 'http') +
-            //   '://ajax.googleapis.com/ajax/libs/webfont/1/webfont.js';
-            //   wf.type = 'text/javascript';
-            //   wf.async = 'true';
-            //   var s = document.getElementsByTagName('script')[0];
-            //   s.parentNode.insertBefore(wf, s);
-            // })();
-        </script>
-        <!-- fontdeck fonts script ends -->
-
+        <!-- ANGULAR MODULES -->
         <script type="text/javascript" src="components/angular/angular.js"></script>
         <script type="text/javascript" src="components/angular-ui-router/release/angular-ui-router.js"></script>
         <script type="text/javascript" src="components/angular-ui/build/angular-ui.js"></script>
         <script type="text/javascript" src="components/angular-bootstrap/ui-bootstrap-tpls.js"></script>
         <script type="text/javascript" src="components/angular-resource/angular-resource.js"></script>
         <script type="text/javascript" src="components/angular-touch/angular-touch.min.js"></script>
+        <script type="text/javascript" src="components/angular-touch/angular-touch.min.js"></script>
+        <script type="text/javascript" src="components/ng-tags-input/ng-tags-input.min.js"></script>
+        <script type="text/javascript" src="components/angulartics/dist/angulartics.min.js"></script>
+        <script type="text/javascript" src="components/angulartics/dist/angulartics-ga.min.js"></script>
 
+        <!-- DW COMMONS -->
         <script type="text/javascript" src="components/dw-ng-commons/src/app.js"></script>
         <script type="text/javascript" src="components/dw-ng-commons/src/services/alert.js"></script>
         <script type="text/javascript" src="components/dw-ng-commons/src/services/confirm.js"></script>
@@ -95,8 +76,8 @@
         <script type="text/javascript" src="components/dw-ng-commons/src/services/loading.js"></script>
         <script type="text/javascript" src="components/dw-ng-commons/src/services/dwHttpInterceptor.js"></script>
         <script type="text/javascript" src="components/dw-ng-commons/src/directives/formGroup.js"></script>
-        <script type="text/javascript" src="components/ng-tags-input/ng-tags-input.min.js"></script>
 
+        <!-- GOOGLE MAPS -->
         <script type="text/javascript" src='//maps.googleapis.com/maps/api/js?sensor=false'></script>
         <script type="text/javascript" src='components/lodash/dist/lodash.underscore.min.js'></script>
         <script type="text/javascript" src='components/angular-google-maps/dist/angular-google-maps.js'></script>
