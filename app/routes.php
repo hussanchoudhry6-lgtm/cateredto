@@ -40,7 +40,7 @@ Route::get('/analytics', function()
 EOF;
     }
 
-    Response::make($script, 200, ['Content-Type' => 'application/javascript']);
+    return Response::make($script, 200, ['Content-Type' => 'application/javascript']);
 });
 
 
