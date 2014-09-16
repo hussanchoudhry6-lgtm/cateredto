@@ -29,7 +29,9 @@ function($modal)
             // If a week has passed since they last saw the popup
             // Show the popup
             var now = (new Date()).getTime();
-            if (!lastTime || lastTime < now - 604800) {
+
+            //                                  ms     s    m    h   d
+            if (!lastTime || lastTime < now - (1000 * 60 * 60 * 24 * 7)) {
                 localStorage.setItem(storageKey, now);
                 this.popup();
             }
@@ -41,7 +43,7 @@ function($modal)
             var modalInstance = $modal.open({
                 windowClass: 'cto-modal',
                 templateUrl: 'views/home/mailing-list.html',
-                controller: 'MailingListModalCtrl'
+                controller: 'MailchimpSubscriptionCtrl'
             });
         },
         markAsSubscribed: function()
@@ -52,13 +54,3 @@ function($modal)
 
 }]);
 
-angular.module('cateredTo')
-.controller('MailingListModalCtrl', [
-
-        '$scope', '$modalInstance',
-function($scope,   $modalInstance)
-{
-    $scope.cancel = function() {
-        $modalInstance.dismiss('cancel');
-    };
-}]);

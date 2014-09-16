@@ -4,10 +4,10 @@ angular.module('cateredTo')
 .controller('IndexCtrl', [
 
         '$rootScope', 'Loading', 'Alert', 'ErrorHandler', '$modal', 'Search', 'Page',
-        '$window', '$timeout', 'Head', 'Details', 'MailingList',
+        '$window', '$timeout', 'Head', 'Details', 'MailingList', 'StartupInfo',
 
 function($scope,       Loading,   Alert,   ErrorHandler,   $modal,   Search,   Page,
-         $window,   $timeout,   Head,   Details,   MailingList)
+         $window,   $timeout,   Head,   Details,   MailingList,   StartupInfo)
 {
     function init()
     {
@@ -19,6 +19,7 @@ function($scope,       Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
     $scope.loading = Loading;
     $scope.details = Details;
     $scope.mailingList = MailingList;
+    $scope.startupInfo = StartupInfo;
 
     $scope.isHome = false;
     $scope.navCollapsed = true;

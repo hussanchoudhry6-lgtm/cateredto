@@ -34,6 +34,20 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
         });
     }
 
+    $scope.openInquiryForm = function (argument) {
+        var modalInstance = $modal.open({
+            windowClass: 'cto-modal',
+            templateUrl: 'views/villa/send-inquiry.html',
+            controller: 'SendInquiryCtrl',
+            resolve: {
+                villaName: function()
+                {
+                    return $scope.villa.strName;
+                }
+            }
+        });
+    }
+
     $scope.saveFavorite = function() {
         var favorite = new Favorite();
         favorite.property_id = $scope.villa.id;

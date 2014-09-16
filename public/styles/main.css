@@ -1513,10 +1513,8 @@ a, button {
   position: relative;
   border: 1px solid transparent;
   border-radius: 0; }
-  .button.disabled, .modal .modal-content .disabled.btn {
+  .button.disabled, .modal .modal-content .disabled.btn, .button[disabled], .modal .modal-content [disabled].btn {
     cursor: default; }
-    .button.disabled:hover, .modal .modal-content .disabled.btn:hover {
-      background-color: inherit !important; }
   .button.arrow-left::after, .modal .modal-content .arrow-left.btn::after, .button.arrow-right::after, .modal .modal-content .arrow-right.btn::after {
     content: ' ';
     position: absolute;
@@ -1586,14 +1584,14 @@ a, button {
     .button.orange:hover, .modal .modal-content .orange.btn:hover, .modal .modal-content .btn.btn-primary:hover {
       border-color: #e4331a;
       background-color: #e4331a; }
-    .button.orange.disabled, .modal .modal-content .orange.disabled.btn, .modal .modal-content .disabled.btn.btn-primary {
+    .button.orange.disabled, .modal .modal-content .orange.disabled.btn, .modal .modal-content .disabled.btn.btn-primary, .button.orange[disabled], .modal .modal-content .orange[disabled].btn, .modal .modal-content [disabled].btn.btn-primary {
       border-color: #e9e9ea;
       background-color: white;
       color: #b9bbbf;
       pointer: default; }
-      .button.orange.disabled:hover, .modal .modal-content .orange.disabled.btn:hover, .modal .modal-content .disabled.btn.btn-primary:hover {
+      .button.orange.disabled:hover, .modal .modal-content .orange.disabled.btn:hover, .modal .modal-content .disabled.btn.btn-primary:hover, .button.orange[disabled]:hover, .modal .modal-content .orange[disabled].btn:hover, .modal .modal-content [disabled].btn.btn-primary:hover {
         border-color: #e9e9ea;
-        background-color: #b9bbbf; }
+        background-color: white; }
   .button.grey, .modal .modal-content .grey.btn {
     line-height: 3.8rem;
     font-size: 2rem;
@@ -1842,15 +1840,36 @@ a, button {
       .modal .modal-content .modal-header .close:hover {
         color: #191919; }
 .modal.cto-modal .input-line {
+  position: relative;
   border-bottom: 1px solid #b9bbbf;
   margin-bottom: 1rem; }
-  .modal.cto-modal .input-line input {
-    border: none;
-    display: inline;
-    background: transparent;
-    width: 240px;
-    height: auto;
-    margin: 0; }
+  .modal.cto-modal .input-line label {
+    position: absolute;
+    width: 65px;
+    left: 0; }
+  .modal.cto-modal .input-line .control {
+    display: inline-block;
+    width: 100%;
+    padding-left: 70px; }
+    .modal.cto-modal .input-line .control input {
+      width: 100%;
+      border: none;
+      display: inline;
+      background: transparent;
+      height: auto;
+      margin: 0; }
+  .modal.cto-modal .input-line.small-label label {
+    width: 50px; }
+  .modal.cto-modal .input-line.small-label .control {
+    padding-left: 55px; }
+  .modal.cto-modal .input-line.large-label label {
+    width: 80px; }
+  .modal.cto-modal .input-line.large-label .control {
+    padding-left: 85px; }
+.modal.cto-modal label {
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  cursor: pointer; }
 .modal.cto-modal textarea {
   width: 100%;
   display: block;
@@ -1863,11 +1882,15 @@ a, button {
 .modal.cto-modal input:-webkit-autofill, .modal.cto-modal textarea:-webkit-autofill {
   -webkit-box-shadow: 0 0 0 100px #e9e9ea inset; }
 .modal.cto-modal .bottom-line {
-  font-size: 0.8em; }
+  border-bottom: 1px solid #b9bbbf;
+  border-top: 1px solid #b9bbbf;
+  margin-top: 1rem; }
 .modal.cto-modal .button, .modal.cto-modal .modal-content .btn {
   margin: 5px 0 0 0; }
 .modal.cto-modal .message {
   margin: 10px 0 0 0; }
+.modal.cto-modal .asterisk {
+  color: #ec6c49; }
 
 .blog-page .back-btn {
   display: inline-block; }

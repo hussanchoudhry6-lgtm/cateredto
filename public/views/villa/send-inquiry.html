@@ -1,0 +1,75 @@
+<div class="modal-header">
+    <a class="close" ng-click="$dismiss('cancel')">&times;</a>
+    <h3 class="modal-title">
+        <span class="glyphicon glyphicon-envelope"></span>
+        Send Inquiry
+    </h3>
+</div>
+
+<div class="modal-body">
+    <form name="SendInquiryForm">
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="input-line">
+                    <label for="name">Name<span class="asterisk">*</span>: </label>
+                    <div class="control"><input type="text" name="name" id="name" ng-model="form.name" required></div>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="input-line">
+                    <label for="email">Email<span class="asterisk">*</span>: </label>
+                    <div class="control"><input type="email" name="email" id="email" ng-model="form.email" required></div>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="input-line">
+                    <label for="phone">Phone<span class="asterisk">*</span>: </label>
+                    <div class="control"><input type="text" name="phone" id="phone" ng-model="form.phone" required></div>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="input-line small-label">
+                    <label for="villa">Villa: </label>
+                    <div class="control"><input type="text" name="villa" id="villa" ng-model="form.villa"></div>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="input-line">
+                    <label for="arrive">Arrive: </label>
+                    <div class="control"><input type="text" name="arrive" id="arrive" ng-model="form.arrive"></div>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="input-line">
+                    <label for="depart">Depart: </label>
+                    <div class="control"><input type="text" name="depart" id="depart" ng-model="form.depart"></div>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="input-line">
+                    <label for="adults">Adults: </label>
+                    <div class="control"><input type="text" name="adults" id="adults" ng-model="form.adults"></div>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="input-line large-label">
+                    <label for="children">Children: </label>
+                    <div class="control"><input type="text" name="children" id="children" ng-model="form.children"></div>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <label for="comment">Message: </label>
+            <textarea id="comment" ng-model="form.comment"></textarea>
+        </div>
+
+        <div class="clearfix">
+            <button class="button orange" ng-disabled="SendInquiryForm.$invalid" ng-click="sendEmail()">Send</button>
+        </div>
+
+        <div class="bottom-line">
+            <span class="asterisk">*</span> denotes required field
+        </div>
+    </form>
+</div>

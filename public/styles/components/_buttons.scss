@@ -32,12 +32,8 @@ a, button {
     border: 1px solid transparent;
     @include border-radius(0);
 
-    &.disabled {
+    &.disabled, &[disabled] {
         cursor: default;
-
-        &:hover {
-            background-color: inherit !important;
-        }
     }
 
     &.arrow-left::after, &.arrow-right::after {
@@ -124,7 +120,7 @@ a, button {
             background-color: $primary-dark;
         }
 
-        &.disabled {
+        &.disabled, &[disabled] {
             border-color: $lightgrey;
             background-color: $white;
             color: $grey;
@@ -132,7 +128,7 @@ a, button {
 
             &:hover {
                 border-color: $lightgrey;
-                background-color: $grey;
+                background-color: $white;
             }
         }
     }

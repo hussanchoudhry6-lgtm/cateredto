@@ -79,17 +79,47 @@
     &.cto-modal {
 
         .input-line {
+            position: relative;
             border-bottom: 1px solid $grey;
             margin-bottom: 1rem;
 
-            input {
-                border: none;
-                display: inline;
-                background: transparent;
-                width: 240px;
-                height: auto;
-                margin: 0;
+            label {
+                position: absolute;
+                width: 65px;
+                left: 0;
             }
+
+            .control {
+                display: inline-block;
+                width: 100%;
+                padding-left: 70px;
+
+                input {
+                    width: 100%;
+                    border: none;
+                    display: inline;
+                    background: transparent;
+                    height: auto;
+                    margin: 0;
+                }
+            }
+
+
+            &.small-label {
+                label { width: 50px; }
+                .control { padding-left: 55px; }
+            }
+
+            &.large-label {
+                label { width: 80px; }
+                .control { padding-left: 85px; }
+            }
+        }
+
+        label {
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            cursor: pointer;
         }
 
         textarea {
@@ -110,7 +140,9 @@
         }
 
         .bottom-line {
-            font-size: 0.8em;
+            border-bottom: 1px solid $grey;
+            border-top: 1px solid $grey;
+            margin-top: 1rem;
         }
 
         .button {
@@ -119,6 +151,10 @@
 
         .message {
             margin: 10px 0 0 0;
+        }
+
+        .asterisk {
+            color: $primary;
         }
     }
 }

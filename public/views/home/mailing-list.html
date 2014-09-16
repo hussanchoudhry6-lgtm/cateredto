@@ -1,5 +1,5 @@
 <div class="modal-header">
-    <a class="close" ng-click="cancel()">&times;</a>
+    <a class="close" ng-click="$dismiss('cancel')">&times;</a>
     <h3 class="modal-title">
         <span class="glyphicon glyphicon-envelope"></span>
         Mailing list
@@ -7,41 +7,28 @@
 </div>
 
 <div class="modal-body">
-    <!-- Begin MailChimp Signup Form -->
-    <!-- <div id="mc_embed_signup">
-        <div ng-submit="submit()">
-
-            <div class="input-line">Email: <input type="email" ng-model="subscribe.email"></div>
-            <div class="input-line">Name: <input type="text" ng-model="subscribe.name"></div>
-
-            <div class="form-msg" ng-class="{error: subscribe.error}">
-                {{subscribe.msg}}
-            </div>
-
-            real people should not fill this in and expect good things - do not remove this or risk form bot signups
-            <div style="position: absolute; left: -5000px;">
-                <input type="text" name="b_03a5e3610315fb2970623f2f1_da7c4073a2" ng-model="subscribe.bot" tabindex="-1" value="">
-            </div>
-
-            <div class="clearfix">
-                <button ng-click="submit()" class="button orange">Subscribe</button>
-            </div>
-
-        </div>
-    </div> -->
-    <!--End mc_embed_signup-->
-
-    <form name="MailchimpSubscriptionForm" ng-controller="MailchimpSubscriptionCtrl">
+    <form name="MailchimpSubscriptionForm">
         <div ng-hide="mailchimp.result === 'success'">
             <input class="hidden" type="hidden" ng-model="mailchimp.username" ng-init="mailchimp.username='cateredto'">
             <input class="hidden" type="hidden" ng-model="mailchimp.dc" ng-init="mailchimp.dc='us7'">
             <input class="hidden" type="hidden" ng-model="mailchimp.u" ng-init="mailchimp.u='03a5e3610315fb2970623f2f1'">
             <input class="hidden" type="hidden" ng-model="mailchimp.id" ng-init="mailchimp.id='da7c4073a2'">
-            <div class="input-line">Email: <input type="email" name="email" ng-model="mailchimp.email" required class="required"></div>
-            <div class="input-line">Name: <input type="text" name="name" ng-model="mailchimp.name" required class="required"></div>
+            <div class="input-line">
+                <label for="email">Email<span class="asterisk">*</span>: </label>
+                <div class="control"><input type="email" name="email" id="email" ng-model="mailchimp.email" required></div>
+            </div>
+            <div class="input-line">
+                <label for="name">Name<span class="asterisk">*</span>: </label>
+                <div class="control"><input type="text" name="name" id="name" ng-model="mailchimp.name" required></div>
+            </div>
 
             <div class="clearfix">
-                <button class="button orange"ng-click="mailingList.markAsSubscribed(); addSubscription(mailchimp);">Subscribe</button>
+                <button class="button orange"
+                        ng-click="mailingList.markAsSubscribed(); addSubscription(mailchimp);"
+                        ng-disabled="MailchimpSubscriptionForm.$invalid">Subscribe</button>
+            </div>
+            <div class="bottom-line">
+                <span class="asterisk">*</span> denotes required field
             </div>
         </div>
 
@@ -54,7 +41,7 @@
         <div ng-show="mailchimp.result === 'success'" ng-cloak class="message">
             <span ng-bind-html="mailchimp.successMessage"></span>
             <div class="clearfix">
-                <a ng-click="cancel()" class="button orange">Close</a>
+                <a ng-click="$close('done')" class="button orange">Close</a>
             </div>
         </div>
     </form>

@@ -19,13 +19,13 @@ Route::get('/', function()
 
 ////
 // Startup Info
-Route::get('/startup', function()
+Route::get('startup', function()
 {
     return StartupInfo::first();
 });
 
 
-Route::get('/analytics', function()
+Route::get('analytics', function()
 {
     $script = '';
     $id = Config::get('app.google_analytics.id');
@@ -102,7 +102,7 @@ Route::resource('posts', 'BlogController', array(
 
 Route::get('post-first', 'BlogController@firstStickyPost');
 
-Route::get('/categories', 'BlogController@categories');
+Route::get('categories', 'BlogController@categories');
 
 
 ////
@@ -115,7 +115,12 @@ Route::resource('pages', 'PageController', array(
 ////
 // Misc (tnc's, policies)
 Route::get('content/{name}', 'ContentController@show');
+
+
+////
+// Contact / Inquiry
 Route::post('contact', 'ContactController@sendContactEmail');
+Route::post('inquiry', 'ContactController@sendInquiryEmail');
 
 
 ////
