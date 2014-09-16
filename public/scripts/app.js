@@ -1,7 +1,8 @@
 'use strict';
 
 angular.module('cateredTo', ['ui.router', 'restfulResource', 'ui.bootstrap', 'dw-ng-commons',
-        'ngTagsInput', 'google-maps', 'seo', 'ngTouch', 'angulartics', 'angulartics.google.analytics'])
+        'ngTagsInput', 'google-maps', 'seo', 'ngTouch', 'angulartics', 'angulartics.google.analytics',
+        'mailchimp'])
 
 .config([
 

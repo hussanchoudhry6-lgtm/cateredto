@@ -164,6 +164,10 @@ sup {
   height: 50px;
   background: url("/images/fader.png") repeat-x; }
 
+input.required, select.required, textarea.required {
+  border-left-color: #ec6c49;
+  border-left-width: 2px; }
+
 html {
   -webkit-font-smoothing: antialiased !important;
   font-size: 9px; }
@@ -1807,11 +1811,6 @@ a, button {
   border: 2px solid #b9bbbf;
   border-radius: 0;
   background: #e9e9ea; }
-  .modal .modal-content label {
-    width: 22%;
-    margin-top: 7px;
-    text-align: right;
-    margin-right: 10px; }
   .modal .modal-content .modal-header {
     padding: 0; }
     .modal .modal-content .modal-header h3 {
@@ -1842,25 +1841,33 @@ a, button {
       filter: none; }
       .modal .modal-content .modal-header .close:hover {
         color: #191919; }
-.modal.favorites-send .input-line {
+.modal.cto-modal .input-line {
   border-bottom: 1px solid #b9bbbf;
   margin-bottom: 1rem; }
-  .modal.favorites-send .input-line input {
+  .modal.cto-modal .input-line input {
     border: none;
     display: inline;
     background: transparent;
     width: 240px;
     height: auto;
     margin: 0; }
-.modal.favorites-send textarea {
+.modal.cto-modal textarea {
   width: 100%;
   display: block;
   border: none;
   background: transparent;
   min-height: 6em;
   margin-bottom: 0.5rem; }
-.modal.favorites-send .bottom-line {
+.modal.cto-modal input:focus, .modal.cto-modal textarea:focus {
+  outline: none; }
+.modal.cto-modal input:-webkit-autofill, .modal.cto-modal textarea:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 100px #e9e9ea inset; }
+.modal.cto-modal .bottom-line {
   font-size: 0.8em; }
+.modal.cto-modal .button, .modal.cto-modal .modal-content .btn {
+  margin: 5px 0 0 0; }
+.modal.cto-modal .message {
+  margin: 10px 0 0 0; }
 
 .blog-page .back-btn {
   display: inline-block; }
@@ -2179,12 +2186,13 @@ a, button {
       vertical-align: middle;
       margin-left: 0.5em;
       line-height: 1.5em; }
-  .booking-box .form-group {
-    position: relative; }
-  .booking-box .placehold {
+
+.form-group {
+  position: relative; }
+  .form-group .placehold {
     position: relative;
     padding: 0 !important; }
-    .booking-box .placehold label {
+    .form-group .placehold label {
       display: none;
       position: absolute;
       top: 10px;
@@ -2192,15 +2200,12 @@ a, button {
       margin: 0;
       color: #b9bbbf;
       z-index: 1; }
-    .booking-box .placehold.placeheld label {
+    .form-group .placehold.placeheld label {
       display: inline-block; }
-  .booking-box input.form-control {
-    position: relative;
-    background: transparent;
-    z-index: 2; }
-  .booking-box input.required, .booking-box select.required, .booking-box textarea.required {
-    border-left-color: #ec6c49;
-    border-left-width: 2px; }
+    .form-group .placehold input.form-control {
+      position: relative;
+      background: transparent;
+      z-index: 2; }
 
 .total {
   border-top: 1px solid #b9bbbf;

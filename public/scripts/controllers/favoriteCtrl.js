@@ -32,7 +32,7 @@ function($scope,   favorites,   $modal,   $http,   $q)
         var modalInstance = $modal.open({
             templateUrl: 'views/favorites/share.html',
             controller: 'FavoriteModalCtrl',
-            windowClass: 'favorites-send',
+            windowClass: 'cto-modal',
             resolve: {
                 shareUrl: function($http)
                 {

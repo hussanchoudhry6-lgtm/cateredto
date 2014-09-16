@@ -203,10 +203,10 @@
             line-height: 1.5em;
         }
     }
+}
 
-    .form-group {
-        position: relative;
-    }
+.form-group {
+    position: relative;
 
     .placehold {
         position: relative;
@@ -225,19 +225,13 @@
         &.placeheld label {
             display: inline-block;
         }
-    }
 
-    input.form-control {
-        position: relative;
-        background: transparent;
-        z-index: 2;
+        input.form-control {
+            position: relative;
+            background: transparent;
+            z-index: 2;
+        }
     }
-
-    input.required, select.required, textarea.required {
-        border-left-color: $primary;
-        border-left-width: 2px;
-    }
-
 }
 
 .total {
