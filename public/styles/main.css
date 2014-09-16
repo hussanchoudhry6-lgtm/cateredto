@@ -1613,6 +1613,9 @@ a, button {
       .button.grey.toggled:hover, .modal .modal-content .grey.toggled.btn:hover {
         border-color: #e4331a;
         background-color: #e4331a; }
+      .button.grey.toggled.disabled:hover, .modal .modal-content .grey.toggled.disabled.btn:hover {
+        border-color: #ec6c49;
+        background-color: #ec6c49; }
       .button.grey.toggled .glyphicon, .modal .modal-content .grey.toggled.btn .glyphicon {
         color: white; }
     .button.grey .glyphicon, .modal .modal-content .grey.btn .glyphicon {

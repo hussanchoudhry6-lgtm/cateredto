@@ -106,6 +106,7 @@
         </div>
 
         <ul class="block-controls clearfix">
+
             <li class="wide" ng-hide="villa.favorite">
                 <a class="button grey" ng-click="saveFavorite()">
                     <span class="glyphicon glyphicon-heart"></span>
@@ -118,18 +119,27 @@
                     Property Saved
                 </a>
             </li>
+
             <li class="wide push-bottom">
                 <a class="button grey" ui-sref="favorites">
                     <span class="glyphicon glyphicon-th-list"></span>
                     View all saved
                 </a>
             </li>
-            <li class="wide push-bottom">
+
+            <li class="wide push-bottom" ng-hide="inquirySent">
                 <a class="button grey" ng-click="openInquiryForm()">
                     <span class="glyphicon glyphicon-envelope"></span>
                     Send Inquiry
                 </a>
             </li>
+            <li class="wide push-bottom" ng-show="inquirySent">
+                <a class="button grey toggled disabled">
+                    <span class="glyphicon glyphicon-envelope"></span>
+                    Inquiry Sent
+                </a>
+            </li>
+
         </ul>
     </div>
 

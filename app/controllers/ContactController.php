@@ -34,7 +34,7 @@ class ContactController extends ClockworkController
 
         Mail::send(['text' => 'email.contact'], $input, function($email) use ($input)
         {
-            $subject = 'Contact form [' + date("m/d/Y") + ']';
+            $subject = 'Contact form [' . date("m/d/Y") . ']';
             $email->to(Config::get('mail.contact'))->subject($subject)->from($input['email'], $input['name']);
         });
 
@@ -63,7 +63,7 @@ class ContactController extends ClockworkController
 
         Mail::send(['text' => 'email.inquiry'], $input, function($email) use ($input)
         {
-            $subject = 'Inquiry form [' + date("m/d/Y") + ']';
+            $subject = 'Inquiry form [' . date("m/d/Y") . ']';
             $email->to(Config::get('mail.contact'))->subject($subject)->from($input['email'], $input['name']);
         });
 

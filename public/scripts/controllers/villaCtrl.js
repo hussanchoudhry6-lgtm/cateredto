@@ -23,9 +23,12 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
     };
 
     $scope.saved = false;
+    $scope.inquirySent = false;
+
+    $scope.monthOffset = 0;
     $scope.today = new Date();
     $scope.today.setHours(12, 0, 0);
-    $scope.monthOffset = 0;
+
 
     $scope.openFloorplan = function (argument) {
         var modalInstance = $modal.open({
@@ -45,6 +48,11 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
                     return $scope.villa.strName;
                 }
             }
+        });
+
+        modalInstance.result.then(function()
+        {
+            $scope.inquirySent = true;
         });
     }
 

@@ -1,4 +1,4 @@
-Sent from the Villa Inquiry tool,
+Sent from the Villa Inquiry page,
 
 {{ $comment or '' }}
 
