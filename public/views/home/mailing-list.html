@@ -41,8 +41,7 @@
             <div class="input-line">Name: <input type="text" name="name" ng-model="mailchimp.name" required class="required"></div>
 
             <div class="clearfix">
-                <button ng-disabled="MailchimpSubscriptionForm.$invalid" ng-click="addSubscription(mailchimp)"
-                        class="button orange">Subscribe</button>
+                <button class="button orange"ng-click="mailingList.markAsSubscribed(); addSubscription(mailchimp);">Subscribe</button>
             </div>
         </div>
 
