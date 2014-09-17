@@ -5,9 +5,11 @@ angular.module('cateredTo')
 
         '$rootScope', 'Loading', 'Alert', 'ErrorHandler', '$modal', 'Search', 'Page',
         '$window', '$timeout', 'Head', 'Details', 'MailingList', 'StartupInfo',
+        '$location',
 
 function($scope,       Loading,   Alert,   ErrorHandler,   $modal,   Search,   Page,
-         $window,   $timeout,   Head,   Details,   MailingList,   StartupInfo)
+         $window,   $timeout,   Head,   Details,   MailingList,   StartupInfo,
+         $location)
 {
     function init()
     {
@@ -23,6 +25,7 @@ function($scope,       Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
 
     $scope.isHome = false;
     $scope.navCollapsed = true;
+    $scope.currentUrl = $location.absUrl();
 
 
 
@@ -65,6 +68,11 @@ function($scope,       Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
     $scope.$on('validation', function(event, messages)
     {
         ErrorHandler.setValidationMessages(messages);
+    });
+
+    $scope.$on('$locationChangeSuccess', function(event)
+    {
+        $scope.currentUrl = $location.absUrl();
     });
 
     var lastResize = null;

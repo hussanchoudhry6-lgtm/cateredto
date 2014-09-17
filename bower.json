@@ -13,7 +13,8 @@
     "angular-seo": "*",
     "angular-touch": "~1.2.23",
     "angulartics": "~0.16.5",
-    "angular-mailchimp": "*"
+    "angular-mailchimp": "*",
+    "angular-easyfb": "~1.1.0"
   },
   "resolutions": {
     "angular": "1.2.24"

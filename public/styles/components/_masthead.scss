@@ -1,6 +1,10 @@
 #masthead {
     position: relative;
 
+    .addthis_button_expanded {
+        display: none !important;
+    }
+
     .logo {
         position: absolute;
         top: 0;
