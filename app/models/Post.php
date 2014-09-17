@@ -7,7 +7,7 @@ class Post extends Fbf\LaravelBlog\Post
     protected $appends = ['links', 'navigation'];
 
 
-    use SoftDeletingTrait;
+    // use SoftDeletingTrait;
 
 
     public static function boot()
