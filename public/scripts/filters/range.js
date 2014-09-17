@@ -1,7 +1,10 @@
 'use strict';
 
 angular.module('cateredTo')
-.filter('range', function() {
+.filter('range',
+
+function()
+{
     return function(input, start, end) {
         start = parseInt(start);
         end = parseInt(end);

@@ -1,7 +1,7 @@
 'use strict';
 
 angular.module('cateredTo', ['ui.router', 'restfulResource', 'ui.bootstrap', 'dw-ng-commons',
-        'ngTagsInput', 'google-maps', 'seo', 'ngTouch', 'angulartics', 'angulartics.google.analytics',
+        'google-maps', 'seo', 'ngTouch', 'angulartics', 'angulartics.google.analytics',
         'mailchimp'])
 
 .config([
@@ -23,21 +23,21 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
         templateUrl: 'views/home/home.html',
         controller: 'HomeCtrl',
         resolve: {
-            properties: function(Property) {
+            properties: ['Property', function(Property) {
                 return Property.query().$promise.then(function(data) {
                     return data;
                 });
-            },
-            posts: function(Post) {
+            }],
+            posts: ['Post', function(Post) {
                 return Post.query({scope: 'home'}).$promise.then(function(data) {
                     return data;
                 });
-            },
-            reviews: function(Review) {
+            }],
+            reviews: ['Review', function(Review) {
                 return Review.query({scope: 'home'}).$promise.then(function(data) {
                     return data;
                 });
-            }
+            }]
         }
     });
 
@@ -48,11 +48,11 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
         templateUrl: 'views/blog/menu.html',
         controller: 'BlogCtrl',
         resolve: {
-            categories: function($http) {
+            categories: ['$http', function($http) {
                 return $http.get('/categories').then(function(response) {
                     return response.data;
                 });
-            }
+            }]
         }
     })
     .state('blog.main', {
@@ -60,17 +60,17 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
         templateUrl: 'views/blog/detail.html',
         controller: 'BlogDetailCtrl',
         resolve: {
-            post: function(Post, $stateParams) {
+            post: ['Post', '$stateParams', function(Post, $stateParams) {
                 return Post.firstSticky().$promise.then(function(data) {
                     return data;
                 });
-            },
-            recent: function(Post, $stateParams) {
+            }],
+            recent: ['Post', '$stateParams', function(Post, $stateParams) {
                 var args = {scope: 'blog', category: $stateParams.category, search: $stateParams.search, page: $stateParams.page};
                 return Post.query(args).$promise.then(function(data) {
                     return data;
                 });
-            }
+            }]
         }
     })
     .state('blog.list', {
@@ -78,18 +78,18 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
         templateUrl: 'views/blog/listing.html',
         controller: 'BlogListCtrl',
         resolve: {
-            posts: function(Post, $stateParams) {
+            posts: ['Post', '$stateParams', function(Post, $stateParams) {
                 var args = {scope: 'blog', category: $stateParams.category, search: $stateParams.search, page: $stateParams.page};
                 return Post.query(args).$promise.then(function(data) {
                     return data;
                 });
-            },
-            count: function($http, $stateParams) {
+            }],
+            count: ['$http', '$stateParams', function($http, $stateParams) {
                 var args = {count: true, page: $stateParams.page, category: $stateParams.category, search: $stateParams.search};
                 return $http({url: '/posts', params: args}).then(function(response) {
                     return response.data;
                 });
-            }
+            }]
         }
     })
     .state('blog.detail', {
@@ -97,11 +97,11 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
         templateUrl: 'views/blog/detail.html',
         controller: 'BlogDetailCtrl',
         resolve: {
-            post: function(Post, $stateParams) {
+            post: ['Post', '$stateParams', function(Post, $stateParams) {
                 return Post.get({id: $stateParams.slug}).$promise.then(function(data) {
                     return data;
                 });
-            },
+            }],
             recent: function () {
                 return false;
             }
@@ -121,22 +121,22 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
         templateUrl: 'views/about/pages.html',
         controller: 'PageCtrl',
         resolve: {
-            page: function(Page, $stateParams) {
+            page: ['Page', '$stateParams', function(Page, $stateParams) {
                 return Page.get({id: $stateParams.id}).$promise.then(function(data) {
                     return data;
                 });
-            },
-            images: function($http) {
+            }],
+            images: ['$http', function($http) {
                 return $http.get('/villa-images?n=3').then(function(response)
                 {
                     return response.data;
                 });
-            },
-            properties: function(Property) {
+            }],
+            properties: ['Property', function(Property) {
                 return Property.query().$promise.then(function(data) {
                     return data;
                 });
-            }
+            }]
         }
     });
 
@@ -146,16 +146,16 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
         templateUrl: 'views/search/search.html',
         controller: 'SearchCtrl',
         resolve: {
-            options: function($http) {
+            options: ['$http', function($http) {
                 return $http.get('/search/options').then(function(response) {
                     return response.data;
                 });
-            },
-            properties: function(Search) {
+            }],
+            properties: ['Search', function(Search) {
                 return Search.fetchResults().$promise.then(function(data) {
                     return data;
                 });
-            }
+            }]
         }
     }).state('villas.map', {
         url: '/map',
@@ -170,16 +170,16 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
         template: '<div ui-view></div>',
         controller: 'SpecialsCtrl',
         resolve: {
-            specials: function(Special) {
+            specials: ['Special', function(Special) {
                 return Special.query().$promise.then(function(data) {
                     return data;
                 });
-            },
-            properties: function(Property) {
+            }],
+            properties: ['Property', function(Property) {
                 return Property.query().$promise.then(function(data) {
                     return data;
                 });
-            }
+            }]
         }
     })
     .state('specials.listing', {
@@ -191,9 +191,9 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
         templateUrl: 'views/search/specials-detail.html',
         controller: 'SpecialsDetailCtrl',
         resolve: {
-            slug: function(Special, $stateParams) {
+            slug: ['Special', '$stateParams', function(Special, $stateParams) {
                 return $stateParams.slug;
-            }
+            }]
         }
     });
 
@@ -203,11 +203,11 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
         templateUrl: 'views/favorites/favorites.html',
         controller: 'FavoriteCtrl',
         resolve: {
-            favorites: function(Favorite) {
+            favorites: ['Favorite', function(Favorite) {
                 return Favorite.query().$promise.then(function(data) {
                     return data;
                 });
-            }
+            }]
         }
     });
 
@@ -218,11 +218,11 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
         templateUrl: 'views/villa/villa.html',
         controller: 'VillaCtrl',
         resolve: {
-            villa: function(Property, $stateParams) {
+            villa: ['Property', '$stateParams', function(Property, $stateParams) {
                 return Property.get({id: $stateParams.slug}).$promise.then(function(data) {
                     return data;
                 });
-            }
+            }]
         }
     })
     .state('villa.description', {
@@ -263,16 +263,16 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
         templateUrl: 'views/booking/booking.html',
         controller: 'BookingCtrl',
         resolve: {
-            booking: function(Booking, $stateParams) {
+            booking: ['Booking', '$stateParams', function(Booking, $stateParams) {
                 return Booking.get({id: $stateParams.id}).$promise.then(function(data) {
                     return data;
                 });
-            },
-            terms: function($http) {
+            }],
+            terms: ['$http', function($http) {
                 return $http.get('/content/Terms and Conditions').then(function(response) {
                     return response.data;
                 });
-            }
+            }]
         }
     })
     .state('booking.details', {
