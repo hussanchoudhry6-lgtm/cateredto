@@ -54,18 +54,13 @@ class RefreshWeather extends Command {
 			$weather = new Weather();
 		}
 
-		if (!isset($data['main']['temp'])) {
-			echo 'Weather data does not contain [main -> temp].' . PHP_EOL;
+		if (!isset($data['currently']['temperature'])) {
+			echo 'Weather data does not contain [currently -> temperature].' . PHP_EOL;
 			return;
 		}
 
-		$weather->temperature = ($data['main']['temp'] - 273.15) * 1.8 + 32;
-
-		$conditions = array();
-		foreach ($data['weather'] as $cond) {
-			$conditions[] = $cond['description'];
-		}
-		$weather->text = implode(', ', $conditions);
+		$weather->temperature = $data['currently']['temperature'];
+		$weather->text = $data['currently']['summary'];
 
 		$weather->save();
 	}
