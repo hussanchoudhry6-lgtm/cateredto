@@ -39,12 +39,14 @@ class RefreshWeather extends Command {
 	{
 		$json = file_get_contents(Config::get('app.weather.url'));
 		if (!$json) {
-			exit('Failed to fetch weather data.');
+			echo 'Failed to fetch weather data.' . PHP_EOL;
+			return;
 		}
 
 		$data = json_decode($json, true);
 		if (!$data) {
-			exit('Failed to decode weather data.');
+			echo 'Failed to decode weather data.' . PHP_EOL;
+			return;
 		}
 
 		$weather = Weather::first();
@@ -53,7 +55,8 @@ class RefreshWeather extends Command {
 		}
 
 		if (!isset($data['main']['temp'])) {
-			exit('Weather data does not contain [main -> temp].');
+			echo 'Weather data does not contain [main -> temp].' . PHP_EOL;
+			return;
 		}
 
 		$weather->temperature = ($data['main']['temp'] - 273.15) * 1.8 + 32;

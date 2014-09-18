@@ -8,37 +8,34 @@ class StandardAmenitySeeder extends Seeder
 
         $models = [
             [
-                'name' => 'Fully equipped kitchens including microwave',
+                'name' => 'Internet access',
             ],
             [
-                'name' => 'All linens and towels, bathroom amenities',
+                'name' => 'Cable television',
             ],
             [
-                'name' => 'Bedroom safes',
+                'name' => 'Gas grill',
             ],
             [
-                'name' => 'Gas barbecue grill',
+                'name' => 'Bed linen and bath towels',
             ],
             [
-                'name' => 'TVs, DVD and VCR with cable or satellite',
+                'name' => 'Beach towels',
             ],
             [
-                'name' => 'Stereo, & CD players (most are iPod ready)',
+                'name' => 'Beach chairs',
             ],
             [
-                'name' => 'Beach Towels',
+                'name' => 'Beach coolers',
             ],
             [
-                'name' => 'Beach chairs for every Guest',
+                'name' => 'Beach bags',
             ],
             [
-                'name' => 'Coolers (large and small)',
+                'name' => 'Safes for valuables',
             ],
             [
-                'name' => 'Beach Bags',
-            ],
-            [
-                'name' => 'Internet Access',
+                'name' => 'Hairdryers',
             ],
         ];
 

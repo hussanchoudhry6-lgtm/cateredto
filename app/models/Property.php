@@ -54,6 +54,7 @@ class Property extends UniqueRefModel
             'pictures',
             'floorplan',
             'propertyAmenities',
+            'customAmenities',
             'nonAvailDates',
             'seasonRates',
             'reviews',
@@ -198,7 +199,14 @@ class Property extends UniqueRefModel
 
     public function propertyAmenities()
     {
-        return $this->hasMany('PropertyAmenity');
+        return $this->hasMany('PropertyAmenity')
+                ->select('property_id', 'strName');
+    }
+
+    public function customAmenities()
+    {
+        return $this->hasMany('CustomAmenity')
+                ->select('property_id', 'description');
     }
 
     public function turnDayInfo()
