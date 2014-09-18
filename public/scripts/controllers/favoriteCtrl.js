@@ -83,7 +83,9 @@ function($scope,   $modalInstance,   $http,   shareUrl,   $timeout)
     {
         $timeout(function()
         {
-            addthis.toolbox('#favorite_share_toolbox');
+            addthis.toolbox('#favorite_share_toolbox', null, {
+                url: shareUrl
+            });
         }, 1000);
     });
 }]);
