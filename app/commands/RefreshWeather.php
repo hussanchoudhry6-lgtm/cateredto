@@ -60,6 +60,13 @@ class RefreshWeather extends Command {
 		}
 
 		$weather->temperature = ($data['main']['temp'] - 273.15) * 1.8 + 32;
+
+		$conditions = array();
+		foreach ($data['weather'] as $cond) {
+			$conditions[] = $cond['description'];
+		}
+		$weather->text = implode(', ', $conditions);
+
 		$weather->save();
 	}
 

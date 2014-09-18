@@ -7,6 +7,6 @@ class Weather extends Eloquent
 
     public function scopeVague($query)
     {
-        $query->select('temperature');
+        $query->select('temperature', 'text');
     }
 }

@@ -16,6 +16,7 @@ class CreateWeatherTable extends Migration {
 		{
 			$table->increments('id');
 			$table->float('temperature');
+			$table->string('text');
 			$table->timestamps();
 		});
 	}

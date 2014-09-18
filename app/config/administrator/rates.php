@@ -29,8 +29,10 @@ return array(
      * @type array
      */
     'columns' => array(
-        'strPropId' => array(
+        'property_strName' => array(
             'title' => 'Property',
+            'relationship' => 'property',
+            'select' => '(:table).strName',
         ),
         'year' => array(
             'title' => 'Year'
