@@ -21,7 +21,9 @@ Route::get('/', function()
 // Startup Info
 Route::get('startup', function()
 {
-    return StartupInfo::first();
+    $startup = StartupInfo::vague()->first();
+    $startup->weather = Weather::vague()->first();
+    return $startup;
 });
 
 

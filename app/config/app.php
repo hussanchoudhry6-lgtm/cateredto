@@ -28,8 +28,13 @@ return array(
 	*/
 
 	'url' => 'http://localhost',
+
 	'google_analytics' => [
 		'id' => '',
+	],
+
+	'weather' => [
+		'url' => 'http://api.openweathermap.org/data/2.5/weather?lat=18.338726&lon=-64.745260',
 	],
 
 	/*
