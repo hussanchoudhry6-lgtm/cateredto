@@ -1896,9 +1896,17 @@ a, button {
   margin: 10px 0 0 0; }
 .modal.cto-modal .asterisk {
   color: #ec6c49; }
-.modal.cto-modal .addthis_toolbox {
-  height: 32px;
-  margin-top: 5px; }
+.modal.cto-modal .social-share {
+  margin: 10px 0 5px; }
+  .modal.cto-modal .social-share h3, .modal.cto-modal .social-share .addthis_toolbox {
+    display: inline-block;
+    float: left; }
+  .modal.cto-modal .social-share h3 {
+    line-height: 32px;
+    font-size: 20px; }
+  .modal.cto-modal .social-share .addthis_toolbox {
+    margin-left: 10px;
+    height: 32px; }
 
 .blog-page .back-btn {
   display: inline-block; }

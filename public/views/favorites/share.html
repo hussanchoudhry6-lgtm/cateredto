@@ -31,16 +31,25 @@
         </div>
 
         <div class="bottom-line">
+            <span class="asterisk">*</span> denotes required field
+        </div>
+
+        <div class="bottom-line">
             URL: <a href="{{ email.url }}" target="_blank">{{ email.url }}</a>
             <span class="pull-right">MAX 255 WORDS</span>
         </div>
 
         <!-- Go to www.addthis.com/dashboard to customize your tools -->
-        <div id="favorite_share_toolbox" class="addthis_toolbox addthis_default_style addthis_32x32_style">
-            <a class="addthis_button_facebook"></a>
-            <a class="addthis_button_twitter"></a>
-            <a class="addthis_button_pinterest_share"></a>
-            <a class="addthis_button_compact"></a>
+        <div class="social-share clearfix">
+            <h3>Share this via: </h3>
+            <div id="favorite_share_toolbox" class="addthis_toolbox addthis_default_style addthis_32x32_style">
+                <a class="addthis_button_facebook"></a>
+                <a class="addthis_button_twitter"></a>
+                <a class="addthis_button_pinterest_share"></a>
+                <a class="addthis_button_compact"></a>
+            </div>
         </div>
+
+        <div ng-init="makeShareToolbox()"></div>
     </form>
 </div>

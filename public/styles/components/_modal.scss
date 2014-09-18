@@ -157,9 +157,23 @@
             color: $primary;
         }
 
-        .addthis_toolbox {
-            height: 32px;
-            margin-top: 5px;
+        .social-share {
+            margin: 10px 0 5px;
+
+            h3, .addthis_toolbox {
+                display: inline-block;
+                float: left;
+            }
+
+            h3 {
+                line-height: 32px;
+                font-size: 20px;
+            }
+
+            .addthis_toolbox {
+                margin-left: 10px;
+                height: 32px;
+            }
         }
     }
 }

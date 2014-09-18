@@ -79,13 +79,10 @@ function($scope,   $modalInstance,   $http,   shareUrl,   $timeout)
         $modalInstance.dismiss('cancel');
     };
 
-    $modalInstance.opened.then(function()
+    $scope.makeShareToolbox = function()
     {
-        $timeout(function()
-        {
-            addthis.toolbox('#favorite_share_toolbox', null, {
-                url: shareUrl
-            });
-        }, 1000);
-    });
+        addthis.toolbox('#favorite_share_toolbox', null, {
+            url: shareUrl
+        });
+    }
 }]);
