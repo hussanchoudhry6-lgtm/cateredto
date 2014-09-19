@@ -1377,10 +1377,14 @@ ul.search-nav {
           line-height: 1;
           font-size: 12px; }
       #masthead #details .unit .top-wrap #weather {
-        width: 33%;
+        width: 50%;
         display: inline-block;
         padding: 0;
         margin: 0; }
+        #masthead #details .unit .top-wrap #weather p.small {
+          height: 1.2rem;
+          text-overflow: clip;
+          overflow: hidden; }
       #masthead #details .unit .top-wrap #contacts {
         line-height: 2rem;
         font-size: 1.4rem;
@@ -1391,7 +1395,7 @@ ul.search-nav {
         word-spacing: 0;
         text-transform: initial;
         position: relative;
-        width: 60%;
+        width: 45%;
         height: 100%;
         display: inline-block;
         vertical-align: top; }
@@ -1475,7 +1479,7 @@ ul.search-nav {
           display: block; } }
       @media screen and (min-width: 1200px) {
         #masthead #details #masthead-strapline {
-          margin-top: 12.6rem;
+          margin-top: 16.6rem;
           margin-bottom: 4.5rem; } }
       #masthead #details #masthead-strapline small {
         line-height: 1.8rem;
