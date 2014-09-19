@@ -1,6 +1,6 @@
 header {
     position: relative;
-    background-color: #EC6C49;
+    background-color: $primary;
     z-index: 1;
 
     height: 36px;
@@ -13,6 +13,7 @@ header {
         margin: 0;
         border-radius: 0;
         min-height: inherit;
+        border: 0;
 
         .brand {
             @include header-strapline;
@@ -64,7 +65,7 @@ header {
                 top: 36px;
                 left: -31px;
                 right: -31px;
-                background: #EC6C49;
+                background: $primary;
                 max-height: 0;
                 width: auto;
 
@@ -86,15 +87,15 @@ header {
 
 
                             &:hover {
-                                background: darken(#EC6C49, 10%);
+                                background: darken($primary, 10%);
                             }
                         }
 
                         .dropdown-menu a {
-                            background: lighten(#EC6C49, 30%);
+                            background: lighten($primary, 30%);
 
                             &:hover {
-                                background: lighten(#EC6C49, 20%);
+                                background: lighten($primary, 20%);
                             }
                         }
                     }
@@ -108,7 +109,7 @@ header {
                 > li {
                     padding: 0 !important;
                     margin: 0;
-                    margin-left: 32px;
+                    margin-left: 28px;
 
                     @media screen and (max-width: $screen-sm-min - 1) {
                         margin-left: 0;
@@ -123,7 +124,11 @@ header {
                         float: left;
 
                         &:hover {
-                            background: darken(#EC6C49,10%);
+                            background: darken($primary,10%);
+                        }
+
+                        i {
+                            font-size: 90%;
                         }
                     }
 
@@ -160,10 +165,10 @@ header {
                             margin: 0;
                             padding: 7px !important;
                             line-height: 1;
-                            color: #EC6C49;
+                            color: $primary;
 
                             &:hover {
-                                background: #EC6C49;
+                                background: $primary;
                                 color: white;
                             }
                         }

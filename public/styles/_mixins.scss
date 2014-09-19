@@ -34,7 +34,7 @@
 
 //------ font mixins ----------------//
 
-@mixin fonts ($font:"Farnham Display Light", $size:1.6rem, $line:$size, $weight:500, $upper:false, $i:normal, $ls:0){
+@mixin fonts ($font:"Farnham Display Light", $size:1.6rem, $line:1.1, $weight:500, $upper:false, $i:normal, $ls:0){
     line-height: $line;
     font-size: $size;
     font-weight: $weight;
@@ -67,7 +67,7 @@
 
 // On island experts since 1989
 @mixin header-strapline {
-    @include fonts($font:'Farnham Text Semibold', $size:1.6rem, $ls:1.6px, $i:italic);
+    @include fonts($font:'Farnham Text Semibold', $size:1.6rem, $line:1, $ls:1.6px, $i:italic);
     color: $white;
 }
 // VACATION VILLAS of ST. JOHN, USVI
@@ -200,13 +200,13 @@
 
 
 @mixin font-villa-name {
-    @include fonts($size:3rem, $ls:0.6px);
+    @include fonts($font:'Farnham Text Semibold',$size:3rem, $ls:0.6px);
 }
 @mixin font-villa-name-amenities {
     @include fonts($size:1.5rem, $line:3rem, $ls:2.4px);
 }
 @mixin font-villa-nav {
-    @include fonts($size:1.3rem, $line:2rem, $upper:true, $ls:0.2px);
+    @include fonts($font:'Whitney SSm A', $size:1.3rem, $line:2rem, $upper:true, $ls:0.2px);
 }
 
 

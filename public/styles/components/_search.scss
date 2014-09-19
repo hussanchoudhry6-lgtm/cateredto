@@ -21,6 +21,10 @@
     // }
 }
 
+.cus-push-top {
+    margin-top: 11px;
+}
+
 #sort-by {
 
     > div {
@@ -34,6 +38,10 @@
             font-size: 12px !important;
             line-height: 22px;
             margin: 0;
+
+            i {
+                color: $primary;
+            }
         }
     }
 }
@@ -86,7 +94,7 @@
                 background: transparent;
                 top: 2px;
                 left: 3px;
-                border: 3px solid #EC6C49;
+                border: 3px solid $primary;
                 border-top: none;
                 border-right: none;
 
@@ -125,7 +133,7 @@ ul.search-nav {
             display: block;
             text-transform: uppercase;
             border: 1px solid $grey;
-            font-size: 0.7em;
+            font-size: 1em;
             line-height: 1.8;
             background-color: $lightgrey;
             color: $black;
@@ -136,7 +144,7 @@ ul.search-nav {
             }
 
             &.middle {
-                margin: 0 1px 0 3px;
+                margin: 0 3px;
             }
 
             .glyphicon {

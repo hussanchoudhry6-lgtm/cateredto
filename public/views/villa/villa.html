@@ -95,10 +95,10 @@
                         title="{{ s.description }}">
                     <img src="/images/special_banner.png">
                     <div class="text">
-                        <div>{{ s.title }}</div>
                         <div class="price" ng-if="s.type == 'percent'">{{ s.amount }}% <small>off</small></div>
                         <div class="price" ng-if="s.type == 'fixes'">${{ s.amount }} <small>off</small></div>
-                        <div class="arrival">Arrival {{ s.arrival_from | date:'MM/dd/yyyy' }} to {{ s.arrival_thru | date:'MM/dd/yyyy' }}</div>
+                        <div>{{ s.title }}</div>
+                        <div class="arrival">Arrival <b>{{ s.arrival_from | date:'MM/dd/yyyy' }}</b> to <b>{{ s.arrival_thru | date:'MM/dd/yyyy' }}</b></div>
                     </div>
                     <span class="check" ng-class="{checked: details.isCouponSelected(s.coupon)}"></span>
                 </div>

@@ -1,11 +1,11 @@
-$primary: #ec6c49;
-$primary-dark: #e4331a;
+$primary: #ec6c49; //#ec6c49
+$primary-dark: darken($primary,15%); //#e4331a
+$secondary: #CFBA4B; //#65BE02
 $white: #ffffff;
 $grey: #b9bbbf;
 $lightgrey: #e9e9ea;
-$black: rgb(25, 25, 25);
-$weakBlack: rgb(60, 60, 60);
-$green: #95B336; //#65BE02
+$black: lighten(black, 10%); //rgb(25, 25, 25)
+$weakBlack: lighten(black, 20%); //rgb(60, 60, 60)
 
 $screen-tiny-min: 500px;
 $screen-sm-min: 768px;
