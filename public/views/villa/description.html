@@ -1,24 +1,35 @@
 <div class="row">
-    <div class="col-md-8 col-md-push-4 villa-description push-bottom"><p class="h6">Description</p>{{ villa.strDesc }}</div>
-    <div class="col-md-4 col-md-pull-8 amenities push-bottom">
+    <div class="col-md-9 col-md-push-3 villa-description push-bottom">
+        <p class="h6">Description</p><p>{{ villa.strDesc }}</p>
+        <div class="row" style="white-space: initial;padding: 10px 0; margin: 0; background: rgba(236, 108, 73, 0.08);">
+            <div class="col-md-6">
+                <p class="h6">Property amenities</p>
+                <ul class="list-unstyled push-bottom-half">
+                    <li ng-repeat="c in villa.custom_amenities">{{ c.description }}</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <p class="h6">Standard amenities</p>
+                <ul class="list-unstyled push-bottom-half">
+                    <li ng-repeat="b in villa.standard_amenities">{{ b.name }}</li>
+                </ul>
+            </div>
+        </div>
+        
+    </div>
+    <div class="col-md-3 col-md-pull-9 amenities push-bottom">
+
         <a class="floorplan push-bottom-half" ng-click="openFloorplan()" ng-if="villa.floorplan">
             <p class="h6">View floorplan</p>
             <img ng-src="images/floorplan_thumb.png" />
         </a>
-        <div class="amenities"> 
-            <p class="h6">Extra amenities</p>
-            <ul class="list-unstyled push-bottom-half">
-                <li ng-repeat="a in villa.property_amenities">
-                    {{ a.strName }}
-                </li>
-            </ul>
-            <p class="h6">Standard amenities</p>
-            <ul class="list-unstyled push-bottom-half">
-                <li ng-repeat="b in villa.standard_amenities">
-                    {{ b.name }}
-                </li>
+        <div class=""> 
+            <p class="h6">Selected amenities</p>
+            <ul class="list-unstyled ">
+                <li ng-repeat="a in villa.property_amenities">{{ a.strName }}</li>
             </ul>
         </div>
     </div>
 </div>
+
 
