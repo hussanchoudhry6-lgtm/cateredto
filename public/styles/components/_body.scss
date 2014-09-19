@@ -12,18 +12,31 @@ body {
     #content {
         position: relative;
         margin-bottom: 100px;
-        background: url('../images/masthead.jpg');
         background-color: #FFF;
-        background-repeat: no-repeat;
-        background-size: contain;
-        background-position-y: -110px;
-
+        overflow: hidden;
+        z-index: 0;
         @include box-shadow(0px 0px 38px 5px rgba(163,162,161,.9));
 
-        z-index: 0;
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 130%;
+            height: 790px;
+            background: url("../images/masthead.jpg");
+            background-repeat: no-repeat;
+            background-size: contain;
+            background-position-y: -110px;
+            margin: 0 -15px;
+            z-index: -1;
 
-        @media screen and (min-width: $screen-md-min) {
-            background-position-y: 0;
+            @media screen and (max-width: $screen-sm-min - 1) {
+                width: 790px;
+            }
+
+            @media screen and (max-width: $screen-md-min - 1) {
+                height: 400px;
+            }
         }
 
         > div {
@@ -47,8 +60,18 @@ body {
                 filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#00ffffff', endColorstr='#ffffff',GradientType=0 ); /* IE6-9 */
                 z-index: -1;
 
+                @media screen and (max-width: $screen-lg-min - 1) {
+                    top: -140px;
+                    height: 330px;
+                }
+
                 @media screen and (max-width: $screen-md-min - 1) {
-                    top: -270px;
+                    top: -222px;
+                }
+
+                @media screen and (max-width: $screen-sm-min - 1) {
+                    top: -262px;
+                    height: 290px;
                 }
             }
 
@@ -86,6 +109,10 @@ body {
                 position: relative;
                 min-height: 300px;
                 padding-bottom: 10px;
+
+                @media screen and (max-width: $screen-sm-min - 1) {
+                    top: -90px;
+                }
             }
         }
     }
