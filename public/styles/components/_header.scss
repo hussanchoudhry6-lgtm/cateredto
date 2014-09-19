@@ -60,6 +60,19 @@ header {
             float: right;
             width: 470px;
 
+            @media screen and (max-width: $screen-md-min - 1) and (min-width: $screen-sm-min) {
+                float: none;
+                margin: 0 auto;
+                width: 600px;
+
+                ul {
+                    li {
+                        margin-left: 61px !important;
+                    }
+                }
+            }
+
+
             @media screen and (max-width: $screen-sm-min - 1) {
                 position: absolute;
                 top: 36px;
@@ -137,7 +150,7 @@ header {
                     }
 
                     &:first-child {
-                        margin-left: 0;
+                        margin-left: 0 !important;
                     }
                 }
 

@@ -21,7 +21,7 @@ body {
             content: '';
             position: absolute;
             top: 20px;
-            width: 155%;
+            width: 104%;
             height: 790px;
             background: url("../images/masthead.jpg");
             background-repeat: no-repeat;
@@ -30,10 +30,17 @@ body {
             margin: 0 -15px;
             z-index: -1;
 
-            @media screen and (max-width: $screen-md-min - 1) {
-                height: 400px;
+            @media screen and (max-width: $screen-lg-min - 1) {
+                width: 129%;
+                left: -210px;
                 top: 0;
+            }
+
+            @media screen and (max-width: $screen-md-min - 1) {
+                height: 406px;
+                top: -13px;
                 width: 130%;
+                left: 0;
             }
 
             @media screen and (max-width: $screen-sm-min - 1) {
@@ -72,8 +79,8 @@ body {
                 }
 
                 @media screen and (max-width: $screen-sm-min - 1) {
-                    top: -262px;
-                    height: 290px;
+                    top: -360px;
+                    height: 390px;
                 }
             }
 
@@ -112,9 +119,9 @@ body {
                 min-height: 300px;
                 padding-bottom: 10px;
 
-                @media screen and (max-width: $screen-sm-min - 1) {
+                /* @media screen and (max-width: $screen-sm-min - 1) {
                     top: -90px;
-                }
+                } */
             }
         }
     }
