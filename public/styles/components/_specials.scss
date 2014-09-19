@@ -82,6 +82,7 @@
         }
 
         .price {
+            @include font-rate;
             color: $primary;
             text-align: center;
 
@@ -93,10 +94,13 @@
         }
 
         .coupon {
-            margin-top: 10px;
+            margin-top: 5px;
+            padding-top: 5px;
+            border-top: 1px solid lighten($black,50%);
 
             .code {
                 color: $primary;
+                text-transform: uppercase;
             }
         }
 

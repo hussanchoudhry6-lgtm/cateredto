@@ -125,7 +125,7 @@ ul.search-nav {
             display: block;
             text-transform: uppercase;
             border: 1px solid $grey;
-            font-size: 0.7em;
+            font-size: 1em;
             line-height: 1.8;
             background-color: $lightgrey;
             color: $black;
@@ -136,7 +136,7 @@ ul.search-nav {
             }
 
             &.middle {
-                margin: 0 1px 0 3px;
+                margin: 0 3px;
             }
 
             .glyphicon {
