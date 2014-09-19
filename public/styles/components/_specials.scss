@@ -20,8 +20,8 @@
 
 
         &:hover {
-            border-left: 2px solid #EC6C49;
-            border-right: 2px solid #EC6C49;
+            border-left: 2px solid $primary;
+            border-right: 2px solid $primary;
 
             .special-description-text, .villa-description {
                 color: $primary;
@@ -65,7 +65,7 @@
             }
 
             .villa-stats {
-                color: $black !important;
+                color: $primary;
             }
         }
 

@@ -12,7 +12,7 @@ footer {
         small {
             @include font-footer-small;
             margin-top: 15px;
-            color: #EC6C49;
+            color: $primary;
         }
 
         a {
@@ -26,7 +26,7 @@ footer {
     }
 
     #sub-navigation {
-        background: #EC663B;
+        background: $primary;
         margin: 0;
         padding-top: 5px;
         padding-bottom: 5px;
