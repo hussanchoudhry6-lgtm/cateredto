@@ -5,16 +5,20 @@
         margin-bottom: 2rem;
     }
 
-    .angular-google-map-container {
+    #search-map {
         height: 400px;
-
-        .thumbnail-villa {
-            .thumbnail {
-                width: 190px;
-                height: 130px;
-            }
-        }
     }
+
+    // .angular-google-map-container {
+    //     height: 400px;
+
+    //     .thumbnail-villa {
+    //         .thumbnail {
+    //             width: 190px;
+    //             height: 130px;
+    //         }
+    //     }
+    // }
 }
 
 #sort-by {

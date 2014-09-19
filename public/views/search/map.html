@@ -1,12 +1,10 @@
 
 <div class="search-map thumbnail">
-    <google-map center="map.center"
+    <div id="search-map" class="google-map" center="map.center"
                 zoom="map.zoom"
-                bounds="map.bounds"
-                options="map.options"
                 draggable="true">
 
-        <marker ng-repeat="villa in search.results.list"
+        <!-- <marker ng-repeat="villa in search.results.list"
             coords="villa.coords"
             click="villa.showWindow = true; $apply();">
 
@@ -27,7 +25,7 @@
 
             </window>
 
-        </marker>
+        </marker> -->
 
-    </google-map>
+    </div>
 </div>

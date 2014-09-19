@@ -569,11 +569,8 @@ ul.block-controls {
 .search-map.thumbnail {
   width: 100%;
   margin-bottom: 2rem; }
-.search-map .angular-google-map-container {
+.search-map #search-map {
   height: 400px; }
-  .search-map .angular-google-map-container .thumbnail-villa .thumbnail {
-    width: 190px;
-    height: 130px; }
 
 #sort-by > div {
   position: relative;
