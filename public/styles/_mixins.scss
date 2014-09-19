@@ -34,7 +34,7 @@
 
 //------ font mixins ----------------//
 
-@mixin fonts ($font:"Farnham Display Light", $size:1.6rem, $line:$size, $weight:500, $upper:false, $i:normal, $ls:0){
+@mixin fonts ($font:"Farnham Display Light", $size:1.6rem, $line:1.1, $weight:500, $upper:false, $i:normal, $ls:0){
     line-height: $line;
     font-size: $size;
     font-weight: $weight;
@@ -200,7 +200,7 @@
 
 
 @mixin font-villa-name {
-    @include fonts($size:3rem, $ls:0.6px);
+    @include fonts($font:'Farnham Text Semibold',$size:3rem, $ls:0.6px);
 }
 @mixin font-villa-name-amenities {
     @include fonts($size:1.5rem, $line:3rem, $ls:2.4px);

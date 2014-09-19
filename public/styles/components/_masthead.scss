@@ -54,11 +54,11 @@
             .top-wrap {
                 float: left;
                 width: 60%;
+                min-height: 74px;
 
                 #temperature {
                     @include temperature;
                     margin-top: -4px !important;
-                    margin-bottom: 2px !important;
 
                         span {
                             line-height: 1;
@@ -100,6 +100,7 @@
                 float: left;
                 width: 40%;
                 margin-right: 0px !important;
+                min-height: 74px;
 
                 #share {
                     margin-bottom: 6px;
@@ -187,8 +188,8 @@
             }
 
             @media screen and (min-width: $screen-lg-min) {
-                margin-top: 12.6rem;
-                margin-bottom: 4.5rem;
+                margin-top: 17.6rem;
+                margin-bottom: 2.5rem;
             }
 
             small {
