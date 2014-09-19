@@ -1,5 +1,5 @@
 a, button {
-    color: #EC6C49;
+    color: $primary;
     cursor: pointer;
 
     &:hover {
@@ -32,12 +32,8 @@ a, button {
     border: 1px solid transparent;
     @include border-radius(0);
 
-    &.disabled {
+    &.disabled, &[disabled] {
         cursor: default;
-
-        &:hover {
-            background-color: inherit !important;
-        }
     }
 
     &.arrow-left::after, &.arrow-right::after {
@@ -76,7 +72,7 @@ a, button {
     &.white {
         @include font-button-white;
         border-color: $grey;
-        background-color: rgba($white, 0.8);
+        background-color: $white;
         color: $black;
 
         &.active {
@@ -124,7 +120,7 @@ a, button {
             background-color: $primary-dark;
         }
 
-        &.disabled {
+        &.disabled, &[disabled] {
             border-color: $lightgrey;
             background-color: $white;
             color: $grey;
@@ -132,7 +128,7 @@ a, button {
 
             &:hover {
                 border-color: $lightgrey;
-                background-color: $grey;
+                background-color: $white;
             }
         }
     }
@@ -155,6 +151,11 @@ a, button {
             &:hover {
                 border-color: $primary-dark;
                 background-color: $primary-dark;
+            }
+
+            &.disabled:hover {
+                border-color: $primary;
+                background-color: $primary;
             }
 
             .glyphicon  {

@@ -1,6 +1,10 @@
 #masthead {
     position: relative;
 
+    .addthis_button_expanded {
+        display: none !important;
+    }
+
     .logo {
         position: absolute;
         top: 0;
@@ -25,15 +29,22 @@
     #details {
         width: 100%;
         margin-top: 12rem;
-        float: right;
 
         @media screen and (min-width: $screen-sm-min) {
             width: 470px;
             margin-top: 24rem;
+            float: none;
+            margin-left: auto;
+            margin-right: auto;
+            padding-top: 1.2rem;
         }
 
         @media screen and (min-width: $screen-md-min) {
             margin-top: 0;
+            float: right;
+            margin-left: 0;
+            margin-right: 0;
+            padding-top: 0;
         }
 
         .lg {
@@ -50,11 +61,11 @@
             .top-wrap {
                 float: left;
                 width: 60%;
+                min-height: 74px;
 
                 #temperature {
                     @include temperature;
                     margin-top: -4px !important;
-                    margin-bottom: 2px !important;
 
                         span {
                             line-height: 1;
@@ -63,16 +74,22 @@
                     }
 
                 #weather {
-                    width: 33%;
+                    width: 50%;
                     display: inline-block;
                     padding: 0;
                     margin: 0;
+
+                    p.small {
+                        height: 1.2rem;
+                        text-overflow: clip;
+                        overflow: hidden;
+                    }
                 }
 
                 #contacts {
                     @include font-medium;
                     position: relative;
-                    width: 60%;
+                    width: 45%;
                     height: 100%;
                     display: inline-block;
                     vertical-align: top;
@@ -96,6 +113,7 @@
                 float: left;
                 width: 40%;
                 margin-right: 0px !important;
+                min-height: 74px;
 
                 #share {
                     margin-bottom: 6px;
@@ -123,7 +141,7 @@
 
                     &:hover {
                         color: #fff;
-                        background-color: #EC6C49;
+                        background-color: $primary;
                     }
 
                     .icon-crosshair-dims {
@@ -183,7 +201,7 @@
             }
 
             @media screen and (min-width: $screen-lg-min) {
-                margin-top: 12.6rem;
+                margin-top: 16.6rem;
                 margin-bottom: 4.5rem;
             }
 

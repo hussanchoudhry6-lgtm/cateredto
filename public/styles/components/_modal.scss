@@ -14,12 +14,12 @@
         border-radius: 0;
         background: $lightgrey;
 
-        label {
-            width: 22%;
-            margin-top: 7px;
-            text-align: right;
-            margin-right: 10px;
-        }
+        // label {
+        //     width: 22%;
+        //     margin-top: 7px;
+        //     text-align: right;
+        //     margin-right: 10px;
+        // }
 
         .modal-header {
             padding: 0;
@@ -76,21 +76,50 @@
         }
     }
 
-    &.favorites-send {
+    &.cto-modal {
 
         .input-line {
+            position: relative;
             border-bottom: 1px solid $grey;
             margin-bottom: 1rem;
 
-            input {
-                border: none;
-                display: inline;
-                background: transparent;
-                width: 240px;
-                height: auto;
-                margin: 0;
+            label {
+                position: absolute;
+                width: 65px;
+                left: 0;
             }
 
+            .control {
+                display: inline-block;
+                width: 100%;
+                padding-left: 70px;
+
+                input {
+                    width: 100%;
+                    border: none;
+                    display: inline;
+                    background: transparent;
+                    height: auto;
+                    margin: 0;
+                }
+            }
+
+
+            &.small-label {
+                label { width: 50px; }
+                .control { padding-left: 55px; }
+            }
+
+            &.large-label {
+                label { width: 80px; }
+                .control { padding-left: 85px; }
+            }
+        }
+
+        label {
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            cursor: pointer;
         }
 
         textarea {
@@ -102,8 +131,49 @@
             margin-bottom: 0.5rem;
         }
 
+        input:focus, textarea:focus {
+            outline: none;
+        }
+
+        input:-webkit-autofill, textarea:-webkit-autofill {
+            -webkit-box-shadow: 0 0 0 100px $lightgrey inset;
+        }
+
         .bottom-line {
-            font-size: 0.8em;
+            border-bottom: 1px solid $grey;
+            border-top: 1px solid $grey;
+            margin-top: 1rem;
+        }
+
+        .button {
+            margin: 5px 0 0 0;
+        }
+
+        .message {
+            margin: 10px 0 0 0;
+        }
+
+        .asterisk {
+            color: $primary;
+        }
+
+        .social-share {
+            margin: 10px 0 5px;
+
+            h3, .addthis_toolbox {
+                display: inline-block;
+                float: left;
+            }
+
+            h3 {
+                line-height: 32px;
+                font-size: 20px;
+            }
+
+            .addthis_toolbox {
+                margin-left: 10px;
+                height: 32px;
+            }
         }
     }
 }

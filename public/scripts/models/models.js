@@ -1,7 +1,10 @@
 'use strict';
 
 angular.module('restfulResource', ['ngResource'])
-.factory('restfulResource', function($resource) {
+.factory('restfulResource', [
+
+        '$resource',
+function($resource) {
     return function(url, params, actions) {
         var defaultActions = {
             update: {method: 'PUT', isArray: false},
@@ -13,7 +16,7 @@ angular.module('restfulResource', ['ngResource'])
         var resource = $resource(url, params, actions);
         return resource;
     };
-});
+}]);
 
 angular.module('cateredTo')
 .factory('Property', ['restfulResource', function($resource) {
@@ -77,7 +80,14 @@ angular.module('cateredTo')
 .factory('Post', ['restfulResource', function($resource) {
     return $resource(
         '/posts/:id',
-        {id: '@id'}
+        {id: '@id'},
+        {
+            firstSticky: {
+                method: 'GET',
+                url: 'post-first',
+                isArray: false
+            },
+        }
     );
 }]);
 

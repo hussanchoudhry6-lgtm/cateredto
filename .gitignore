@@ -12,3 +12,4 @@ composer.lock
 .sass-cache
 Thumbs.db
 .gitattributes
+node_modules

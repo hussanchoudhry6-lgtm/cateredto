@@ -55,7 +55,12 @@ class PropertyController extends ResourceController
 
         $model->standard_amenities = StandardAmenity::select('name')->get();
 
-        return Response::json($model);
+        $model->global_specials = Special::live()
+                ->where('all_properties', 1)
+                ->basicFields()
+                ->get();
+
+        return $model;
     }
 
     /**

@@ -19,9 +19,30 @@ Route::get('/', function()
 
 ////
 // Startup Info
-Route::get('/startup', function()
+Route::get('startup', function()
 {
-    return StartupInfo::first();
+    $startup = StartupInfo::vague()->first();
+    $startup->weather = Weather::vague()->first();
+    return $startup;
+});
+
+
+Route::get('analytics', function()
+{
+    $script = '';
+    $id = Config::get('app.google_analytics.id');
+    if (!empty($id)) {
+        $script = <<<EOF
+        (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+        m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+        })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+        ga('create', '$id', 'auto');
+EOF;
+    }
+
+    return Response::make($script, 200, ['Content-Type' => 'application/javascript']);
 });
 
 
@@ -81,7 +102,9 @@ Route::resource('posts', 'BlogController', array(
     'only' => array('index', 'show')
 ));
 
-Route::get('/categories', 'BlogController@categories');
+Route::get('post-first', 'BlogController@firstStickyPost');
+
+Route::get('categories', 'BlogController@categories');
 
 
 ////
@@ -94,7 +117,12 @@ Route::resource('pages', 'PageController', array(
 ////
 // Misc (tnc's, policies)
 Route::get('content/{name}', 'ContentController@show');
+
+
+////
+// Contact / Inquiry
 Route::post('contact', 'ContactController@sendContactEmail');
+Route::post('inquiry', 'ContactController@sendInquiryEmail');
 
 
 ////

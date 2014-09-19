@@ -26,6 +26,10 @@ class DatabaseSeeder extends Seeder {
 
 		$this->call('ReviewSeeder');
 		$this->call('RateSeeder');
+		$this->call('SpecialSeeder');
+		$this->call('CustomAmenitySeeder');
+
+		Artisan::call('weather:refresh');
 	}
 
 }

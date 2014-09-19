@@ -3,80 +3,76 @@
 angular.module('cateredTo')
 .controller('IndexCtrl', [
 
-        '$rootScope', 'Loading', 'Alert', 'ErrorHandler', '$modal', 'Search', 'Page', '$window', '$timeout', 'Head', 'StartupInfo',
-function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   Page,   $window,   $timeout,   Head,   StartupInfo)
+        '$rootScope', 'Loading', 'Alert', 'ErrorHandler', '$modal', 'Search', 'Page',
+        '$window', '$timeout', 'Head', 'Details', 'MailingList', 'StartupInfo',
+        '$location',
+
+function($scope,       Loading,   Alert,   ErrorHandler,   $modal,   Search,   Page,
+         $window,   $timeout,   Head,   Details,   MailingList,   StartupInfo,
+         $location)
 {
     function init()
     {
         calcIsMobile();
-
-        if (!localStorage.getItem('cateredTo')) {
-            localStorage.setItem('cateredTo', true);
-            mailingList();
-        }
     }
 
-    $rootScope.head = Head;
-    $rootScope.search = Search;
-    $rootScope.loading = Loading;
-    $rootScope.startupInfo = StartupInfo;
+    $scope.head = Head;
+    $scope.search = Search;
+    $scope.loading = Loading;
+    $scope.details = Details;
+    $scope.mailingList = MailingList;
+    $scope.startupInfo = StartupInfo;
 
-    $rootScope.isHome = false;
-    $rootScope.navCollapsed = true;
+    $scope.isHome = false;
+    $scope.navCollapsed = true;
+    $scope.currentUrl = $location.absUrl();
 
-    $rootScope.details = {
-        checkin: $rootScope.search.args.checkin,
-        checkout: $rootScope.search.args.checkout,
-        intAdults: $rootScope.search.args.adults,
-        intChildren: $rootScope.search.args.children,
-        intNights: 0,
-        missingRequired: function()
-        {
-            return !this.checkin || !this.checkout || !this.intAdults;
-        },
-        minCheckoutDate: function()
-        {
-            return this.checkin ? this.checkin : $rootScope.startupInfo.dMinStartDate;
-        },
-        minSearchCheckoutDate: function()
-        {
-            return $rootScope.search.args.checkin ? $rootScope.search.args.checkin : $rootScope.startupInfo.dMinStartDate;
-        },
-        checkoutPopulate: function()
-        {
-            if (!this.checkout) {
-                this.checkout = this.checkin;
-            }
-        }
-    };
 
 
     Page.query().$promise.then(function(data)
     {
-        $rootScope.pages = data;
+        $scope.pages = data;
     });
 
-    $rootScope.$on('$stateChangeSuccess',
+    $scope.$on('$stateChangeSuccess',
     function(event, toState, toParams, fromState, fromParams)
     {
-        $rootScope.isHome = toState.name == 'home';
+        $scope.isHome = toState.name == 'home';
+
+        // Decide whether to show the mailing list popup
+        MailingList.decideToPopup();
+
+        // Clear any validation errors from previous form submits
         ErrorHandler.clear();
+
+        // If we transition from a search state to villa detail, copy some search critera over to details
+        if (fromState.name == 'villas' || fromState.name == 'villas.map') {
+            $scope.details.checkin = $scope.search.args.checkin;
+            $scope.details.checkout = $scope.search.args.checkout;
+            $scope.details.intAdults = $scope.search.args.adults;
+            $scope.details.intChildren = $scope.search.args.children;
+        }
     });
 
-    $rootScope.$on('$stateChangeError',
+    $scope.$on('$stateChangeError',
     function(event, toState, toParams, fromState, fromParams, error)
     {
-        if (console) console.log('Error changing state', toState, toParams, fromState, fromParams, error);
+        Alert(error);
     });
 
-    $rootScope.$on('alert', function(event, msg)
+    $scope.$on('alert', function(event, msg)
     {
         Alert(msg);
     });
 
-    $rootScope.$on('validation', function(event, messages)
+    $scope.$on('validation', function(event, messages)
     {
         ErrorHandler.setValidationMessages(messages);
+    });
+
+    $scope.$on('$locationChangeSuccess', function(event)
+    {
+        $scope.currentUrl = $location.absUrl();
     });
 
     var lastResize = null;
@@ -93,7 +89,7 @@ function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
 
     function calcIsMobile()
     {
-        $rootScope.isMobile = getWindowWidth() < 768;
+        $scope.isMobile = getWindowWidth() < 768;
     }
 
     function checkLastResize()
@@ -103,7 +99,7 @@ function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
             var time = new Date().getTime();
             if (time - lastResize >= 100) {
                 timeout = null;
-                $rootScope.$broadcast('window.resize');
+                $scope.$broadcast('window.resize');
             } else {
                 timeout = checkLastResize();
             }
@@ -125,14 +121,8 @@ function($rootScope,   Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
         throw 'Unable to get window width.';
     }
 
-    function mailingList()
-    {
-        var modalInstance = $modal.open({
-            templateUrl: 'views/home/mailing-list.html',
-        });
-    }
 
-    $rootScope.prevent = function($event)
+    $scope.prevent = function($event)
     {
         $event.preventDefault();
         $event.stopPropagation();

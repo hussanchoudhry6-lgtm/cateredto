@@ -9,4 +9,10 @@ class StartupInfo extends UniqueRefModel
     protected $fillable = array('id', 'strName', 'dMinStartDate', 'dMaxStartDate', 'intMinStay', 'intMaxstay', 'intMaxBeds');
     protected $hidden = array();
     protected $uniqueKey = array('id');
+
+
+    public function scopeVague($query)
+    {
+        $query->select('strName', 'dMinStartDate', 'dMaxStartDate');
+    }
 }

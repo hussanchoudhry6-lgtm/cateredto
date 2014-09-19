@@ -7,8 +7,8 @@ class Property extends UniqueRefModel
 {
     protected $table = 'properties';
     protected $guarded = array('id');
-    protected $hidden = array('dblLongitude', 'dblLatitude', 'rates', 'hiddenSpecials');
-    protected $appends = array('coords', 'lowestRate', 'dblBeds', 'dblBaths', 'specials_count');
+    protected $hidden = array('dblLongitude', 'dblLatitude', 'rates', 'hiddenSpecials', 'propertySpecials');
+    protected $appends = array('coords', 'lowestRate', 'dblBeds', 'dblBaths');
     protected $uniqueKey = array('strPropId');
 
 
@@ -41,8 +41,8 @@ class Property extends UniqueRefModel
      */
     public function scopeVague($query)
     {
-        $query->select('id', 'strPropId', 'strName', 'slug', 'dblBeds', 'dblBaths', 'intOccu', 'dblLongitude', 'dblLatitude', 'strState', 'strCity', 'strZip', 'strAddress1', 'strAddress2')
-                ->with('firstPic', 'rates');
+        $query->select('properties.id', 'strPropId', 'strName', 'slug', 'dblBeds', 'dblBaths', 'intOccu', 'dblLongitude', 'dblLatitude', 'strDesc')
+                ->with('firstPic', 'rates', 'specialsCount');
     }
 
     /**
@@ -54,6 +54,7 @@ class Property extends UniqueRefModel
             'pictures',
             'floorplan',
             'propertyAmenities',
+            'customAmenities',
             'nonAvailDates',
             'seasonRates',
             'reviews',
@@ -198,7 +199,14 @@ class Property extends UniqueRefModel
 
     public function propertyAmenities()
     {
-        return $this->hasMany('PropertyAmenity');
+        return $this->hasMany('PropertyAmenity')
+                ->select('property_id', 'strName');
+    }
+
+    public function customAmenities()
+    {
+        return $this->hasMany('CustomAmenity')
+                ->select('property_id', 'description');
     }
 
     public function turnDayInfo()
@@ -215,7 +223,8 @@ class Property extends UniqueRefModel
 
     public function specials()
     {
-        return $this->hiddenSpecials();
+        return $this->hiddenSpecials()
+                ->where('all_properties', false);
     }
 
     public function hiddenSpecials()
@@ -223,9 +232,16 @@ class Property extends UniqueRefModel
         return $this->belongsToMany('Special');
     }
 
-    public function getSpecialsCountAttribute()
+    public function propertySpecials()
     {
-        return $this->hiddenSpecials()->count();
+        return $this->hasMany('PropertySpecial');
+    }
+
+    public function specialsCount()
+    {
+        return $this->hasOne('PropertySpecial')
+                ->groupBy('property_id')
+                ->select('property_id', DB::raw('count(*) as count'));
     }
 
     public function favorite()

@@ -2,6 +2,7 @@
 
 angular.module('cateredTo')
 .factory('Countries', [
+
         '$filter',
 function($filter)
 {
@@ -257,5 +258,5 @@ function($filter)
         {"a2": "ZW", "name": "Zimbabwe"}
     ];
 
-    return $filter('orderBy')(countries, '-name', false);
+    return $filter('orderBy')(countries, 'name', false);
 }]);

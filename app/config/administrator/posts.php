@@ -109,12 +109,12 @@ return array(
             'name_field' => 'name',
             'sort_field' => 'name',
         ),
-//        'images' => array(
-//            'title' => 'Images',
-//            'type' => 'relationship',
-//            'name_field' => 'name',
-//            'sort_field' => 'name',
-//        ),
+        // 'images' => array(
+        //     'title' => 'Images',
+        //     'type' => 'relationship',
+        //     'name_field' => 'name',
+        //     'sort_field' => 'name',
+        // ),
         // 'link_text' => array(
         //     'title' => 'Link Text',
         //     'type' => 'text',
@@ -125,10 +125,10 @@ return array(
         //     'type' => 'text',
         //     'visible' => Config::get('laravel-blog::link.show'),
         // ),
-        // 'is_sticky' => array(
-        //     'title' => 'Is sticky?',
-        //     'type' => 'bool',
-        // ),
+        'is_sticky' => array(
+            'title' => 'Is sticky?',
+            'type' => 'bool',
+        ),
         // 'in_rss' => array(
         //     'title' => 'In RSS Feed?',
         //     'type' => 'bool',

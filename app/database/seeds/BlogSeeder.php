@@ -5,6 +5,7 @@ class BlogSeeder extends Seeder
     public function run()
     {
         DB::table('fbf_blog_posts')->truncate();
+        DB::table('category_post')->truncate();
 
         $posts = <<<EOF
 INSERT INTO `fbf_blog_posts` (`id`, `title`, `main_image`, `main_image_alt`, `main_image_orientation`, `you_tube_video_id`, `summary`, `content`, `link_text`, `link_url`, `in_rss`, `is_sticky`, `slug`, `page_title`, `meta_description`, `meta_keywords`, `status`, `published_date`, `created_at`, `updated_at`, `deleted_at`)

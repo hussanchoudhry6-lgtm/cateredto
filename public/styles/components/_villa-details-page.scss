@@ -29,6 +29,66 @@
     }
 }
 
+.specials-controls {
+
+    .selected-special {
+        font-size: 1.8rem;
+
+        .cancel {
+            cursor: pointer;
+            font-size: 2.8rem;
+            margin-left: 15px;
+
+            &:hover {
+                color: $primary;
+            }
+        }
+    }
+
+    .special-summary {
+        position: relative;
+        font-size: 1.5rem;
+        cursor: pointer;
+
+        &:hover {
+            color: $primary;
+        }
+
+        img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 33px;
+            height: 47px;
+        }
+
+        .text {
+            min-height: 47px;
+            padding-left: 40px;
+            padding-right: 20px;
+
+            .price {
+                 @include font-rate;
+            }
+
+            .arrival {
+                font-size: 1.2rem;
+                letter-spacing: 0.1px;
+                color: $primary;
+                text-transform: uppercase;
+            }
+        }
+
+        .check {
+            position: absolute;
+            font-size: 1.8rem;
+            top: 50%;
+            right: 5px;
+            margin-top: -0.9rem;
+        }
+    }
+}
+
 #villa-rate {
 
     span {
@@ -59,6 +119,28 @@
     }
 }
 
+.villa-name {
+    @include font-villa-name;
+    display: inline-block;
+}
+
+.villa-stats {
+    @include font-villa-name-amenities;
+    display: inline-block;
+
+    span {
+        padding: 1px 10px;
+        border-left: 1px solid $black;
+
+        &:first-child {
+            border: none;
+
+            @media screen and (max-width: $screen-sm-min - 1) {
+                padding-left: 0;
+            }
+        }
+    }
+}
 
 .villa-details-page {
 
@@ -66,29 +148,6 @@
         height: 160px;
     }
 
-    .villa-name {
-        @include font-villa-name;
-        display: inline-block;
-        margin-right: 20px;
-    }
-
-    .villa-stats {
-        @include font-villa-name-amenities;
-        display: inline-block;
-
-        span {
-            padding: 1px 10px;
-            border-left: 1px solid $black;
-
-            &:first-child {
-                border: none;
-
-                @media screen and (max-width: $screen-sm-min - 1) {
-                    padding-left: 0;
-                }
-            }
-        }
-    }
 
     .content-container.main {
         width: 100%;
@@ -126,14 +185,10 @@
                 color: $white;
                 text-align: center;
                 padding: 0 10px;
-                border-color: transparent;
-                border-style: solid;
-                border-width: 1px;
+                border-left: 1px solid lighten($primary, 10%);
 
                 &.active {
                     background-color: $primary-dark;
-                    border-left-color: $white;
-                    border-right-color: $white;
                 }
             }
         }
@@ -232,6 +287,11 @@
                     position: relative;
                     top: -2px;
                     margin-right: 5px;
+                    padding: 14px;
+
+                    div {
+                        border-width: 1.6rem;
+                    }
                 }
             }
         }

@@ -1,14 +1,158 @@
-.special {
-    margin: 20px 0;
+.specials-page {
 
-    .thumbnail {
-        margin-right: 20px;
-        width: 190px;
-        height: 130px;
+    .special-text {
+        font-size: 1.5rem;
+        margin: 20px 0 40px;
+        max-width: 640px;
     }
 
-    > span {
-        display: inline-block;
+    .back-to-specials {
+        width: 220px;
+        text-align: center;
+        margin-bottom: 20px;
     }
 
+    .special {
+        cursor: pointer;
+        border-left: 2px solid transparent;
+        border-right: 2px solid transparent;
+        padding: 3px 5px;
+
+
+        &:hover {
+            border-left: 2px solid $primary;
+            border-right: 2px solid $primary;
+
+            .special-description-text, .villa-description {
+                color: $primary;
+            }
+        }
+
+        margin: 20px 0 50px;
+        color: $black;
+
+        @media screen and (min-width: $screen-sm-min) {
+            margin: 20px 0;
+        }
+
+        a {
+            color: $black;
+        }
+
+        .thumbnail {
+            margin-right: 20px;
+            height: 180px;
+            max-width: 335px;
+
+            @media screen and (min-width: $screen-sm-min) {
+                height: 100px;
+            }
+
+            @media screen and (min-width: $screen-md-min) {
+                height: 130px;
+            }
+        }
+
+
+        .special-description {
+            position: relative;
+            height: 130px;
+            padding-bottom: 10px;
+            overflow: hidden;
+
+            .special-heading {
+                text-transform: capitalize;
+            }
+
+            .villa-stats {
+                color: $primary;
+            }
+        }
+
+        @media screen and (min-width: $screen-lg-min) {
+
+            .thumbnail {
+                width: 210px;
+                height: 140px;
+            }
+
+            .special-description {
+                height: 140px;
+            }
+        }
+
+        .price {
+            @include font-rate;
+            color: $primary;
+            text-align: center;
+
+            .block-sm {
+                display: inline;
+                @media screen and (min-width: $screen-sm-min) { display: block; }
+                @media screen and (min-width: $screen-md-min) { display: inline; }
+            }
+        }
+
+        .coupon {
+            margin-top: 5px;
+            padding-top: 5px;
+            border-top: 1px solid lighten($black,50%);
+
+            .code {
+                color: $primary;
+                text-transform: uppercase;
+            }
+        }
+
+        .save {
+            line-height: 1.5rem;
+            font-size: 1.3rem;
+            color: $white;
+            margin-top: 5px;
+            padding: 5px;
+            background: $primary;
+            display: block;
+            text-align: center;
+        }
+
+        .price-save-wrap {
+            display: block;
+            @include vertical-align-center;
+        }
+
+        .price-save-col {
+            height: 140px;
+        }
+
+        .villa-description {
+            white-space: pre-line;
+        }
+
+        /**
+         * Fix the specials listing page on mobile
+         */
+        @media screen and (max-width: $screen-md-min - 1) {
+            &.special-only .special-description {
+                height: auto;
+            }
+        }
+
+        @media screen and (max-width: $screen-sm-min - 1) {
+            .villa-name {
+                margin-top: 10px;
+            }
+
+            .price-save-col {
+                height: auto;
+
+                .price-save-wrap {
+                    @include vertical-align-cancel;
+                }
+
+                .price {
+                    text-align: left;
+                }
+            }
+        }
+    }
 }

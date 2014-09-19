@@ -7,7 +7,7 @@ class Post extends Fbf\LaravelBlog\Post
     protected $appends = ['links', 'navigation'];
 
 
-    use SoftDeletingTrait;
+    // use SoftDeletingTrait;
 
 
     public static function boot()
@@ -67,6 +67,7 @@ class Post extends Fbf\LaravelBlog\Post
 	{
 		$post = static::live()
                 ->where('id', '>', $currentPostId)
+                ->orderBy('id', 'asc')
                 ->first();
 
 		if ($post) {
@@ -80,6 +81,7 @@ class Post extends Fbf\LaravelBlog\Post
 	{
         $post = static::live()
                 ->where('id', '<', $currentPostId)
+                ->orderBy('id', 'desc')
                 ->first();
 
 		if ($post) {

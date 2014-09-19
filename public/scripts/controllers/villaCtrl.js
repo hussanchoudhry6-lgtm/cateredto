@@ -23,14 +23,36 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
     };
 
     $scope.saved = false;
+    $scope.inquirySent = false;
+
+    $scope.monthOffset = 0;
     $scope.today = new Date();
     $scope.today.setHours(12, 0, 0);
-    $scope.monthOffset = 0;
+
 
     $scope.openFloorplan = function (argument) {
         var modalInstance = $modal.open({
             templateUrl: 'views/villa/floorplan.html',
             scope: $scope
+        });
+    }
+
+    $scope.openInquiryForm = function (argument) {
+        var modalInstance = $modal.open({
+            windowClass: 'cto-modal',
+            templateUrl: 'views/villa/send-inquiry.html',
+            controller: 'SendInquiryCtrl',
+            resolve: {
+                villaName: function()
+                {
+                    return $scope.villa.strName;
+                }
+            }
+        });
+
+        modalInstance.result.then(function()
+        {
+            $scope.inquirySent = true;
         });
     }
 
@@ -60,6 +82,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
         booking.intNights   = $scope.details.intNights;
         booking.intAdults   = $scope.details.intAdults;
         booking.intChildren = $scope.details.intChildren;
+        booking.strPromotionCode = $scope.details.strPromotionCode;
 
         return booking.$create(
             function()
@@ -104,6 +127,25 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
         var d = $scope.details;
         d.strCheckIn = $filter('date')(d.checkin, "MM/dd/yyyy");
         d.intNights = daysBetween(d.checkin, d.checkout);
+
+        removeUnavailablePromotionCode();
+    }
+
+    function removeUnavailablePromotionCode()
+    {
+        var d = $scope.details;
+        if (!d.strPromotionCode) {
+            return;
+        }
+
+        var specials = villa.specials.concat(villa.global_specials);
+        for (var i = 0; i < specials.length; i++) {
+            if (d.strPromotionCode == specials[i].coupon) {
+                return;
+            }
+        }
+
+        d.strPromotionCode = null;
     }
 
     $scope.$on('day.click', function(event, data)

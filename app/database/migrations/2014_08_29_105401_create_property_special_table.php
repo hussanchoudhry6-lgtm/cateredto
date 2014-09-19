@@ -16,6 +16,7 @@ class CreatePropertySpecialTable extends Migration {
 		{
 			$table->increments('id');
 			$table->integer('property_id');
+			$table->integer('name');
 			$table->integer('special_id');
 			$table->timestamps();
 

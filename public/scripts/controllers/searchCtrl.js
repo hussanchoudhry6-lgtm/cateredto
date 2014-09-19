@@ -3,18 +3,16 @@
 angular.module('cateredTo')
 .controller('SearchCtrl', [
 
-        '$scope', '$state', 'options', 'Search',
-function($scope,   $state,   options,   Search) {
+        '$scope', '$state', 'options', 'Search', 'properties',
+function($scope,   $state,   options,   Search,   properties) {
 
     function init()
     {
-        $scope.search.updateResults();
-
         var state = ($state.current.name !== 'villas') ;
         mapState(state, true);
     }
 
-
+    Search.results.list = properties;
     $scope.options = options;
 
     $scope.head.set({

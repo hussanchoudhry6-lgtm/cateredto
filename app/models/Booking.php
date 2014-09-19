@@ -1,6 +1,7 @@
 <?php
 
 use Designwerk\Common\ValidationException;
+use Illuminate\Support\MessageBag;
 
 class Booking extends Eloquent
 {
@@ -195,39 +196,40 @@ class Booking extends Eloquent
         $this->save();
     }
 
-    public function checkForAutomaticPromotions()
+    public function checkForAutomaticPromotions(DateTime $bookDate)
     {
-        $promotions = Config::get('promotions');
-        foreach ($promotions as $deal) {
-            if (empty($deal['auto'])) {
+        $list = Special::live()
+                ->with('properties')
+                ->get();
+
+        foreach ($list as $special) {
+            if (empty($special['auto'])) {
                 continue;
             }
 
-            $func = $deal['applicable'];
-            if ($func($this)) {
-                $this->attributes['strPromotionCode'] = $deal['code'];
+            $reason = $special->invalidReason($this->property->id, $bookDate, DateTime::createFromFormat('m/d/Y', $this->strCheckIn));
+            if (!$reason) {
+                $this->strPromotionCode = $special->coupon;
+                break;
             }
         }
     }
 
-    public function checkPromotionIsValid()
+    public function checkSpecialIsInvalid(DateTime $bookDate)
     {
-        if (empty($this->attributes['strPromotionCode'])) {
-            return true;
+        if (empty($this->strPromotionCode)) {
+            return false;
         }
 
-        $promotions = Config::get('promotions');
-        foreach ($promotions as $deal) {
-            if ($this->attributes['strPromotionCode'] == $deal['code']) {
-                $func = $deal['applicable'];
-                if (!$func($this)) {
-                    $this->attributes['strPromotionCode'] = '';
-                    return false;
-                }
-            }
+        $special = Special::where('coupon', $this->strPromotionCode)
+                ->first();
+
+        // If the coupon isn't in our database, allow it (the API will check it instead)
+        if (!$special) {
+            return false;
         }
 
-        return true;
+        return $special->invalidReason($this->property->id, $bookDate, DateTime::createFromFormat('m/d/Y', $this->strCheckIn));
     }
 
     public function property()

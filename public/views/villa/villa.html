@@ -6,7 +6,7 @@
         <p class="villa-stats"><span>{{ villa.dblBeds }} BED</span><span>{{ villa.dblBaths }} BATH</span><span>SLEEPS {{ villa.intOccu }}</span></p>
     </div>
 
-    <div class="col-md-4 col-md-push-8">
+    <div class="col-lg-4 col-lg-push-8 col-md-5 col-md-push-7">
         <div class="component push-bottom">
             <ul class="search-nav">
                 <li>
@@ -87,7 +87,26 @@
             </ul>
         </div>
 
+        <div class="specials-controls" ng-if="villa.specials.length || villa.global_specials.length">
+            <h2>Villa Specials</h2>
+            <div class="orange-border left right push-bottom">
+                <div class="special-summary tickbox clearfix" ng-repeat="s in villa.specials.concat(villa.global_specials)"
+                        ng-class="{'push-bottom-half': !$last}" ng-click="details.toggleCoupon(s.coupon);"
+                        title="{{ s.description }}">
+                    <img src="/images/special_banner.png">
+                    <div class="text">
+                        <div class="price" ng-if="s.type == 'percent'">{{ s.amount }}% <small>off</small></div>
+                        <div class="price" ng-if="s.type == 'fixes'">${{ s.amount }} <small>off</small></div>
+                        <div>{{ s.title }}</div>
+                        <div class="arrival">Arrival <b>{{ s.arrival_from | date:'MM/dd/yyyy' }}</b> to <b>{{ s.arrival_thru | date:'MM/dd/yyyy' }}</b></div>
+                    </div>
+                    <span class="check" ng-class="{checked: details.isCouponSelected(s.coupon)}"></span>
+                </div>
+            </div>
+        </div>
+
         <ul class="block-controls clearfix">
+
             <li class="wide" ng-hide="villa.favorite">
                 <a class="button grey" ng-click="saveFavorite()">
                     <span class="glyphicon glyphicon-heart"></span>
@@ -100,26 +119,37 @@
                     Property Saved
                 </a>
             </li>
+
             <li class="wide push-bottom">
                 <a class="button grey" ui-sref="favorites">
                     <span class="glyphicon glyphicon-th-list"></span>
                     View all saved
                 </a>
             </li>
-            <li class="wide push-bottom">
-                <a class="button grey">
+
+            <li class="wide push-bottom" ng-hide="inquirySent">
+                <a class="button grey" ng-click="openInquiryForm()">
                     <span class="glyphicon glyphicon-envelope"></span>
                     Send Inquiry
                 </a>
             </li>
+            <li class="wide push-bottom" ng-show="inquirySent">
+                <a class="button grey toggled disabled">
+                    <span class="glyphicon glyphicon-envelope"></span>
+                    Inquiry Sent
+                </a>
+            </li>
+
         </ul>
     </div>
 
-    <div class="col-md-8 col-md-pull-4">
+    <div class="col-lg-8 col-lg-pull-4 col-md-7 col-md-pull-5"> 
 
         <div ng-if="!isMobile">
             <!-- main villa picture -->
-            <picture src="selected.picture.largeURL" class="main push-bottom-half unclickable"></picture>
+            <picture src="selected.picture.largeURL" class="main push-bottom-half unclickable"
+                    has-special="villa.specials.length">
+            </picture>
 
             <!-- picture browser -->
             <feed class="push-bottom" slide-width="170">

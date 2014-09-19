@@ -13,6 +13,7 @@
     chown -R cateredto-dev:cateredto-dev app/storage
     chown -R cateredto-dev:cateredto-dev public/uploads
 
+    /usr/local/bin/composer self-update
     composer dumpautoload
     composer update
     composer dumpautoload
@@ -33,6 +34,7 @@
     chown -R cateredto-dev:cateredto-dev app/storage
     chown -R cateredto-dev:cateredto-dev public/uploads
 
+    /usr/local/bin/composer self-update
     composer dumpautoload
     composer update
     composer dumpautoload

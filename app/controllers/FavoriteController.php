@@ -102,8 +102,6 @@ class FavoriteController extends ResourceController
 
 	public function send()
 	{
-		$url = Input::get('url');
-
 		$input = Input::all();
 		$rules = [
 			'to' => 'required|email',
@@ -123,14 +121,9 @@ class FavoriteController extends ResourceController
 			throw new AlertException(implode("\n", $messages));
 		}
 
-		Mail::send(['text' => 'email.favorites'], [
-			'url' => $input->url,
-			'content' => $input->content,
-			'from' => $input->from,
-		],
-		function($email) use ($input)
+		Mail::send(['text' => 'email.favorites'], $input, function($email) use ($input)
 		{
-			$email->to($input->to)->subject($input->subject);
+			$email->to($input['to'])->subject($input['subject']);
 		});
 
 		return Response::make('Email sent');

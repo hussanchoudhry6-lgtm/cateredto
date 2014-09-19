@@ -12,7 +12,7 @@ footer {
         small {
             @include font-footer-small;
             margin-top: 15px;
-            color: #EC6C49;
+            color: $primary;
         }
 
         a {
@@ -25,25 +25,36 @@ footer {
         }
     }
 
-    #sub-navigation {
-        background: #EC663B;
-        margin: 0;
-        padding-top: 5px;
-        padding-bottom: 5px;
-        text-align: right;
+    .footer-wrap {
+        background: $primary;
 
-        li {
-            border-left: 1px solid white;
-            padding: 1px 10px;
+        ul {
+            display: inline-block;
             margin: 0;
+            padding-top: 5px;
+            padding-bottom: 5px;
 
-            a {
-                @include font-footer-links;
-                color: white;
+            li {
+                border-left: 1px solid white;
+                padding: 1px 10px;
+                margin: 0;
+
+                a {
+                    @include font-footer-links;
+                    color: white;
+                }
+
+                &:first-child {
+                    border: none;
+                }
             }
 
-            &:first-child {
-                border: none;
+            &#footer-nav {
+                float: right;
+            }
+
+            &#footer-social {
+                float: left;
             }
         }
     }

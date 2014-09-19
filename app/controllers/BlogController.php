@@ -43,11 +43,24 @@ class BlogController extends ResourceController
                 ->offset(($page - 1) * $perPage)
                 ->get();
 
-        if (in_array($scope, ['home'])) {
+        if (in_array($scope, ['home']) || in_array($scope, ['blog']) ) {
             $this->truncateField($results, 'summary', 100);
         }
 
         return $results;
+    }
+
+    public function firstStickyPost()
+    {
+        $post = Post::blog()
+                ->where('is_sticky', '=', 1)
+                ->first();
+
+        if (empty($post)) {
+            $post = Post::blog()->first();
+        }
+
+        return $post;
     }
 
     public function categories()

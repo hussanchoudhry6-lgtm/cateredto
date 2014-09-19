@@ -12,3 +12,5 @@
 */
 
 Artisan::add(new ApplyChangeLog());
+Artisan::add(new RefreshLastMinuteSpecial());
+Artisan::add(new RefreshWeather());

@@ -54,7 +54,7 @@
             <th>Due</th>
         </tr>
         <tr ng-repeat="p in booking.payments">
-            <td>{{booking.payments.length == 2 && $index == 1 ? 'Deposit' : 'Balance'}}</td>
+            <td>{{booking.payments.length == 2 && $index == 0 ? 'Deposit' : 'Balance'}}</td>
             <td>${{p.dblAmount | number : 2}}</td>
             <td>{{p.dtDuedate | date : 'MM/dd/yyyy'}}</td>
         </tr>

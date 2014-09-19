@@ -32,9 +32,9 @@ function($scope,   favorites,   $modal,   $http,   $q)
         var modalInstance = $modal.open({
             templateUrl: 'views/favorites/share.html',
             controller: 'FavoriteModalCtrl',
-            windowClass: 'favorites-send',
+            windowClass: 'cto-modal',
             resolve: {
-                shareUrl: function($http)
+                shareUrl: ['$http', function($http)
                 {
                     return $http({
                         url: '/favorites-url',
@@ -45,7 +45,7 @@ function($scope,   favorites,   $modal,   $http,   $q)
                     {
                         return response.data;
                     });
-                }
+                }]
             }
         });
     }
@@ -55,8 +55,8 @@ function($scope,   favorites,   $modal,   $http,   $q)
 angular.module('cateredTo')
 .controller('FavoriteModalCtrl', [
 
-        '$scope', '$modalInstance', '$http', 'shareUrl',
-function($scope,   $modalInstance,   $http,   shareUrl)
+        '$scope', '$modalInstance', '$http', 'shareUrl', '$timeout',
+function($scope,   $modalInstance,   $http,   shareUrl,   $timeout)
 {
     $scope.email = {
         to: null,
@@ -78,4 +78,11 @@ function($scope,   $modalInstance,   $http,   shareUrl)
     $scope.cancel = function () {
         $modalInstance.dismiss('cancel');
     };
+
+    $scope.makeShareToolbox = function()
+    {
+        addthis.toolbox('#favorite_share_toolbox', null, {
+            url: shareUrl
+        });
+    }
 }]);

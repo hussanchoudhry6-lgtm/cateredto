@@ -3,6 +3,7 @@
 use Designwerk\Common\ResourceController;
 use Designwerk\Common\ValidationException;
 use Designwerk\Common\AlertException;
+use Illuminate\Support\MessageBag;
 
 class BookingController extends ResourceController
 {
@@ -24,7 +25,12 @@ class BookingController extends ResourceController
             throw new AlertException($msg);
         }
 
-        $booking->checkForAutomaticPromotions();
+        if (empty($booking->strPromotionCode)) {
+            $booking->checkForAutomaticPromotions(new Datetime());
+        }
+        else {
+            $this->validateSpecial($booking);
+        }
 
         $booking->fetchQuote();
         Session::set('booking_id', $booking->id);
@@ -46,6 +52,7 @@ class BookingController extends ResourceController
         $booking = $this->getBookingForUpdate($id);
 
         $booking->strPromotionCode = Input::get('strPromotionCode');
+        $this->validateSpecial($booking);
         $booking->fetchQuote();
 
         return $this->show($booking->id);
@@ -100,7 +107,7 @@ class BookingController extends ResourceController
     protected function getBookingForUpdate($id)
     {
         if ($id != Session::get('booking_id')) {
-            return Response::make("Invalid booking ID. Your session may have expired, please try again.", 400);
+            throw new AlertException('Invalid booking ID. Your session may have expired, please try again.');
         }
 
         $booking = Booking::findOrFail($id);
@@ -109,6 +116,14 @@ class BookingController extends ResourceController
         }
 
         return $booking;
+    }
+
+    protected function validateSpecial($booking)
+    {
+        $reason = $booking->checkSpecialIsInvalid(new DateTime());
+        if ($reason) {
+            throw new AlertException('Invalid promotion: ' . $reason);
+        }
     }
 
     // protected function validator(array $input, array $only=null)

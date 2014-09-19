@@ -29,6 +29,14 @@ return array(
 
 	'url' => 'http://localhost',
 
+	'google_analytics' => [
+		'id' => '',
+	],
+
+	'weather' => [
+		'url' => 'https://api.forecast.io/forecast/e251af9e830b883d79ff09a3911c4647/18.329808,-64.793861',
+	],
+
 	/*
 	|--------------------------------------------------------------------------
 	| Application Timezone

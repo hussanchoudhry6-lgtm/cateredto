@@ -3,10 +3,11 @@
 angular.module('cateredTo')
 .controller('BlogDetailCtrl', [
 
-        '$scope', 'post', '$sce', '$http',
-function($scope,   post,   $sce,   $http)
+        '$scope', 'post', 'recent', '$sce', '$http',
+function($scope,   post,   recent,   $sce,   $http)
 {
     $scope.post = post;
+    $scope.recent = recent;
     $scope.post.trustedHtml = $sce.trustAsHtml(post.content);
 
     $scope.head.set({

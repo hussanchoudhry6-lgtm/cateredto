@@ -1,19 +1,42 @@
-<div class="row">
-    <div class="col-md-12">
-        <a href="{{ previous }}" ng-if="previous">&laquo; Previous</a>
-        <a href="{{ next }}" ng-if="next">Next &raquo;</a>
-    </div>
-</div>
-<div class="row thumbnail-blog">
-    <div class="col-sm-3 thumbnail">
-        <a><img ng-src="{{post.links.thumb}}" /></a>
-    </div>
-    <div class="col-sm-9 wrap">
-        <time class="date">{{post.published_date}}</time>
-        <h4>{{post.title}}</h4>
-        <h5>{{post.summary}}</h5>
-        <div class="description" ng-bind-html="post.trustedHtml"></div>
+
+<div id="blog-details" class="row thumbnail-blog">
+    <div class="col-lg-8 col-md-10 wrap">
+
+        <div ng-hide="recent" class="push-bottom-half clearfix">
+            <a class="prev button white small" ui-sref="blog.detail({slug: post.navigation.previous})" ng-if="previous"><i class="glyphicon glyphicon-chevron-left"></i>Prev</a>
+            <a class="next button white small" ui-sref="blog.detail({slug: post.navigation.next})" ng-if="next">Next<i class="glyphicon glyphicon-chevron-right"></i></a>
+        </div>
+
+        <time ng-hide="recent" class="date">{{post.published_date | limitTo:10 | date : 'MM.dd.yyyy' }}</time>
+        <h4 class="push-bottom-half">{{post.title}}</h4>
+
+        <div class="thumbnail push-bottom-half">
+            <a ui-sref="blog.detail({slug: post.slug})"><img ng-src="{{post.links.image}}" /></a>
+        </div>
+
+        <h5 ng-show="recent" class="push-bottom-half">{{post.summary}}</h5>
+        <div class="description push-bottom clearfix" ng-hide="recent" ng-bind-html="post.trustedHtml"></div>
+        <a ng-show="recent" class="read-more" ui-sref="blog.detail({slug: post.slug})">Read more</a>
     </div>
 </div>
 
+<!-- Blog listings -->
+<div ng-show="recent" class="expanded-row col-md-pull-4">
+
+    <h2 class="sub-heading">Recent blog posts</h2>
+    <div class="row">
+        <div class="col-sm-4 thumbnail-blog push-bottom" ng-repeat="post in recent">
+            <div class="row">
+                <div class="col-md-6 col-sm-12 col-xs-6 thumbnail-column push-bottom-half" ng-class="post.main_image_orientation">
+                    <picture src="post.links.thumb" ui-sref="blog.detail({slug: post.slug})"></picture>
+                </div>
+                <div class="col-md-6 col-sm-12 col-xs-6 text-column">
+                    <h4>{{post.title}}</h4>
+                    <h5>{{post.summary}}</h5>
+                    <a class="read-more" ui-sref="blog.detail({slug: post.slug})">Read more</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 

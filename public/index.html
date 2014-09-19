@@ -8,7 +8,6 @@
         <meta name="keywords" content="{{ head.keywords }}">
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
         <link rel="icon" href="favicon.ico" type="image/x-icon">
-        <link rel="stylesheet" type="text/css" href="components/ng-tags-input/ng-tags-input.min.css">
         <link rel="stylesheet" type="text/css" href="styles/main.css">
         <!-- Webtype -->
         <link href="//cloud.webtype.com/css/6692c1c3-416c-4d84-99c5-b5c192e34e6d.css" rel="stylesheet" type="text/css" />
@@ -19,6 +18,7 @@
         <meta property="og:site_name" content="Catered To Vacation Homes" />
         <meta property="og:title" content="{{ (head.title) ? head.title : 'Catered To Vacation Homes' }}" />
         <meta property="og:url" content="{{ head.ogUrl }}" />
+        <meta property="og:type" content="website" />
         <meta property="og:image" content="{{ head.ogImage }}" />
         <meta property="og:description" content="{{ head.description }}" />
     </head>
@@ -44,96 +44,30 @@
         </section>
         <!-- header content footer ends -->
 
+        <!-- Google Analytics -->
+        <script type="text/javascript" src="/analytics"></script>
+        <!-- End Google Analytics -->
 
-        <script type="text/javascript">
-            document.onkeypress = function(e)
+        <script>
+            (function(d, s, id) {
+              var js, fjs = d.getElementsByTagName(s)[0];
+              if (d.getElementById(id)) {return;}
+              js = d.createElement(s); js.id = id;
+              js.src = "//s7.addthis.com/js/300/addthis_widget.js#pubid=ra-541964386990f157";
+              fjs.parentNode.insertBefore(js, fjs);
+            }(document, 'script', 'addthis-jssdk'));
+
+            var addthis_share =
             {
-                e = e || window.event;
-                var charCode = e.charCode || e.keyCode;
-                if (charCode != 92) { // backslash \
-                    return;
+                templates: {
+                    twitter: '{{title}} {{url}} via @cateredtostjohn #stjohn #usvi',
                 }
-
-                var links = document.getElementsByTagName("link");
-                var time = new Date().getTime();
-                for (var i = 0; i < links.length;i++) {
-                    var link = links[i];
-                    if (link.rel === "stylesheet") {
-                        link.href += "?" + time;
-                    }
-                }
-            };
+            }
         </script>
 
-        <!-- fontdeck fonts script -->
-        <script type="text/javascript">
-            // WebFontConfig = { fontdeck: { id: '46210' } };
-
-            // (function() {
-            //   var wf = document.createElement('script');
-            //   wf.src = ('https:' == document.location.protocol ? 'https' : 'http') +
-            //   '://ajax.googleapis.com/ajax/libs/webfont/1/webfont.js';
-            //   wf.type = 'text/javascript';
-            //   wf.async = 'true';
-            //   var s = document.getElementsByTagName('script')[0];
-            //   s.parentNode.insertBefore(wf, s);
-            // })();
-        </script>
-        <!-- fontdeck fonts script ends -->
-
-        <script type="text/javascript" src="components/angular/angular.js"></script>
-        <script type="text/javascript" src="components/angular-ui-router/release/angular-ui-router.js"></script>
-        <script type="text/javascript" src="components/angular-ui/build/angular-ui.js"></script>
-        <script type="text/javascript" src="components/angular-bootstrap/ui-bootstrap-tpls.js"></script>
-        <script type="text/javascript" src="components/angular-resource/angular-resource.js"></script>
-        <script type="text/javascript" src="components/angular-touch/angular-touch.min.js"></script>
-
-        <script type="text/javascript" src="components/dw-ng-commons/src/app.js"></script>
-        <script type="text/javascript" src="components/dw-ng-commons/src/services/alert.js"></script>
-        <script type="text/javascript" src="components/dw-ng-commons/src/services/confirm.js"></script>
-        <script type="text/javascript" src="components/dw-ng-commons/src/services/errorHandler.js"></script>
-        <script type="text/javascript" src="components/dw-ng-commons/src/services/loading.js"></script>
-        <script type="text/javascript" src="components/dw-ng-commons/src/services/dwHttpInterceptor.js"></script>
-        <script type="text/javascript" src="components/dw-ng-commons/src/directives/formGroup.js"></script>
-        <script type="text/javascript" src="components/ng-tags-input/ng-tags-input.min.js"></script>
-
-        <script type="text/javascript" src='//maps.googleapis.com/maps/api/js?sensor=false'></script>
-        <script type="text/javascript" src='components/lodash/dist/lodash.underscore.min.js'></script>
-        <script type="text/javascript" src='components/angular-google-maps/dist/angular-google-maps.js'></script>
-        <script type="text/javascript" src="components/angular-seo/angular-seo.js"></script>
-
-        <!-- ANGULAR APP -->
-        <script type="text/javascript" src="scripts/app.js"></script>
-
-        <script type="text/javascript" src="scripts/controllers/indexCtrl.js"></script>
-        <script type="text/javascript" src="scripts/controllers/homeCtrl.js"></script>
-        <script type="text/javascript" src="scripts/controllers/searchCtrl.js"></script>
-        <script type="text/javascript" src="scripts/controllers/villaCtrl.js"></script>
-        <script type="text/javascript" src="scripts/controllers/bookingCtrl.js"></script>
-        <script type="text/javascript" src="scripts/controllers/specialsCtrl.js"></script>
-        <script type="text/javascript" src="scripts/controllers/favoriteCtrl.js"></script>
-        <script type="text/javascript" src="scripts/controllers/mapCtrl.js"></script>
-        <script type="text/javascript" src="scripts/controllers/blogCtrl.js"></script>
-        <script type="text/javascript" src="scripts/controllers/blogListCtrl.js"></script>
-        <script type="text/javascript" src="scripts/controllers/blogDetailCtrl.js"></script>
-        <script type="text/javascript" src="scripts/controllers/pageCtrl.js"></script>
-        <script type="text/javascript" src="scripts/controllers/contactCtrl.js"></script>
-
-        <script type="text/javascript" src="scripts/filters/range.js"></script>
-
-        <script type="text/javascript" src="scripts/directives/monthpane.js"></script>
-        <script type="text/javascript" src="scripts/directives/picture.js"></script>
-        <script type="text/javascript" src="scripts/directives/focusMe.js"></script>
-        <script type="text/javascript" src="scripts/directives/placehold.js"></script>
-        <script type="text/javascript" src="scripts/directives/feed.js"></script>
-
-        <script type="text/javascript" src="scripts/services/usStates.js"></script>
-        <script type="text/javascript" src="scripts/services/countries.js"></script>
-        <script type="text/javascript" src="scripts/services/search.js"></script>
-        <script type="text/javascript" src="scripts/services/head.js"></script>
-        <script type="text/javascript" src="scripts/services/startupInfo.js"></script>
-
-        <script type="text/javascript" src="scripts/models/models.js"></script>
+        <!-- EVERYTHING -->
+        <script type="text/javascript" src="vendor.js"></script>
+        <script type="text/javascript" src="CateredTo.min.js"></script>
 
     </body>
 </html>

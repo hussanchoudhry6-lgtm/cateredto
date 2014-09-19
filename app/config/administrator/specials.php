@@ -21,7 +21,7 @@ return array(
 	 *
 	 * @type string
 	 */
-	'model' => 'Specials',
+	'model' => 'Special',
 
 	/**
 	 * The columns array
@@ -35,11 +35,11 @@ return array(
 		'description' => array(
 			'title' => 'Description'
 		),
-		'created_at' => array(
-			'title' => 'Created At'
+		'type' => array(
+			'title' => 'Type'
 		),
-		'updated_at' => array(
-			'title' => 'Last Updated'
+		'amount' => array(
+			'title' => 'Amount'
 		),
 	),
 
@@ -49,10 +49,31 @@ return array(
 	 * @type array
 	 */
 	'edit_fields' => array(
-		'Property' => array(
+        'main_image' => array(
+            'title' => 'Main Image',
+            'type' => 'image',
+            'naming' => 'random',
+            'location' => public_path(Config::get('cms.specials.imagedir')),
+            'size_limit' => 5,
+            'sizes' => array(
+                array(
+                    300,
+                    240,
+                    'landscape',
+                    public_path(Config::get('cms.specials.thumbdir')),
+                    100
+                ),
+            ),
+        ),
+		'all_properties' => array(
+			'title' => 'All Properties',
+			'type' => 'bool',
+		),
+		'properties' => array(
 			'title' => 'Property',
 			'type' => 'relationship',
 			'name_field' => 'strName',
+            'sort_field' => 'strName',
 		),
 		'coupon' => array(
 			'type' => 'text',
@@ -66,20 +87,17 @@ return array(
 			'type' => 'enum',
 			'title' => 'Type',
 			'options' => array('percent', 'fixed'),
+			'value' => 'percent',
 		),
-		'amount_fixed' => array(
+		'amount' => array(
 			'type' => 'number',
-			'title' => 'Amount Fixed'
-		),
-		'amount_percent' => array(
-			'type' => 'number',
-			'title' => 'Amount Percentage'
+			'title' => 'Amount'
 		),
 		'book_from' => array(
 			'type' => 'date',
 			'title' => 'Book From'
 		),
-		'book_thro' => array(
+		'book_thru' => array(
 			'type' => 'date',
 			'title' => 'Book Through'
 		),
@@ -87,17 +105,19 @@ return array(
 			'type' => 'date',
 			'title' => 'Arrival From'
 		),
-		'arrival_thro' => array(
+		'arrival_thru' => array(
 			'type' => 'date',
 			'title' => 'Arrival Through'
 		),
 		'min_nights' => array(
 			'type' => 'number',
-			'title' => 'Minimum Nights'
+			'title' => 'Minimum Nights',
+			'value' => 5,
 		),
 		'max_nights' => array(
 			'type' => 'number',
-			'title' => 'Maximum Nights'
+			'title' => 'Maximum Nights',
+			'value' => 89,
 		),
 
 	),
@@ -126,15 +146,18 @@ return array(
 	 * @type array
 	 */
 	'rules' => array(
+		'main_image' => '',
+		'all_properties' => '',
 		'coupon' => 'required',
 		'description' => 'required',
-		'type' => 'required',
-		'book_from' => 'required',
-		'book_thro' => 'required',
-		'arrival_from' => 'required',
-		'arrival_thro' => 'required',
-		'min_nights' => 'required',
-		'max_nights' => 'required',
+		'type' => 'required|in:percent,fixed',
+		'amount' => 'required|integer',
+		'book_from' => '',
+		'book_thru' => '',
+		'arrival_from' => '',
+		'arrival_thru' => '',
+		'min_nights' => 'required|integer',
+		'max_nights' => 'required|integer',
 	),
 
 	/**

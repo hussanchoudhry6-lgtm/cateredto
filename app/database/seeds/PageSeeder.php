@@ -15,10 +15,6 @@ class PageSeeder extends Seeder
                 'name' => 'Reservation Policy',
                 'content' => file_get_contents(app_path('database/data/reservation_policy.html')),
             ],
-            [
-                'name' => 'Villa Amenities',
-                'content' => file_get_contents(app_path('database/data/villa_amenities.html')),
-            ],
         ];
 
         foreach ($models as $data) {

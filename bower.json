@@ -8,9 +8,12 @@
     "bootstrap": "*",
     "angular-bootstrap": "*",
     "dw-ng-commons": "git@bitbucket.org:designwerk/angular-commons.git#~1.0.4",
-    "ng-tags-input": "*",
-    "angular-google-maps": "~1.1.11",
     "angular-seo": "*",
-    "angular-touch": "~1.2.23"
+    "angular-touch": "~1.2.23",
+    "angulartics": "~0.16.5",
+    "angular-mailchimp": "*"
+  },
+  "resolutions": {
+    "angular": "1.2.24"
   }
 }
