@@ -20,8 +20,8 @@ body {
         &::before {
             content: '';
             position: absolute;
-            top: 0;
-            width: 130%;
+            top: 20px;
+            width: 155%;
             height: 790px;
             background: url("../images/masthead.jpg");
             background-repeat: no-repeat;
@@ -30,12 +30,14 @@ body {
             margin: 0 -15px;
             z-index: -1;
 
-            @media screen and (max-width: $screen-sm-min - 1) {
-                width: 790px;
-            }
-
             @media screen and (max-width: $screen-md-min - 1) {
                 height: 400px;
+                top: 0;
+                width: 130%;
+            }
+
+            @media screen and (max-width: $screen-sm-min - 1) {
+                width: 790px;
             }
         }
 
