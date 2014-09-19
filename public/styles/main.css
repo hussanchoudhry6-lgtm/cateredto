@@ -189,16 +189,36 @@ body {
   body #content {
     position: relative;
     margin-bottom: 100px;
-    background: url("../images/masthead.jpg");
     background-color: #FFF;
-    background-repeat: no-repeat;
-    background-size: contain;
-    background-position-y: -110px;
-    box-shadow: 0px 0px 38px 5px rgba(163, 162, 161, 0.9);
-    z-index: 0; }
-    @media screen and (min-width: 992px) {
-      body #content {
-        background-position-y: 0; } }
+    overflow: hidden;
+    z-index: 0;
+    box-shadow: 0px 0px 38px 5px rgba(163, 162, 161, 0.9); }
+    body #content::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      width: 104%;
+      height: 790px;
+      background: url("../images/masthead.jpg");
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-position-y: -110px;
+      margin: 0 -15px;
+      z-index: -1; }
+      @media screen and (max-width: 1199px) {
+        body #content::before {
+          width: 129%;
+          left: -210px;
+          top: 0; } }
+      @media screen and (max-width: 991px) {
+        body #content::before {
+          height: 406px;
+          top: -13px;
+          width: 130%;
+          left: 0; } }
+      @media screen and (max-width: 767px) {
+        body #content::before {
+          width: 790px; } }
     body #content > div {
       min-height: 260px; }
     body #content #body-content-container {
@@ -223,9 +243,17 @@ body {
         filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#00ffffff', endColorstr='#ffffff',GradientType=0 );
         /* IE6-9 */
         z-index: -1; }
+        @media screen and (max-width: 1199px) {
+          body #content #body-content-container #gradient {
+            top: -140px;
+            height: 330px; } }
         @media screen and (max-width: 991px) {
           body #content #body-content-container #gradient {
-            top: -270px; } }
+            top: -222px; } }
+        @media screen and (max-width: 767px) {
+          body #content #body-content-container #gradient {
+            top: -360px;
+            height: 390px; } }
       body #content #body-content-container #body-background {
         position: absolute;
         top: 190px;
@@ -248,7 +276,10 @@ body {
       body #content #body-content-container .view-container {
         position: relative;
         min-height: 300px;
-        padding-bottom: 10px; }
+        padding-bottom: 10px;
+        /* @media screen and (max-width: $screen-sm-min - 1) {
+            top: -90px;
+        } */ }
 
 header {
   position: relative;
@@ -312,6 +343,13 @@ header {
       width: 470px;
       -webkit-transition: max-height 300ms ease-in-out;
       transition: max-height 300ms ease-in-out; }
+      @media screen and (max-width: 991px) and (min-width: 768px) {
+        header .navbar #header-navigation {
+          float: none;
+          margin: 0 auto;
+          width: 600px; }
+          header .navbar #header-navigation ul li {
+            margin-left: 61px !important; } }
       @media screen and (max-width: 767px) {
         header .navbar #header-navigation {
           position: absolute;
@@ -369,7 +407,7 @@ header {
         header .navbar #header-navigation .navbar-nav > li.open > a {
           background: #E7471B; }
         header .navbar #header-navigation .navbar-nav > li:first-child {
-          margin-left: 0; }
+          margin-left: 0 !important; }
       header .navbar #header-navigation .navbar-nav .dropdown-menu {
         left: initial;
         min-width: inherit;
@@ -429,28 +467,33 @@ footer {
   footer #footer-strapline #flipkey-widget {
     padding: 0;
     text-align: right; }
-  footer #sub-navigation {
-    background: #ec6c49;
-    margin: 0;
-    padding-top: 5px;
-    padding-bottom: 5px;
-    text-align: right; }
-    footer #sub-navigation li {
-      border-left: 1px solid white;
-      padding: 1px 10px;
-      margin: 0; }
-      footer #sub-navigation li a {
-        line-height: 1.1;
-        font-size: 1.2rem;
-        font-weight: 500;
-        font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
-        font-style: normal;
-        letter-spacing: 0.3px;
-        word-spacing: 0;
-        text-transform: uppercase;
-        color: white; }
-      footer #sub-navigation li:first-child {
-        border: none; }
+  footer .footer-wrap {
+    background: #ec6c49; }
+    footer .footer-wrap ul {
+      display: inline-block;
+      margin: 0;
+      padding-top: 5px;
+      padding-bottom: 5px; }
+      footer .footer-wrap ul li {
+        border-left: 1px solid white;
+        padding: 1px 10px;
+        margin: 0; }
+        footer .footer-wrap ul li a {
+          line-height: 1.1;
+          font-size: 1.2rem;
+          font-weight: 500;
+          font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+          font-style: normal;
+          letter-spacing: 0.3px;
+          word-spacing: 0;
+          text-transform: uppercase;
+          color: white; }
+        footer .footer-wrap ul li:first-child {
+          border: none; }
+      footer .footer-wrap ul#footer-nav {
+        float: right; }
+      footer .footer-wrap ul#footer-social {
+        float: left; }
 
 .monthpane {
   width: 100%;
@@ -1368,15 +1411,22 @@ ul.search-nav {
           margin-left: 50px; } }
   #masthead #details {
     width: 100%;
-    margin-top: 12rem;
-    float: right; }
+    margin-top: 16rem; }
     @media screen and (min-width: 768px) {
       #masthead #details {
         width: 470px;
-        margin-top: 24rem; } }
+        margin-top: 24rem;
+        float: none;
+        margin-left: auto;
+        margin-right: auto;
+        padding-top: 1.2rem; } }
     @media screen and (min-width: 992px) {
       #masthead #details {
-        margin-top: 0; } }
+        margin-top: 0;
+        float: right;
+        margin-left: 0;
+        margin-right: 0;
+        padding-top: 0; } }
     #masthead #details .lg {
       line-height: 1.1;
       font-size: 2.4rem;
@@ -1434,9 +1484,7 @@ ul.search-nav {
           margin: 0; }
         #masthead #details .unit .top-wrap #contacts a {
           display: inline-block;
-          margin-top: 10px; }
-          #masthead #details .unit .top-wrap #contacts a.mailto {
-            letter-spacing: 0; }
+          margin-top: 19px; }
     #masthead #details .unit #social {
       float: left;
       width: 40%;
@@ -1503,15 +1551,19 @@ ul.search-nav {
       word-spacing: 0;
       text-transform: initial;
       color: #333333;
-      display: none;
-      margin-top: 7.2rem;
-      margin-bottom: 0.5rem; }
-      @media screen and (min-width: 768px) {
+      display: none; }
+      @media screen and (min-width: 767px) {
         #masthead #details #masthead-strapline {
-          display: block; } }
-      @media screen and (min-width: 1200px) {
+          display: block;
+          margin-top: 2rem;
+          margin-bottom: 0; } }
+      @media screen and (min-width: 991px) {
         #masthead #details #masthead-strapline {
-          margin-top: 16.6rem;
+          margin-top: 7.2rem;
+          margin-bottom: 0.5rem; } }
+      @media screen and (min-width: 1199px) {
+        #masthead #details #masthead-strapline {
+          margin-top: 6.6rem;
           margin-bottom: 4.5rem; } }
       #masthead #details #masthead-strapline small {
         line-height: 1.1;
@@ -1700,6 +1752,11 @@ a, button {
   width: 236px;
   height: 145px;
   text-indent: -9999px; }
+  @media screen and (max-width: 767px) {
+    .icon-catered-to-logo-dims {
+      width: 151px;
+      height: 95px;
+      background-size: 150px 95px; } }
 
 .icon-checkin, .icon-checkin\:regular {
   background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20id%3D%22checkin-Layer_1%22%20xml%3Aspace%3D%22preserve%22%20height%3D%2215%22%20viewBox%3D%220%200%2021.32%2014.522%22%20width%3D%2221%22%20version%3D%221.1%22%20y%3D%220px%22%20x%3D%220px%22%20enable-background%3D%22new%200%200%2021.32%2014.522%22%3E%3Crect%20y%3D%220%22%20x%3D%220%22%20height%3D%2214.522%22%20width%3D%2221.32%22%20fill%3D%22%23D4D4D3%22%2F%3E%3Cpolygon%20points%3D%220%2014.522%200%200%2021.32%200%22%20fill%3D%22%23EC6C49%22%2F%3E%3C%2Fsvg%3E");
@@ -2364,5 +2421,7 @@ a, button {
   letter-spacing: 1px;
   word-spacing: 0;
   text-transform: initial; }
+#contact-wrap .booking-box h2 {
+  margin: 0; }
 #contact-wrap #contact-form textarea {
   min-height: 133px; }
