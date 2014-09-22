@@ -48,7 +48,6 @@ header {
             }
         }
 
-
         #header-navigation {
             @include vertical-align-center;
             display: block;
@@ -71,7 +70,6 @@ header {
                     }
                 }
             }
-
 
             @media screen and (max-width: $screen-sm-min - 1) {
                 position: absolute;

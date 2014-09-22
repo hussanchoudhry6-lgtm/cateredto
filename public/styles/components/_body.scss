@@ -48,10 +48,6 @@ body {
             }
         }
 
-        > div {
-            min-height: 260px;
-        }
-
         #body-content-container {
             position: relative;
 
@@ -79,7 +75,7 @@ body {
                 }
 
                 @media screen and (max-width: $screen-sm-min - 1) {
-                    top: -360px;
+                    top: -290px;
                     height: 390px;
                 }
             }
