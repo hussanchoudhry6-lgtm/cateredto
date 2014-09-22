@@ -183,3 +183,12 @@ input.required, select.required, textarea.required {
     border-left-width: 2px;
 }
 
+#dw-icon {
+    position: relative;
+    left: 10px;
+    bottom: 10px;
+    padding: 10px;
+    color: $weakBlack;
+    font-size: 0.9rem;
+}
+
