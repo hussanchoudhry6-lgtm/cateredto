@@ -56,7 +56,7 @@ class Property extends UniqueRefModel
             'propertyAmenities',
             'customAmenities',
             'nonAvailDates',
-            'seasonRates',
+            'pricing',
             'reviews',
             'specials',
             'favorite'
@@ -151,11 +151,6 @@ class Property extends UniqueRefModel
                 ->floorplan(true);
     }
 
-    public function seasonAddons()
-    {
-        return $this->hasMany('SeasonAddons');
-    }
-
     /**
      * This is hidden in json
      */
@@ -167,9 +162,11 @@ class Property extends UniqueRefModel
     /**
      * This is visible in json
      */
-    public function seasonRates()
+    public function pricing()
     {
-        return $this->rates()->orderBy('year')->orderByRaw("FIELD(`type`, 'Winter' 'Summer', 'Thanskgiving', 'Christmas/New Years')");
+        return $this->rates()
+                ->orderBy('year')
+                ->orderByRaw("FIELD(`type`, 'Winter' 'Summer', 'Thanskgiving', 'Christmas/New Years')");
     }
 
     public function getLowestRateAttribute()
@@ -197,6 +194,11 @@ class Property extends UniqueRefModel
         return $this->hasMany('MinNightsInfo');
     }
 
+    public function attributes()
+    {
+        return $this->hasMany('Amenity');
+    }
+
     public function propertyAmenities()
     {
         return $this->hasMany('Amenity')
@@ -207,11 +209,6 @@ class Property extends UniqueRefModel
     {
         return $this->hasMany('CustomAmenity')
                 ->select('property_id', 'description');
-    }
-
-    public function turnDayInfo()
-    {
-        return $this->hasMany('TurnDay');
     }
 
     public function reviews()

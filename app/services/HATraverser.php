@@ -73,10 +73,8 @@ class HATraverser
 
             if (substr($class, 0, 3) != 'cls') {
                 if ($class == 'string' && $relation == 'attributes') {
-
                     // Hack to download amenities
                     $class = 'clsAmenity';
-                    $relation = 'propertyAmenities';
                     $list = $this->convertToAmenityList($list);
                 }
                 else {

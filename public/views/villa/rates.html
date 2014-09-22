@@ -1,6 +1,6 @@
 <table class="rates-table push-bottom">
     <thead>
-        <tr ng-init="r = villa.season_rates[0]">
+        <tr ng-init="r = villa.pricing[0]">
             <td>Dates</td>
             <td ng-if="r.rate_2">2 Persons</td>
             <td ng-if="r.rate_4">4 Persons</td>
@@ -10,7 +10,7 @@
             <td ng-if="r.rate_12">12 Persons</td>
         </tr>
     </thead>
-    <tr class="season-rate" ng-repeat="r in villa.season_rates | filter : {isHoliday: false}">
+    <tr class="season-rate" ng-repeat="r in villa.pricing | filter : {isHoliday: false}">
         <td>{{ r.type + ' ' + r.year}} <span> {{ '(' + r.dates + ')' }}</span></td>
         <td ng-if="r.rate_2">${{ r.rate_2 | number }}</td>
         <td ng-if="r.rate_4">${{ r.rate_4 | number }}</td>
@@ -27,7 +27,7 @@
             <td></td>
         </tr>
     </thead>
-    <tr class="season-rate" ng-repeat="r in villa.season_rates | filter : {isHoliday: true}">
+    <tr class="season-rate" ng-repeat="r in villa.pricing | filter : {isHoliday: true}">
         <td>{{ r.type }} {{ r.type == 'Christmas/New Years' ? '' : r.year }} <span> {{ '(' + r.dates + ')' }}</span></td>
         <td>- ${{ r.rate_2 | number }} -</td>
     </tr>
