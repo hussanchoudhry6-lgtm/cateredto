@@ -3,8 +3,8 @@
 angular.module('cateredTo')
 .controller('BookingCtrl', [
 
-        '$scope', 'booking', 'UsStates', 'Countries', '$state', '$sce', 'terms',
-function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms)
+        '$scope', 'booking', 'UsStates', 'Countries', '$state', '$sce', 'terms', '$rootScope',
+function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms,   $rootScope)
 {
     function init()
     {
@@ -18,6 +18,8 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms)
     $scope.Countries = Countries;
     $scope.terms = $sce.trustAsHtml(terms);
     $scope.step = null;
+    $rootScope.sendBooking = false;
+
 
     $scope.head.set({
         title: 'Catered To - Booking'
@@ -47,6 +49,7 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms)
             backButton: 'Edit Details',
             next: function()
             {
+                $rootScope.sendBooking = true;
                 $scope.booking = angular.extend($scope.booking, $scope.card);
                 $scope.booking.$finalize(function()
                 {

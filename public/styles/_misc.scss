@@ -98,13 +98,20 @@ ul {
     overflow: hidden;
 }
 
-.loading {
+#loading {
     position: fixed;
-    z-index: 1;
-    top: 50%;
-    left: 50%;
-    margin-top: -64px;
-    margin-left: -52px;
+    z-index: 9999;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba($primary,0.8);
+    text-align: center;
+
+    p {
+        @include font-loading;
+        color: $white;
+    }
 }
 
 sup {

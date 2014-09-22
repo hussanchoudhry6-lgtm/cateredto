@@ -27,8 +27,11 @@
         <section id="content" class="container transition">
 
             <div class="print-hide row" ng-include="'views/header.html'"></div>
-
-            <img ng-show="loading()" class="loading" src="images/loading.gif" />
+            
+            <div id="loading" ng-show="loading()">
+                <img src="images/loading.gif" />
+                <p ng-show="sendBooking" >Please wait, we are processing your booking</p>
+            </div>
 
             <!-- main content -->
             <div id="body-content-container" class="row">

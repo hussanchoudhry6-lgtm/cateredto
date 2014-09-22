@@ -209,4 +209,8 @@
     @include fonts($font:'Whitney SSm A', $size:1.3rem, $line:2rem, $upper:true, $ls:0.2px);
 }
 
+@mixin font-loading {
+    @include fonts($font:'Whitney SSm A', $size:1.6rem, $upper:true, $ls:0.2px);
+}
+
 
