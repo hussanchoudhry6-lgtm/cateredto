@@ -53,7 +53,7 @@ class Property extends UniqueRefModel
         $query->with(
             'pictures',
             'floorplan',
-            'amenities',
+            'propertyAmenities',
             'customAmenities',
             'nonAvailDates',
             'seasonRates',
