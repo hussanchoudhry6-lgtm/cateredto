@@ -132,7 +132,8 @@ class Property extends UniqueRefModel
     {
         return $this->picList()
                 ->standard()
-                ->floorplan(false);
+                ->floorplan(false)
+                ->orderBy('picture_num');
     }
 
     public function firstPic()
@@ -140,8 +141,7 @@ class Property extends UniqueRefModel
         return $this->hasOne('PictureInfo')
                 ->standard()
                 ->floorplan(false)
-                ->orderBy('id', 'desc')
-                ->groupBy('property_id');
+                ->orderBy('picture_num');
     }
 
     public function floorplan()

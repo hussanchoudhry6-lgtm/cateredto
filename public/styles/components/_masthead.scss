@@ -28,7 +28,7 @@
 
     #details {
         width: 100%;
-        margin-top: 12rem;
+        margin-top: 16rem;
 
         @media screen and (min-width: $screen-sm-min) {
             width: 470px;
@@ -100,11 +100,7 @@
 
                     a {
                         display: inline-block;
-                        margin-top: 10px;
-
-                        &.mailto {
-                            letter-spacing: 0;
-                        }
+                        margin-top: 19px;
                     }
                 }
             }
@@ -191,17 +187,22 @@
         #masthead-strapline {
             @include strapline;
             color: $weakBlack;
-
             display: none;
-            margin-top: 7.2rem;
-            margin-bottom: 0.5rem;
+            
 
-            @media screen and (min-width: $screen-sm-min) {
+            @media screen and (min-width: $screen-sm-min - 1) {
                 display: block;
+                margin-top: 2rem;
+                margin-bottom: 0;
             }
 
-            @media screen and (min-width: $screen-lg-min) {
-                margin-top: 16.6rem;
+            @media screen and (min-width: $screen-md-min - 1) {
+                margin-top: 7.2rem;
+                margin-bottom: 0.5rem;
+            }
+
+            @media screen and (min-width: $screen-lg-min - 1) {
+                margin-top: 6.6rem;
                 margin-bottom: 4.5rem;
             }
 

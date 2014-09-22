@@ -49,10 +49,12 @@ return array(
         'name' => array(
             'title' => 'Name',
             'type' => 'text',
+            'editable' => false,
         ),
         'slug' => array(
             'title' => 'Slug',
             'type' => 'text',
+            'editable' => false,
             'visible' => function($model)
                 {
                     return $model->exists;
@@ -83,6 +85,17 @@ return array(
         'name' => array(
             'title' => 'Name',
         ),
+    ),
+
+    'action_permissions'=> array(
+        'create' => function($model)
+        {
+            return false;
+        },
+        'delete' => function($model)
+        {
+            return false;
+        },
     ),
 
 );

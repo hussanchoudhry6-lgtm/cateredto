@@ -12,6 +12,23 @@ class PictureInfo extends UniqueRefModel
     protected $uniqueKey = array('property_id', 'strURL');
 
 
+    public static function boot()
+    {
+        parent::boot();
+
+        self::saving(function($model)
+        {
+            $match = preg_match('/\/(\d+).jpg$/', $model->strURL, $matches);
+            if ($match) {
+                $model->attributes['picture_num'] = $matches[1];
+            }
+
+            if ($match == 1) {
+                $model->attributes['first_pic'] = true;
+            }
+        });
+    }
+
     public function scopeStandard($query)
     {
         $query->select('property_id', 'thumbURL', 'largeURL');
