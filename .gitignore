@@ -13,3 +13,4 @@ composer.lock
 Thumbs.db
 .gitattributes
 node_modules
+sftp-config.json

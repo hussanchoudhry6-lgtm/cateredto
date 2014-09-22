@@ -17,10 +17,10 @@
     composer dumpautoload
     composer update
     composer dumpautoload
-
     bower update --allow-root
 
     php artisan migrate --seed --env=development
+    php artisan crontab:render cateredto /var/www/local/cateredto development > /etc/cron.d/dev.cateredto
 @endtask
 
 @task('deploy-dev-rebuild', ['on' => 'dev'])
@@ -38,10 +38,10 @@
     composer dumpautoload
     composer update
     composer dumpautoload
-
     bower update --allow-root
 
     php artisan migrate --seed --env=development
+    php artisan crontab:render cateredto /var/www/local/cateredto development > /etc/cron.d/dev.cateredto
 @endtask
 
 @after

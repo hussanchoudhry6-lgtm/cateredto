@@ -14,3 +14,5 @@
 Artisan::add(new ApplyChangeLog());
 Artisan::add(new RefreshLastMinuteSpecial());
 Artisan::add(new RefreshWeather());
+Artisan::add(new RefreshStartupInfo());
+Artisan::add(new RenderCrontab());
