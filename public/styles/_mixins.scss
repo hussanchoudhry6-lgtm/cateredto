@@ -195,7 +195,7 @@
     @include fonts($size:1rem, $line:1.8rem, $upper:true, $ls:1.4px);
 }
 @mixin font-footer-links {
-    @include fonts($size:1.2rem, $upper:true, $ls:0.3px);
+    @include fonts($size:1.2rem, $upper:true, $ls:0.3px, $weight:600);
 }
 
 
