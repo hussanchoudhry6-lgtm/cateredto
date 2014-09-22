@@ -3,8 +3,8 @@
 angular.module('cateredTo')
 .factory('MailingList', [
 
-        '$modal',
-function($modal)
+        '$modal', '$timeout',
+function($modal,   $timeout)
 {
     var storageKey = 'subscribe';
     var lastTime;
@@ -33,7 +33,8 @@ function($modal)
             //                                  ms     s    m    h   d
             if (!lastTime || lastTime < now - (1000 * 60 * 60 * 24 * 7)) {
                 localStorage.setItem(storageKey, now);
-                this.popup();
+                // Delay for 30sec on first visit
+                $timeout( this.popup ,30000);
             }
         },
         popup: function()
