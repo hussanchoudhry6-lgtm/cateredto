@@ -22,10 +22,6 @@ class PictureInfo extends UniqueRefModel
             if ($match) {
                 $model->attributes['picture_num'] = $matches[1];
             }
-
-            if ($match == 1) {
-                $model->attributes['first_pic'] = true;
-            }
         });
     }
 

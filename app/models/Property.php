@@ -53,7 +53,7 @@ class Property extends UniqueRefModel
         $query->with(
             'pictures',
             'floorplan',
-            'propertyAmenities',
+            'amenities',
             'customAmenities',
             'nonAvailDates',
             'seasonRates',
@@ -199,7 +199,7 @@ class Property extends UniqueRefModel
 
     public function propertyAmenities()
     {
-        return $this->hasMany('PropertyAmenity')
+        return $this->hasMany('Amenity')
                 ->select('property_id', 'strName');
     }
 

@@ -42,7 +42,6 @@ class CustomAmenitySeeder extends Seeder
         while (empty($line));
 
         while (!feof($fh) && !empty($line)) {
-            echo "$villa->strPropId - $line" . PHP_EOL;
             $amenity = new CustomAmenity();
             $amenity->description = $line;
             $villa->customAmenities()->save($amenity);

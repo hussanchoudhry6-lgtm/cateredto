@@ -69,8 +69,8 @@ class PropertyController extends ResourceController
     public function searchOptions()
     {
         return array(
-            'amenities' => PropertyAmenity::distinct()->select('strName')->get()->lists('strName'),
-            'locations' => Property::distinct()->select('strArea')->get()->lists('strArea'),
+            'amenities' => Amenity::distinct()->select('strName')->orderBy('strName')->get()->lists('strName'),
+            'locations' => Property::distinct()->select('strArea')->orderBy('strArea')->get()->lists('strArea'),
         );
     }
 
