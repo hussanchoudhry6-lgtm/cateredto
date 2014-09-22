@@ -21,6 +21,12 @@
             </ul>
         </div>
 
+         <carousel ng-if="isMobile" class="push-bottom">
+            <slide ng-repeat="p in villa.pictures">
+                <picture src="p.thumbURL" ng-click="selected.picture = p"></picture>
+            </slide>
+        </carousel>
+
         <h2>Rates from</h2>
         <div id="villa-rate" class="orange-border left right push-bottom">
             <div class="">
@@ -158,12 +164,6 @@
                 </item>
             </feed>
         </div>
-
-        <carousel ng-if="isMobile" class="push-bottom">
-            <slide ng-repeat="p in villa.pictures">
-                <picture src="p.thumbURL" ng-click="selected.picture = p"></picture>
-            </slide>
-        </carousel>
 
         <!-- navigation -->
         <div class="push-bottom-half">
