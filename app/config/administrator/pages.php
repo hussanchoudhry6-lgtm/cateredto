@@ -85,4 +85,15 @@ return array(
         ),
     ),
 
+    'action_permissions'=> array(
+        'create' => function($model)
+        {
+            return false;
+        },
+        'delete' => function($model)
+        {
+            return false;
+        },
+    ),
+
 );
