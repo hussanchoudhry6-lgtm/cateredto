@@ -10,15 +10,14 @@
         </div>
     </div>
     <div class="footer-wrap clearfix">
-        <ul id="footer-social" class="list-unstyled list-inline">
-            <li>Favebook</li>
-            <li>Twitter</li>
-            <li>Pinterest</li>
+        <ul ng-hide="isMobile" id="footer-social" class="list-unstyled list-inline">
+            <li><a ng-href="http://www.facebook.com" target="_blank">Facebook</a></li>
+            <li><a ng-href="http://www.twitter.com" target="_blank">Twitter</a></li>
+            <li><a ng-href="http://www.pinterest.com" target="_blank">Pinterest</a></li>
         </ul>
         <ul id="footer-nav" class="contain-padding list-unstyled list-inline" >
-            <li><a href="#">Policies</a></li>
-            <li><a href="#">Amenities</a></li>
-            <li><a href="#">Contact</a></li>
+            <li><a ui-sref="page({id: 'reservation-policy'})">Policies</a></li>
+            <li><a ui-sref="contact">Contact</a></li>
         </ul>
     </div>
 </footer>
