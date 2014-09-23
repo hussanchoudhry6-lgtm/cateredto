@@ -22,8 +22,11 @@
         <meta property="og:image" content="{{ head.ogImage }}" />
         <meta property="og:description" content="{{ head.description }}" />
 
-        <!--[if lte IE 7]>
-            <script src="/json2.min.js"></script>
+        <!--[if lte IE 8]>
+            <script src="/compat.min.js"></script>
+            <script type="text/javascript">
+                document.createElement('section');
+            </script>
         <![endif]-->
     </head>
     <body>

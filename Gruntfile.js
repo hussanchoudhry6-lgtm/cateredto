@@ -35,6 +35,12 @@ module.exports = function(grunt) {
                     "public/components/lodash/dist/lodash.underscore.min.js",
                     "public/components/angular-seo/angular-seo.js"
                 ]
+            },
+            compat: {
+                dest: 'public/compat.js',
+                src: [
+                    "public/compat/**.*.js",
+                ]
             }
         },
         ngAnnotate: {
@@ -62,9 +68,9 @@ module.exports = function(grunt) {
                     'public/vendor.min.js': ['<%= concat.vendor.dest %>']
                 }
             },
-            json2: {
+            compat: {
                 files: {
-                    'public/compat/json2.min.js': ['public/compat/json2.js']
+                    'public/compat.min.js': ['<%= concat.compat.dest %>']
                 }
             }
         },
@@ -72,6 +78,14 @@ module.exports = function(grunt) {
             scripts: {
                 files: ['public/scripts/**/*.js'],
                 tasks: ['default']
+            },
+            vendor: {
+                files: ['public/components/**/*.js'],
+                tasks: ['vendor']
+            },
+            compat: {
+                files: ['public/compat/**/*.js'],
+                tasks: ['compat']
             }
         },
         jshint: {
@@ -87,5 +101,5 @@ module.exports = function(grunt) {
 
     grunt.registerTask('default', ['concat:dist', 'ngAnnotate:dist', 'uglify:dist']);
     grunt.registerTask('vendor', ['concat:vendor', 'uglify:vendor']);
-    grunt.registerTask('json2', ['uglify:json2']);
+    grunt.registerTask('compat', ['concat:compat', 'uglify:compat']);
 }
