@@ -189,11 +189,6 @@ class Property extends UniqueRefModel
         return $this->hasMany('NonAvailDates');
     }
 
-    public function minNightsInfo()
-    {
-        return $this->hasMany('MinNightsInfo');
-    }
-
     public function attributes()
     {
         return $this->hasMany('Amenity');
