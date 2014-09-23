@@ -60,7 +60,6 @@ angular.module('cateredTo')
     }
 
     return {
-        restrict: 'E',
         replace: true,
         scope: {
             ahead: '@',
@@ -94,7 +93,6 @@ angular.module('cateredTo')
     }
 
     return {
-        restrict: 'E',
         replace: true,
         scope: {
             data: '='

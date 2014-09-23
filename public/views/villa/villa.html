@@ -21,11 +21,11 @@
             </ul>
         </div>
 
-         <carousel ng-if="isMobile" class="push-bottom">
+        <div carousel ng-if="isMobile" class="push-bottom">
             <slide ng-repeat="p in villa.pictures">
                 <picture src="p.thumbURL" ng-click="selected.picture = p"></picture>
             </slide>
-        </carousel>
+        </div>
 
         <h2>Rates from</h2>
         <div id="villa-rate" class="orange-border left right push-bottom">
@@ -149,20 +149,20 @@
         </ul>
     </div>
 
-    <div class="col-lg-8 col-lg-pull-4 col-md-7 col-md-pull-5"> 
+    <div class="col-lg-8 col-lg-pull-4 col-md-7 col-md-pull-5">
 
         <div ng-if="!isMobile">
             <!-- main villa picture -->
-            <picture src="selected.picture.largeURL" class="main push-bottom-half unclickable"
+            <div picture src="selected.picture.largeURL" class="main push-bottom-half unclickable"
                     has-special="villa.specials.length">
-            </picture>
+            </div>
 
             <!-- picture browser -->
-            <feed class="push-bottom" slide-width="170">
-                <item ng-repeat="p in villa.pictures">
-                    <picture src="p.thumbURL" ng-click="selected.picture = p"></picture>
-                </item>
-            </feed>
+            <div feed class="push-bottom" slide-width="170">
+                <div item ng-repeat="p in villa.pictures">
+                    <div picture src="p.thumbURL" ng-click="selected.picture = p"></div>
+                </div>
+            </div>
         </div>
 
         <!-- navigation -->

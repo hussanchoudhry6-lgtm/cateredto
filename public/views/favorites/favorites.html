@@ -18,9 +18,9 @@
 <div class="row villa-grid">
     <div class="col-md-3 col-sm-6 thumbnail-villa" ng-repeat="fav in favorites">
 
-        <picture src="fav.property.first_pic.thumbURL" has-special="fav.property.specials_count"
+        <div picture src="fav.property.first_pic.thumbURL" has-special="fav.property.specials_count"
                 ui-sref="villa.description({slug: fav.property.slug})">
-        </picture>
+        </div>
         <h3>
             <a ui-sref="villa.description({slug: fav.property.slug})">{{fav.property.strName}}</a>
         </h3>

@@ -1680,7 +1680,6 @@ angular.module('cateredTo')
     }
 
     return {
-        restrict: 'E',
         replace: true,
         transclude: true,
         scope: {
@@ -1706,7 +1705,6 @@ angular.module('cateredTo')
 {
     return {
         require: '^feed',
-        restrict: 'EA',
         transclude: true,
         replace: true,
         link: function (scope, element, attrs, feedCtrl)
@@ -1813,7 +1811,6 @@ angular.module('cateredTo')
     }
 
     return {
-        restrict: 'E',
         replace: true,
         scope: {
             ahead: '@',
@@ -1847,7 +1844,6 @@ angular.module('cateredTo')
     }
 
     return {
-        restrict: 'E',
         replace: true,
         scope: {
             data: '='
@@ -1904,7 +1900,6 @@ function()
     controller.$inject = ['$scope'];
 
     return {
-        restrict: 'E',
         scope: {
             src: '=',
             hasSpecial: '=',
