@@ -47,7 +47,7 @@ module.exports = function(grunt) {
             compat: {
                 dest: 'public/compat.js',
                 src: [
-                    "public/compat/**.*.js",
+                    "public/compat/*.js",
                 ]
             }
         },
