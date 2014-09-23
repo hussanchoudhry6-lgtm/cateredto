@@ -61,6 +61,11 @@ module.exports = function(grunt) {
                 files: {
                     'public/vendor.min.js': ['<%= concat.vendor.dest %>']
                 }
+            },
+            json2: {
+                files: {
+                    'public/compat/json2.min.js': ['public/compat/json2.js']
+                }
             }
         },
         watch: {
@@ -81,5 +86,6 @@ module.exports = function(grunt) {
     grunt.loadNpmTasks('grunt-contrib-jshint');
 
     grunt.registerTask('default', ['concat:dist', 'ngAnnotate:dist', 'uglify:dist']);
-    grunt.registerTask('vendor', ['concat:vendor']);
+    grunt.registerTask('vendor', ['concat:vendor', 'uglify:vendor']);
+    grunt.registerTask('json2', ['uglify:json2']);
 }

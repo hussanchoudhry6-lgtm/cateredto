@@ -1,5 +1,5 @@
 <!doctype html>
-<html ng-app="cateredTo" ng-controller="IndexCtrl">
+<html xmlns:ng="http://angularjs.org" id="ng-app" ng-app="cateredTo" ng-controller="IndexCtrl">
     <head>
         <meta name="fragment" content="!">
         <title ng-bind="head.title">Catered To Vacation Homes</title>
@@ -21,13 +21,17 @@
         <meta property="og:type" content="website" />
         <meta property="og:image" content="{{ head.ogImage }}" />
         <meta property="og:description" content="{{ head.description }}" />
+
+        <!--[if lte IE 7]>
+            <script src="/json2.min.js"></script>
+        <![endif]-->
     </head>
     <body>
         <!-- header content footer -->
         <section id="content" class="container transition">
 
             <div class="print-hide row" ng-include="'views/header.html'"></div>
-            
+
             <div id="loading" ng-show="loading()">
                 <img src="images/loading.gif" />
                 <p ng-show="sendBooking" >Please wait, we are processing your booking</p>
@@ -70,7 +74,7 @@
         </script>
 
         <!-- EVERYTHING -->
-        <script type="text/javascript" src="vendor.js"></script>
+        <script type="text/javascript" src="vendor.min.js"></script>
         <script type="text/javascript" src="CateredTo.min.js"></script>
 
     </body>

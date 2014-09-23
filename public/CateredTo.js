@@ -708,8 +708,8 @@ function($scope,   posts,   $sce,   count)
 angular.module('cateredTo')
 .controller('BookingCtrl', [
 
-        '$scope', 'booking', 'UsStates', 'Countries', '$state', '$sce', 'terms',
-function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms)
+        '$scope', 'booking', 'UsStates', 'Countries', '$state', '$sce', 'terms', '$rootScope',
+function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms,   $rootScope)
 {
     function init()
     {
@@ -723,6 +723,8 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms)
     $scope.Countries = Countries;
     $scope.terms = $sce.trustAsHtml(terms);
     $scope.step = null;
+    $rootScope.sendBooking = false;
+
 
     $scope.head.set({
         title: 'Catered To - Booking'
@@ -752,6 +754,7 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms)
             backButton: 'Edit Details',
             next: function()
             {
+                $rootScope.sendBooking = true;
                 $scope.booking = angular.extend($scope.booking, $scope.card);
                 $scope.booking.$finalize(function()
                 {
@@ -2448,8 +2451,8 @@ function()
 angular.module('cateredTo')
 .factory('MailingList', [
 
-        '$modal',
-function($modal)
+        '$modal', '$timeout',
+function($modal,   $timeout)
 {
     var storageKey = 'subscribe';
     var lastTime;
@@ -2478,7 +2481,8 @@ function($modal)
             //                                  ms     s    m    h   d
             if (!lastTime || lastTime < now - (1000 * 60 * 60 * 24 * 7)) {
                 localStorage.setItem(storageKey, now);
-                this.popup();
+                // Delay for 30sec on first visit
+                $timeout( this.popup ,30000);
             }
         },
         popup: function()
