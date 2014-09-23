@@ -48,14 +48,12 @@
     &.main:after {
         top: 0;
         left: 0;
-        width: 270px;
-        height: 270px;
-        background-image: url('/images/special_banner-lg.png');
+        width: 184px;
+        height: 184px;
+        background-image: url('/images/special_banner-md.png');
 
         @media screen and (max-width: $screen-lg-min - 1) {
-            width: 184px;
-            height: 184px;
-            background-image: url('/images/special_banner-md.png');
+            
         }
     }
 
