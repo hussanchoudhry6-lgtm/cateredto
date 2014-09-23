@@ -186,7 +186,7 @@
                 text-align: center;
                 padding: 0 10px;
                 border-left: 1px solid lighten($primary, 10%);
-
+                
                 &.active {
                     background-color: $primary-dark;
                 }
@@ -197,14 +197,21 @@
             display: block;
 
             li {
+                border-top: 1px solid lighten($primary, 10%);
                 display: block;
 
-                a.active {
-                    font-size: 1.3rem;
-                    border-top-color: $white;
-                    border-bottom-color: $white;
-                    border-left-color: transparent;
-                    border-right-color: transparent;
+                a {
+                    font-size: 1.6rem;
+                    line-height: 3rem;
+
+                    &.active {
+                        font-size: 1.6rem;
+                        line-height: 3rem;
+                        border-top-color: $white;
+                        border-bottom-color: $white;
+                        border-left-color: transparent;
+                        border-right-color: transparent;
+                    }
                 }
             }
         }
