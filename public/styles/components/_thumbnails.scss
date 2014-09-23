@@ -35,13 +35,26 @@
     }
 
     &.has-special:after {
+        content: '';
         position: absolute;
         top: -1px;
         left: 7%;
-        content: '';
         width: 33px;
         height: 47px;
         background-image: url('/images/special_banner.png');
+
+    }
+
+    &.main:after {
+        top: 0;
+        left: 0;
+        width: 184px;
+        height: 184px;
+        background-image: url('/images/special_banner-md.png');
+
+        @media screen and (max-width: $screen-lg-min - 1) {
+            
+        }
     }
 
     &:hover .selectable:after {

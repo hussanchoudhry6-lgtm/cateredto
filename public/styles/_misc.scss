@@ -99,18 +99,37 @@ ul {
 }
 
 #loading {
-    position: fixed;
-    z-index: 9999;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba($primary,0.8);
     text-align: center;
+
+    .small {
+        position: fixed;
+        left: 50%;
+        margin-left: -50px;
+        z-index: 9999;
+
+        p {
+            color: $primary;
+        }
+    }
+
+    .large {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding-top: 20%;
+        background: rgba($primary,0.8);
+        z-index: 9999;
+
+        p {
+            color: $white;
+        }
+
+    }
 
     p {
         @include font-loading;
-        color: $white;
     }
 }
 

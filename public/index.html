@@ -33,8 +33,14 @@
             <div class="print-hide row" ng-include="'views/header.html'"></div>
 
             <div id="loading" ng-show="loading()">
-                <img src="images/loading.gif" />
-                <p ng-show="sendBooking" >Please wait, we are processing your booking</p>
+                <div class="small" ng-hide="sendBooking">
+                    <img class="push-bottom-half" src="images/loading_shell.gif" />
+                    <p>Loading...</p>
+                </div>
+                <div class="large" ng-show="sendBooking">
+                    <img class="push-bottom-half" src="images/loading_shell.gif" />
+                    <p >Please wait, we are processing your booking</p>
+                </div>
             </div>
 
             <!-- main content -->
