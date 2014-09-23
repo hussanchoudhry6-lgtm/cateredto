@@ -2,6 +2,13 @@ module.exports = function(grunt) {
 
     grunt.initConfig({
         pkg: grunt.file.readJSON('package.json'),
+        sass: {
+            dist: {
+                files: {
+                    'public/main.css' : 'public/main.scss'
+                }
+            }
+        },
         concat: {
             options: {
                 // define a string to put between each file in the concatenated output
@@ -87,6 +94,10 @@ module.exports = function(grunt) {
             compat: {
                 files: ['public/compat/**/*.js'],
                 tasks: ['compat']
+            },
+            css: {
+                files: ['public/**/*.scss'],
+                tasks: ['sass']
             }
         },
         jshint: {
@@ -94,6 +105,7 @@ module.exports = function(grunt) {
         }
     });
 
+    grunt.loadNpmTasks('grunt-contrib-sass');
     grunt.loadNpmTasks('grunt-contrib-concat');
     grunt.loadNpmTasks('grunt-ng-annotate');
     grunt.loadNpmTasks('grunt-contrib-uglify');
