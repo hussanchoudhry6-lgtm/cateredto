@@ -19,29 +19,22 @@ function($modal)
                 message: function() { return message; },
                 callback: function() { return callback; }
             },
-            controller: 'DwAlertCtrl'
+            controller: ['$scope', '$modalInstance', 'title', 'message', 'callback', function($scope, $modalInstance, title, message, callback)
+            {
+                $scope.title = title ? title : 'Alert';
+                $scope.message = message;
+                $scope.callback = callback;
+
+                $scope.ok = function() {
+                    if ($scope.callback) {
+                        $scope.callback();
+                    }
+                    $modalInstance.close();
+                }
+            }]
         });
     };
 }])
-
-
-.controller('DwAlertCtrl', [
-
-        '$scope', '$modalInstance', 'title', 'message', 'callback',
-function($scope,   $modalInstance,   title,   message,   callback)
-{
-    $scope.title = title ? title : 'Alert';
-    $scope.message = message;
-    $scope.callback = callback;
-
-    $scope.ok = function() {
-        if ($scope.callback) {
-            $scope.callback();
-        }
-        $modalInstance.close();
-    }
-}])
-
 
 .run([
         '$templateCache',
@@ -78,33 +71,26 @@ function($modal)
                 message: function() { return message; },
                 callback: function() { return callback; }
             },
-            controller: 'DwConfirmCtrl'
+            controller: ['$scope', '$modalInstance', 'title', 'message', 'callback', function($scope, $modalInstance, title, message, callback)
+            {
+                $scope.title = title ? title : 'Alert';
+                $scope.message = message;
+                $scope.callback = callback;
+
+                $scope.yes = function() {
+                    if ($scope.callback) {
+                        $scope.callback();
+                    }
+                    $modalInstance.close();
+                }
+
+                $scope.no = function() {
+                    $modalInstance.close();
+                }
+            }]
         });
     };
 }])
-
-
-.controller('DwConfirmCtrl', [
-
-        '$scope', '$modalInstance', 'title', 'message', 'callback',
-function($scope,   $modalInstance,   title,   message,   callback)
-{
-    $scope.title = title ? title : 'Alert';
-    $scope.message = message;
-    $scope.callback = callback;
-
-    $scope.yes = function() {
-        if ($scope.callback) {
-            $scope.callback();
-        }
-        $modalInstance.close();
-    }
-
-    $scope.no = function() {
-        $modalInstance.close();
-    }
-}])
-
 
 .run([
         '$templateCache',
@@ -304,7 +290,7 @@ function()
 ;'use strict';
 
 angular.module('cateredTo', ['ui.router', 'restfulResource', 'ui.bootstrap', 'dw-ng-commons',
-        'seo', 'ngTouch', 'angulartics', 'angulartics.google.analytics', 'mailchimp'])
+        'seo', 'ngTouch', 'angulartics', 'angulartics.google.analytics', 'mailchimp', 'visualCaptcha'])
 
 .config([
 
@@ -797,6 +783,23 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
 ;'use strict';
 
 angular.module('cateredTo')
+.controller('CaptchaCtrl', [
+
+         '$scope',
+function( $scope )
+{
+    $scope.captchaOptions = {
+        imgPath: '/images/captcha',
+        captcha: { numberOfImages: 5 },
+        // use init callback to get captcha object
+        init: function ( captcha ) {
+            $scope.captcha = captcha;
+        }
+    }
+}]);
+;'use strict';
+
+angular.module('cateredTo')
 .controller('ContactCtrl', [
 
         '$scope', '$http',
@@ -817,6 +820,22 @@ function($scope,   $http)
         {
             $scope.sent = true;
         });
+    }
+
+    $scope.captchaOptions = {
+        imgPath: '/images/captcha/',
+        captcha: {
+            numberOfImages: 2,
+            routes: {
+                start:'/captcha/start',
+                image:'/captcha/image',
+                audio:'/captcha/audio',
+            }
+        },
+        // use init callback to get captcha object
+        init: function ( captcha ) { 
+            $scope.captcha = captcha;
+        }
     }
 
 }]);
