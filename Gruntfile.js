@@ -4,8 +4,12 @@ module.exports = function(grunt) {
         pkg: grunt.file.readJSON('package.json'),
         sass: {
             dist: {
+                options: {
+                    style: 'expanded',
+                    debugInfo: false
+                },
                 files: {
-                    'public/main.css' : 'public/main.scss'
+                    'public/styles/main.css' : 'public/styles/main.scss'
                 }
             }
         },
@@ -95,7 +99,7 @@ module.exports = function(grunt) {
                 files: ['public/compat/**/*.js'],
                 tasks: ['compat']
             },
-            css: {
+            sass: {
                 files: ['public/**/*.scss'],
                 tasks: ['sass']
             }
