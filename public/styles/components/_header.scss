@@ -38,8 +38,8 @@ header {
 
             button {
                 margin: 0;
-                padding: 7px;
-                border-radius: 0;
+                padding: 11px;
+                float: none;
 
 
                 span {
@@ -85,6 +85,7 @@ header {
                 ul {
                     width: 100%;
                     margin: 0;
+                    border-top: 1px solid $white;
 
                     li {
                         margin: 0;
