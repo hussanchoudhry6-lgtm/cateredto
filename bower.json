@@ -13,8 +13,5 @@
     "angulartics": "~0.16.5",
     "angular-mailchimp": "*",
     "visualcaptcha.angular": "~0.0.5"
-  },
-  "resolutions": {
-    "angular": "1.2.24"
   }
 }
