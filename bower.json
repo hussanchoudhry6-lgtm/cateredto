@@ -13,6 +13,7 @@
     "angulartics": "~0.16.5",
     "angular-mailchimp": "*",
     "visualcaptcha.angular": "~0.0.5",
-    "respondJs": "~1.4.2"
+    "respondJs": "~1.4.2",
+    "html5shiv": "~3.7.2"
   }
 }
