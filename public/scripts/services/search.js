@@ -54,7 +54,7 @@ function(Property,   $filter,   $state)
                     idx = this.list.length - 1;
                 }
 
-                $state.go('villa.description', {slug: this.list[idx].slug});;
+                $state.go($state.current.name, {slug: this.list[idx].slug});;
             },
             next: function(villa, dontRetry) {
                 // If the list was never populated, try populating it once
@@ -73,7 +73,7 @@ function(Property,   $filter,   $state)
                     idx = 0;
                 }
 
-                $state.go('villa.description', {slug: this.list[idx].slug});;
+                $state.go($state.current.name, {slug: this.list[idx].slug});;
             },
             getIndex: function(villa) {
                 for (var idx = 0; idx < this.list.length; idx++) {

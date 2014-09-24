@@ -32,8 +32,8 @@ return array(
 		'coupon' => array(
 			'title' => 'Coupon'
 		),
-		'description' => array(
-			'title' => 'Description'
+		'title' => array(
+			'title' => 'Title'
 		),
 		'type' => array(
 			'title' => 'Type'
@@ -78,6 +78,10 @@ return array(
 		'coupon' => array(
 			'type' => 'text',
 			'title' => 'Coupon'
+		),
+		'title' => array(
+			'type' => 'text',
+			'title' => 'Title'
 		),
 		'description' => array(
 			'type' => 'textarea',

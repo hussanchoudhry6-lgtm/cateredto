@@ -98,7 +98,7 @@ class Special extends UniqueRefModel
         return null;
     }
 
-    public function invalidReason($propertyId, Datetime $bookDate, Datetime $arrivalDate)
+    public function invalidReason($propertyId, Datetime $bookDate, Datetime $arrivalDate, $intNights)
     {
         if (!$this->validateProperty($propertyId)) {
             return 'This villa is not included in the promotion.';
@@ -114,6 +114,14 @@ class Special extends UniqueRefModel
         $thru = new Datetime($this->arrival_thru);
         if (!$this->validateDate($arrivalDate, $from, $thru)) {
             return "Date of arrival is not between [{$from->format('m/d/Y')}] and [{$thru->format('m/d/Y')}].";
+        }
+
+        if ($intNights < $this->min_nights) {
+            return "Number of nights [$intNights] is less than the minimum [{$this->min_nights}].";
+        }
+
+        if ($intNights > $this->max_nights) {
+            return "Number of nights [$intNights] is greater than the maximum [{$this->max_nights}].";
         }
     }
 
