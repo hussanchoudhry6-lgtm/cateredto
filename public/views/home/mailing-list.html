@@ -1,12 +1,10 @@
 <div class="modal-header">
     <a class="close" ng-click="$dismiss('cancel')">&times;</a>
-    <h3 class="modal-title">
-        <span class="glyphicon glyphicon-envelope"></span>
-        Mailing list
-    </h3>
+    <h3 class="modal-title"><span class="glyphicon glyphicon-envelope"></span>Mailing list</h3>
 </div>
 
 <div class="modal-body">
+    <p class="push-bottom-half">Subscribe today to receive the latest special offers, as well as news,<br/>activities and events information on St. John!</p>
     <form name="MailchimpSubscriptionForm">
         <div ng-hide="mailchimp.result === 'success'">
             <input class="hidden" type="hidden" ng-model="mailchimp.username" ng-init="mailchimp.username='cateredto'">

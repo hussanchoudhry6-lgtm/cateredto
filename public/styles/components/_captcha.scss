@@ -1,0 +1,11 @@
+.accessibility-description, .visualCaptcha-explanation, .status.valid {
+    @include font-body;
+    border-radius: 0;
+    background: $primary;
+    color: $white;
+}
+
+.visualCaptcha .audioField {
+    border: 1px solid #ccc;
+    border-radius: 0;
+}

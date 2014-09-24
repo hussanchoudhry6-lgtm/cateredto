@@ -13,13 +13,12 @@
 
  <!-- picture browser -->
 <div feed class="home-page push-bottom">
-
     <div item class="thumbnail-villa" ng-repeat="villa in properties">
         <div picture src="villa.first_pic.thumbURL"
             has-special="villa.specials_count"
             ui-sref="villa.description({slug: i.property.slug})">
         </div>
         <h3><a ui-sref="villa.description({strId: villa.strPropId})" title="{{villa.strName}}">{{villa.strName}}</a></h3>
-        <p><span>{{villa.dblBeds}} bed</span><span>{{villa.dblBaths}} bath</span><span>sleeps {{villa.intOccu}}</span></p>
+        <p><span>{{villa.dblBeds}} bedrooms</span><span>{{villa.dblBaths}} bath</span><span>sleeps {{villa.intOccu}}</span></p>
     </div>
 </div>

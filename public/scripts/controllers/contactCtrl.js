@@ -23,4 +23,20 @@ function($scope,   $http)
         });
     }
 
+    $scope.captchaOptions = {
+        imgPath: '/images/captcha/',
+        captcha: {
+            numberOfImages: 2,
+            routes: {
+                start:'/captcha/start',
+                image:'/captcha/image',
+                audio:'/captcha/audio',
+            }
+        },
+        // use init callback to get captcha object
+        init: function ( captcha ) { 
+            $scope.captcha = captcha;
+        }
+    }
+
 }]);

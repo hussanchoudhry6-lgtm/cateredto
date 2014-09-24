@@ -8,7 +8,7 @@
             <div item class="thumbnail-villa" ng-repeat="villa in search.results.list">
                 <div picture src="villa.first_pic.thumbURL" has-special="villa.specials_count" ui-sref="villa.description({slug: villa.slug})"></div>
                 <h3><a ui-sref="villa.description({slug: villa.slug})" title="{{villa.strName}}">{{villa.strName}}</a></h3>
-                <p><span>{{villa.dblBeds}} bed</span><span>{{villa.dblBaths}} bath</span><span>sleeps {{villa.intOccu}}</span></p>
+                <p><span>{{villa.dblBeds}} bedrooms</span><span>{{villa.dblBaths}} bath</span><span>sleeps {{villa.intOccu}}</span></p>
             </div>
         </div>
 
@@ -17,7 +17,7 @@
                 <div slide class="thumbnail-villa" ng-repeat="villa in search.results.list">
                     <div picture src="villa.first_pic.thumbURL" has-special="villa.specials_count" ui-sref="villa.description({slug: villa.slug})"></div>
                     <h3><a ui-sref="villa.description({slug: villa.slug})" title="{{villa.strName}}">{{villa.strName}}</a></h3>
-                    <p><span>{{villa.dblBeds}} bed</span><span>{{villa.dblBaths}} bath</span><span>sleeps {{villa.intOccu}}</span></p>
+                    <p><span>{{villa.dblBeds}} bedrooms</span><span>{{villa.dblBaths}} bath</span><span>sleeps {{villa.intOccu}}</span></p>
                 </div>
             </div>
         </div>

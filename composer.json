@@ -19,7 +19,8 @@
         "fbf/laravel-blog": "dev-master",
         "thujohn/rss": "dev-master",
         "frozennode/administrator": "~1.0.0",
-        "guzzlehttp/guzzle": "~4.0"
+        "guzzlehttp/guzzle": "~4.0",
+        "metrakit/visualcaptcha-laravel": "dev-master"
 	},
     "require-dev": {
         "itsgoingd/clockwork": "dev-master"

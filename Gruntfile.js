@@ -2,6 +2,17 @@ module.exports = function(grunt) {
 
     grunt.initConfig({
         pkg: grunt.file.readJSON('package.json'),
+        sass: {
+            dist: {
+                options: {
+                    style: 'expanded',
+                    debugInfo: false
+                },
+                files: {
+                    'public/styles/main.css' : 'public/styles/main.scss'
+                }
+            }
+        },
         concat: {
             options: {
                 // define a string to put between each file in the concatenated output
@@ -33,7 +44,8 @@ module.exports = function(grunt) {
                     "public/components/angulartics/dist/angulartics-ga.min.js",
                     "public/components/angular-sanitize/angular-sanitize.min.js",
                     "public/components/lodash/dist/lodash.underscore.min.js",
-                    "public/components/angular-seo/angular-seo.js"
+                    "public/components/angular-seo/angular-seo.js",
+                    "public/components/visualcaptcha.angular/visualcaptcha.angular.js"
                 ]
             },
             compat: {
@@ -86,6 +98,10 @@ module.exports = function(grunt) {
             compat: {
                 files: ['public/compat/**/*.js'],
                 tasks: ['compat']
+            },
+            sass: {
+                files: ['public/**/*.scss'],
+                tasks: ['sass']
             }
         },
         jshint: {
@@ -93,6 +109,7 @@ module.exports = function(grunt) {
         }
     });
 
+    grunt.loadNpmTasks('grunt-contrib-sass');
     grunt.loadNpmTasks('grunt-contrib-concat');
     grunt.loadNpmTasks('grunt-ng-annotate');
     grunt.loadNpmTasks('grunt-contrib-uglify');

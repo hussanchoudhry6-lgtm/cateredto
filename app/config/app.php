@@ -202,6 +202,10 @@ return array(
 
 		'HA'              => 'HomeAwayFacade',
 
+        // VisualCaptcha - Captcha library
+        'Captcha'          => 'visualCaptcha\Captcha',
+        'SessionCaptcha'   => 'visualCaptcha\SessionCaptcha',
+
 	),
 
 );
