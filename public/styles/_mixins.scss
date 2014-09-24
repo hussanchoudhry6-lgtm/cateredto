@@ -213,4 +213,31 @@
     @include fonts($font:'Whitney SSm A', $size:1.6rem, $upper:true, $ls:0.2px);
 }
 
+//------ IE8 Media queries ----------------//
+@mixin bp ($bp,$point) {
+
+    $dim: '';
+
+    @if $point == tiny {
+        $dim: $screen-tiny-min;
+    }
+    @else if $point == sm {
+        $dim: $screen-sm-min;
+    }
+    @else if $point == md {
+        $dim: $screen-md-min;
+    }
+    @else if $point == lg {
+        $dim: $screen-lg-min;
+    }
+
+    @if $IE == false {
+        @media screen and ( #{$bp}-width: $dim ) {
+            @content;
+        }
+    }
+    @else if $point == lg {
+        @content;
+    }
+}
 

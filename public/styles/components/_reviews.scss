@@ -7,13 +7,13 @@
     .home-page & {
         height: 210px;
 
-        @media screen and (max-width: $screen-lg-min){
+        @include bp(max,lg) {
             min-height: 260px;
         }
-        @media screen and (max-width: $screen-md-min){
+        @include bp(max,md) {
             min-height: 320px;
         }
-        @media screen and (max-width: $screen-sm-min){
+        @include bp(max,lg) {
             min-height: 0;
             height: auto;
         }

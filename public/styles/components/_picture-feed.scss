@@ -78,7 +78,7 @@
         .feed-items-container {
             height: 166px;
 
-            @media screen and (min-width: $screen-sm-min) {
+            @include bp(min,sm) {
                 height: 206px;
             }
         }

@@ -6,15 +6,15 @@
     border: 1px solid #B9BBBF;
     display: inline-block;
 
-    @media screen and (min-width: $screen-sm-min) {
+    @include bp(min,sm) {
         width: 50%;
         min-height: 360px;
     }
-    @media screen and (min-width: $screen-md-min) {
+    @include bp(min,md) {
         width: 33.333%;
         min-height: 215px;
     }
-    @media screen and (min-width: $screen-lg-min) {
+    @include bp(min,lg) {
         min-height: 260px;
     }
 
@@ -77,13 +77,13 @@
         border-color: transparent;
         border-width: 2.5rem;
 
-        @media screen and (min-width: $screen-sm-min) {
+        @include bp(min,sm) {
             border-width: 2.4rem;
         }
-        @media screen and (min-width: $screen-md-min) {
+        @include bp(min,md) {
             border-width: 1.4rem;
         }
-        @media screen and (min-width: $screen-lg-min) {
+        @include bp(min,lg) {
             border-width: 1.6rem;
         }
     }

@@ -7,15 +7,15 @@
         max-width: 335px;
         height: 200px;
 
-        @media screen and (min-width: $screen-sm-min) {
+        @include bp(min,sm) {
             height: 200px;
         }
 
-        @media screen and (min-width: $screen-md-min) {
+        @include bp(min,md) {
             height: 160px;
         }
 
-        @media screen and (min-width: $screen-lg-min) {
+        @include bp(min,lg) {
             height: 140px;
         }
     }
@@ -135,7 +135,7 @@
         &:first-child {
             border: none;
 
-            @media screen and (max-width: $screen-sm-min - 1) {
+            @include bp(max,sm) {
                 padding-left: 0;
             }
         }
@@ -193,7 +193,7 @@
             }
         }
 
-        @media screen and (max-width: $screen-sm-min - 1) {
+        @include bp(max,sm) {
             display: block;
 
             li {
@@ -306,7 +306,7 @@
             text-align: center;
         }
 
-        @media screen and (max-width: $screen-sm-min - 1) {
+        @include bp(max,sm) {
 
             .monthpane-container {
                 display: inline-block;

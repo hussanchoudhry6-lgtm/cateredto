@@ -30,20 +30,20 @@ body {
             margin: 0 -15px;
             z-index: -1;
 
-            @media screen and (max-width: $screen-lg-min - 1) {
+            @include bp(max,lg) {
                 width: 129%;
                 left: -210px;
                 top: 0;
             }
 
-            @media screen and (max-width: $screen-md-min - 1) {
+            @include bp(max,md) {
                 height: 406px;
                 top: -13px;
                 width: 130%;
                 left: 0;
             }
 
-            @media screen and (max-width: $screen-sm-min - 1) {
+            @include bp(max,sm) {
                 width: 790px;
             }
         }
@@ -65,16 +65,16 @@ body {
                 filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#00ffffff', endColorstr='#ffffff',GradientType=0 ); /* IE6-9 */
                 z-index: -1;
 
-                @media screen and (max-width: $screen-lg-min - 1) {
+                @include bp(max,lg) {
                     top: -140px;
                     height: 330px;
                 }
 
-                @media screen and (max-width: $screen-md-min - 1) {
+                @include bp(max,md) {
                     top: -222px;
                 }
 
-                @media screen and (max-width: $screen-sm-min - 1) {
+                @include bp(min,sm) {
                     top: -290px;
                     height: 390px;
                 }
@@ -114,10 +114,6 @@ body {
                 position: relative;
                 min-height: 300px;
                 padding-bottom: 10px;
-
-                /* @media screen and (max-width: $screen-sm-min - 1) {
-                    top: -90px;
-                } */
             }
         }
     }
