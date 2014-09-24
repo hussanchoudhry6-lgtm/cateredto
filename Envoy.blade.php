@@ -10,17 +10,19 @@
 
     git fetch
     git checkout origin/develop
-    chown -R cateredto-dev:cateredto-dev app/storage
-    chown -R cateredto-dev:cateredto-dev public/uploads
+    chown -R cateredto-dev:cateredto-dev app/storage public/uploads public/images/villas
 
     /usr/local/bin/composer self-update
     composer dumpautoload
     composer update
     composer dumpautoload
+    chown -R cateredto-dev:cateredto-dev app/storage public/uploads public/images/villas
+
+    npm update -g bower
     bower update --allow-root
 
     php artisan migrate --seed --env=development
-    php artisan crontab:render cateredto /var/www/local/cateredto development > /etc/cron.d/dev.cateredto
+    php artisan crontab:render cateredto-dev /var/www/dev.cateredto.designwerk.co.uk development > /etc/cron.d/dev.cateredto
 @endtask
 
 @task('deploy-dev-rebuild', ['on' => 'dev'])
@@ -31,17 +33,19 @@
 
     git fetch
     git checkout origin/develop
-    chown -R cateredto-dev:cateredto-dev app/storage
-    chown -R cateredto-dev:cateredto-dev public/uploads
+    chown -R cateredto-dev:cateredto-dev app/storage public/uploads public/images/villas
 
     /usr/local/bin/composer self-update
     composer dumpautoload
     composer update
     composer dumpautoload
+    chown -R cateredto-dev:cateredto-dev app/storage public/uploads public/images/villas
+
+    npm update -g bower
     bower update --allow-root
 
     php artisan migrate --seed --env=development
-    php artisan crontab:render cateredto /var/www/local/cateredto development > /etc/cron.d/dev.cateredto
+    php artisan crontab:render cateredto-dev /var/www/dev.cateredto.designwerk.co.uk development > /etc/cron.d/dev.cateredto
 @endtask
 
 @after
