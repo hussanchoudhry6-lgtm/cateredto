@@ -7,18 +7,14 @@
 
     #search-map {
         height: 400px;
+
+        .thumbnail-villa {
+            .thumbnail {
+                width: 190px;
+                height: 130px;
+            }
+        }
     }
-
-    // .angular-google-map-container {
-    //     height: 400px;
-
-    //     .thumbnail-villa {
-    //         .thumbnail {
-    //             width: 190px;
-    //             height: 130px;
-    //         }
-    //     }
-    // }
 }
 
 .cus-push-top {

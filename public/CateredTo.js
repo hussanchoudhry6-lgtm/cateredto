@@ -19,22 +19,29 @@ function($modal)
                 message: function() { return message; },
                 callback: function() { return callback; }
             },
-            controller: ['$scope', '$modalInstance', 'title', 'message', 'callback', function($scope, $modalInstance, title, message, callback)
-            {
-                $scope.title = title ? title : 'Alert';
-                $scope.message = message;
-                $scope.callback = callback;
-
-                $scope.ok = function() {
-                    if ($scope.callback) {
-                        $scope.callback();
-                    }
-                    $modalInstance.close();
-                }
-            }]
+            controller: 'DwAlertCtrl'
         });
     };
 }])
+
+
+.controller('DwAlertCtrl', [
+
+        '$scope', '$modalInstance', 'title', 'message', 'callback',
+function($scope,   $modalInstance,   title,   message,   callback)
+{
+    $scope.title = title ? title : 'Alert';
+    $scope.message = message;
+    $scope.callback = callback;
+
+    $scope.ok = function() {
+        if ($scope.callback) {
+            $scope.callback();
+        }
+        $modalInstance.close();
+    }
+}])
+
 
 .run([
         '$templateCache',
@@ -71,26 +78,33 @@ function($modal)
                 message: function() { return message; },
                 callback: function() { return callback; }
             },
-            controller: ['$scope', '$modalInstance', 'title', 'message', 'callback', function($scope, $modalInstance, title, message, callback)
-            {
-                $scope.title = title ? title : 'Alert';
-                $scope.message = message;
-                $scope.callback = callback;
-
-                $scope.yes = function() {
-                    if ($scope.callback) {
-                        $scope.callback();
-                    }
-                    $modalInstance.close();
-                }
-
-                $scope.no = function() {
-                    $modalInstance.close();
-                }
-            }]
+            controller: 'DwConfirmCtrl'
         });
     };
 }])
+
+
+.controller('DwConfirmCtrl', [
+
+        '$scope', '$modalInstance', 'title', 'message', 'callback',
+function($scope,   $modalInstance,   title,   message,   callback)
+{
+    $scope.title = title ? title : 'Alert';
+    $scope.message = message;
+    $scope.callback = callback;
+
+    $scope.yes = function() {
+        if ($scope.callback) {
+            $scope.callback();
+        }
+        $modalInstance.close();
+    }
+
+    $scope.no = function() {
+        $modalInstance.close();
+    }
+}])
+
 
 .run([
         '$templateCache',
@@ -1310,6 +1324,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
     });
 
     $scope.villa = villa;
+    $scope.markers = [villa];
     $scope.selected = {
         picture: villa.pictures[0],
     };
@@ -1842,7 +1857,7 @@ angular.module('cateredTo')
                     + '</div>'
                     + '<div class="daypane">'
                         + '<span class="day day-header" ng-repeat="dayName in daysOfWeek"><span class="txt">{{ dayName }}</span></span>'
-                        + '<day ng-repeat="day in days" data="day"></day>'
+                        + '<span day ng-repeat="day in days" data="day"></span>'
                     + '</div>'
                 + '</span>',
         link: link,
@@ -2494,7 +2509,6 @@ function($modal,   $timeout)
 
             //                                  ms     s    m    h   d
             if (!lastTime || lastTime < now - (1000 * 60 * 60 * 24 * 7)) {
-                localStorage.setItem(storageKey, now);
                 // Delay for 30sec on first visit
                 $timeout( this.popup ,30000);
             }
@@ -2865,20 +2879,16 @@ angular.module('cateredTo')
 .service('loadGoogleMapAPI', [
 
         '$window', '$q',
-function($window,   $q) {
-
+function($window,   $q)
+{
     var deferred = $q.defer();
 
-    // Load Google map API script
     function loadScript() {
-        // Use global document since Angular's $document is weak
         var script = document.createElement('script');
         script.src = '//maps.googleapis.com/maps/api/js?sensor=false&language=en&callback=initMap';
-
         document.body.appendChild(script);
     }
 
-    // Script loaded callback, send resolve
     $window.initMap = function () {
         deferred.resolve();
     }
@@ -2891,55 +2901,126 @@ function($window,   $q) {
 
 .directive('googleMap', [
 
-        '$rootScope', 'loadGoogleMapAPI',
-function($rootScope,   loadGoogleMapAPI)
+        'loadGoogleMapAPI',
+function(loadGoogleMapAPI)
 {
+    var markerList = {};
+
+    function buildMarkers(map, models, makeInfoWindows)
+    {
+        for (var i = 0; i < models.length; i++) {
+            buildMarker(map, models[i], makeInfoWindows);
+        }
+    }
+
+    function buildMarker(map, model, makeInfoWindows)
+    {
+        var coords = model.coords;
+
+        var marker = new google.maps.Marker({
+            position: new google.maps.LatLng(coords.latitude, coords.longitude),
+            map: map
+        });
+
+        markerList[model.strPropId] = marker;
+
+        if (makeInfoWindows) {
+            google.maps.event.addListener(marker, 'click', function() {
+                var infoWindow = buildInfoWindow(model);
+                infoWindow.open(map, marker);
+            });
+        }
+    }
+
+    function updateMarkers(map, models, makeInfoWindows)
+    {
+        var newMarkerList = {};
+        var strPropId;
+        for (var i = 0; i < models.length; i++) {
+            strPropId = models[i].strPropId;
+            if (markerList[strPropId]) {
+                markerList[strPropId].setMap(map);
+            }
+            else {
+                buildMarker(map, models[i], makeInfoWindows);
+            }
+
+            newMarkerList[models[i].strPropId] = true;
+        }
+
+        for (strPropId in markerList) {
+            if (!newMarkerList[strPropId]) {
+                markerList[strPropId].setMap(null);
+            }
+        }
+    }
+
+    function link(scope, elem, attrs)
+    {
+        // We need a center!
+        if (!angular.isDefined(scope.center)) {
+            return;
+        }
+
+        // Initialize the map
+        scope.initialize = function()
+        {
+            scope.location = new google.maps.LatLng(scope.center.latitude, scope.center.longitude);
+
+            scope.mapOptions = {
+                zoom: scope.zoom ? scope.zoom : 12,
+                center: scope.location,
+                mapTypeId: google.maps.MapTypeId.HYBRID
+            };
+
+            scope.map = new google.maps.Map(document.getElementById(scope.mapId), scope.mapOptions);
+
+            if (angular.isDefined(scope.markers)) {
+                buildMarkers(scope.map, scope.markers, scope.makeInfoWindows);
+
+                scope.$watchCollection('markers', function(models)
+                {
+                    updateMarkers(scope.map, models, scope.makeInfoWindows);
+                });
+            }
+
+        }
+
+        // Loads google map script
+        loadGoogleMapAPI.then(function()
+        {
+            scope.initialize();
+        });
+    }
+
+    function buildInfoWindow(model)
+    {
+        return new google.maps.InfoWindow({
+            content: buildInfoWindowHtml(model)
+        });
+    }
+
+    function buildInfoWindowHtml(model)
+    {
+        console.log(model);
+        return '<div class="thumbnail-villa">' +
+            '<img class="thumbnail" src="' + model.first_pic.thumbURL + '" has-special="' + model.specials_count + '">' +
+            '<h3>' +
+                '<a title="' + model.strName + '" ng-href="#/' + model.slug + '">' + model.strName + '</a>' +
+            '</h3>' +
+            '<p>' + model.dblBeds + ' bed | ' + model.dblBaths + ' bath | sleeps ' + model.intOccu + '</p>' +
+        '</div>';
+    }
+
     return {
-        restrict: 'C',
+        restrict: 'EA',
         scope: {
             mapId: '@id',
             center: '=',
             zoom: '=',
-            markers: '='
+            markers: '=',
+            makeInfoWindows: '@'
         },
-        link: function( $scope, elem, attrs ) {
-
-            // We need a center!
-            if (angular.isDefined($scope.center)) {
-
-                // Initialize the map
-                $scope.initialize = function()
-                {
-                    $scope.location = new google.maps.LatLng($scope.center.latitude, $scope.center.longitude);
-
-                    $scope.mapOptions = {
-                        zoom: $scope.zoom ? $scope.zoom : 12,
-                        center: $scope.location
-                    };
-
-
-                    $scope.map = new google.maps.Map(document.getElementById($scope.mapId), $scope.mapOptions);
-
-                    if (angular.isDefined($scope.markers)) {
-
-                    }
-                    // for (var i = 0; i < $scope.markers.length; i++) {
-
-                    //     var coords = $scope.markers[i].coords;
-
-                    //     new google.maps.Marker({
-                    //         position: new google.maps.LatLng(coords.latitude, coords.longitude),
-                    //         map: $scope.map,
-                    //     });
-                    // }
-                }
-
-                // Loads google map script
-                loadGoogleMapAPI.then(function ()
-                {
-                    $scope.initialize();
-                });
-            }
-        }
+        link: link
     };
 }]);
