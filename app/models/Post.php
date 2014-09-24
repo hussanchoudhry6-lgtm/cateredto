@@ -16,9 +16,9 @@ class Post extends Fbf\LaravelBlog\Post
 
         self::saving(function($post)
         {
-            if (!empty($page->attributes['main_image'])) {
+            if (!empty($post->attributes['main_image'])) {
                 $arr = getimagesize($post->imageFilePath());
-                $post->attributes['main_image_orientation'] = $arr->width > $arr->height ? 'landscape' : 'portrait';
+                $post->main_image_orientation = $arr[0] > $arr[1] ? 'landscape' : 'portrait';
             }
         });
     }
@@ -50,7 +50,7 @@ class Post extends Fbf\LaravelBlog\Post
     public function getLinksAttribute()
     {
         return [
-            'thumb' => $this->imageUrl($this->attributes['main_image_orientation']),
+            'thumb' => $this->main_image_orientation ? $this->imageUrl($this->main_image_orientation) : null,
             'image' => $this->imageUrl('original'),
         ];
     }
@@ -58,8 +58,8 @@ class Post extends Fbf\LaravelBlog\Post
 	public function getNavigationAttribute()
 	{
 		return [
-			'next' => $this->getNextSlug($this->attributes['id']),
-			'previous' => $this->getPreviousSlug($this->attributes['id'])
+			'next' => $this->getNextSlug($this->id),
+			'previous' => $this->getPreviousSlug($this->id)
 		];
 	}
 
@@ -91,6 +91,23 @@ class Post extends Fbf\LaravelBlog\Post
 		return false;
 	}
 
+    public function makeImageGallery()
+    {
+        $pattern = '/<p>\s*<img[^>]+src="([^"]+)"[^>]*>\s*<\/p>\s*$/';
+        $sources = [];
+        $content = $this->content;
+
+        $match = preg_match($pattern, $content, $matches, PREG_OFFSET_CAPTURE);
+        while ($match) {
+            $sources[] = $matches[1][0];
+            $pos = $matches[0][1];
+            $content = substr($content, 0, $pos);
+            $match = preg_match($pattern, $content, $matches, PREG_OFFSET_CAPTURE);
+        }
+
+        return compact('content', 'sources');
+    }
+
     public function categories()
     {
         return $this->belongsToMany('Category');
@@ -98,20 +115,25 @@ class Post extends Fbf\LaravelBlog\Post
 
     public function imageFilepath()
     {
-        if (empty($this->attributes['main_image'])) {
+        if (empty($this->main_image)) {
             return null;
         }
 
-        return public_path() . Config::get('laravel-blog::images.main_image.original.dir');
+        return public_path() . Config::get('laravel-blog::images.main_image.original.dir') . $this->main_image;
     }
 
     public function imageUrl($type)
     {
-        if (empty($this->attributes['main_image'])) {
+        if (empty($this->main_image)) {
             return null;
         }
 
-        return asset("uploads/packages/fbf/laravel-blog/main_image/$type/" . $this->attributes['main_image']);
+        return asset("uploads/packages/fbf/laravel-blog/main_image/$type/" . $this->main_image);
+    }
+
+    public function addAppends(array $arr)
+    {
+        $this->appends = array_merge($this->appends, $arr);
     }
 
 }
