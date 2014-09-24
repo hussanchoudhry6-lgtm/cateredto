@@ -32,7 +32,6 @@ function($modal,   $timeout)
 
             //                                  ms     s    m    h   d
             if (!lastTime || lastTime < now - (1000 * 60 * 60 * 24 * 7)) {
-                localStorage.setItem(storageKey, now);
                 // Delay for 30sec on first visit
                 $timeout( this.popup ,30000);
             }
