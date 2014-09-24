@@ -9,7 +9,7 @@ class Rate extends Eloquent
 
     public function property()
     {
-        return $this->belongsTo('Property', 'strPropId', 'strPropId');
+        return $this->belongsTo('Property');
     }
 
     public function getDatesAttribute()
@@ -38,6 +38,6 @@ class Rate extends Eloquent
 
     public function getIsHolidayAttribute()
     {
-        return in_array($this->attributes['type'], ['Thanksgiving', 'Christmas/New Years']);
+        return in_array($this->type, ['Thanksgiving', 'Christmas/New Years', 'Presidents Day']);
     }
 }

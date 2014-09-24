@@ -48,6 +48,9 @@ return array(
             'title' => 'Home',
             'select' => "IF((:table).show_on_homepage, 'yes', 'no')",
         ),
+        'dtReviewDate' => array(
+            'title' => 'Review Date',
+        ),
     ),
 
     /**
@@ -153,7 +156,7 @@ return array(
      * @type array
      */
     'sort' => array(
-        'field' => 'updated_at',
+        'field' => 'dtReviewDate',
         'direction' => 'desc',
     ),
 

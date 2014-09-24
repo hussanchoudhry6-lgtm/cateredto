@@ -29,14 +29,11 @@ return array(
 	 * @type array
 	 */
 	'columns' => array(
-		'coupon' => array(
-			'title' => 'Coupon'
-		),
 		'title' => array(
 			'title' => 'Title'
 		),
-		'type' => array(
-			'title' => 'Type'
+		'description' => array(
+			'title' => 'Description'
 		),
 		'amount' => array(
 			'title' => 'Amount'
@@ -135,6 +132,15 @@ return array(
 		'coupon' => array(
 			'title' => 'Coupon',
 		),
+		'all_properties' => array(
+			'title' => 'All Properties',
+			'type' => 'bool',
+		),
+        'properties' => array(
+            'title' => 'Property',
+            'type' => 'relationship',
+            'name_field' => 'strName',
+        ),
 	),
 
 	/**

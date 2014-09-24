@@ -147,9 +147,8 @@ return array(
         ),
         'published_date' => array(
             'title' => 'Published Date',
-            'type' => 'datetime',
+            'type' => 'date',
             'date_format' => 'yy-mm-dd', //optional, will default to this value
-            'time_format' => 'HH:mm',    //optional, will default to this value
         ),
         'status' => array(
             'type' => 'enum',
@@ -177,6 +176,11 @@ return array(
      * @type array
      */
     'filters' => array(
+        'categories' => array(
+            'title' => 'Category',
+            'type' => 'relationship',
+            'name_field' => 'name',
+        ),
         'title' => array(
             'title' => 'Title',
         ),
