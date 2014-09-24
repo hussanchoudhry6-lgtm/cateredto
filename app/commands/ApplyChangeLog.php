@@ -108,8 +108,8 @@ class ApplyChangeLog extends Command {
 
 		if ($numChanges) {
 			$this->call('db:seed', array('--class' => 'ImageFileSeeder'));
+			$this->call('changelog:apply');
 		}
-		// $this->log('Query Log: ' . print_r(DB::getQueryLog(), true));
 	}
 
 	protected function log($msg)
