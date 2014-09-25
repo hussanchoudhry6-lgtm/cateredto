@@ -13,7 +13,9 @@ function()
 
         image.onload = function()
         {
-            var imageRatio = image.naturalWidth / image.naturalHeight;
+            var imageHeight = image.naturalHeight || image.height;
+            var imageWidth = image.naturalWidth || image.width;
+            var imageRatio = imageWidth / imageHeight;
             var aspectRatio = clipper.offsetWidth / clipper.offsetHeight;
 
             if (imageRatio > aspectRatio) {
