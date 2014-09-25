@@ -31,7 +31,7 @@ h2 {
   margin-bottom: 5px;
 }
 h2.orange {
-  color: #ec6c49;
+  color: red;
 }
 h2.alt {
   line-height: 1.1;
@@ -53,7 +53,7 @@ h2.alt {
   letter-spacing: 0;
   word-spacing: 0;
   text-transform: initial;
-  color: #ec6c49;
+  color: red;
 }
 
 .form-control {
@@ -140,7 +140,7 @@ ul {
   z-index: 9999;
 }
 #loading .small p {
-  color: #ec6c49;
+  color: red;
 }
 #loading .large {
   position: fixed;
@@ -149,7 +149,7 @@ ul {
   left: 0;
   right: 0;
   padding-top: 20%;
-  background: rgba(236, 108, 73, 0.8);
+  background: rgba(255, 0, 0, 0.8);
   z-index: 9999;
 }
 #loading .large p {
@@ -173,7 +173,7 @@ sup {
 }
 
 .orange-border {
-  border-color: #ec6c49;
+  border-color: red;
   border-style: solid;
   border-width: 0;
   padding-top: .5rem;
@@ -211,7 +211,7 @@ sup {
   letter-spacing: 2px;
   word-spacing: 0;
   text-transform: uppercase;
-  color: #ec6c49;
+  color: red;
   text-transform: uppercase;
   padding-left: 1em !important;
   padding-right: 1em !important;
@@ -231,7 +231,7 @@ sup {
 }
 
 input.required, select.required, textarea.required {
-  border-left-color: #ec6c49;
+  border-left-color: red;
   border-left-width: 2px;
 }
 
@@ -342,7 +342,7 @@ body #content #body-content-container .view-container {
 
 header {
   position: relative;
-  background-color: #ec6c49;
+  background-color: red;
   z-index: 1;
   height: 36px;
 }
@@ -421,7 +421,7 @@ header .navbar #header-navigation .navbar-nav > li a {
   float: left;
 }
 header .navbar #header-navigation .navbar-nav > li a:hover {
-  background: #e7471b;
+  background: #cc0000;
 }
 header .navbar #header-navigation .navbar-nav > li a i {
   font-size: 90%;
@@ -454,10 +454,10 @@ header .navbar #header-navigation .navbar-nav .dropdown-menu li a {
   margin: 0;
   padding: 7px !important;
   line-height: 1;
-  color: #ec6c49;
+  color: red;
 }
 header .navbar #header-navigation .navbar-nav .dropdown-menu li a:hover {
-  background: #ec6c49;
+  background: red;
   color: white;
 }
 header .navbar #header-navigation.in {
@@ -489,7 +489,7 @@ footer #footer-strapline small {
   word-spacing: 0;
   text-transform: uppercase;
   margin-top: 15px;
-  color: #ec6c49;
+  color: red;
 }
 footer #footer-strapline a {
   display: inline-block;
@@ -499,7 +499,7 @@ footer #footer-strapline #flipkey-widget {
   text-align: right;
 }
 footer .footer-wrap {
-  background: #ec6c49;
+  background: red;
 }
 footer .footer-wrap ul {
   display: inline-block;
@@ -541,7 +541,7 @@ footer .footer-wrap ul#footer-social {
   min-height: 260px;
 }
 .monthpane .month-header {
-  border-bottom: 2px solid #ec6c49;
+  border-bottom: 2px solid red;
   position: relative;
 }
 .monthpane .month-header .month-name {
@@ -571,7 +571,7 @@ footer .footer-wrap ul#footer-social {
 }
 .day.day-header {
   background-color: transparent;
-  color: #ec6c49;
+  color: red;
   cursor: default;
 }
 .day.empty {
@@ -609,28 +609,28 @@ footer .footer-wrap ul#footer-social {
   background-color: #cfba4b;
 }
 .day.reserved {
-  background-color: #ec6c49;
+  background-color: red;
 }
 .day.checkout .bg {
-  border-left-color: #ec6c49;
-  border-top-color: #ec6c49;
+  border-left-color: red;
+  border-top-color: red;
 }
 .day.checkin .bg {
-  border-bottom-color: #ec6c49;
-  border-right-color: #ec6c49;
+  border-bottom-color: red;
+  border-right-color: red;
 }
 .day.checkinout {
-  background-color: #ec6c49;
+  background-color: red;
 }
 .day.checkinout .bg {
-  border-bottom-color: #d33e16;
-  border-right-color: #d33e16;
+  border-bottom-color: #b30000;
+  border-right-color: #b30000;
 }
 
 .date-clash {
   margin-top: 20px;
   padding: 12px;
-  background: #ec6c49;
+  background: red;
   color: #FFF;
   text-transform: uppercase;
 }
@@ -691,7 +691,7 @@ ul.block-controls > li .dropdown-menu input[type=text] {
   margin: 0;
 }
 #sort-by > div > a i, #sort-by > div > p i {
-  color: #ec6c49;
+  color: red;
 }
 
 #amenities-form {
@@ -730,7 +730,7 @@ ul.block-controls > li .dropdown-menu input[type=text] {
   background: transparent;
   top: 2px;
   left: 3px;
-  border: 3px solid #ec6c49;
+  border: 3px solid red;
   border-top: none;
   border-right: none;
   -webkit-transform: rotate(-45deg);
@@ -784,7 +784,7 @@ ul.search-nav li a.middle {
   margin: 0 3px;
 }
 ul.search-nav li a .glyphicon {
-  color: #ec6c49;
+  color: red;
   margin-top: 4px;
 }
 
@@ -810,11 +810,11 @@ ul.search-nav li a .glyphicon {
    */
 }
 .specials-page .special:hover {
-  border-left: 2px solid #ec6c49;
-  border-right: 2px solid #ec6c49;
+  border-left: 2px solid red;
+  border-right: 2px solid red;
 }
 .specials-page .special:hover .special-description-text, .specials-page .special:hover .villa-description {
-  color: #ec6c49;
+  color: red;
 }
 .specials-page .special a {
   color: #1a1a1a;
@@ -834,7 +834,7 @@ ul.search-nav li a .glyphicon {
   text-transform: capitalize;
 }
 .specials-page .special .special-description .villa-stats {
-  color: #ec6c49;
+  color: red;
 }
 .specials-page .special .thumbnail {
   width: 210px;
@@ -852,7 +852,7 @@ ul.search-nav li a .glyphicon {
   letter-spacing: 0;
   word-spacing: 0;
   text-transform: uppercase;
-  color: #ec6c49;
+  color: red;
   text-align: center;
 }
 .specials-page .special .price .block-sm {
@@ -864,7 +864,7 @@ ul.search-nav li a .glyphicon {
   border-top: 1px solid #999999;
 }
 .specials-page .special .coupon .code {
-  color: #ec6c49;
+  color: red;
   text-transform: uppercase;
 }
 .specials-page .special .save {
@@ -873,7 +873,7 @@ ul.search-nav li a .glyphicon {
   color: white;
   margin-top: 5px;
   padding: 5px;
-  background: #ec6c49;
+  background: red;
   display: block;
   text-align: center;
 }
@@ -965,7 +965,7 @@ ul.search-nav li a .glyphicon {
   background: transparent;
   top: 2px;
   left: 3px;
-  border: 3px solid #ec6c49;
+  border: 3px solid red;
   border-top: none;
   border-right: none;
   -webkit-transform: rotate(-45deg);
@@ -1060,11 +1060,11 @@ ul.search-nav li a .glyphicon {
 }
 .feed-component .left-nav {
   left: 0;
-  border-left: 2px solid #ec6c49;
+  border-left: 2px solid red;
 }
 .feed-component .right-nav {
   right: 0;
-  border-right: 2px solid #ec6c49;
+  border-right: 2px solid red;
 }
 .feed-component .feed-items-container {
   position: relative;
@@ -1121,13 +1121,13 @@ ul.search-nav li a .glyphicon {
   z-index: 900;
 }
 .carousel .carousel-control.left {
-  border-left: 2px solid #ec6c49;
+  border-left: 2px solid red;
 }
 .carousel .carousel-control.left:before {
   left: -10px;
 }
 .carousel .carousel-control.right {
-  border-right: 2px solid #ec6c49;
+  border-right: 2px solid red;
 }
 .carousel .carousel-control.right:before {
   right: -10px;
@@ -1170,7 +1170,7 @@ ul.search-nav li a .glyphicon {
   margin-left: 15px;
 }
 .specials-controls .selected-special .cancel:hover {
-  color: #ec6c49;
+  color: red;
 }
 .specials-controls .special-summary {
   position: relative;
@@ -1178,7 +1178,7 @@ ul.search-nav li a .glyphicon {
   cursor: pointer;
 }
 .specials-controls .special-summary:hover {
-  color: #ec6c49;
+  color: red;
 }
 .specials-controls .special-summary img {
   position: absolute;
@@ -1205,7 +1205,7 @@ ul.search-nav li a .glyphicon {
 .specials-controls .special-summary .text .arrival {
   font-size: 1.2rem;
   letter-spacing: 0.1px;
-  color: #ec6c49;
+  color: red;
   text-transform: uppercase;
 }
 .specials-controls .special-summary .check {
@@ -1310,7 +1310,7 @@ ul.search-nav li a .glyphicon {
 }
 .villa-details-page ul.villa-nav {
   display: table;
-  background-color: #ec6c49;
+  background-color: red;
   width: 100%;
   margin: 0;
 }
@@ -1332,10 +1332,10 @@ ul.search-nav li a .glyphicon {
   color: white;
   text-align: center;
   padding: 2px 10px 1px;
-  border-left: 1px solid #f19177;
+  border-left: 1px solid #ff3333;
 }
 .villa-details-page ul.villa-nav li a.active {
-  background-color: #d33e16;
+  background-color: #b30000;
 }
 .villa-details-page .villa-info {
   min-height: 300px;
@@ -1368,7 +1368,7 @@ ul.search-nav li a .glyphicon {
   width: 100%;
 }
 .villa-details-page table.rates-table thead {
-  color: #ec6c49;
+  color: red;
   font-weight: normal;
 }
 .villa-details-page table.rates-table thead td {
@@ -1438,9 +1438,9 @@ ul.search-nav li a .glyphicon {
   letter-spacing: 2px;
   word-spacing: 0;
   text-transform: initial;
-  color: #ec6c49;
+  color: red;
   margin: 0 auto 15px;
-  color: #ec6c49;
+  color: red;
   width: 80%;
   text-align: center;
 }
@@ -1465,14 +1465,14 @@ ul.search-nav li a .glyphicon {
   letter-spacing: 0;
   word-spacing: 0;
   text-transform: initial;
-  color: #ec6c49;
+  color: red;
   text-align: center;
   display: block;
 }
 .review .rating {
   display: block;
   margin: 10px;
-  color: #ec6c49;
+  color: red;
   letter-spacing: 5px;
   text-align: center;
 }
@@ -1495,7 +1495,7 @@ ul.search-nav li a .glyphicon {
 .no-reviews {
   text-align: center;
   text-transform: uppercase;
-  color: #ec6c49;
+  color: red;
   padding: 0 30%;
 }
 
@@ -1634,7 +1634,7 @@ ul.search-nav li a .glyphicon {
 }
 #masthead #details .unit #social #subscribe:hover {
   color: #fff;
-  background-color: #ec6c49;
+  background-color: red;
 }
 #masthead #details .unit #social #subscribe .icon-crosshair-dims {
   position: absolute;
@@ -1646,7 +1646,7 @@ ul.search-nav li a .glyphicon {
 }
 #masthead #details #quick-search {
   padding-right: 1.6rem;
-  border-right: 2px solid #ec6c49;
+  border-right: 2px solid red;
 }
 #masthead #details #quick-search .depart .dropdown-menu {
   left: auto !important;
@@ -1692,7 +1692,7 @@ ul.search-nav li a .glyphicon {
 }
 
 a, button {
-  color: #ec6c49;
+  color: red;
   cursor: pointer;
 }
 a:hover, button:hover {
@@ -1730,11 +1730,11 @@ a:focus, button:focus {
   border: 0.5em solid transparent;
 }
 .button.arrow-left::after, .modal .modal-content .arrow-left.btn::after {
-  border-right-color: #ec6c49;
+  border-right-color: red;
   left: 0;
 }
 .button.arrow-right::after, .modal .modal-content .arrow-right.btn::after {
-  border-left-color: #ec6c49;
+  border-left-color: red;
   right: 0;
 }
 .button.arrow, .modal .modal-content .arrow.btn {
@@ -1747,8 +1747,8 @@ a:focus, button:focus {
   top: 50%;
   margin-top: -0.5em;
   border: 0.5em solid transparent;
-  border-right-color: #ec6c49;
-  border-bottom-color: #ec6c49;
+  border-right-color: red;
+  border-bottom-color: red;
 }
 .button.white, .btn.btn-success, .btn.btn-info, .btn.btn-danger, .modal .modal-content .white.btn {
   line-height: 3.8rem;
@@ -1764,17 +1764,17 @@ a:focus, button:focus {
   color: #1a1a1a;
 }
 .button.white.active, .active.btn.btn-success, .active.btn.btn-info, .active.btn.btn-danger, .modal .modal-content .white.active.btn {
-  background-color: #ec6c49;
+  background-color: red;
   color: white;
-  border-color: #ec6c49;
+  border-color: red;
 }
 .button.white.active.arrow:after, .active.arrow.btn.btn-success:after, .active.arrow.btn.btn-info:after, .active.arrow.btn.btn-danger:after, .modal .modal-content .white.active.arrow.btn:after {
   border-right-color: white;
   border-bottom-color: white;
 }
 .button.white.active:hover, .active.btn.btn-success:hover, .active.btn.btn-info:hover, .active.btn.btn-danger:hover, .modal .modal-content .white.active.btn:hover {
-  background-color: #d33e16;
-  border-color: #d33e16;
+  background-color: #b30000;
+  border-color: #b30000;
 }
 .button.white:hover, .btn.btn-success:hover, .btn.btn-info:hover, .btn.btn-danger:hover, .modal .modal-content .white.btn:hover {
   background: #e9e9ea;
@@ -1791,9 +1791,9 @@ a:focus, button:focus {
   letter-spacing: 4px;
   word-spacing: 0;
   text-transform: uppercase;
-  background-color: #ec6c49;
+  background-color: red;
   color: white;
-  border-color: #ec6c49;
+  border-color: red;
   text-align: center;
 }
 .button.orange.arrow-left::after, .modal .modal-content .orange.arrow-left.btn::after, .modal .modal-content .arrow-left.btn.btn-primary::after {
@@ -1803,8 +1803,8 @@ a:focus, button:focus {
   border-left-color: white;
 }
 .button.orange:hover, .modal .modal-content .orange.btn:hover, .modal .modal-content .btn.btn-primary:hover {
-  border-color: #d33e16;
-  background-color: #d33e16;
+  border-color: #b30000;
+  background-color: #b30000;
 }
 .button.orange.disabled, .modal .modal-content .orange.disabled.btn, .modal .modal-content .disabled.btn.btn-primary, .button.orange[disabled], .modal .modal-content .orange[disabled].btn, .modal .modal-content [disabled].btn.btn-primary {
   border-color: #e9e9ea;
@@ -1833,23 +1833,23 @@ a:focus, button:focus {
   background-color: #b9bbbf;
 }
 .button.grey.toggled, .modal .modal-content .grey.toggled.btn {
-  border-color: #ec6c49;
-  background-color: #ec6c49;
+  border-color: red;
+  background-color: red;
   color: white;
 }
 .button.grey.toggled:hover, .modal .modal-content .grey.toggled.btn:hover {
-  border-color: #d33e16;
-  background-color: #d33e16;
+  border-color: #b30000;
+  background-color: #b30000;
 }
 .button.grey.toggled.disabled:hover, .modal .modal-content .grey.toggled.disabled.btn:hover {
-  border-color: #ec6c49;
-  background-color: #ec6c49;
+  border-color: red;
+  background-color: red;
 }
 .button.grey.toggled .glyphicon, .modal .modal-content .grey.toggled.btn .glyphicon {
   color: white;
 }
 .button.grey .glyphicon, .modal .modal-content .grey.btn .glyphicon {
-  color: #ec6c49;
+  color: red;
   margin-left: 5px;
   margin-right: 10px;
 }
@@ -2089,11 +2089,11 @@ a:focus, button:focus {
   font-style: italic;
   display: inline-block;
   padding: 15px;
-  border-right: 2px solid #ec6c49;
+  border-right: 2px solid red;
   text-transform: uppercase;
 }
 .modal .modal-content .modal-header .glyphicon {
-  color: #ec6c49;
+  color: red;
   font-size: 1.8em;
   line-height: 2rem;
   position: relative;
@@ -2106,7 +2106,7 @@ a:focus, button:focus {
   line-height: 2rem;
   padding: 20px 20px;
   color: #b9bbbf;
-  border-left: 2px solid #ec6c49;
+  border-left: 2px solid red;
   text-shadow: none !important;
   opacity: 1;
   filter: none;
@@ -2180,7 +2180,7 @@ a:focus, button:focus {
   margin: 10px 0 0 0;
 }
 .modal.cto-modal .asterisk {
-  color: #ec6c49;
+  color: red;
 }
 .modal.cto-modal .social-share {
   margin: 10px 0 5px;
@@ -2207,7 +2207,7 @@ a:focus, button:focus {
   float: right;
 }
 .blog-page .next .glyphicon, .blog-page .prev .glyphicon {
-  color: #ec6c49;
+  color: red;
 }
 .blog-page .next {
   float: right;
@@ -2240,7 +2240,7 @@ a:focus, button:focus {
   outline: 0;
 }
 .blog-page .search-field .glyphicon {
-  color: #ec6c49;
+  color: red;
   cursor: pointer;
 }
 .blog-page .search-field .glyphicon:hover {
@@ -2250,7 +2250,7 @@ a:focus, button:focus {
   color: #1a1a1a;
 }
 .blog-page .category-filter a:hover, .blog-page .category-filter a.active {
-  color: #ec6c49;
+  color: red;
 }
 .blog-page .thumbnail-blog.listings {
   padding-bottom: 3rem;
@@ -2283,7 +2283,7 @@ a:focus, button:focus {
   letter-spacing: 2px;
   word-spacing: 0;
   text-transform: initial;
-  color: #ec6c49;
+  color: red;
 }
 .blog-page .thumbnail-blog#blog-details h4 {
   line-height: 1.1;
@@ -2294,7 +2294,7 @@ a:focus, button:focus {
   letter-spacing: 2px;
   word-spacing: 0;
   text-transform: initial;
-  color: #ec6c49;
+  color: red;
 }
 .blog-page .thumbnail-blog h5 {
   line-height: 2.3rem;
@@ -2351,7 +2351,7 @@ a:focus, button:focus {
   letter-spacing: 0;
   word-spacing: 0;
   text-transform: uppercase;
-  color: #ec6c49;
+  color: red;
 }
 
 .thumbnail-blog h4 {
@@ -2363,8 +2363,8 @@ a:focus, button:focus {
   letter-spacing: 2px;
   word-spacing: 0;
   text-transform: initial;
-  color: #ec6c49;
-  color: #ec6c49;
+  color: red;
+  color: red;
   margin-bottom: 5px;
 }
 .thumbnail-blog .thumbnail-column {
@@ -2454,8 +2454,8 @@ a:focus, button:focus {
   font-size: 1.8rem;
 }
 .booking .progress-track .steps .step.active .step-circle {
-  background-color: #ec6c49;
-  border-color: #ec6c49;
+  background-color: red;
+  border-color: red;
 }
 .booking .progress-track .steps .step.active .step-label {
   color: #1a1a1a;
@@ -2523,7 +2523,7 @@ a:focus, button:focus {
   padding: 1rem 0.5rem;
 }
 .booking-box table th {
-  color: #ec6c49;
+  color: red;
   text-transform: uppercase;
 }
 .booking-box table tr.line-below {
@@ -2547,7 +2547,7 @@ a:focus, button:focus {
 .booking-box h5 {
   text-align: center;
   font-weight: bold;
-  color: #ec6c49;
+  color: red;
   text-transform: uppercase;
   margin-bottom: 1rem;
 }
@@ -2666,7 +2666,7 @@ a:focus, button:focus {
   background: transparent;
   top: 0.05em;
   left: 0.1em;
-  border: 0.2em solid #ec6c49;
+  border: 0.2em solid red;
   border-top: none;
   border-right: none;
   -webkit-transform: rotate(-45deg);
@@ -2709,7 +2709,7 @@ a:focus, button:focus {
   word-spacing: 0;
   text-transform: initial;
   border-radius: 0;
-  background: #ec6c49;
+  background: red;
   color: white;
 }
 
