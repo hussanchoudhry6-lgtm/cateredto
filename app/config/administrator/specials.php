@@ -70,7 +70,7 @@ return array(
 			'title' => 'Property',
 			'type' => 'relationship',
 			'name_field' => 'strName',
-            'sort_field' => 'strName',
+            'sort_field' => 'name',
 		),
 		'coupon' => array(
 			'type' => 'text',
