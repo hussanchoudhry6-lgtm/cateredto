@@ -71,12 +71,12 @@
     .thumbnail-blog {
 
         &.listings {
-            padding-bottom: 3rem;
-            margin-bottom: 3rem;
+            padding-bottom: 3 * $rem;
+            margin-bottom: 3 * $rem;
             border-bottom: 1px solid $grey;
 
             .description {
-                max-height: 16.2rem;
+                max-height: 16.2 * $rem;
                 overflow: hidden;
             }
         }
@@ -109,16 +109,16 @@
             @include font-blog-body;
 
             h3 {
-                margin-bottom: 1.5rem;
+                margin-bottom: 1.5 * $rem;
             }
 
             p {
-                margin-bottom: 1.5rem;
+                margin-bottom: 1.5 * $rem;
 
                 img {
                     width: 100% !important;
                     height: auto !important;
-                    border: 0.5rem solid white;
+                    border: 0.5 * $rem solid white;
                     outline: 1px solid #ACACAC;
                     @include box-shadow(2px 2px 4px 0 #C2C2C2);
                 }
@@ -155,7 +155,7 @@
         }
 
         @include bp(max,md) {
-            margin-bottom: 0.6rem;
+            margin-bottom: 0.6 * $rem;
         }
 
         &.landscape .thumbnail {

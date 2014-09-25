@@ -2,7 +2,7 @@
 
     &.thumbnail {
         width: 100%;
-        margin-bottom: 2rem;
+        margin-bottom: 2 * $rem;
     }
 
     #search-map {
@@ -53,12 +53,12 @@
 }
 
 #amenities-form {
-    margin-bottom: 2rem;
+    margin-bottom: 2 * $rem;
 
     label {
         position: relative;
         width: 50%;
-        margin: 0 0 .5rem 0;
+        margin: 0 0 .5 * $rem 0;
         padding-right: 2%;
         float: left;
         cursor: pointer;
@@ -106,7 +106,7 @@
         .txt {
             @include font-amenities;
             padding-left: 15%;
-            margin-bottom: .2rem;
+            margin-bottom: .2 * $rem;
         }
 
         input[type=checkbox] {

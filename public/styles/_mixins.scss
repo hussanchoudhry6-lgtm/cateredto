@@ -34,7 +34,7 @@
 
 //------ font mixins ----------------//
 
-@mixin fonts ($font:"Farnham Display Light", $size:1.6rem, $line:1.1, $weight:500, $upper:false, $i:normal, $ls:0){
+@mixin fonts ($font:"Farnham Display Light", $size:1.6 * $rem, $line:1.1, $weight:500, $upper:false, $i:normal, $ls:0){
     line-height: $line;
     font-size: $size;
     font-weight: $weight;
@@ -54,163 +54,163 @@
 }
 
 @mixin font-body {
-    @include fonts($font:'Whitney SSm A', $size:1.3rem, $line:1.9rem, $ls:1px);
+    @include fonts($font:'Whitney SSm A', $size:1.3 * $rem, $line:1.9 * $rem, $ls:1px);
 }
 
 @mixin nav-menu {
-    @include fonts($font:'Whitney SSm A', $size:1.3rem, $upper:true, $ls:2px, $weight:900);
+    @include fonts($font:'Whitney SSm A', $size:1.3 * $rem, $upper:true, $ls:2px, $weight:900);
 }
 
 @mixin dropdown-menu {
-    @include fonts($font:'Whitney SSm A', $size:1.3rem, $upper:true, $ls:2px);
+    @include fonts($font:'Whitney SSm A', $size:1.3 * $rem, $upper:true, $ls:2px);
 }
 
 // On island experts since 1989
 @mixin header-strapline {
-    @include fonts($font:'Farnham Text Semibold', $size:1.6rem, $line:1, $ls:1.6px, $i:italic);
+    @include fonts($font:'Farnham Text Semibold', $size:1.6 * $rem, $line:1, $ls:1.6px, $i:italic);
     color: $white;
 }
 // VACATION VILLAS of ST. JOHN, USVI
 @mixin font-h1 () {
-    @include fonts($size: 2.4rem, $upper:true, $ls:1px, $weight:900);
+    @include fonts($size:2.4 * $rem, $upper:true, $ls:1px, $weight:900);
 }
 // Whatever your Holiday desires, we cater to you.
 @mixin strapline {
-    @include fonts($font:'Farnham Text Semibold', $size:3.5rem, $i:italic, $ls:2.5px);
+    @include fonts($font:'Farnham Text Semibold', $size:3.5 * $rem, $i:italic, $ls:2.5px);
 }
 @mixin strapline-small {
-    @include fonts($size:1.8rem, $upper:true, $i:italic, $ls:1.3px);
+    @include fonts($size:1.8 * $rem, $upper:true, $i:italic, $ls:1.3px);
 }
 
 @mixin temperature {
-    @include fonts($size:5rem);
+    @include fonts($size:5 * $rem);
 }
 @mixin font-contacts {
-    @include fonts($font:'Whitney SSm A', $size:1.2rem, $ls:1px);
+    @include fonts($font:'Whitney SSm A', $size:1.2 * $rem, $ls:1px);
 }
 
 
 @mixin font-sub-headings {
-    @include fonts($font:'Farnham Text Semibold', $size:1.7rem, $upper:true, $i:italic, $ls:2.5px);
+    @include fonts($font:'Farnham Text Semibold', $size:1.7 * $rem, $upper:true, $i:italic, $ls:2.5px);
 }
 @mixin font-sub-headings-v2 {
-    @include fonts($font:'Whitney SSm A', $size:1.5rem, $upper:true, $ls:2px);
+    @include fonts($font:'Whitney SSm A', $size:1.5 * $rem, $upper:true, $ls:2px);
 }
 
 
 @mixin font-button-white {
-    @include fonts($font:'Whitney SSm A', $size:1.5rem, $line:3.8rem, $upper:true, $ls:1.5px);
+    @include fonts($font:'Whitney SSm A', $size:1.5 * $rem, $line:3.8 * $rem, $upper:true, $ls:1.5px);
 }
 @mixin font-button-grey {
-    @include fonts($size:2rem, $line:3.8rem, $ls:2px, $upper:true);
+    @include fonts($size:2 * $rem, $line:3.8 * $rem, $ls:2px, $upper:true);
 }
 @mixin font-button-orange {
-    @include fonts($font:'Whitney SSm A', $size:1.7rem, $line:3.8rem, $upper:true, $ls:4px);
+    @include fonts($font:'Whitney SSm A', $size:1.7 * $rem, $line:3.8 * $rem, $upper:true, $ls:4px);
 }
 @mixin font-button-tiny {
-    @include fonts($font:'Whitney SSm A', $size:0.9rem, $upper:true);
+    @include fonts($font:'Whitney SSm A', $size:0.9 * $rem, $upper:true);
 }
 @mixin font-black-underline {
-    @include fonts($font:'Whitney SSm A', $size:1.5rem, $upper:true, $ls:4px);
+    @include fonts($font:'Whitney SSm A', $size:1.5 * $rem, $upper:true, $ls:4px);
     color: $black;
 }
 
 
 @mixin font-thumb-title {
-    @include fonts($size:1.6rem);
+    @include fonts($size:1.6 * $rem);
     color: $black;
 }
 @mixin font-thumb-spec {
-    @include fonts($font:'Farnham Text Semibold', $size:1rem, $upper:true, $ls:0.1rem);
-    height: 2rem;
+    @include fonts($font:'Farnham Text Semibold', $size:1 * $rem, $upper:true, $ls:0.1 * $rem);
+    height: 2 * $rem;
 }
 
 
 // Blog and review header
 @mixin font-heading {
-    @include fonts($font:'Farnham Text Semibold', $size:2.3rem, $i:italic, $ls:2px);
+    @include fonts($font:'Farnham Text Semibold', $size:2.3 * $rem, $i:italic, $ls:2px);
     color: $primary;
 }
 
 @mixin font-blog-heading-large {
-    @include fonts($font:'Farnham Text Semibold', $size:4.5rem, $i:italic, $ls:2px);
+    @include fonts($font:'Farnham Text Semibold', $size:4.5 * $rem, $i:italic, $ls:2px);
     color: $primary;
 }
 
 
 @mixin font-blog-date {
-    @include fonts($font:'Whitney SSm A', $size:1.6rem, $line:2.5rem);
+    @include fonts($font:'Whitney SSm A', $size:1.6 * $rem, $line:2.5 * $rem);
 }
 @mixin font-blog-slug {
-    @include fonts($size:1.6rem, $line:2.3rem);
+    @include fonts($size:1.6 * $rem, $line:2.3 * $rem);
 }
 @mixin font-blog-slug-large {
-    @include fonts($size:2.6rem, $line:3rem);
+    @include fonts($size:2.6 * $rem, $line:3 * $rem);
 }
 @mixin font-blog-body {
-    @include fonts($size:1.4rem, $line:1.8rem, $ls:1.2px);
+    @include fonts($size:1.4 * $rem, $line:1.8 * $rem, $ls:1.2px);
 }
 @mixin font-blog-more {
-    @include fonts($size:1.3rem, $upper:true);
+    @include fonts($size:1.3 * $rem, $upper:true);
 }
 
 
 @mixin font-filter-items {
-    @include fonts($font:'Whitney SSm A', $size:1.5rem, $upper:true, $weight:600);
+    @include fonts($font:'Whitney SSm A', $size:1.5 * $rem, $upper:true, $weight:600);
 }
 
 
 @mixin font-review {
-    @include fonts($font:'Whitney SSm A', $size:1.2rem, $line:1.8rem);
+    @include fonts($font:'Whitney SSm A', $size:1.2 * $rem, $line:1.8 * $rem);
 }
 @mixin font-review-footer {
-    @include fonts($size:1.4rem, $line:1.6rem);
+    @include fonts($size:1.4 * $rem, $line:1.6 * $rem);
 }
 
 
 @mixin font-amenities {
-    @include fonts($font:'Whitney SSm A', $size:1.2rem, $line:1.6rem);
+    @include fonts($font:'Whitney SSm A', $size:1.2 * $rem, $line:1.6 * $rem);
 }
 
 
 @mixin font-small {
-    @include fonts($font:'Whitney SSm A', $size:1rem, $ls:1px, $line:1.1rem, $weight:600);
+    @include fonts($font:'Whitney SSm A', $size:1 * $rem, $ls:1px, $line:1.1 * $rem, $weight:600);
 }
 @mixin font-medium {
-    @include fonts($font:'Whitney SSm A', $size:1.4rem, $line:2rem, $ls:1.5px);
+    @include fonts($font:'Whitney SSm A', $size:1.4 * $rem, $line:2 * $rem, $ls:1.5px);
 }
 
 @mixin font-rate {
-    @include fonts($size:4rem, $upper:true);
+    @include fonts($size:4 * $rem, $upper:true);
 }
 @mixin font-rate-info {
-    @include fonts($font:'Whitney SSm A', $size:1rem, $upper:true);
+    @include fonts($font:'Whitney SSm A', $size:1 * $rem, $upper:true);
 }
 
 
 @mixin font-footer {
-    @include fonts($size:1.4rem, $line:1.8rem, $upper:true, $ls:1.4px);
+    @include fonts($size:1.4 * $rem, $line:1.8 * $rem, $upper:true, $ls:1.4px);
 }
 @mixin font-footer-small {
-    @include fonts($size:1rem, $line:1.8rem, $upper:true, $ls:1.4px);
+    @include fonts($size:1 * $rem, $line:1.8 * $rem, $upper:true, $ls:1.4px);
 }
 @mixin font-footer-links {
-    @include fonts($size:1.2rem, $upper:true, $ls:0.3px, $weight:600);
+    @include fonts($size:1.2 * $rem, $upper:true, $ls:0.3px, $weight:600);
 }
 
 
 @mixin font-villa-name {
-    @include fonts($font:'Farnham Text Semibold',$size:3rem, $ls:0.6px);
+    @include fonts($font:'Farnham Text Semibold',$size:3 * $rem, $ls:0.6px);
 }
 @mixin font-villa-name-amenities {
-    @include fonts($size:1.5rem, $line:3rem, $ls:2.4px);
+    @include fonts($size:1.5 * $rem, $line:3 * $rem, $ls:2.4px);
 }
 @mixin font-villa-nav {
-    @include fonts($font:'Whitney SSm A', $size:1.3rem, $line:2rem, $upper:true, $ls:0.2px);
+    @include fonts($font:'Whitney SSm A', $size:1.3 * $rem, $line:2 * $rem, $upper:true, $ls:0.2px);
 }
 
 @mixin font-loading {
-    @include fonts($font:'Whitney SSm A', $size:1.6rem, $upper:true, $ls:0.2px);
+    @include fonts($font:'Whitney SSm A', $size:1.6 * $rem, $upper:true, $ls:0.2px);
 }
 
 //------ IE8 Media queries ----------------//

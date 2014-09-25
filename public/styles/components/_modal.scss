@@ -2,8 +2,8 @@
     display: inline-block;
     width: auto;
     float: right;
-    line-height: 2.5rem !important;
-    margin-bottom: 0.5rem;
+    line-height: 2.5 * $rem !important;
+    margin-bottom: 0.5 * $rem;
 }
 
 .modal {
@@ -19,8 +19,8 @@
 
             h3 {
                 font-family: $fontSexyBold;
-                font-size: 2rem;
-                line-height: 2rem;
+                font-size: 2 * $rem;
+                line-height: 2 * $rem;
                 font-style: italic;
                 display: inline-block;
                 padding: 15px;
@@ -31,7 +31,7 @@
             .glyphicon {
                 color: $primary;
                 font-size: 1.8em;
-                line-height: 2rem;
+                line-height: 2 * $rem;
                 position: relative;
                 top: 8px;
                 margin-right: 10px;
@@ -39,8 +39,8 @@
 
             .close {
                 font-family: $fontSexy;
-                font-size: 8rem;
-                line-height: 2rem;
+                font-size: 8 * $rem;
+                line-height: 2 * $rem;
                 padding: 20px 20px;
                 color: $grey;
                 border-left: 2px solid $primary;
@@ -74,7 +74,7 @@
         .input-line {
             position: relative;
             border-bottom: 1px solid $grey;
-            margin-bottom: 1rem;
+            margin-bottom: 1 * $rem;
 
             label {
                 position: absolute;
@@ -110,7 +110,7 @@
         }
 
         label {
-            font-size: 1.5rem;
+            font-size: 1.5 * $rem;
             text-transform: uppercase;
             cursor: pointer;
         }
@@ -121,7 +121,7 @@
             border: none;
             background: transparent;
             min-height: 6em;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.5 * $rem;
         }
 
         input:focus, textarea:focus {
@@ -135,7 +135,7 @@
         .bottom-line {
             border-bottom: 1px solid $grey;
             border-top: 1px solid $grey;
-            margin-top: 1rem;
+            margin-top: 1 * $rem;
         }
 
         .button {

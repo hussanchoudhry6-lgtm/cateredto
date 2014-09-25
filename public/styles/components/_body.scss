@@ -1,6 +1,6 @@
 html {
     -webkit-font-smoothing: antialiased !important;
-    font-size: 9px;
+    font-size: $basefont;
 }
 
 body {
@@ -17,7 +17,7 @@ body {
         z-index: 0;
         @include box-shadow(0px 0px 38px 5px rgba(163,162,161,.9));
 
-        &::before {
+        &::before, .ie & {
             content: '';
             position: absolute;
             top: 20px;

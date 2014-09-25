@@ -32,11 +32,11 @@
 .specials-controls {
 
     .selected-special {
-        font-size: 1.8rem;
+        font-size: 1.8 * $rem;
 
         .cancel {
             cursor: pointer;
-            font-size: 2.8rem;
+            font-size: 2.8 * $rem;
             margin-left: 15px;
 
             &:hover {
@@ -47,7 +47,7 @@
 
     .special-summary {
         position: relative;
-        font-size: 1.5rem;
+        font-size: 1.5 * $rem;
         cursor: pointer;
 
         &:hover {
@@ -72,7 +72,7 @@
             }
 
             .arrival {
-                font-size: 1.2rem;
+                font-size: 1.2 * $rem;
                 letter-spacing: 0.1px;
                 color: $primary;
                 text-transform: uppercase;
@@ -81,10 +81,10 @@
 
         .check {
             position: absolute;
-            font-size: 1.8rem;
+            font-size: 1.8 * $rem;
             top: 50%;
             right: 5px;
-            margin-top: -0.9rem;
+            margin-top: -0.9 * $rem;
         }
     }
 }
@@ -128,9 +128,17 @@
     @include font-villa-name-amenities;
     display: inline-block;
 
+    @include bp(max,sm) {
+        font-size: 1.2 * $rem;
+    }
+
     span {
         padding: 1px 10px;
         border-left: 1px solid $black;
+
+        @include bp(max,sm) {
+            padding: 1px 5px;
+        }
 
         &:first-child {
             border: none;
@@ -201,12 +209,12 @@
                 display: block;
 
                 a {
-                    font-size: 1.6rem;
-                    line-height: 3rem;
+                    font-size: 1.6 * $rem;
+                    line-height: 3 * $rem;
 
                     &.active {
-                        font-size: 1.6rem;
-                        line-height: 3rem;
+                        font-size: 1.6 * $rem;
+                        line-height: 3 * $rem;
                         border-top-color: $white;
                         border-bottom-color: $white;
                         border-left-color: transparent;
@@ -295,7 +303,7 @@
                     padding: 14px;
 
                     div {
-                        border-width: 1.6rem;
+                        border-width: 1.6 * $rem;
                     }
                 }
             }

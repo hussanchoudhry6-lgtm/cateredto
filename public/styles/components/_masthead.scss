@@ -35,6 +35,10 @@
                 text-indent: -9999px;
             }
 
+            img {
+                width: 100%;
+            }
+
             @include bp(min,md) {
                 margin-left: 50px;
             }
@@ -51,14 +55,14 @@
 
     #details {
         width: 100%;
-        margin-top: 16rem;
+        margin-top: 16 * $rem;
 
         @include bp(min,sm) {
-            margin-top: 24rem;
+            margin-top: 24 * $rem;
             float: none;
             margin-left: auto;
             margin-right: auto;
-            padding-top: 1.2rem;
+            padding-top: 1.2 * $rem;
         }
 
         @include bp(min,md) {
@@ -109,7 +113,7 @@
                     margin: 0;
 
                     p.small {
-                        height: 1.2rem;
+                        height: 1.2 * $rem;
                         text-overflow: clip;
                         overflow: hidden;
                     }
@@ -183,7 +187,7 @@
         }
 
         #quick-search {
-            padding-right: 1.6rem;
+            padding-right: 1.6 * $rem;
             border-right: 2px solid $primary;
 
             .depart {
@@ -200,7 +204,7 @@
             }
 
             #home-search-button {
-                margin-top: 0.6rem;
+                margin-top: 0.6 * $rem;
             }
 
             @include bp(min,sm) {
@@ -221,23 +225,23 @@
 
             @include bp(min,sm) {
                 display: block;
-                margin-top: 2rem;
+                margin-top: 2 * $rem;
                 margin-bottom: 0;
             }
 
             @include bp(min,md) {
-                margin-top: 7.2rem;
-                margin-bottom: 0.5rem;
+                margin-top: 7.2 * $rem;
+                margin-bottom: 0.5 * $rem;
             }
 
             @include bp(min,lg) {
-                margin-top: 6.6rem;
-                margin-bottom: 4.5rem;
+                margin-top: 6.6 * $rem;
+                margin-bottom: 4.5 * $rem;
             }
 
             small {
                 @include strapline-small;
-                margin-top: 1.5rem;
+                margin-top: 1.5 * $rem;
                 display: block;
                 text-align: right;
             }

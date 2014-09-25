@@ -96,7 +96,7 @@ a, button {
         }
 
         &.small {
-            line-height: 2rem;
+            line-height: 2 * $rem;
         }
     }
 

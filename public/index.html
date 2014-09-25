@@ -1,5 +1,6 @@
 <!doctype html>
-<html xmlns:ng="http://angularjs.org" id="ng-app" ng-app="cateredTo" ng-controller="IndexCtrl">
+<!--[if (!IE) | (gte IE 9)]><!--><html xmlns:ng="http://angularjs.org" id="ng-app" ng-app="cateredTo" ng-controller="IndexCtrl"><!--<![endif]-->
+<!--[if lte IE 8]><html xmlns:ng="http://angularjs.org" id="ng-app" class="ie" ng-app="cateredTo" ng-controller="IndexCtrl"><![endif]-->
     <head>
         <meta name="fragment" content="!">
         <title ng-bind="head.title">Catered To Vacation Homes</title>
@@ -11,7 +12,8 @@
         <!-- Visual Captcha CSS -->
         <link media="all" rel="stylesheet" type="text/css" href="components/visualcaptcha.angular/visualcaptcha.css">
         <!-- Main CSS -->
-        <link media="all" rel="stylesheet" type="text/css" href="styles/main.css">
+        <!--[if (!IE) | (gte IE 9)]><!--><link media="all" rel="stylesheet" type="text/css" href="styles/main.css"><!--<![endif]-->
+        <!--[if lte IE 8]><link media="all" rel="stylesheet" type="text/css" href="styles/main.ie.css"><![endif]-->
         <!-- Webtype -->
         <link media="all" rel="stylesheet" type="text/css" href="//cloud.webtype.com/css/6692c1c3-416c-4d84-99c5-b5c192e34e6d.css"  />
         <!-- Cloud typography -->
@@ -29,6 +31,8 @@
             <script type="text/javascript" src="components/html5shiv/dist/html5shiv.min.js"></script>
             <script type="text/javascript" src="components/respondJs/dest/respond.matchmedia.addListener.min.js"></script>
             <script type="text/javascript" src="components/respondJs/dest/respond.min.js"></script>
+            <link media="all" rel="stylesheet" type="text/css" href="compat/grid.css" />
+            <link media="all" rel="stylesheet" type="text/css" href="compat/ie.css" />
             <script type="text/javascript" src="/compat.min.js"></script>
             <script type="text/javascript">
                 document.createElement('header');
