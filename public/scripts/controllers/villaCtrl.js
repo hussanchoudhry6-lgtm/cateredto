@@ -27,9 +27,38 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
     $scope.inquirySent = false;
 
     $scope.monthOffset = 0;
+    $scope.months = createMonthsList();
     $scope.today = new Date();
     $scope.today.setHours(12, 0, 0);
 
+    var maxOffset = 12;
+    $scope.canNextQuarter = function()
+    {
+        return $scope.monthOffset < maxOffset;
+    }
+
+    $scope.canLastQuarter = function()
+    {
+        return $scope.monthOffset > 0;
+    }
+
+    $scope.nextQuarter = function()
+    {
+        if ($scope.canNextQuarter()) {
+            $scope.monthOffset = $scope.monthOffset + 3;
+            $scope.months.splice(0, 3);
+            $scope.months.push($scope.monthOffset + 3, $scope.monthOffset + 4, $scope.monthOffset + 5);
+        }
+    }
+
+    $scope.lastQuarter = function()
+    {
+        if ($scope.canLastQuarter()) {
+            $scope.monthOffset = $scope.monthOffset - 3;
+            $scope.months.splice(3, 3);
+            $scope.months.splice(0, 0, $scope.monthOffset, $scope.monthOffset + 1, $scope.monthOffset + 2);
+        }
+    }
 
     $scope.openFloorplan = function (argument) {
         var modalInstance = $modal.open({
@@ -310,6 +339,16 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
             return diff;
         }
         return a.getDate() - b.getDate();
+    }
+
+    function createMonthsList()
+    {
+        var list = [];
+        for (var i = 0; i < 6; i++){
+            list.push($scope.monthOffset + i);
+        }
+
+        return list;
     }
 
     init();

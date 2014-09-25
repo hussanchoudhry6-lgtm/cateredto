@@ -304,14 +304,14 @@
         .monthpane-controls {
             margin: 10px 0;
             text-align: center;
+
+            a.disabled {
+                color: $grey;
+                cursor: default;
+            }
         }
 
         @include bp(max,sm) {
-
-            .monthpane-container {
-                display: inline-block;
-                margin: 0 auto;
-            }
 
             .datepicker-legend {
                 display: block;

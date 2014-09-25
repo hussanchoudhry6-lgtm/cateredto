@@ -1,6 +1,6 @@
 <div class="availability">
 
-    <ul class="datepicker-legend push-bottom-half">
+    <ul class="datepicker-legend clearfix push-bottom-half">
         <li><span day data="{classes: 'available'}"></span>Available</li>
         <li><span day data="{classes: 'selected'}"></span>Selected</li>
         <li><span day data="{classes: 'reserved'}"></span>Reserved</li>
@@ -9,23 +9,22 @@
         <li><span day data="{classes: 'checkinout'}"></span>Check&#8209;in/out</li>
     </ul>
 
-    <div class="clearfix">
-        <span class="monthpane-container clearfix">
-            <div monthpane ahead="{{ offset }}" ng-repeat="offset in months" classify="classifyDay">
-            </div>
-        </span>
+    <div class="clearfix monthpane-container">
+        <div monthpane ahead="{{ month }}" ng-repeat="month in months"
+                classify="classifyDay" ng-hide="isMobile && $index >= 3">
+        </div>
     </div>
 
     <div class="row">
         <div class="monthpane-controls col-xs-6">
-            <a ng-click="monthOffset = monthOffset - 3" ng-class="{disabled: monthOffset == 0}">
+            <a ng-click="lastQuarter()" ng-class="{disabled: !canLastQuarter()}">
                 <span class="glyphicon glyphicon-arrow-up"></span>
                 <span>Last Quarter</span>
                 <span class="glyphicon glyphicon-arrow-up"></span>
             </a>
         </div>
         <div class="monthpane-controls col-xs-6">
-            <a ng-click="monthOffset = monthOffset + 3">
+            <a ng-click="nextQuarter()" ng-class="{disabled: !canNextQuarter()}">
                 <span class="glyphicon glyphicon-arrow-down"></span>
                 <span>Next Quarter</span>
                 <span class="glyphicon glyphicon-arrow-down"></span>

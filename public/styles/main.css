@@ -281,9 +281,26 @@ body #content::before {
   background-position-y: -110px;
   margin: 0 -15px;
   z-index: -1;
-  width: 129%;
-  left: -210px;
-  top: 0;
+}
+@media screen and (max-width: 1200px) {
+  body #content::before {
+    width: 129%;
+    left: -210px;
+    top: 0;
+  }
+}
+@media screen and (max-width: 992px) {
+  body #content::before {
+    height: 406px;
+    top: -13px;
+    width: 130%;
+    left: 0;
+  }
+}
+@media screen and (max-width: 769px) {
+  body #content::before {
+    width: 790px;
+  }
 }
 body #content #body-content-container {
   position: relative;
@@ -308,8 +325,23 @@ body #content #body-content-container #gradient {
   filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#00ffffff', endColorstr='#ffffff',GradientType=0 );
   /* IE6-9 */
   z-index: -1;
-  top: -140px;
-  height: 330px;
+}
+@media screen and (max-width: 1200px) {
+  body #content #body-content-container #gradient {
+    top: -140px;
+    height: 330px;
+  }
+}
+@media screen and (max-width: 992px) {
+  body #content #body-content-container #gradient {
+    top: -222px;
+  }
+}
+@media screen and (min-width: 769px) {
+  body #content #body-content-container #gradient {
+    top: -290px;
+    height: 390px;
+  }
 }
 body #content #body-content-container #body-background {
   position: absolute;
@@ -346,6 +378,11 @@ header {
   z-index: 1;
   height: 36px;
 }
+@media screen and (min-width: 769px) {
+  header {
+    height: 24px;
+  }
+}
 header .navbar {
   height: 100%;
   margin: 0;
@@ -372,6 +409,12 @@ header .navbar .brand {
   padding: 0;
   position: absolute;
   letter-spacing: 0.6px;
+}
+@media screen and (min-width: 992px) {
+  header .navbar .brand {
+    letter-spacing: 2px;
+    margin-left: 20px;
+  }
 }
 header .navbar .brand drop {
   position: relative;
@@ -402,10 +445,71 @@ header .navbar #header-navigation {
   -webkit-transition: max-height 300ms ease-in-out;
   transition: max-height 300ms ease-in-out;
 }
+@media screen and (max-width: 992px) {
+  header .navbar #header-navigation {
+    width: 600px;
+  }
+  header .navbar #header-navigation ul li {
+    margin-left: 40px !important;
+  }
+}
+@media screen and (max-width: 769px) {
+  header .navbar #header-navigation {
+    width: 600px;
+  }
+  header .navbar #header-navigation ul li {
+    margin-left: 0 !important;
+  }
+}
+@media screen and (max-width: 769px) {
+  header .navbar #header-navigation {
+    position: absolute;
+    top: 36px;
+    left: -31px;
+    right: -31px;
+    background: #ec6c49;
+    max-height: 0;
+    width: auto;
+    -webkit-transform: none;
+    -ms-transform: none;
+    transform: none;
+  }
+  header .navbar #header-navigation ul {
+    width: 100%;
+    margin: 0;
+    border-top: 1px solid white;
+  }
+  header .navbar #header-navigation ul li {
+    margin: 0;
+  }
+  header .navbar #header-navigation ul li a {
+    width: 100%;
+    line-height: 34px !important;
+    display: block;
+    text-align: center;
+    border-bottom: 1px solid white;
+  }
+  header .navbar #header-navigation ul li a:hover {
+    background: #e7471b;
+  }
+  header .navbar #header-navigation ul li .dropdown-menu a {
+    background: #fadcd4;
+  }
+  header .navbar #header-navigation ul li .dropdown-menu a:hover {
+    background: #f6b7a5;
+  }
+}
 header .navbar #header-navigation .navbar-nav > li {
   padding: 0 !important;
   margin: 0;
   margin-left: 28px;
+}
+@media screen and (max-width: 769px) {
+  header .navbar #header-navigation .navbar-nav > li {
+    margin-left: 0;
+    border-top: 1px solid white;
+    margin-top: -1px;
+  }
 }
 header .navbar #header-navigation .navbar-nav > li a {
   line-height: 1.1;
@@ -462,6 +566,11 @@ header .navbar #header-navigation .navbar-nav .dropdown-menu li a:hover {
 }
 header .navbar #header-navigation.in {
   max-height: 2000px;
+}
+@media screen and (min-width: 769px) {
+  header .navbar #header-navigation.in {
+    max-height: none;
+  }
 }
 
 footer {
@@ -538,7 +647,23 @@ footer .footer-wrap ul#footer-social {
   padding: 2%;
   border: 1px solid #B9BBBF;
   display: inline-block;
-  min-height: 260px;
+}
+@media screen and (min-width: 769px) {
+  .monthpane {
+    width: 50%;
+    min-height: 360px;
+  }
+}
+@media screen and (min-width: 992px) {
+  .monthpane {
+    width: 33.333%;
+    min-height: 215px;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .monthpane {
+    min-height: 260px;
+  }
 }
 .monthpane .month-header {
   border-bottom: 2px solid #ec6c49;
@@ -593,7 +718,21 @@ footer .footer-wrap ul#footer-social {
   border-style: solid;
   border-color: transparent;
   border-width: 2.5rem;
-  border-width: 1.6rem;
+}
+@media screen and (min-width: 769px) {
+  .day .bg {
+    border-width: 2.4rem;
+  }
+}
+@media screen and (min-width: 992px) {
+  .day .bg {
+    border-width: 1.4rem;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .day .bg {
+    border-width: 1.6rem;
+  }
 }
 .day .txt {
   position: relative;
@@ -692,6 +831,13 @@ ul.block-controls > li .dropdown-menu input[type=text] {
 }
 #sort-by > div > a i, #sort-by > div > p i {
   color: #ec6c49;
+}
+
+@media screen and (max-width: 769px) {
+  #advanced-search .depart .dropdown-menu {
+    left: auto !important;
+    right: 3%;
+  }
 }
 
 #amenities-form {
@@ -816,6 +962,11 @@ ul.search-nav li a .glyphicon {
 .specials-page .special:hover .special-heading {
   color: #ec6c49;
 }
+@media screen and (min-width: 769px) {
+  .specials-page .special {
+    margin: 20px 0;
+  }
+}
 .specials-page .special a {
   color: #1a1a1a;
 }
@@ -823,6 +974,16 @@ ul.search-nav li a .glyphicon {
   margin-right: 20px;
   height: 180px;
   max-width: 335px;
+}
+@media screen and (min-width: 769px) {
+  .specials-page .special .thumbnail {
+    height: 100px;
+  }
+}
+@media screen and (min-width: 992px) {
+  .specials-page .special .thumbnail {
+    height: 130px;
+  }
 }
 .specials-page .special .special-description {
   position: relative;
@@ -836,12 +997,14 @@ ul.search-nav li a .glyphicon {
 .specials-page .special .special-description .special-heading h3 {
   margin-right: 10px;
 }
-.specials-page .special .thumbnail {
-  width: 210px;
-  height: 140px;
-}
-.specials-page .special .special-description {
-  height: 140px;
+@media screen and (min-width: 1200px) {
+  .specials-page .special .thumbnail {
+    width: 210px;
+    height: 140px;
+  }
+  .specials-page .special .special-description {
+    height: 140px;
+  }
 }
 .specials-page .special .price {
   line-height: 1.1;
@@ -857,6 +1020,16 @@ ul.search-nav li a .glyphicon {
 }
 .specials-page .special .price .block-sm {
   display: inline;
+}
+@media screen and (min-width: 769px) {
+  .specials-page .special .price .block-sm {
+    display: block;
+  }
+}
+@media screen and (min-width: 992px) {
+  .specials-page .special .price .block-sm {
+    display: inline;
+  }
 }
 .specials-page .special .coupon {
   margin-top: 5px;
@@ -891,6 +1064,27 @@ ul.search-nav li a .glyphicon {
 .specials-page .special .villa-description {
   white-space: pre-line;
 }
+@media screen and (max-width: 992px) {
+  .specials-page .special.special-only .special-description {
+    height: auto;
+  }
+}
+@media screen and (max-width: 769px) {
+  .specials-page .special .villa-name {
+    margin-top: 10px;
+  }
+  .specials-page .special .price-save-col {
+    height: auto;
+  }
+  .specials-page .special .price-save-col .price-save-wrap {
+    -webkit-transform: none;
+    -ms-transform: none;
+    transform: none;
+  }
+  .specials-page .special .price-save-col .price {
+    text-align: left;
+  }
+}
 
 .thumbnail {
   position: relative;
@@ -907,6 +1101,11 @@ ul.search-nav li a .glyphicon {
 .thumbnail.main {
   width: 100%;
   height: 50rem;
+}
+@media screen and (max-width: 769px) {
+  .thumbnail.main {
+    height: 25rem;
+  }
 }
 .thumbnail img, .thumbnail a > img {
   width: 100%;
@@ -1013,6 +1212,11 @@ ul.search-nav li a .glyphicon {
   height: 2rem;
   letter-spacing: 0;
 }
+@media screen and (min-width: 992px) {
+  .thumbnail-villa p {
+    letter-spacing: 0.1rem;
+  }
+}
 .thumbnail-villa p span {
   padding: 0 3%;
   border-left: 1px solid #1a1a1a;
@@ -1024,7 +1228,11 @@ ul.search-nav li a .glyphicon {
 .thumbnail-column .thumbnail {
   width: 100%;
   height: 140px;
-  height: 160px;
+}
+@media screen and (min-width: 1200px) {
+  .thumbnail-column .thumbnail {
+    height: 160px;
+  }
 }
 
 .icon-previous-arrow, .carousel .carousel-control.left:before {
@@ -1096,6 +1304,11 @@ ul.search-nav li a .glyphicon {
 .home-page .feed-component .feed-items-container {
   height: 166px;
 }
+@media screen and (min-width: 769px) {
+  .home-page .feed-component .feed-items-container {
+    height: 206px;
+  }
+}
 .home-page .feed-component .thumbnail {
   height: 160px;
   max-width: 270px;
@@ -1153,7 +1366,21 @@ ul.search-nav li a .glyphicon {
   margin: 0 auto;
   max-width: 335px;
   height: 200px;
-  height: 140px;
+}
+@media screen and (min-width: 769px) {
+  .villa-grid .thumbnail {
+    height: 200px;
+  }
+}
+@media screen and (min-width: 992px) {
+  .villa-grid .thumbnail {
+    height: 160px;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .villa-grid .thumbnail {
+    height: 140px;
+  }
 }
 
 .reserve-controls .depart .dropdown-menu {
@@ -1289,6 +1516,11 @@ ul.search-nav li a .glyphicon {
 .villa-stats span:first-child {
   border: none;
 }
+@media screen and (max-width: 769px) {
+  .villa-stats span:first-child {
+    padding-left: 0;
+  }
+}
 
 .villa-details-page .carousel .thumbnail {
   height: 160px;
@@ -1336,6 +1568,27 @@ ul.search-nav li a .glyphicon {
 }
 .villa-details-page ul.villa-nav li a.active {
   background-color: #d33e16;
+}
+@media screen and (max-width: 769px) {
+  .villa-details-page ul.villa-nav {
+    display: block;
+  }
+  .villa-details-page ul.villa-nav li {
+    border-top: 1px solid #f19177;
+    display: block;
+  }
+  .villa-details-page ul.villa-nav li a {
+    font-size: 1.6rem;
+    line-height: 3rem;
+  }
+  .villa-details-page ul.villa-nav li a.active {
+    font-size: 1.6rem;
+    line-height: 3rem;
+    border-top-color: white;
+    border-bottom-color: white;
+    border-left-color: transparent;
+    border-right-color: transparent;
+  }
 }
 .villa-details-page .villa-info {
   min-height: 300px;
@@ -1415,6 +1668,20 @@ ul.search-nav li a .glyphicon {
   margin: 10px 0;
   text-align: center;
 }
+.villa-details-page .availability .monthpane-controls a.disabled {
+  color: #b9bbbf;
+  cursor: default;
+}
+@media screen and (max-width: 769px) {
+  .villa-details-page .availability .datepicker-legend {
+    display: block;
+  }
+  .villa-details-page .availability .datepicker-legend li {
+    display: inline-block;
+    float: left;
+    width: 50%;
+  }
+}
 
 .review {
   position: relative;
@@ -1425,9 +1692,22 @@ ul.search-nav li a .glyphicon {
 }
 .home-page .review {
   height: 210px;
-  min-height: 260px;
-  min-height: 0;
-  height: auto;
+}
+@media screen and (max-width: 1200px) {
+  .home-page .review {
+    min-height: 260px;
+  }
+}
+@media screen and (max-width: 992px) {
+  .home-page .review {
+    min-height: 320px;
+  }
+}
+@media screen and (max-width: 1200px) {
+  .home-page .review {
+    min-height: 0;
+    height: auto;
+  }
 }
 .review h3 {
   line-height: 1.1;
@@ -1509,26 +1789,75 @@ ul.search-nav li a .glyphicon {
   position: absolute;
   top: 0;
   left: 50%;
-  left: 0;
-  margin: 0;
+}
+@media screen and (min-width: 992px) {
+  #masthead .logo {
+    left: 0;
+    margin: 0;
+  }
+}
+@media screen and (min-width: 1200px) {
+  #masthead .logo {
+    left: 0;
+    margin: 0;
+  }
 }
 #masthead .logo h1 {
   width: 236px;
   height: 145px;
   margin-top: 21px;
   margin-left: -50%;
-  margin-left: 50px;
 }
 #masthead .logo h1 span {
   display: block;
   text-indent: -9999px;
 }
+@media screen and (min-width: 992px) {
+  #masthead .logo h1 {
+    margin-left: 50px;
+  }
+}
+@media screen and (min-width: 1200px) {
+  #masthead .logo h1 {
+    margin-left: 50px;
+  }
+}
+@media screen and (max-width: 769px) {
+  #masthead .logo h1 {
+    width: 151px;
+    height: 95px;
+    background-size: 150px 95px;
+  }
+}
 #masthead #details {
   width: 100%;
   margin-top: 16rem;
-  width: 470px;
-  margin-top: 0;
-  float: right;
+}
+@media screen and (min-width: 769px) {
+  #masthead #details {
+    margin-top: 24rem;
+    float: none;
+    margin-left: auto;
+    margin-right: auto;
+    padding-top: 1.2rem;
+  }
+}
+@media screen and (min-width: 992px) {
+  #masthead #details {
+    width: 470px;
+    margin-top: 0;
+    float: right;
+    margin-left: 0;
+    margin-right: 0;
+    padding-top: 0;
+  }
+}
+@media screen and (min-width: 1200px) {
+  #masthead #details {
+    width: 470px;
+    margin-top: 0;
+    float: right;
+  }
 }
 #masthead #details .lg {
   line-height: 1.1;
@@ -1660,6 +1989,15 @@ ul.search-nav li a .glyphicon {
 #masthead #details #quick-search #home-search-button {
   margin-top: 0.6rem;
 }
+@media screen and (min-width: 769px) {
+  #masthead #details #quick-search {
+    padding-right: 0;
+    border-right: 0;
+  }
+  #masthead #details #quick-search #home-search-button {
+    margin-top: 0;
+  }
+}
 #masthead #details #masthead-strapline {
   line-height: 1.1;
   font-size: 3.5rem;
@@ -1671,8 +2009,25 @@ ul.search-nav li a .glyphicon {
   text-transform: initial;
   color: #333333;
   display: none;
-  margin-top: 6.6rem;
-  margin-bottom: 4.5rem;
+}
+@media screen and (min-width: 769px) {
+  #masthead #details #masthead-strapline {
+    display: block;
+    margin-top: 2rem;
+    margin-bottom: 0;
+  }
+}
+@media screen and (min-width: 992px) {
+  #masthead #details #masthead-strapline {
+    margin-top: 7.2rem;
+    margin-bottom: 0.5rem;
+  }
+}
+@media screen and (min-width: 1200px) {
+  #masthead #details #masthead-strapline {
+    margin-top: 6.6rem;
+    margin-bottom: 4.5rem;
+  }
 }
 #masthead #details #masthead-strapline small {
   line-height: 1.1;
@@ -2222,6 +2577,11 @@ a:focus, button:focus {
   margin-top: 30px;
   border-top: 1px solid #1a1a1a;
 }
+@media screen and (min-width: 992px) {
+  .blog-page .expanded-row {
+    width: 134.6%;
+  }
+}
 .blog-page .search-field {
   position: relative;
   display: inline-block;
@@ -2370,11 +2730,35 @@ a:focus, button:focus {
 .thumbnail-blog .thumbnail-column {
   padding-right: 0px;
 }
+@media screen and (min-width: 769px) {
+  .thumbnail-blog .thumbnail-column {
+    text-align: center;
+  }
+}
+@media screen and (max-width: 992px) {
+  .thumbnail-blog .thumbnail-column {
+    margin-bottom: 0.6rem;
+  }
+}
 .thumbnail-blog .thumbnail-column.landscape .thumbnail {
   width: 100%;
   max-width: 170px;
   height: 120px;
-  height: 100px;
+}
+@media screen and (max-width: 769px) {
+  .thumbnail-blog .thumbnail-column.landscape .thumbnail {
+    height: 100px;
+  }
+}
+@media screen and (max-width: 992px) {
+  .thumbnail-blog .thumbnail-column.landscape .thumbnail {
+    height: 100px;
+  }
+}
+@media screen and (max-width: 1200px) {
+  .thumbnail-blog .thumbnail-column.landscape .thumbnail {
+    height: 100px;
+  }
 }
 .thumbnail-blog .thumbnail-column.portrait .thumbnail {
   width: 100%;
@@ -2382,6 +2766,11 @@ a:focus, button:focus {
 }
 .thumbnail-blog .text-column {
   padding-left: 15px;
+}
+@media screen and (max-width: 992px) {
+  .thumbnail-blog .text-column {
+    padding-left: 15px;
+  }
 }
 .thumbnail-blog .text-column .date {
   line-height: 2.5rem;
