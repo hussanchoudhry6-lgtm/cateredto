@@ -1,8 +1,32 @@
-@servers(['dev' => 'dev.cateredto.designwerk.co.uk'])
+@servers([
+    'dev' => 'dev.cateredto.designwerk.co.uk',
+    'live' => 'cateredto.designwerkusa.com',
+])
 
 @setup
     $project = 'Catered To';
 @endsetup
+
+@task('deploy-live', ['on' => 'live'])
+    sudo su -
+    cd /var/www/cateredto.designwerkusa.com
+
+    git fetch
+    git checkout origin/master
+    chown -R cateredto:cateredto app/storage public/uploads public/images/villas
+
+    /usr/local/bin/composer self-update
+    composer dumpautoload
+    composer update
+    composer dumpautoload
+    chown -R cateredto:cateredto app/storage public/uploads public/images/villas
+
+    npm update -g bower
+    bower update --allow-root
+
+    php artisan migrate --env=production
+    php artisan crontab:render cateredto /var/www/cateredto.designwerkusa.com production > /etc/cron.d/cateredto
+@endtask
 
 @task('deploy-dev', ['on' => 'dev'])
     sudo su -
@@ -21,7 +45,7 @@
     npm update -g bower
     bower update --allow-root
 
-    php artisan migrate --seed --env=development
+    php artisan migrate --env=development
     php artisan crontab:render cateredto-dev /var/www/dev.cateredto.designwerk.co.uk development > /etc/cron.d/dev.cateredto
 @endtask
 
