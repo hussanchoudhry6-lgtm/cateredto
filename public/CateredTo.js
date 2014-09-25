@@ -1693,6 +1693,12 @@ function($scope,   $timeout,   $interval)
     $scope.nSlides = 1;
 
 
+    function init()
+    {
+        capOffset();
+        console.log($scope.offset);
+    }
+
     $scope.canNext = function()
     {
         return $scope.offset < slides.length - $scope.nSlides;
@@ -1711,7 +1717,7 @@ function($scope,   $timeout,   $interval)
         }
 
         $scope.offset += num;
-        this.capOffset();
+        capOffset();
     }
 
     $scope.previous = function(num)
@@ -1747,7 +1753,7 @@ function($scope,   $timeout,   $interval)
         slides.splice(index, 1);
     }
 
-    this.capOffset = function()
+    function capOffset()
     {
         if (!$scope.canNext()) {
             $scope.offset = slides.length - $scope.nSlides;
@@ -1806,6 +1812,8 @@ function($scope,   $timeout,   $interval)
         }, 2000);
     });
 
+    init();
+
 }]);
 
 angular.module('cateredTo')
@@ -1840,7 +1848,6 @@ angular.module('cateredTo')
 
         calcBestFit();
         scope.play();
-        feedCtrl.capOffset();
     }
 
     return {
