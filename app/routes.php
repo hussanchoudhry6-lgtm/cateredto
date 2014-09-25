@@ -23,6 +23,7 @@ Route::get('startup', function()
 {
     $startup = StartupInfo::vague()->first();
     $startup->weather = Weather::vague()->first();
+    $startup->home_feed_offset = rand(0, Property::count() - 1);
     return $startup;
 });
 

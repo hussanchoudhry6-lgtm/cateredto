@@ -1,5 +1,6 @@
 @import url(../components/bootstrap/dist/css/bootstrap.css);
 @import url(../components/angular-ui/build/angular-ui.css);
+/* Base font size */
 /* $screen-tiny-min: 500px;
 $screen-sm-min: 768px;
 $screen-md-min: 992px;
@@ -10,7 +11,7 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, p, address {
 
 h1 {
   line-height: 1.1;
-  font-size: 2.4rem;
+  font-size: 21.6px;
   font-weight: 900;
   font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -21,7 +22,7 @@ h1 {
 
 h2 {
   line-height: 1.1;
-  font-size: 1.7rem;
+  font-size: 15.3px;
   font-weight: 500;
   font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
   font-style: italic;
@@ -35,7 +36,7 @@ h2.orange {
 }
 h2.alt {
   line-height: 1.1;
-  font-size: 1.5rem;
+  font-size: 13.5px;
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -45,8 +46,8 @@ h2.alt {
 }
 
 .h6 {
-  line-height: 1.6rem;
-  font-size: 1.2rem;
+  line-height: 14.4px;
+  font-size: 10.8px;
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -66,8 +67,8 @@ h2.alt {
 }
 
 .small {
-  line-height: 1.1rem;
-  font-size: 1rem;
+  line-height: 9.9px;
+  font-size: 9px;
   font-weight: 600;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -84,6 +85,12 @@ small {
 .contain-padding {
   padding-left: 30px;
   padding-right: 30px;
+}
+@media screen and (max-width: 769px) {
+  .contain-padding {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
 }
 
 .pagination {
@@ -116,11 +123,11 @@ ul {
 }
 
 .push-bottom {
-  margin-bottom: 3rem !important;
+  margin-bottom: 27px !important;
 }
 
 .push-bottom-half {
-  margin-bottom: 1.5rem !important;
+  margin-bottom: 13.5px !important;
 }
 
 .clipper {
@@ -157,7 +164,7 @@ ul {
 }
 #loading p {
   line-height: 1.1;
-  font-size: 1.6rem;
+  font-size: 14.4px;
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -176,15 +183,15 @@ sup {
   border-color: #ec6c49;
   border-style: solid;
   border-width: 0;
-  padding-top: .5rem;
-  padding-bottom: .5rem;
+  padding-top: 4.5px;
+  padding-bottom: 4.5px;
 }
 .orange-border.left {
-  padding-left: 1.6rem;
+  padding-left: 14.4px;
   border-left-width: 2px;
 }
 .orange-border.right {
-  padding-right: 1.6rem;
+  padding-right: 14.4px;
   border-right-width: 2px;
 }
 
@@ -204,7 +211,7 @@ sup {
 }
 .dropdown-menu a {
   line-height: 1.1;
-  font-size: 1.3rem;
+  font-size: 11.7px;
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -213,9 +220,9 @@ sup {
   text-transform: uppercase;
   color: #ec6c49;
   text-transform: uppercase;
-  padding-left: 1em !important;
-  padding-right: 1em !important;
-  letter-spacing: 0.3rem;
+  padding-left: 9px !important;
+  padding-right: 9px !important;
+  letter-spacing: 2.7px;
 }
 
 .datepicker .btn[disabled] {
@@ -241,7 +248,7 @@ input.required, select.required, textarea.required {
   bottom: 10px;
   padding: 10px;
   color: #333333;
-  font-size: 0.9rem;
+  font-size: 8.1px;
 }
 
 html {
@@ -251,8 +258,8 @@ html {
 
 body {
   background: url("../images/bground.jpg");
-  line-height: 1.9rem;
-  font-size: 1.3rem;
+  line-height: 17.1px;
+  font-size: 11.7px;
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -269,7 +276,7 @@ body #content {
   z-index: 0;
   box-shadow: 0px 0px 38px 5px rgba(163, 162, 161, 0.9);
 }
-body #content::before {
+body #content::before, .ie body #content {
   content: '';
   position: absolute;
   top: 20px;
@@ -283,14 +290,14 @@ body #content::before {
   z-index: -1;
 }
 @media screen and (max-width: 1200px) {
-  body #content::before {
+  body #content::before, .ie body #content {
     width: 129%;
     left: -210px;
     top: 0;
   }
 }
 @media screen and (max-width: 992px) {
-  body #content::before {
+  body #content::before, .ie body #content {
     height: 406px;
     top: -13px;
     width: 130%;
@@ -298,12 +305,17 @@ body #content::before {
   }
 }
 @media screen and (max-width: 769px) {
-  body #content::before {
+  body #content::before, .ie body #content {
     width: 790px;
   }
 }
-body #content.home #gradient {
-  top: -340px !important;
+body #content.home #body-content-container #gradient {
+  top: -100px;
+}
+@media screen and (max-width: 769px) {
+  body #content.home #body-content-container #gradient {
+    top: -340px;
+  }
 }
 body #content #body-content-container {
   position: relative;
@@ -390,7 +402,7 @@ header .navbar {
 }
 header .navbar .brand {
   line-height: 1;
-  font-size: 1.6rem;
+  font-size: 14.4px;
   font-weight: 500;
   font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
   font-style: italic;
@@ -511,7 +523,7 @@ header .navbar #header-navigation .navbar-nav > li {
 }
 header .navbar #header-navigation .navbar-nav > li a {
   line-height: 1.1;
-  font-size: 1.3rem;
+  font-size: 11.7px;
   font-weight: 900;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -576,8 +588,8 @@ footer {
   width: 100%;
 }
 footer #footer-strapline h5 {
-  line-height: 1.8rem;
-  font-size: 1.4rem;
+  line-height: 16.2px;
+  font-size: 12.6px;
   font-weight: 500;
   font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -587,8 +599,8 @@ footer #footer-strapline h5 {
   margin: 0;
 }
 footer #footer-strapline small {
-  line-height: 1.8rem;
-  font-size: 1rem;
+  line-height: 16.2px;
+  font-size: 9px;
   font-weight: 500;
   font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -621,7 +633,7 @@ footer .footer-wrap ul li {
 }
 footer .footer-wrap ul li a {
   line-height: 1.1;
-  font-size: 1.2rem;
+  font-size: 10.8px;
   font-weight: 600;
   font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -715,21 +727,21 @@ footer .footer-wrap ul#footer-social {
   height: 100%;
   border-style: solid;
   border-color: transparent;
-  border-width: 2.5rem;
+  border-width: 22.5px;
 }
 @media screen and (min-width: 769px) {
   .day .bg {
-    border-width: 2.4rem;
+    border-width: 21.6px;
   }
 }
 @media screen and (min-width: 992px) {
   .day .bg {
-    border-width: 1.4rem;
+    border-width: 12.6px;
   }
 }
 @media screen and (min-width: 1200px) {
   .day .bg {
-    border-width: 1.6rem;
+    border-width: 14.4px;
   }
 }
 .day .txt {
@@ -775,7 +787,7 @@ footer .footer-wrap ul#footer-social {
 ul.block-controls {
   margin-left: -1.5%;
   margin-right: -1.5%;
-  margin-bottom: -0.6rem;
+  margin-bottom: -5.4px;
 }
 ul.block-controls > li {
   position: relative;
@@ -784,7 +796,7 @@ ul.block-controls > li {
   width: 50%;
   padding-left: 1.5%;
   padding-right: 1.5%;
-  margin-bottom: .6rem;
+  margin-bottom: 5.4px;
 }
 ul.block-controls > li.wide {
   width: 100%;
@@ -801,7 +813,7 @@ ul.block-controls > li .dropdown-menu input[type=text] {
 
 .search-map.thumbnail {
   width: 100%;
-  margin-bottom: 2rem;
+  margin-bottom: 18px;
 }
 .search-map #search-map {
   height: 400px;
@@ -839,12 +851,12 @@ ul.block-controls > li .dropdown-menu input[type=text] {
 }
 
 #amenities-form {
-  margin-bottom: 2rem;
+  margin-bottom: 18px;
 }
 #amenities-form label {
   position: relative;
   width: 50%;
-  margin: 0 0 .5rem 0;
+  margin: 0 0 4.5px 0;
   padding-right: 2%;
   float: left;
   cursor: pointer;
@@ -887,8 +899,8 @@ ul.block-controls > li .dropdown-menu input[type=text] {
   opacity: 1;
 }
 #amenities-form label .txt {
-  line-height: 1.6rem;
-  font-size: 1.2rem;
+  line-height: 14.4px;
+  font-size: 10.8px;
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -896,7 +908,7 @@ ul.block-controls > li .dropdown-menu input[type=text] {
   word-spacing: 0;
   text-transform: initial;
   padding-left: 15%;
-  margin-bottom: .2rem;
+  margin-bottom: 1.8px;
 }
 #amenities-form label input[type=checkbox] {
   display: none;
@@ -933,7 +945,7 @@ ul.search-nav li a .glyphicon {
 }
 
 .specials-page .special-text {
-  font-size: 1.5rem;
+  font-size: 13.5px;
   margin: 20px 0 40px;
   max-width: 640px;
 }
@@ -1006,7 +1018,7 @@ ul.search-nav li a .glyphicon {
 }
 .specials-page .special .price {
   line-height: 1.1;
-  font-size: 4rem;
+  font-size: 36px;
   font-weight: 500;
   font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -1039,8 +1051,8 @@ ul.search-nav li a .glyphicon {
   text-transform: uppercase;
 }
 .specials-page .special .save {
-  line-height: 1.5rem;
-  font-size: 1.3rem;
+  line-height: 13.5px;
+  font-size: 11.7px;
   color: white;
   margin-top: 5px;
   padding: 5px;
@@ -1087,7 +1099,7 @@ ul.search-nav li a .glyphicon {
 .thumbnail {
   position: relative;
   margin-bottom: 0;
-  padding: 0.5rem;
+  padding: 4.5px;
   background-color: #FFF;
   border: 1px solid #ACACAC;
   display: inline-block;
@@ -1098,11 +1110,11 @@ ul.search-nav li a .glyphicon {
 }
 .thumbnail.main {
   width: 100%;
-  height: 50rem;
+  height: 450px;
 }
 @media screen and (max-width: 769px) {
   .thumbnail.main {
-    height: 25rem;
+    height: 225px;
   }
 }
 .thumbnail img, .thumbnail a > img {
@@ -1176,16 +1188,16 @@ ul.search-nav li a .glyphicon {
 }
 
 .thumbnail-villa {
-  margin-bottom: 2rem;
+  margin-bottom: 18px;
 }
 .thumbnail-villa h3 {
   text-align: center;
-  margin: .5rem 0;
+  margin: 4.5px 0;
   line-height: 0;
 }
 .thumbnail-villa h3 a {
   line-height: 1.1;
-  font-size: 1.6rem;
+  font-size: 14.4px;
   font-weight: 500;
   font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -1196,23 +1208,23 @@ ul.search-nav li a .glyphicon {
 }
 .thumbnail-villa p {
   line-height: 1.1;
-  font-size: 1rem;
+  font-size: 9px;
   font-weight: 500;
   font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
   font-style: normal;
-  letter-spacing: 0.1rem;
+  letter-spacing: 0.9px;
   word-spacing: 0;
   text-transform: uppercase;
-  height: 2rem;
+  height: 18px;
   width: 100%;
   margin-bottom: 0;
   text-align: center;
-  height: 2rem;
+  height: 18px;
   letter-spacing: 0;
 }
 @media screen and (min-width: 992px) {
   .thumbnail-villa p {
-    letter-spacing: 0.1rem;
+    letter-spacing: 0.9px;
   }
 }
 .thumbnail-villa p span {
@@ -1249,7 +1261,7 @@ ul.search-nav li a .glyphicon {
 
 .feed-component {
   position: relative;
-  padding: 1rem;
+  padding: 9px;
 }
 .feed-component .icon-previous-arrow, .feed-component .carousel .carousel-control.left:before, .carousel .feed-component .carousel-control.left:before, .feed-component .icon-next-arrow, .feed-component .carousel .carousel-control.right:before, .carousel .feed-component .carousel-control.right:before {
   position: absolute;
@@ -1263,6 +1275,9 @@ ul.search-nav li a .glyphicon {
   height: 100%;
   width: 10px;
   cursor: pointer;
+}
+.feed-component .left-nav.disabled, .feed-component .right-nav.disabled {
+  opacity: 0.7;
 }
 .feed-component .left-nav {
   left: 0;
@@ -1292,7 +1307,7 @@ ul.search-nav li a .glyphicon {
   width: 100%;
   display: block;
   margin: 0 auto;
-  padding: 0.5rem;
+  padding: 4.5px;
   height: 100px;
 }
 
@@ -1300,12 +1315,7 @@ ul.search-nav li a .glyphicon {
   height: 80%;
 }
 .home-page .feed-component .feed-items-container {
-  height: 166px;
-}
-@media screen and (min-width: 769px) {
-  .home-page .feed-component .feed-items-container {
-    height: 206px;
-  }
+  height: 206px;
 }
 .home-page .feed-component .thumbnail {
   height: 160px;
@@ -1387,11 +1397,11 @@ ul.search-nav li a .glyphicon {
 }
 
 .specials-controls .selected-special {
-  font-size: 1.8rem;
+  font-size: 16.2px;
 }
 .specials-controls .selected-special .cancel {
   cursor: pointer;
-  font-size: 2.8rem;
+  font-size: 25.2px;
   margin-left: 15px;
 }
 .specials-controls .selected-special .cancel:hover {
@@ -1399,7 +1409,7 @@ ul.search-nav li a .glyphicon {
 }
 .specials-controls .special-summary {
   position: relative;
-  font-size: 1.5rem;
+  font-size: 13.5px;
   cursor: pointer;
 }
 .specials-controls .special-summary:hover {
@@ -1419,7 +1429,7 @@ ul.search-nav li a .glyphicon {
 }
 .specials-controls .special-summary .text .price {
   line-height: 1.1;
-  font-size: 4rem;
+  font-size: 36px;
   font-weight: 500;
   font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -1428,17 +1438,17 @@ ul.search-nav li a .glyphicon {
   text-transform: uppercase;
 }
 .specials-controls .special-summary .text .arrival {
-  font-size: 1.2rem;
+  font-size: 10.8px;
   letter-spacing: 0.1px;
   color: #ec6c49;
   text-transform: uppercase;
 }
 .specials-controls .special-summary .check {
   position: absolute;
-  font-size: 1.8rem;
+  font-size: 16.2px;
   top: 50%;
   right: 5px;
-  margin-top: -0.9rem;
+  margin-top: -8.1px;
 }
 
 #villa-rate span {
@@ -1446,7 +1456,7 @@ ul.search-nav li a .glyphicon {
 }
 #villa-rate .rate {
   line-height: 1.1;
-  font-size: 4rem;
+  font-size: 36px;
   font-weight: 500;
   font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -1457,7 +1467,7 @@ ul.search-nav li a .glyphicon {
 }
 #villa-rate .rate-info {
   line-height: 1.1;
-  font-size: 1rem;
+  font-size: 9px;
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -1473,8 +1483,8 @@ ul.search-nav li a .glyphicon {
   margin-right: 5px;
 }
 .villa-icon a {
-  line-height: 1.1rem;
-  font-size: 1rem;
+  line-height: 9.9px;
+  font-size: 9px;
   font-weight: 600;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -1486,7 +1496,7 @@ ul.search-nav li a .glyphicon {
 
 .villa-name {
   line-height: 1.1;
-  font-size: 3rem;
+  font-size: 27px;
   font-weight: 500;
   font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -1497,8 +1507,8 @@ ul.search-nav li a .glyphicon {
 }
 
 .villa-stats {
-  line-height: 3rem;
-  font-size: 1.5rem;
+  line-height: 27px;
+  font-size: 13.5px;
   font-weight: 500;
   font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -1507,9 +1517,19 @@ ul.search-nav li a .glyphicon {
   text-transform: initial;
   display: inline-block;
 }
+@media screen and (max-width: 769px) {
+  .villa-stats {
+    font-size: 10.8px;
+  }
+}
 .villa-stats span {
   padding: 1px 10px;
   border-left: 1px solid #1a1a1a;
+}
+@media screen and (max-width: 769px) {
+  .villa-stats span {
+    padding: 1px 5px;
+  }
 }
 .villa-stats span:first-child {
   border: none;
@@ -1551,8 +1571,8 @@ ul.search-nav li a .glyphicon {
   padding: 0;
 }
 .villa-details-page ul.villa-nav li a {
-  line-height: 2rem;
-  font-size: 1.3rem;
+  line-height: 18px;
+  font-size: 11.7px;
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -1577,12 +1597,12 @@ ul.search-nav li a .glyphicon {
     display: block;
   }
   .villa-details-page ul.villa-nav li a {
-    font-size: 1.6rem;
-    line-height: 3rem;
+    font-size: 14.4px;
+    line-height: 27px;
   }
   .villa-details-page ul.villa-nav li a.active {
-    font-size: 1.6rem;
-    line-height: 3rem;
+    font-size: 14.4px;
+    line-height: 27px;
     border-top-color: white;
     border-bottom-color: white;
     border-left-color: transparent;
@@ -1606,8 +1626,8 @@ ul.search-nav li a .glyphicon {
   width: 70px;
 }
 .villa-details-page .amenities ul li {
-  line-height: 1.6rem;
-  font-size: 1.2rem;
+  line-height: 14.4px;
+  font-size: 10.8px;
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -1634,7 +1654,7 @@ ul.search-nav li a .glyphicon {
 }
 .villa-details-page table.rates-table td:first-child span {
   line-height: 1.1;
-  font-size: 0.9rem;
+  font-size: 8.1px;
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -1661,7 +1681,7 @@ ul.search-nav li a .glyphicon {
   padding: 14px;
 }
 .villa-details-page .availability .datepicker-legend li .day div {
-  border-width: 1.6rem;
+  border-width: 14.4px;
 }
 .villa-details-page .availability .monthpane-controls {
   margin: 10px 0;
@@ -1685,7 +1705,7 @@ ul.search-nav li a .glyphicon {
 .review {
   position: relative;
   margin-bottom: 0;
-  padding: 1rem 10%;
+  padding: 9px 10%;
   border: 1px solid #b9bbbf;
   box-shadow: 3px 3px 4px 0px #c2c2c2;
 }
@@ -1710,7 +1730,7 @@ ul.search-nav li a .glyphicon {
 }
 .review h3 {
   line-height: 1.1;
-  font-size: 2.3rem;
+  font-size: 20.7px;
   font-weight: 500;
   font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
   font-style: italic;
@@ -1724,8 +1744,8 @@ ul.search-nav li a .glyphicon {
   text-align: center;
 }
 .review p {
-  line-height: 1.8rem;
-  font-size: 1.2rem;
+  line-height: 16.2px;
+  font-size: 10.8px;
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -1736,8 +1756,8 @@ ul.search-nav li a .glyphicon {
   text-align: center;
 }
 .review cite {
-  line-height: 1.6rem;
-  font-size: 1.4rem;
+  line-height: 14.4px;
+  font-size: 12.6px;
   font-weight: 500;
   font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -1815,6 +1835,9 @@ ul.search-nav li a .glyphicon {
   display: block;
   text-indent: -9999px;
 }
+#masthead .logo h1 img {
+  width: 100%;
+}
 @media screen and (min-width: 992px) {
   #masthead .logo h1 {
     margin-left: 50px;
@@ -1834,15 +1857,15 @@ ul.search-nav li a .glyphicon {
 }
 #masthead #details {
   width: 100%;
-  margin-top: 16rem;
+  margin-top: 144px;
 }
 @media screen and (min-width: 769px) {
   #masthead #details {
-    margin-top: 24rem;
+    margin-top: 216px;
     float: none;
     margin-left: auto;
     margin-right: auto;
-    padding-top: 1.2rem;
+    padding-top: 10.8px;
   }
 }
 @media screen and (min-width: 992px) {
@@ -1864,7 +1887,7 @@ ul.search-nav li a .glyphicon {
 }
 #masthead #details .lg {
   line-height: 1.1;
-  font-size: 2.4rem;
+  font-size: 21.6px;
   font-weight: 900;
   font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -1884,7 +1907,7 @@ ul.search-nav li a .glyphicon {
 }
 #masthead #details .unit .top-wrap #temperature {
   line-height: 1.1;
-  font-size: 5rem;
+  font-size: 45px;
   font-weight: 500;
   font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -1904,13 +1927,13 @@ ul.search-nav li a .glyphicon {
   margin: 0;
 }
 #masthead #details .unit .top-wrap #weather p.small {
-  height: 1.2rem;
+  height: 10.8px;
   text-overflow: clip;
   overflow: hidden;
 }
 #masthead #details .unit .top-wrap #contacts {
-  line-height: 2rem;
-  font-size: 1.4rem;
+  line-height: 18px;
+  font-size: 12.6px;
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -1949,8 +1972,8 @@ ul.search-nav li a .glyphicon {
   margin-right: 2px;
 }
 #masthead #details .unit #social #subscribe {
-  line-height: 1.1rem;
-  font-size: 1rem;
+  line-height: 9.9px;
+  font-size: 9px;
   font-weight: 600;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -1977,7 +2000,7 @@ ul.search-nav li a .glyphicon {
   margin-right: 5px !important;
 }
 #masthead #details #quick-search {
-  padding-right: 1.6rem;
+  padding-right: 14.4px;
   border-right: 2px solid #ec6c49;
 }
 #masthead #details #quick-search .depart .dropdown-menu {
@@ -1990,7 +2013,7 @@ ul.search-nav li a .glyphicon {
   z-index: 1;
 }
 #masthead #details #quick-search #home-search-button {
-  margin-top: 0.6rem;
+  margin-top: 5.4px;
 }
 @media screen and (min-width: 769px) {
   #masthead #details #quick-search {
@@ -2003,7 +2026,7 @@ ul.search-nav li a .glyphicon {
 }
 #masthead #details #masthead-strapline {
   line-height: 1.1;
-  font-size: 3.5rem;
+  font-size: 31.5px;
   font-weight: 500;
   font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
   font-style: italic;
@@ -2016,32 +2039,32 @@ ul.search-nav li a .glyphicon {
 @media screen and (min-width: 769px) {
   #masthead #details #masthead-strapline {
     display: block;
-    margin-top: 2rem;
+    margin-top: 18px;
     margin-bottom: 0;
   }
 }
 @media screen and (min-width: 992px) {
   #masthead #details #masthead-strapline {
-    margin-top: 7.2rem;
-    margin-bottom: 0.5rem;
+    margin-top: 64.8px;
+    margin-bottom: 4.5px;
   }
 }
 @media screen and (min-width: 1200px) {
   #masthead #details #masthead-strapline {
-    margin-top: 6.6rem;
-    margin-bottom: 4.5rem;
+    margin-top: 59.4px;
+    margin-bottom: 40.5px;
   }
 }
 #masthead #details #masthead-strapline small {
   line-height: 1.1;
-  font-size: 1.8rem;
+  font-size: 16.2px;
   font-weight: 500;
   font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
   font-style: italic;
   letter-spacing: 1.3px;
   word-spacing: 0;
   text-transform: uppercase;
-  margin-top: 1.5rem;
+  margin-top: 13.5px;
   display: block;
   text-align: right;
 }
@@ -2109,8 +2132,8 @@ a:focus, button:focus {
   border-bottom-color: #ec6c49;
 }
 .button.white, .btn.btn-success, .btn.btn-info, .btn.btn-danger, .modal .modal-content .white.btn {
-  line-height: 3.8rem;
-  font-size: 1.5rem;
+  line-height: 34.2px;
+  font-size: 13.5px;
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -2138,11 +2161,11 @@ a:focus, button:focus {
   background: #e9e9ea;
 }
 .button.white.small, .small.btn.btn-success, .small.btn.btn-info, .small.btn.btn-danger, .modal .modal-content .white.small.btn {
-  line-height: 2rem;
+  line-height: 18px;
 }
 .button.orange, .modal .modal-content .orange.btn, .modal .modal-content .btn.btn-primary {
-  line-height: 3.8rem;
-  font-size: 1.7rem;
+  line-height: 34.2px;
+  font-size: 15.3px;
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -2175,8 +2198,8 @@ a:focus, button:focus {
   background-color: white;
 }
 .button.grey, .modal .modal-content .grey.btn {
-  line-height: 3.8rem;
-  font-size: 2rem;
+  line-height: 34.2px;
+  font-size: 18px;
   font-weight: 500;
   font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -2216,7 +2239,7 @@ a:focus, button:focus {
 }
 .button tiny, .modal .modal-content .btn tiny {
   line-height: 1.1;
-  font-size: 0.9rem;
+  font-size: 8.1px;
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -2427,8 +2450,8 @@ a:focus, button:focus {
   display: inline-block;
   width: auto;
   float: right;
-  line-height: 2.5rem !important;
-  margin-bottom: 0.5rem;
+  line-height: 22.5px !important;
+  margin-bottom: 4.5px;
 }
 
 .modal .modal-content {
@@ -2442,8 +2465,8 @@ a:focus, button:focus {
 }
 .modal .modal-content .modal-header h3 {
   font-family: Farnham Text Semibold, Helvetica, Arial, sans-serif;
-  font-size: 2rem;
-  line-height: 2rem;
+  font-size: 18px;
+  line-height: 18px;
   font-style: italic;
   display: inline-block;
   padding: 15px;
@@ -2453,15 +2476,15 @@ a:focus, button:focus {
 .modal .modal-content .modal-header .glyphicon {
   color: #ec6c49;
   font-size: 1.8em;
-  line-height: 2rem;
+  line-height: 18px;
   position: relative;
   top: 8px;
   margin-right: 10px;
 }
 .modal .modal-content .modal-header .close {
   font-family: Farnham Display Light, Helvetica, Arial, sans-serif;
-  font-size: 8rem;
-  line-height: 2rem;
+  font-size: 72px;
+  line-height: 18px;
   padding: 20px 20px;
   color: #b9bbbf;
   border-left: 2px solid #ec6c49;
@@ -2475,7 +2498,7 @@ a:focus, button:focus {
 .modal.cto-modal .input-line {
   position: relative;
   border-bottom: 1px solid #b9bbbf;
-  margin-bottom: 1rem;
+  margin-bottom: 9px;
 }
 .modal.cto-modal .input-line label {
   position: absolute;
@@ -2508,7 +2531,7 @@ a:focus, button:focus {
   padding-left: 85px;
 }
 .modal.cto-modal label {
-  font-size: 1.5rem;
+  font-size: 13.5px;
   text-transform: uppercase;
   cursor: pointer;
 }
@@ -2518,7 +2541,7 @@ a:focus, button:focus {
   border: none;
   background: transparent;
   min-height: 6em;
-  margin-bottom: 0.5rem;
+  margin-bottom: 4.5px;
 }
 .modal.cto-modal input:focus, .modal.cto-modal textarea:focus {
   outline: none;
@@ -2529,7 +2552,7 @@ a:focus, button:focus {
 .modal.cto-modal .bottom-line {
   border-bottom: 1px solid #b9bbbf;
   border-top: 1px solid #b9bbbf;
-  margin-top: 1rem;
+  margin-top: 9px;
 }
 .modal.cto-modal .button, .modal.cto-modal .modal-content .btn {
   margin: 5px 0 0 0;
@@ -2616,20 +2639,20 @@ a:focus, button:focus {
   color: #ec6c49;
 }
 .blog-page .thumbnail-blog.listings {
-  padding-bottom: 3rem;
-  margin-bottom: 3rem;
+  padding-bottom: 27px;
+  margin-bottom: 27px;
   border-bottom: 1px solid #b9bbbf;
 }
 .blog-page .thumbnail-blog.listings .description {
-  max-height: 16.2rem;
+  max-height: 145.8px;
   overflow: hidden;
 }
 .blog-page .thumbnail-blog .wrap {
   display: inline-block;
 }
 .blog-page .thumbnail-blog .date {
-  line-height: 2.5rem;
-  font-size: 1.6rem;
+  line-height: 22.5px;
+  font-size: 14.4px;
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -2639,7 +2662,7 @@ a:focus, button:focus {
 }
 .blog-page .thumbnail-blog h4 {
   line-height: 1.1;
-  font-size: 2.3rem;
+  font-size: 20.7px;
   font-weight: 500;
   font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
   font-style: italic;
@@ -2650,7 +2673,7 @@ a:focus, button:focus {
 }
 .blog-page .thumbnail-blog#blog-details h4 {
   line-height: 1.1;
-  font-size: 4.5rem;
+  font-size: 40.5px;
   font-weight: 500;
   font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
   font-style: italic;
@@ -2660,8 +2683,8 @@ a:focus, button:focus {
   color: #ec6c49;
 }
 .blog-page .thumbnail-blog h5 {
-  line-height: 2.3rem;
-  font-size: 1.6rem;
+  line-height: 20.7px;
+  font-size: 14.4px;
   font-weight: 500;
   font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -2670,8 +2693,8 @@ a:focus, button:focus {
   text-transform: initial;
 }
 .blog-page .thumbnail-blog#blog-details h5 {
-  line-height: 3rem;
-  font-size: 2.6rem;
+  line-height: 27px;
+  font-size: 23.4px;
   font-weight: 500;
   font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -2680,8 +2703,8 @@ a:focus, button:focus {
   text-transform: initial;
 }
 .blog-page .thumbnail-blog .description {
-  line-height: 1.8rem;
-  font-size: 1.4rem;
+  line-height: 16.2px;
+  font-size: 12.6px;
   font-weight: 500;
   font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -2690,15 +2713,15 @@ a:focus, button:focus {
   text-transform: initial;
 }
 .blog-page .thumbnail-blog .description h3 {
-  margin-bottom: 1.5rem;
+  margin-bottom: 13.5px;
 }
 .blog-page .thumbnail-blog .description p {
-  margin-bottom: 1.5rem;
+  margin-bottom: 13.5px;
 }
 .blog-page .thumbnail-blog .description p img {
   width: 100% !important;
   height: auto !important;
-  border: 0.5rem solid white;
+  border: 4.5px solid white;
   outline: 1px solid #ACACAC;
   box-shadow: 2px 2px 4px 0 #c2c2c2;
 }
@@ -2707,7 +2730,7 @@ a:focus, button:focus {
 }
 .blog-page .thumbnail-blog .read-more {
   line-height: 1.1;
-  font-size: 1.3rem;
+  font-size: 11.7px;
   font-weight: 500;
   font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -2719,7 +2742,7 @@ a:focus, button:focus {
 
 .thumbnail-blog h4 {
   line-height: 1.1;
-  font-size: 2.3rem;
+  font-size: 20.7px;
   font-weight: 500;
   font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
   font-style: italic;
@@ -2740,7 +2763,7 @@ a:focus, button:focus {
 }
 @media screen and (max-width: 992px) {
   .thumbnail-blog .thumbnail-column {
-    margin-bottom: 0.6rem;
+    margin-bottom: 5.4px;
   }
 }
 .thumbnail-blog .thumbnail-column.landscape .thumbnail {
@@ -2776,8 +2799,8 @@ a:focus, button:focus {
   }
 }
 .thumbnail-blog .text-column .date {
-  line-height: 2.5rem;
-  font-size: 1.6rem;
+  line-height: 22.5px;
+  font-size: 14.4px;
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -2787,8 +2810,8 @@ a:focus, button:focus {
   color: #1a1a1a;
 }
 .thumbnail-blog .text-column .description {
-  line-height: 1.8rem;
-  font-size: 1.4rem;
+  line-height: 16.2px;
+  font-size: 12.6px;
   font-weight: 500;
   font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -2799,19 +2822,19 @@ a:focus, button:focus {
 }
 
 .booking h1 {
-  font-size: 3rem;
-  margin-bottom: 1rem;
+  font-size: 27px;
+  margin-bottom: 9px;
   text-transform: capitalize;
 }
 .booking .progress-track {
   position: relative;
-  margin: 2rem 10% 4rem;
+  margin: 18px 10% 36px;
 }
 .booking .progress-track .line {
   display: block;
   position: relative;
   height: 3px;
-  top: 3rem;
+  top: 27px;
   margin: 0 17%;
   background-color: #b9bbbf;
 }
@@ -2826,9 +2849,9 @@ a:focus, button:focus {
 .booking .progress-track .steps .step .step-circle {
   display: inline-block;
   position: relative;
-  width: 6rem;
-  height: 6rem;
-  line-height: 6rem;
+  width: 54px;
+  height: 54px;
+  line-height: 54px;
   margin: 0 auto;
   background-color: #e9e9ea;
   border: 1px solid #b9bbbf;
@@ -2836,14 +2859,14 @@ a:focus, button:focus {
   display: block;
   text-align: center;
   color: white;
-  font-size: 2.5rem;
+  font-size: 22.5px;
 }
 .booking .progress-track .steps .step .step-label {
   display: block;
-  margin-top: 1rem;
+  margin-top: 9px;
   text-align: center;
   color: #b9bbbf;
-  font-size: 1.8rem;
+  font-size: 16.2px;
 }
 .booking .progress-track .steps .step.active .step-circle {
   background-color: #ec6c49;
@@ -2853,7 +2876,7 @@ a:focus, button:focus {
   color: #1a1a1a;
 }
 .booking .terms-and-conditions {
-  padding: 3rem 10%;
+  padding: 27px 10%;
 }
 .booking .terms-and-conditions h3 {
   font-size: 1.2em;
@@ -2899,20 +2922,20 @@ a:focus, button:focus {
 }
 
 .booking-box {
-  padding: 1rem;
+  padding: 9px;
   border: 2px solid #b9bbbf;
   background: white;
 }
 @media (min-width: 768px) {
   .booking-box {
-    padding: 2rem;
+    padding: 18px;
   }
 }
 .booking-box table {
   width: 100%;
 }
 .booking-box table th, .booking-box table td {
-  padding: 1rem 0.5rem;
+  padding: 9px 4.5px;
 }
 .booking-box table th {
   color: #ec6c49;
@@ -2922,7 +2945,7 @@ a:focus, button:focus {
   border-bottom: 1px solid #b9bbbf;
 }
 .booking-box table td.total-cost {
-  font-size: 3rem;
+  font-size: 27px;
   line-height: 1;
 }
 .booking-box table .thinner {
@@ -2941,7 +2964,7 @@ a:focus, button:focus {
   font-weight: bold;
   color: #ec6c49;
   text-transform: uppercase;
-  margin-bottom: 1rem;
+  margin-bottom: 9px;
 }
 .booking-box .box-separator {
   border-top: 1px solid grey;
@@ -2992,7 +3015,7 @@ a:focus, button:focus {
 }
 .total .amount {
   line-height: 1.1;
-  font-size: 4rem;
+  font-size: 36px;
   font-weight: 500;
   font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -3075,8 +3098,8 @@ a:focus, button:focus {
 }
 
 #contact-wrap #contact-info span.sm {
-  line-height: 1.1rem;
-  font-size: 1rem;
+  line-height: 9.9px;
+  font-size: 9px;
   font-weight: 600;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -3092,8 +3115,8 @@ a:focus, button:focus {
 }
 
 .accessibility-description, .visualCaptcha-explanation, .status.valid {
-  line-height: 1.9rem;
-  font-size: 1.3rem;
+  line-height: 17.1px;
+  font-size: 11.7px;
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;

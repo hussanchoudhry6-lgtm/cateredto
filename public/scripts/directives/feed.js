@@ -3,26 +3,48 @@
 angular.module('cateredTo')
 .controller('feedCtrl', [
 
-        '$scope', '$timeout',
-function($scope,   $timeout)
+        '$scope', '$timeout', '$interval',
+function($scope,   $timeout,   $interval)
 {
-    var slides = [];
+    var slides = [],
+        cycleBackward = false,
+        interval,
+        paused;
 
-    $scope.offset = 0;
+    $scope.offset = $scope.initial ? $scope.initial : 0;
     $scope.nSlides = 1;
 
-    $scope.next = function()
+
+    $scope.canNext = function()
     {
-        $scope.offset += $scope.nSlides;
-        if ($scope.offset >= slides.length) {
-            $scope.offset = slides.length - $scope.nSlides;
-        }
+        return $scope.offset < slides.length - $scope.nSlides;
     }
 
-    $scope.previous = function()
+    $scope.canPrevious = function()
     {
-        $scope.offset -= $scope.nSlides;
-        if ($scope.offset < 0) {
+        return $scope.offset > 0;
+    }
+
+    $scope.next = function(num)
+    {
+        num = num || $scope.nSlides;
+        if (!$scope.canNext()) {
+            return;
+        }
+
+        $scope.offset += num;
+        this.capOffset();
+    }
+
+    $scope.previous = function(num)
+    {
+        num = num || $scope.nSlides;
+        if (!$scope.canPrevious()) {
+            return;
+        }
+
+        $scope.offset -= num;
+        if (!$scope.canPrevious()) {
             $scope.offset = 0;
         }
     }
@@ -47,18 +69,54 @@ function($scope,   $timeout)
         slides.splice(index, 1);
     }
 
-    this.cycle = function()
+    this.capOffset = function()
     {
-        if (!this.interval) {
-            this.interval = $interval(function() { $scope.next() }, $scope.interval);
+        if (!$scope.canNext()) {
+            $scope.offset = slides.length - $scope.nSlides;
+            if ($scope.offset < 0) {
+                $scope.offset = 0;
+            }
         }
     }
 
-    this.pause = function()
+    function cycle()
     {
-        if (this.interval) {
-            this.interval.cancel();
-            this.interval = null;
+        if (paused) {
+            return;
+        }
+
+        if (cycleBackward) {
+            $scope.previous(1);
+            if (!$scope.canPrevious()) {
+                cycleBackward = false;
+            }
+        }
+        else {
+            $scope.next(1);
+            if (!$scope.canNext()) {
+                cycleBackward = true;
+            }
+        }
+    }
+
+    $scope.play = function()
+    {
+        paused = false;
+        if (!interval && $scope.interval) {
+            interval = $interval(cycle, $scope.interval);
+        }
+    }
+
+    $scope.pause = function()
+    {
+        paused = true;
+    }
+
+    $scope.stop = function()
+    {
+        if (interval) {
+            $interval.cancel(interval);
+            interval = null;
         }
     }
 
@@ -75,7 +133,7 @@ function($scope,   $timeout)
 angular.module('cateredTo')
 .directive('feed', function()
 {
-    function link(scope, element, attrs)
+    function link(scope, element, attrs, feedCtrl)
     {
         function calcBestFit()
         {
@@ -87,7 +145,24 @@ angular.module('cateredTo')
 
         scope.$on('window.resize', calcBestFit);
 
+        element.on('mouseover', function()
+        {
+            scope.pause();
+        });
+
+        element.on('mouseout', function()
+        {
+            scope.play();
+        });
+
+        element.on('$destroy', function()
+        {
+            scope.stop();
+        });
+
         calcBestFit();
+        scope.play();
+        feedCtrl.capOffset();
     }
 
     return {
@@ -95,14 +170,17 @@ angular.module('cateredTo')
         transclude: true,
         scope: {
             interval: '=',
-            slideWidth: '@'
+            slideWidth: '@',
+            initial: '='
         },
         link: link,
         controller: 'feedCtrl',
         template:
   '<div class="feed-component">'
-+ '    <div class="left-nav" ng-click="previous()"><a class="icon-previous-arrow"></a></div>'
-+ '    <div class="right-nav" ng-click="next()"><a class="icon-next-arrow"></a></div>'
++ '    <div class="left-nav" ng-click="stop(); previous()" ng-class="{disabled: !canPrevious()}">'
++ '        <a class="icon-previous-arrow"></a></div>'
++ '    <div class="right-nav" ng-click="stop(); next()" ng-class="{disabled: !canNext()}">'
++ '        <a class="icon-next-arrow"></a></div>'
 
 + '    <div class="feed-items-container">'
 + '        <div ng-transclude>'

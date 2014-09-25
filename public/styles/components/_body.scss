@@ -48,10 +48,11 @@ body {
             }
         }
 
-        &.home {
+        &.home #body-content-container #gradient {
+            top: -100px;
 
-            #gradient {
-                top: -340px !important;
+            @include bp(max, sm) {
+                top: -340px;
             }
         }
 
