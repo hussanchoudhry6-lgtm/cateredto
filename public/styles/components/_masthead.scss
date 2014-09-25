@@ -1,6 +1,11 @@
 #masthead {
     position: relative;
 
+    .addthis_native_toolbox {
+        min-height: 23px;
+        margin-bottom: 5px;
+    }
+
     .addthis_button_expanded {
         display: none !important;
     }
@@ -212,7 +217,7 @@
             @include strapline;
             color: $weakBlack;
             display: none;
-            
+
 
             @include bp(min,sm) {
                 display: block;

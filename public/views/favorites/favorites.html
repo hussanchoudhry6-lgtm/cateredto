@@ -1,22 +1,9 @@
-<div id="villa-header" class="row">
+<div id="villa-header">
     <h2>YOUR SAVED VILLAS</h2>
-     <div id="sort-by" class="clearfix push-bottom-half">
-        <div>
-            <p>SORT BY</p>
-        </div>
-        <div dropdown is-open="isopen.sort" class="">
-            <a class="dropdown-toggle button white arrow small">{{search.args.sort.label}}</a>
-            <ul class="dropdown-menu" role="menu" aria-label="sort by">
-                <li ng-repeat="s in search.sortable">
-                    <a ng-click="search.sortBy(s)">{{s.label}}</a>
-                </li>
-            </ul>
-        </div>
-    </div>
 </div>
 
 <div class="row villa-grid">
-    <div class="col-md-3 col-sm-6 thumbnail-villa" ng-repeat="fav in favorites">
+    <div class="col-lg-3 col-md-4 col-sm-6 thumbnail-villa" ng-repeat="fav in favorites">
 
         <div picture src="fav.property.first_pic.thumbURL" has-special="fav.property.specials_count"
                 ui-sref="villa.description({slug: fav.property.slug})">

@@ -22,9 +22,9 @@
         </div>
 
         <div carousel ng-if="isMobile" class="push-bottom">
-            <slide ng-repeat="p in villa.pictures">
-                <picture src="p.thumbURL" ng-click="selected.picture = p"></picture>
-            </slide>
+            <div slide ng-repeat="p in villa.pictures">
+                <div picture src="p.thumbURL" ng-click="selected.picture = p"></div>
+            </div>
         </div>
 
         <h2>Rates from</h2>
