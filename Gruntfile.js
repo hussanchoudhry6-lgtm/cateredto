@@ -116,7 +116,8 @@ module.exports = function(grunt) {
     grunt.loadNpmTasks('grunt-contrib-watch');
     grunt.loadNpmTasks('grunt-contrib-jshint');
 
-    grunt.registerTask('default', ['concat:dist', 'ngAnnotate:dist', 'uglify:dist']);
+    grunt.registerTask('default', ['dist', 'vendor', 'compat', 'sass']);
+    grunt.registerTask('dist',   ['concat:dist', 'ngAnnotate:dist', 'uglify:dist']);
     grunt.registerTask('vendor', ['concat:vendor', 'uglify:vendor']);
     grunt.registerTask('compat', ['concat:compat', 'uglify:compat']);
 }
