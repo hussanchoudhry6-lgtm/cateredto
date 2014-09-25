@@ -11,9 +11,9 @@
     "angular-seo": "*",
     "angular-touch": "~1.2.23",
     "angulartics": "~0.16.5",
-    "angular-mailchimp": "*"
-  },
-  "resolutions": {
-    "angular": "1.2.24"
+    "angular-mailchimp": "*",
+    "visualcaptcha.angular": "~0.0.5",
+    "respondJs": "~1.4.2",
+    "html5shiv": "~3.7.2"
   }
 }

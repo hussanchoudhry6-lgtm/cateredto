@@ -11,7 +11,9 @@ class DatabaseSeeder extends Seeder {
 	{
 		// Eloquent::unguard();
 
-		$this->call('StartupInfoSeeder');
+		Artisan::call('weather:refresh');
+		Artisan::call('startup:refresh');
+
 		$this->call('UserSeeder');
 		$this->call('PageSeeder');
 		$this->call('ContentSeeder');
@@ -29,7 +31,6 @@ class DatabaseSeeder extends Seeder {
 		$this->call('SpecialSeeder');
 		$this->call('CustomAmenitySeeder');
 
-		Artisan::call('weather:refresh');
 	}
 
 }

@@ -1,4 +1,4 @@
-$primary: #ec6c49; //#ec6c49
+$primary: red; //#ec6c49
 $primary-dark: darken($primary,15%); //#e4331a
 $secondary: #CFBA4B; //#65BE02
 $white: #ffffff;
@@ -7,8 +7,13 @@ $lightgrey: #e9e9ea;
 $black: lighten(black, 10%); //rgb(25, 25, 25)
 $weakBlack: lighten(black, 20%); //rgb(60, 60, 60)
 
-$screen-tiny-min: 500px;
+/* $screen-tiny-min: 500px;
 $screen-sm-min: 768px;
+$screen-md-min: 992px;
+$screen-lg-min: 1200px; */
+
+$screen-tiny-min: 500px;
+$screen-sm-min: 769px;
 $screen-md-min: 992px;
 $screen-lg-min: 1200px;
 
@@ -18,3 +23,5 @@ $gutterWidth: 15px;
 $fontSexy: Farnham Display Light, Helvetica, Arial, sans-serif;
 $fontSexyBold: Farnham Text Semibold, Helvetica, Arial, sans-serif;
 $fontFormal: Whitney SSm A, Whitney SSm B, Helvetica, Arial, sans-serif;
+
+$IE: true;

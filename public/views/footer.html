@@ -4,21 +4,24 @@
             <h5>CATERED TO IS THE USVI'S PREMIERE PROVIDER OF EXCLUSIVE VILLAS ON THE WORLD&#8209;RENOWNED ISLAND DESTINATION OF ST. JOHN.</h5>
             <small>CATERED TO VACATION VILLAS &copy; 2014</small>
         </div>
-        <div id="flipkey-widget" class="col-lg-offset-2 col-md-offset-1 col-md-2 col-xs-4">
+        <div id="flipkey-widget" class="col-lg-offset-1 col-md-3 col-xs-4">
+            <a href="http://www.vrma.com/" target="_blank">
+                <img src="/images/vrma_logo.gif" />
+            </a>
             <a href="http://www.flipkey.com/frontdesk/view/742/catered+to+vacation+homes/" target="_blank">
-                <img src="/images/flipkey.png" /></a>
+                <img src="/images/flipkey.png" />
+            </a>
         </div>
     </div>
     <div class="footer-wrap clearfix">
-        <ul id="footer-social" class="list-unstyled list-inline">
-            <li>Favebook</li>
-            <li>Twitter</li>
-            <li>Pinterest</li>
+        <ul ng-hide="isMobile" id="footer-social" class="list-unstyled list-inline">
+            <li><a ng-href="https://www.facebook.com/pages/Catered-To-Vacation-Homes/94891604073" target="_blank">Facebook</a></li>
+            <li><a ng-href="https://twitter.com/cateredtostjohn" target="_blank">Twitter</a></li>
+            <li><a ng-href="http://www.pinterest.com/cateredto/" target="_blank">Pinterest</a></li>
         </ul>
         <ul id="footer-nav" class="contain-padding list-unstyled list-inline" >
-            <li><a href="#">Policies</a></li>
-            <li><a href="#">Amenities</a></li>
-            <li><a href="#">Contact</a></li>
+            <li><a ui-sref="page({id: 'reservation-policy'})">Policies</a></li>
+            <li><a ui-sref="contact">Contact</a></li>
         </ul>
     </div>
 </footer>

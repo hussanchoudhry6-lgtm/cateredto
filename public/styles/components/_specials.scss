@@ -31,7 +31,7 @@
         margin: 20px 0 50px;
         color: $black;
 
-        @media screen and (min-width: $screen-sm-min) {
+        @include bp(min,sm) {
             margin: 20px 0;
         }
 
@@ -44,11 +44,11 @@
             height: 180px;
             max-width: 335px;
 
-            @media screen and (min-width: $screen-sm-min) {
+            @include bp(min,sm) {
                 height: 100px;
             }
 
-            @media screen and (min-width: $screen-md-min) {
+            @include bp(min,md) {
                 height: 130px;
             }
         }
@@ -69,7 +69,7 @@
             }
         }
 
-        @media screen and (min-width: $screen-lg-min) {
+        @include bp(min,lg) {
 
             .thumbnail {
                 width: 210px;
@@ -88,8 +88,8 @@
 
             .block-sm {
                 display: inline;
-                @media screen and (min-width: $screen-sm-min) { display: block; }
-                @media screen and (min-width: $screen-md-min) { display: inline; }
+                @include bp(min,sm) { display: block; }
+                @include bp(min,md) { display: inline; }
             }
         }
 
@@ -131,13 +131,13 @@
         /**
          * Fix the specials listing page on mobile
          */
-        @media screen and (max-width: $screen-md-min - 1) {
+        @include bp(max,md) {
             &.special-only .special-description {
                 height: auto;
             }
         }
 
-        @media screen and (max-width: $screen-sm-min - 1) {
+        @include bp(max,sm) {
             .villa-name {
                 margin-top: 10px;
             }

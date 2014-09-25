@@ -15,7 +15,7 @@ class CreateRatesTable extends Migration {
 		Schema::create('rates', function(Blueprint $table)
 		{
 			$table->increments('id');
-			$table->string('strPropId', 3);
+			$table->string('property_id', 3);
 			$table->mediumInteger('year');
 			$table->enum('type', array('Winter', 'Summer', 'Christmas/New Years', 'Thanksgiving', 'Presidents Day'));
 			$table->integer('rate_2')->nullable();
@@ -26,7 +26,7 @@ class CreateRatesTable extends Migration {
 			$table->integer('rate_12')->nullable();
 			$table->timestamps();
 
-			$table->index(array('strPropId', 'year', 'type'));
+			$table->index(array('property_id', 'year', 'type'));
 		});
 	}
 

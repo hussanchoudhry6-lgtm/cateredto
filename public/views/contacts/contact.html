@@ -17,7 +17,7 @@
 
                 <div class="push-bottom-half">
                     <h2>Email</h2>
-                    <a href="mailto:info@cateredto.com?subject=Website%20inquire">info@cateredto.com</a>
+                    <a href="mailto:info@cateredto.com?subject=Website%20Inquiry">info@cateredto.com</a>
                 </div>
 
                 <div class="push-bottom-half">
@@ -35,45 +35,48 @@
             </address>
         </div>
     </div>
+    
+    <div class="col-lg-8 col-md-7">
+        <form id="contact-form" name="ContactForm" >
+            <div class="booking-box" ng-hide="sent">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div form-group="name" >
+                             <div placehold="Name">
+                                <input type="text" ng-model="form.name" class="form-control required" required>
+                            </div>
+                        </div>
+                        <div form-group="phone">
+                            <div placehold="Phone">
+                                <input type="text" ng-model="form.phone" class="form-control required" required>
+                            </div>
+                        </div>
 
-    <form id="contact-form" class="col-lg-8 col-md-7" name="ContactForm" >
-        <div class="booking-box" ng-hide="sent">
-            <div class="row">
-                <div class="col-sm-6">
-                    <div form-group="name" >
-                         <div placehold="Name">
-                            <input type="text" ng-model="form.name" class="form-control required" required>
+                        <div form-group="email">
+                            <div placehold="Email">
+                                <input type="email" ng-model="form.email" class="form-control required" required>
+                            </div>
                         </div>
                     </div>
-                    <div form-group="phone">
-                        <div placehold="Phone">
-                            <input type="text" ng-model="form.phone" class="form-control required" required>
-                        </div>
-                    </div>
-
-                    <div form-group="email">
-                        <div placehold="Email">
-                            <input type="email" ng-model="form.email" class="form-control required" required>
+                    <div class="col-sm-6">
+                        <div form-group="comment">
+                            <div placehold="Comment here...">
+                                <textarea ng-model="form.comment" class="form-control required" required></textarea>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="col-sm-6">
-                    <div form-group="comment">
-                        <div placehold="Comment here...">
-                            <textarea ng-model="form.comment" class="form-control required" required></textarea>
-                        </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <a class="button orange" ng-disabled="ContactForm.$invalid" ng-click="sendEmail()">Send</a>
                     </div>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <a class="button orange" ng-disabled="ContactForm.$invalid" ng-click="sendEmail()">Send</a>
-                </div>
-            </div>
-        </div>
 
-        <div class="booking-box" ng-show="sent">
-            <h2>Thank you, we will contact you shortly.</h2>
-        </div>
-    </form>
-</div>
+            <div class="booking-box" ng-show="sent">
+                <h2>Thank you, we will contact you shortly.</h2>
+            </div>
+        </form>
+        <div captcha options="captchaOptions"></div>
+    </div>
+</div>  

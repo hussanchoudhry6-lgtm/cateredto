@@ -98,13 +98,39 @@ ul {
     overflow: hidden;
 }
 
-.loading {
-    position: fixed;
-    z-index: 1;
-    top: 50%;
-    left: 50%;
-    margin-top: -64px;
-    margin-left: -52px;
+#loading {
+    text-align: center;
+
+    .small {
+        position: fixed;
+        left: 50%;
+        margin-left: -50px;
+        z-index: 9999;
+
+        p {
+            color: $primary;
+        }
+    }
+
+    .large {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding-top: 20%;
+        background: rgba($primary,0.8);
+        z-index: 9999;
+
+        p {
+            color: $white;
+        }
+
+    }
+
+    p {
+        @include font-loading;
+    }
 }
 
 sup {
@@ -174,5 +200,14 @@ sup {
 input.required, select.required, textarea.required {
     border-left-color: $primary;
     border-left-width: 2px;
+}
+
+#dw-icon {
+    position: relative;
+    left: 10px;
+    bottom: 10px;
+    padding: 10px;
+    color: $weakBlack;
+    font-size: 0.9rem;
 }
 

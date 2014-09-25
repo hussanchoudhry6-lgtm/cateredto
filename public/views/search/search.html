@@ -82,7 +82,7 @@
                 </li>
 
                 <li dropdown is-open="search.isopen.children">
-                    <a class="dropdown-toggle button arrow white" ng-class="{active: search.args.children}">{{ search.args.children }} Child{{ search.args.children==1 ? '' : 'ren' }}</a>
+                    <a class="dropdown-toggle button arrow white" ng-class="{active: search.args.children}">{{ search.args.children }} Child{{ search.args.children==1 ? '' : 'ren' }}<tiny>7 and under</tiny></a>
                     <ul class="dropdown-menu" role="menu" aria-label="number of bathrooms">
                         <li><a ng-click="search.args.children = null; search.isopen.children = false;">None</a></li>
                         <li ng-repeat="n in [] | range : 1 : 16">
@@ -109,7 +109,7 @@
 
     <div class="col-lg-8 col-md-7 push-bottom" id="villa-selection">
         <div id="villa-header" class="">
-            
+
 
             <div id="sort-by" class="clearfix">
                 <div class="push-bottom-half">
@@ -139,11 +139,11 @@
 
         <div class="row villa-grid">
             <div class="col-lg-4 col-sm-6 thumbnail-villa" ng-repeat="villa in search.results.list | filter : {strName: search.args.name}">
-                <picture src="villa.first_pic.thumbURL" has-special="villa.specials_count" ui-sref="villa.description({slug: villa.slug})"></picture>
+                <div picture src="villa.first_pic.thumbURL" has-special="villa.specials_count" ui-sref="villa.description({slug: villa.slug})"></div>
                 <h3>
                     <a ui-sref="villa.description({slug: villa.slug})" title="{{villa.strName}}">{{villa.strName}}</a>
                 </h3>
-                <p><span>{{villa.dblBeds}} bed</span><span>{{villa.dblBaths}} bath</span><span>sleeps {{villa.intOccu}}</span></p>
+                <p><span>{{villa.dblBeds}} bedrooms</span><span>{{villa.dblBaths}} bath</span><span>sleeps {{villa.intOccu}}</span></p>
             </div>
         </div>
     </div>

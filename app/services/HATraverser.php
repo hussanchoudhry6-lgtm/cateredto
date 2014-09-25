@@ -72,7 +72,14 @@ class HATraverser
         foreach ($objectList as $class => $list) {
 
             if (substr($class, 0, 3) != 'cls') {
-                exit("Unexpected object list class [$class].");
+                if ($class == 'string' && $relation == 'attributes') {
+                    // Hack to download amenities
+                    $class = 'clsAmenity';
+                    $list = $this->convertToAmenityList($list);
+                }
+                else {
+                    continue;
+                }
             }
 
             $class = substr($class, 3);
@@ -200,6 +207,23 @@ class HATraverser
             $ref = $m->getUniqueRef();
             $list[$ref] = $m;
         }
+        return $list;
+    }
+
+    protected function convertToAmenityList($list)
+    {
+        $oldList = $list;
+        $list = array();
+        if (!is_array($oldList)) {
+            $oldList = [$oldList];
+        }
+
+        foreach ($oldList as $name) {
+            $am = new stdClass();
+            $am->strName = $name;
+            $list[] = $am;
+        }
+
         return $list;
     }
 }

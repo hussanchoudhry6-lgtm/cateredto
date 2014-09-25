@@ -16,7 +16,17 @@
 
         <h5 ng-show="recent" class="push-bottom-half">{{post.summary}}</h5>
         <div class="description push-bottom clearfix" ng-hide="recent" ng-bind-html="post.trustedHtml"></div>
+
         <a ng-show="recent" class="read-more" ui-sref="blog.detail({slug: post.slug})">Read more</a>
+
+        <div ng-if="post.image_gallery">
+            <div feed class="push-bottom-half" slide-width="150" ng-if="post.image_gallery">
+                <div item ng-repeat="source in post.image_gallery">
+                    <div picture src="source" ng-click="imageGallery.source = source"></div>
+                </div>
+            </div>
+            <div class="main push-bottom" picture src="imageGallery.source"></div>
+        </div>
     </div>
 </div>
 
@@ -28,7 +38,7 @@
         <div class="col-sm-4 thumbnail-blog push-bottom" ng-repeat="post in recent">
             <div class="row">
                 <div class="col-md-6 col-sm-12 col-xs-6 thumbnail-column push-bottom-half" ng-class="post.main_image_orientation">
-                    <picture src="post.links.thumb" ui-sref="blog.detail({slug: post.slug})"></picture>
+                    <div picture src="post.links.thumb" ui-sref="blog.detail({slug: post.slug})"></div>
                 </div>
                 <div class="col-md-6 col-sm-12 col-xs-6 text-column">
                     <h4>{{post.title}}</h4>

@@ -6,7 +6,6 @@ class PropertySeeder extends Seeder
     {
         DB::table('properties')->truncate();
         DB::table('amenities')->truncate();
-        DB::table('min_nights_info')->truncate();
         DB::table('non_avail_dates')->truncate();
         DB::table('pictures')->truncate();
 

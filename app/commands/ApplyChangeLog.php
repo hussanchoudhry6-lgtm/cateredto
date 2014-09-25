@@ -38,7 +38,7 @@ class ApplyChangeLog extends Command {
 	public function fire()
 	{
 		$response = HA::getChangeLog(array(
-			'intMinutes' => 720,
+			'intMinutes' => $this->option('minutes'),
 		));
 
 		if (!isset($response->anyType)) {
@@ -51,66 +51,70 @@ class ApplyChangeLog extends Command {
 			$changes = array($changes);
 		}
 
-		$this->log('Changes: ' . print_r($changes, true));
-		foreach ($changes as $c) {
+		$updater = new ChangeLogUpdater();
+		$numChanges = 0;
 
-			$c->enc_value->strChangeLog = strtoupper($c->enc_value->strChangeLog);
-			switch ($c->enc_value->strChangeLog) {
+		$this->log('Changes: ' . print_r($changes, true));
+		foreach ($changes as $change) {
+
+			$change->enc_value->strChangeLog = strtoupper($change->enc_value->strChangeLog);
+
+			$existing = ChangeLog::where('strPropId', $change->enc_value->strPropId)
+					->where('dtChangedOn', $change->enc_value->dtChangedOn)
+					->where('strChangeLog', $change->enc_value->strChangeLog)
+					->first();
+
+			if ($existing && $existing->completed) {
+				continue;
+			}
+
+			if (!$existing) {
+				$existing = new ChangeLog([
+					'strPropId' => $change->enc_value->strPropId,
+					'dtChangedOn' => $change->enc_value->dtChangedOn,
+					'strChangeLog' => $change->enc_value->strChangeLog,
+				]);
+				$existing->save();
+			}
+
+			switch ($existing->strChangeLog) {
 
 				case 'PROPERTY':
 				case 'AVAILABILITY':
 				case 'PRICING':
-					if ($c->enc_value->strPropId == 'ALL PROPERTIES') {
-						//$this->refreshAllProperties();
+					if ($existing->strPropId == 'ALL PROPERTIES') {
+						$updater->refreshAllProperties();
 					} else {
-						$this->refreshProperty($c->enc_value->strPropId);
+						$updater->refreshProperty($existing->strPropId);
 					}
 					break;
 
 				case 'REVIEW':
+					if ($existing->strPropId == 'ALL PROPERTIES') {
+						$updater->refreshAllReviews();
+					} else {
+						$updater->refreshReviews($existing->strPropId);
+					}
 					break;
 
 				default:
 					break;
 			}
-			break;
+
+			$existing->completed = true;
+			$existing->save();
+			$numChanges++;
 		}
 
-		$this->call('db:seed', array('--class' => 'ImageFileSeeder'));
-		// $this->log('Query Log: ' . print_r(DB::getQueryLog(), true));
+		if ($numChanges) {
+			$this->call('db:seed', array('--class' => 'ImageFileSeeder'));
+			$this->call('changelog:apply');
+		}
 	}
 
 	protected function log($msg)
 	{
 		File::append(storage_path('logs/changelog.log'), $msg . PHP_EOL);
-	}
-
-	protected function refreshProperty($strPropId)
-	{
-		$response = HA::getPropertyDesc(array(
-            'strPropId' => $strPropId,
-            'blnSendNonAvail' => true,
-        ));
-
-		$this->updateProperty($response->clsProperty);
-	}
-
-	protected function updateProperty(stdClass $data)
-	{
-		$this->log('Property: ' . $data->strPropId);
-		$prop = Property::where('strPropId', $data->strPropId)->first();
-		if ($prop == null) {
-			return;
-		}
-
-		$traverser = App::make('HATraverser');
-		$traverser->setLog(function($msg) {
-			$this->log($msg);
-		});
-		$traverser->processData($prop, $data);
-		$prop->save();
-
-		$traverser->updateRelations($prop, $data);
 	}
 
 	/**
@@ -133,7 +137,7 @@ class ApplyChangeLog extends Command {
 	protected function getOptions()
 	{
 		return array(
-
+			array('minutes', 'm', InputOption::VALUE_REQUIRED, 'The number of mintues to look back for changes.', 5)
 		);
 	}
 

@@ -15,12 +15,8 @@ class CreateAmenitiesTable extends Migration {
 		Schema::create('amenities', function(Blueprint $table)
 		{
 			$table->increments('id');
-			$table->integer('property_id')->unsigned()->default(0);
+			$table->integer('property_id')->unsigned();
 			$table->string("strName");
-			$table->string("strValue");
-			$table->string("strCategoryName");
-			$table->boolean("blnIsHomeAwayType");
-			$table->boolean("blnIsStayUSAType");
 			$table->timestamps();
 
 			$table->index(array('property_id', 'strName'));

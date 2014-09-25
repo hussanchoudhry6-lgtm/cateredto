@@ -1,0 +1,154 @@
+<!doctype html>
+<html xmlns:ng="http://angularjs.org" id="ng-app" ng-app="cateredTo" ng-controller="IndexCtrl">
+    <head>
+        <meta name="fragment" content="!">
+        <title ng-bind="head.title">Catered To Vacation Homes</title>
+        <meta charset="UTF-8">
+        <meta name="description" content="{{ head.description }}">
+        <meta name="keywords" content="{{ head.keywords }}">
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+        <link rel="icon" type="image/x-icon" href="favicon.ico">
+        <!-- Visual Captcha CSS -->
+        <link media="all" rel="stylesheet" type="text/css" href="components/visualcaptcha.angular/visualcaptcha.css">
+        <!-- Main CSS -->
+        <link media="all" rel="stylesheet" type="text/css" href="styles/main.css">
+        <!-- Webtype -->
+        <link media="all" rel="stylesheet" type="text/css" href="//cloud.webtype.com/css/6692c1c3-416c-4d84-99c5-b5c192e34e6d.css"  />
+        <!-- Cloud typography -->
+        <link media="all" rel="stylesheet" type="text/css" href="//cloud.typography.com/6993712/610724/css/fonts.css" />
+
+        <!-- facebook og tags -->
+        <meta property="og:site_name" content="Catered To Vacation Homes" />
+        <meta property="og:title" content="{{ (head.title) ? head.title : 'Catered To Vacation Homes' }}" />
+        <meta property="og:url" content="{{ head.ogUrl }}" />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="{{ head.ogImage }}" />
+        <meta property="og:description" content="{{ head.description }}" />
+
+        <!--[if lte IE 8]>
+            <script type="text/javascript" src="components/respondJs/dest/respond.matchmedia.addListener.min.js"></script>
+            <script type="text/javascript" src="components/respondJs/dest/respond.min.js"></script>
+            <script type="text/javascript" src="/compat.min.js"></script>
+            <script type="text/javascript">
+                document.createElement('header');
+                document.createElement('section');
+                document.createElement('footer');
+                document.createElement('nav');
+                document.createElement('tiny');
+                document.createElement('time');
+            </script>
+        <![endif]-->
+    </head>
+    <body>
+        <!-- header content footer -->
+        <section id="content" class="container transition">
+
+            <div class="print-hide row" ng-include="'views/header.html'"></div>
+
+            <div id="loading" ng-show="loading()">
+                <div class="small" ng-hide="sendBooking">
+                    <img class="push-bottom-half" src="images/loading_shell.gif" />
+                    <p>Loading...</p>
+                </div>
+                <div class="large" ng-show="sendBooking">
+                    <img class="push-bottom-half" src="images/loading_shell.gif" />
+                    <p >Please wait, we are processing your booking</p>
+                </div>
+            </div>
+
+            <!-- main content -->
+            <div id="body-content-container" class="row">
+                <div id="gradient"></div>
+                <div id="body-background"></div>
+                <div id="footer-background" class="hidden-sm hidden-xs"></div>
+                <div class="contain-padding view-container">
+                    <div ui-view></div>
+                </div>
+                <div ng-include="'views/footer.html'"></div>
+            </div>
+
+        </section>
+        <a id="dw-icon" href="http://www.designwerk.co.uk" alt="Designed by Designwerk" target="_blank">Designed by <b>Designwerk</b></a>
+        <!-- header content footer ends -->
+
+        <!-- Google Analytics -->
+        <script type="text/javascript" src="/analytics"></script>
+        <!-- End Google Analytics -->
+
+        <script>
+            (function(d, s, id) {
+              var js, fjs = d.getElementsByTagName(s)[0];
+              if (d.getElementById(id)) {return;}
+              js = d.createElement(s); js.id = id;
+              js.src = "//s7.addthis.com/js/300/addthis_widget.js#pubid=ra-541964386990f157";
+              fjs.parentNode.insertBefore(js, fjs);
+            }(document, 'script', 'addthis-jssdk'));
+
+            var addthis_share = {
+                templates: {
+                    twitter: '{{title}} {{url}} via @cateredtostjohn #stjohn #usvi',
+                }
+            }
+        </script>
+
+        <!-- build:js app.min.js -->
+        <script type="text/javascript" src="components/angular/angular.min.js"></script>
+        <script type="text/javascript" src="components/angular-ui-router/release/angular-ui-router.min.js"></script>
+        <script type="text/javascript" src="components/angular-ui/build/angular-ui.min.js"></script>
+        <script type="text/javascript" src="components/angular-bootstrap/ui-bootstrap-tpls.min.js"></script>
+        <script type="text/javascript" src="components/angular-resource/angular-resource.min.js"></script>
+        <script type="text/javascript" src="components/angular-touch/angular-touch.min.js"></script>
+        <script type="text/javascript" src="components/angulartics/dist/angulartics.min.js"></script>
+        <script type="text/javascript" src="components/angulartics/dist/angulartics-ga.min.js"></script>
+        <script type="text/javascript" src="components/angular-sanitize/angular-sanitize.min.js"></script>
+        <script type="text/javascript" src="components/lodash/dist/lodash.underscore.min.js"></script>
+
+        <!-- DW COMMONS -->
+        <script type="text/javascript" src="components/dw-ng-commons/src/app.js"></script>
+        <script type="text/javascript" src="components/dw-ng-commons/src/services/alert.js"></script>
+        <script type="text/javascript" src="components/dw-ng-commons/src/services/confirm.js"></script>
+        <script type="text/javascript" src="components/dw-ng-commons/src/services/errorHandler.js"></script>
+        <script type="text/javascript" src="components/dw-ng-commons/src/services/loading.js"></script>
+        <script type="text/javascript" src="components/dw-ng-commons/src/services/dwHttpInterceptor.js"></script>
+        <script type="text/javascript" src="components/dw-ng-commons/src/directives/formGroup.js"></script>
+
+        <!-- ANGULAR APP -->
+        <script type="text/javascript" src="scripts/app.js"></script>
+
+        <script type="text/javascript" src="scripts/controllers/indexCtrl.js"></script>
+        <script type="text/javascript" src="scripts/controllers/homeCtrl.js"></script>
+        <script type="text/javascript" src="scripts/controllers/searchCtrl.js"></script>
+        <script type="text/javascript" src="scripts/controllers/villaCtrl.js"></script>
+        <script type="text/javascript" src="scripts/controllers/bookingCtrl.js"></script>
+        <script type="text/javascript" src="scripts/controllers/specialsCtrl.js"></script>
+        <script type="text/javascript" src="scripts/controllers/specialsDetailCtrl.js"></script>
+        <script type="text/javascript" src="scripts/controllers/favoriteCtrl.js"></script>
+        <script type="text/javascript" src="scripts/controllers/mapCtrl.js"></script>
+        <script type="text/javascript" src="scripts/controllers/blogCtrl.js"></script>
+        <script type="text/javascript" src="scripts/controllers/blogListCtrl.js"></script>
+        <script type="text/javascript" src="scripts/controllers/blogDetailCtrl.js"></script>
+        <script type="text/javascript" src="scripts/controllers/pageCtrl.js"></script>
+        <script type="text/javascript" src="scripts/controllers/contactCtrl.js"></script>
+        <script type="text/javascript" src="scripts/controllers/sendInquiryCtrl.js"></script>
+
+        <script type="text/javascript" src="scripts/filters/range.js"></script>
+
+        <script type="text/javascript" src="scripts/directives/monthpane.js"></script>
+        <script type="text/javascript" src="scripts/directives/picture.js"></script>
+        <script type="text/javascript" src="scripts/directives/focusMe.js"></script>
+        <script type="text/javascript" src="scripts/directives/placehold.js"></script>
+        <script type="text/javascript" src="scripts/directives/feed.js"></script>
+
+        <script type="text/javascript" src="scripts/services/usStates.js"></script>
+        <script type="text/javascript" src="scripts/services/countries.js"></script>
+        <script type="text/javascript" src="scripts/services/search.js"></script>
+        <script type="text/javascript" src="scripts/services/head.js"></script>
+        <script type="text/javascript" src="scripts/services/startupInfo.js"></script>
+        <script type="text/javascript" src="scripts/services/details.js"></script>
+        <script type="text/javascript" src="scripts/services/mailingList.js"></script>
+
+        <script type="text/javascript" src="scripts/models/models.js"></script>
+        <!-- /build -->
+
+    </body>
+</html>

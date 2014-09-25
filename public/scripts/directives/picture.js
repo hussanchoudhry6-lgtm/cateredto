@@ -41,7 +41,6 @@ function()
     }
 
     return {
-        restrict: 'E',
         scope: {
             src: '=',
             hasSpecial: '=',

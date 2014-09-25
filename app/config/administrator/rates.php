@@ -77,7 +77,7 @@ return array(
         'type' => array(
             'title' => 'Type',
             'type' => 'enum',
-            'options' => array('Winter', 'Summer', 'Thanksgiving', 'Christmas/New Years'),
+            'options' => array('Winter', 'Summer', 'Thanksgiving', 'Christmas/New Years', 'Presidents Day'),
         ),
         'rate_2' => array(
             'title' => '2 Person',
@@ -131,6 +131,11 @@ return array(
             'title' => 'Property',
             'type' => 'relationship',
             'name_field' => 'strName',
+        ),
+        'type' => array(
+            'title' => 'Type',
+            'type' => 'enum',
+            'options' => array('Winter', 'Summer', 'Thanksgiving', 'Christmas/New Years', 'Presidents Day'),
         ),
     ),
 

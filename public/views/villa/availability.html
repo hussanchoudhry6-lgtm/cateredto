@@ -1,16 +1,18 @@
 <div class="availability">
 
     <ul class="datepicker-legend push-bottom-half">
-        <li><day data="{classes: 'available'}"></day>Available</li>
-        <li><day data="{classes: 'selected'}"></day>Selected</li>
-        <li><day data="{classes: 'reserved'}"></day>Reserved</li>
-        <li><day data="{classes: 'checkout'}"></day>Check&#8209;in&nbsp;avail.</li>
-        <li><day data="{classes: 'checkin'}"></day>Check&#8209;out&nbsp;avail.</li>
+        <li><span day data="{classes: 'available'}"></span>Available</li>
+        <li><span day data="{classes: 'selected'}"></span>Selected</li>
+        <li><span day data="{classes: 'reserved'}"></span>Reserved</li>
+        <li><span day data="{classes: 'checkout'}"></span>Check&#8209;out</li>
+        <li><span day data="{classes: 'checkin'}"></span>Check&#8209;in</li>
+        <li><span day data="{classes: 'checkinout'}"></span>Check&#8209;in/out</li>
     </ul>
 
     <div class="clearfix">
         <span class="monthpane-container clearfix">
-            <monthpane ahead="{{ offset }}" ng-repeat="offset in [] | range : monthOffset : monthOffset + 6" classify="classifyDay"></monthpane>
+            <div monthpane ahead="{{ offset }}" ng-repeat="offset in months" classify="classifyDay">
+            </div>
         </span>
     </div>
 

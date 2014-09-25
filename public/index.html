@@ -1,5 +1,5 @@
 <!doctype html>
-<html ng-app="cateredTo" ng-controller="IndexCtrl">
+<html xmlns:ng="http://angularjs.org" id="ng-app" ng-app="cateredTo" ng-controller="IndexCtrl">
     <head>
         <meta name="fragment" content="!">
         <title ng-bind="head.title">Catered To Vacation Homes</title>
@@ -7,12 +7,15 @@
         <meta name="description" content="{{ head.description }}">
         <meta name="keywords" content="{{ head.keywords }}">
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-        <link rel="icon" href="favicon.ico" type="image/x-icon">
-        <link rel="stylesheet" type="text/css" href="styles/main.css">
+        <link rel="icon" type="image/x-icon" href="favicon.ico">
+        <!-- Visual Captcha CSS -->
+        <link media="all" rel="stylesheet" type="text/css" href="components/visualcaptcha.angular/visualcaptcha.css">
+        <!-- Main CSS -->
+        <link media="all" rel="stylesheet" type="text/css" href="styles/main.css">
         <!-- Webtype -->
-        <link href="//cloud.webtype.com/css/6692c1c3-416c-4d84-99c5-b5c192e34e6d.css" rel="stylesheet" type="text/css" />
+        <link media="all" rel="stylesheet" type="text/css" href="//cloud.webtype.com/css/6692c1c3-416c-4d84-99c5-b5c192e34e6d.css"  />
         <!-- Cloud typography -->
-        <link rel="stylesheet" type="text/css" href="//cloud.typography.com/6993712/610724/css/fonts.css" />
+        <link media="all" rel="stylesheet" type="text/css" href="//cloud.typography.com/6993712/610724/css/fonts.css" />
 
         <!-- facebook og tags -->
         <meta property="og:site_name" content="Catered To Vacation Homes" />
@@ -21,6 +24,21 @@
         <meta property="og:type" content="website" />
         <meta property="og:image" content="{{ head.ogImage }}" />
         <meta property="og:description" content="{{ head.description }}" />
+
+        <!--[if lte IE 8]>
+            <script type="text/javascript" src="components/html5shiv/dist/html5shiv.min.js"></script>
+            <script type="text/javascript" src="components/respondJs/dest/respond.matchmedia.addListener.min.js"></script>
+            <script type="text/javascript" src="components/respondJs/dest/respond.min.js"></script>
+            <script type="text/javascript" src="/compat.min.js"></script>
+            <script type="text/javascript">
+                document.createElement('header');
+                document.createElement('section');
+                document.createElement('footer');
+                document.createElement('nav');
+                document.createElement('tiny');
+                document.createElement('time');
+            </script>
+        <![endif]-->
     </head>
     <body>
         <!-- header content footer -->
@@ -28,7 +46,16 @@
 
             <div class="print-hide row" ng-include="'views/header.html'"></div>
 
-            <img ng-show="loading()" class="loading" src="images/loading.gif" />
+            <div id="loading" ng-show="loading()">
+                <div class="small" ng-hide="sendBooking">
+                    <img class="push-bottom-half" src="images/loading_shell.gif" />
+                    <p>Loading...</p>
+                </div>
+                <div class="large" ng-show="sendBooking">
+                    <img class="push-bottom-half" src="images/loading_shell.gif" />
+                    <p >Please wait, we are processing your booking</p>
+                </div>
+            </div>
 
             <!-- main content -->
             <div id="body-content-container" class="row">
@@ -42,6 +69,7 @@
             </div>
 
         </section>
+        <a id="dw-icon" href="http://www.designwerk.co.uk" alt="Designed by Designwerk" target="_blank">Designed by <b>Designwerk</b></a>
         <!-- header content footer ends -->
 
         <!-- Google Analytics -->
@@ -66,7 +94,7 @@
         </script>
 
         <!-- EVERYTHING -->
-        <script type="text/javascript" src="vendor.js"></script>
+        <script type="text/javascript" src="vendor.min.js"></script>
         <script type="text/javascript" src="CateredTo.min.js"></script>
 
     </body>

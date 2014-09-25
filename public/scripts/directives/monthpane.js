@@ -60,7 +60,6 @@ angular.module('cateredTo')
     }
 
     return {
-        restrict: 'E',
         replace: true,
         scope: {
             ahead: '@',
@@ -73,7 +72,7 @@ angular.module('cateredTo')
                     + '</div>'
                     + '<div class="daypane">'
                         + '<span class="day day-header" ng-repeat="dayName in daysOfWeek"><span class="txt">{{ dayName }}</span></span>'
-                        + '<day ng-repeat="day in days" data="day"></day>'
+                        + '<span day ng-repeat="day in days" data="day"></span>'
                     + '</div>'
                 + '</span>',
         link: link,
@@ -94,7 +93,6 @@ angular.module('cateredTo')
     }
 
     return {
-        restrict: 'E',
         replace: true,
         scope: {
             data: '='

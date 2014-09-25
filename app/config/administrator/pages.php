@@ -76,6 +76,8 @@ return array(
         ),
     ),
 
+    'form_width' => 800,
+
     /**
      * The filter fields
      *

@@ -195,7 +195,7 @@
     @include fonts($size:1rem, $line:1.8rem, $upper:true, $ls:1.4px);
 }
 @mixin font-footer-links {
-    @include fonts($size:1.2rem, $upper:true, $ls:0.3px);
+    @include fonts($size:1.2rem, $upper:true, $ls:0.3px, $weight:600);
 }
 
 
@@ -209,4 +209,35 @@
     @include fonts($font:'Whitney SSm A', $size:1.3rem, $line:2rem, $upper:true, $ls:0.2px);
 }
 
+@mixin font-loading {
+    @include fonts($font:'Whitney SSm A', $size:1.6rem, $upper:true, $ls:0.2px);
+}
+
+//------ IE8 Media queries ----------------//
+@mixin bp ($bp,$point) {
+
+    $dim: '';
+
+    @if $point == tiny {
+        $dim: $screen-tiny-min;
+    }
+    @else if $point == sm {
+        $dim: $screen-sm-min;
+    }
+    @else if $point == md {
+        $dim: $screen-md-min;
+    }
+    @else if $point == lg {
+        $dim: $screen-lg-min;
+    }
+
+    @if $IE == false {
+        @media screen and ( #{$bp}-width: $dim ) {
+            @content;
+        }
+    }
+    @else if $point == lg {
+        @content;
+    }
+}
 

@@ -2,6 +2,17 @@ module.exports = function(grunt) {
 
     grunt.initConfig({
         pkg: grunt.file.readJSON('package.json'),
+        sass: {
+            dist: {
+                options: {
+                    style: 'expanded',
+                    debugInfo: false
+                },
+                files: {
+                    'public/styles/main.css' : 'public/styles/main.scss'
+                }
+            }
+        },
         concat: {
             options: {
                 // define a string to put between each file in the concatenated output
@@ -33,7 +44,14 @@ module.exports = function(grunt) {
                     "public/components/angulartics/dist/angulartics-ga.min.js",
                     "public/components/angular-sanitize/angular-sanitize.min.js",
                     "public/components/lodash/dist/lodash.underscore.min.js",
-                    "public/components/angular-seo/angular-seo.js"
+                    "public/components/angular-seo/angular-seo.js",
+                    "public/components/visualcaptcha.angular/visualcaptcha.angular.js"
+                ]
+            },
+            compat: {
+                dest: 'public/compat.js',
+                src: [
+                    "public/compat/*.js",
                 ]
             }
         },
@@ -61,12 +79,29 @@ module.exports = function(grunt) {
                 files: {
                     'public/vendor.min.js': ['<%= concat.vendor.dest %>']
                 }
+            },
+            compat: {
+                files: {
+                    'public/compat.min.js': ['<%= concat.compat.dest %>']
+                }
             }
         },
         watch: {
             scripts: {
                 files: ['public/scripts/**/*.js'],
                 tasks: ['default']
+            },
+            vendor: {
+                files: ['public/components/**/*.js'],
+                tasks: ['vendor']
+            },
+            compat: {
+                files: ['public/compat/**/*.js'],
+                tasks: ['compat']
+            },
+            sass: {
+                files: ['public/**/*.scss'],
+                tasks: ['sass']
             }
         },
         jshint: {
@@ -74,6 +109,7 @@ module.exports = function(grunt) {
         }
     });
 
+    grunt.loadNpmTasks('grunt-contrib-sass');
     grunt.loadNpmTasks('grunt-contrib-concat');
     grunt.loadNpmTasks('grunt-ng-annotate');
     grunt.loadNpmTasks('grunt-contrib-uglify');
@@ -81,5 +117,6 @@ module.exports = function(grunt) {
     grunt.loadNpmTasks('grunt-contrib-jshint');
 
     grunt.registerTask('default', ['concat:dist', 'ngAnnotate:dist', 'uglify:dist']);
-    grunt.registerTask('vendor', ['concat:vendor']);
+    grunt.registerTask('vendor', ['concat:vendor', 'uglify:vendor']);
+    grunt.registerTask('compat', ['concat:compat', 'uglify:compat']);
 }

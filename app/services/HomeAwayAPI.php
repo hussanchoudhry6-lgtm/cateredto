@@ -53,7 +53,6 @@ class HomeAwayAPI
 
     protected function makeCall($name, $params, $requiresCustomerLink=false)
     {
-        $serviceName = $requiresCustomerLink ? self::CUSTOMER : self::NAME;
         try {
             $this->log("API Call: $name\n" . print_r($params, true) . "\n");
             $response = $this->client->$name($params);
@@ -62,8 +61,6 @@ class HomeAwayAPI
             return $response;
         }
         catch (SoapFault $ex) {
-            CircuitBreaker::trigger($serviceName, $ex);
-
             $this->log("XML:\n" . $this->client->__getLastRequest() . "\n");
             $msg = preg_replace('/^Error:\s*/', '', $ex->getMessage());
             $this->log("Error:\n" . $msg);
@@ -71,7 +68,6 @@ class HomeAwayAPI
         }
         catch (Exception $ex) {
             Log::error($ex);
-            CircuitBreaker::trigger($serviceName, $ex);
             throw new AlertException('Something went wrong.');
         }
     }

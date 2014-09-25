@@ -7,9 +7,9 @@ class RateSeeder extends Seeder
 
     public function __construct()
     {
-        $this->villas = Property::select('strName', 'strPropId')
+        $this->villas = Property::select('strName', 'id')
                 ->get()
-                ->lists('strPropId', 'strName');
+                ->lists('id', 'strName');
     }
 
     public function run()
@@ -59,7 +59,7 @@ class RateSeeder extends Seeder
     protected function seasonRow(&$models, $row, $year, $type)
     {
         $models[] = [
-            'strPropId' => $this->villas[$row[0]],
+            'property_id' => $this->villas[$row[0]],
             'year' => $year,
             'type' => $type,
             'rate_2' => $this->int($row[1]),
@@ -74,14 +74,14 @@ class RateSeeder extends Seeder
     protected function holidaysRow(&$models, $row, $year)
     {
         $models[] = [
-            'strPropId' => $this->villas[$row[0]],
+            'property_id' => $this->villas[$row[0]],
             'year' => $year,
             'type' => 'Thanksgiving',
             'rate_2' => $this->int($row[1]),
         ];
 
         $models[] = [
-            'strPropId' => $this->villas[$row[0]],
+            'property_id' => $this->villas[$row[0]],
             'year' => $year,
             'type' => 'Christmas/New Years',
             'rate_2' => $this->int($row[2]),
@@ -89,7 +89,7 @@ class RateSeeder extends Seeder
 
         if (!empty($row[3])) {
             $models[] = [
-                'strPropId' => $this->villas[$row[0]],
+                'property_id' => $this->villas[$row[0]],
                 'year' => $year,
                 'type' => 'Presidents Day',
                 'rate_2' => $this->int($row[3]),

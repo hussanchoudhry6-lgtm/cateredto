@@ -35,7 +35,7 @@ class ImageFileSeeder extends Seeder
 
         foreach ($list as $pic) {
             $i++;
-            echo "Processing picture [$i/$count]\n";
+            // echo "Processing picture [$i/$count]\n";
             try {
                 $this->ensureVillaDirectory($pic);
                 $this->processPic($pic);

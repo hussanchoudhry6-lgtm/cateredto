@@ -91,7 +91,6 @@ angular.module('cateredTo')
     }
 
     return {
-        restrict: 'E',
         replace: true,
         transclude: true,
         scope: {
@@ -117,7 +116,6 @@ angular.module('cateredTo')
 {
     return {
         require: '^feed',
-        restrict: 'EA',
         transclude: true,
         replace: true,
         link: function (scope, element, attrs, feedCtrl)

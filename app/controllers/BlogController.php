@@ -74,6 +74,10 @@ class BlogController extends ResourceController
                 ->where('slug', $id)
                 ->firstOrFail();
 
+        $gallery = $post->makeImageGallery();
+        $post->content = $gallery['content'];
+        $post->image_gallery = $gallery['sources'];
+
         return $post;
     }
 }

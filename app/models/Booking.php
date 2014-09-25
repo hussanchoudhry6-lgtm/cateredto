@@ -203,11 +203,7 @@ class Booking extends Eloquent
                 ->get();
 
         foreach ($list as $special) {
-            if (empty($special['auto'])) {
-                continue;
-            }
-
-            $reason = $special->invalidReason($this->property->id, $bookDate, DateTime::createFromFormat('m/d/Y', $this->strCheckIn));
+            $reason = $special->invalidReason($this->property->id, $bookDate, DateTime::createFromFormat('m/d/Y', $this->strCheckIn), $this->intNights);
             if (!$reason) {
                 $this->strPromotionCode = $special->coupon;
                 break;
@@ -229,7 +225,7 @@ class Booking extends Eloquent
             return false;
         }
 
-        return $special->invalidReason($this->property->id, $bookDate, DateTime::createFromFormat('m/d/Y', $this->strCheckIn));
+        return $special->invalidReason($this->property->id, $bookDate, DateTime::createFromFormat('m/d/Y', $this->strCheckIn), $this->intNights);
     }
 
     public function property()

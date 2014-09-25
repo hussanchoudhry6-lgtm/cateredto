@@ -18,6 +18,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
     });
 
     $scope.villa = villa;
+    $scope.markers = [villa];
     $scope.selected = {
         picture: villa.pictures[0],
     };

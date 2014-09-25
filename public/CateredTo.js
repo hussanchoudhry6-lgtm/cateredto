@@ -304,7 +304,7 @@ function()
 ;'use strict';
 
 angular.module('cateredTo', ['ui.router', 'restfulResource', 'ui.bootstrap', 'dw-ng-commons',
-        'seo', 'ngTouch', 'angulartics', 'angulartics.google.analytics', 'mailchimp'])
+        'seo', 'ngTouch', 'angulartics', 'angulartics.google.analytics', 'mailchimp', 'visualCaptcha'])
 
 .config([
 
@@ -650,6 +650,9 @@ function($scope,   post,   recent,   $sce,   $http)
     $scope.post = post;
     $scope.recent = recent;
     $scope.post.trustedHtml = $sce.trustAsHtml(post.content);
+    $scope.imageGallery = {
+        source: post.image_gallery ? post.image_gallery[0] : null
+    }
 
     $scope.head.set({
         title: 'Catered To - ' + post.title,
@@ -708,8 +711,8 @@ function($scope,   posts,   $sce,   count)
 angular.module('cateredTo')
 .controller('BookingCtrl', [
 
-        '$scope', 'booking', 'UsStates', 'Countries', '$state', '$sce', 'terms',
-function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms)
+        '$scope', 'booking', 'UsStates', 'Countries', '$state', '$sce', 'terms', '$rootScope',
+function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms,   $rootScope)
 {
     function init()
     {
@@ -723,6 +726,8 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms)
     $scope.Countries = Countries;
     $scope.terms = $sce.trustAsHtml(terms);
     $scope.step = null;
+    $rootScope.sendBooking = false;
+
 
     $scope.head.set({
         title: 'Catered To - Booking'
@@ -752,6 +757,7 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms)
             backButton: 'Edit Details',
             next: function()
             {
+                $rootScope.sendBooking = true;
                 $scope.booking = angular.extend($scope.booking, $scope.card);
                 $scope.booking.$finalize(function()
                 {
@@ -794,6 +800,23 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms)
 ;'use strict';
 
 angular.module('cateredTo')
+.controller('CaptchaCtrl', [
+
+         '$scope',
+function( $scope )
+{
+    $scope.captchaOptions = {
+        imgPath: '/images/captcha',
+        captcha: { numberOfImages: 5 },
+        // use init callback to get captcha object
+        init: function ( captcha ) {
+            $scope.captcha = captcha;
+        }
+    }
+}]);
+;'use strict';
+
+angular.module('cateredTo')
 .controller('ContactCtrl', [
 
         '$scope', '$http',
@@ -814,6 +837,22 @@ function($scope,   $http)
         {
             $scope.sent = true;
         });
+    }
+
+    $scope.captchaOptions = {
+        imgPath: '/images/captcha/',
+        captcha: {
+            numberOfImages: 2,
+            routes: {
+                start:'/captcha/start',
+                image:'/captcha/image',
+                audio:'/captcha/audio',
+            }
+        },
+        // use init callback to get captcha object
+        init: function ( captcha ) { 
+            $scope.captcha = captcha;
+        }
     }
 
 }]);
@@ -1288,6 +1327,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
     });
 
     $scope.villa = villa;
+    $scope.markers = [villa];
     $scope.selected = {
         picture: villa.pictures[0],
     };
@@ -1677,7 +1717,6 @@ angular.module('cateredTo')
     }
 
     return {
-        restrict: 'E',
         replace: true,
         transclude: true,
         scope: {
@@ -1703,7 +1742,6 @@ angular.module('cateredTo')
 {
     return {
         require: '^feed',
-        restrict: 'EA',
         transclude: true,
         replace: true,
         link: function (scope, element, attrs, feedCtrl)
@@ -1810,7 +1848,6 @@ angular.module('cateredTo')
     }
 
     return {
-        restrict: 'E',
         replace: true,
         scope: {
             ahead: '@',
@@ -1823,7 +1860,7 @@ angular.module('cateredTo')
                     + '</div>'
                     + '<div class="daypane">'
                         + '<span class="day day-header" ng-repeat="dayName in daysOfWeek"><span class="txt">{{ dayName }}</span></span>'
-                        + '<day ng-repeat="day in days" data="day"></day>'
+                        + '<span day ng-repeat="day in days" data="day"></span>'
                     + '</div>'
                 + '</span>',
         link: link,
@@ -1844,7 +1881,6 @@ angular.module('cateredTo')
     }
 
     return {
-        restrict: 'E',
         replace: true,
         scope: {
             data: '='
@@ -1901,7 +1937,6 @@ function()
     controller.$inject = ['$scope'];
 
     return {
-        restrict: 'E',
         scope: {
             src: '=',
             hasSpecial: '=',
@@ -2448,8 +2483,8 @@ function()
 angular.module('cateredTo')
 .factory('MailingList', [
 
-        '$modal',
-function($modal)
+        '$modal', '$timeout',
+function($modal,   $timeout)
 {
     var storageKey = 'subscribe';
     var lastTime;
@@ -2477,8 +2512,8 @@ function($modal)
 
             //                                  ms     s    m    h   d
             if (!lastTime || lastTime < now - (1000 * 60 * 60 * 24 * 7)) {
-                localStorage.setItem(storageKey, now);
-                this.popup();
+                // Delay for 30sec on first visit
+                $timeout( this.popup ,30000);
             }
         },
         popup: function()
@@ -2555,7 +2590,7 @@ function(Property,   $filter,   $state)
                     idx = this.list.length - 1;
                 }
 
-                $state.go('villa.description', {slug: this.list[idx].slug});;
+                $state.go($state.current.name, {slug: this.list[idx].slug});;
             },
             next: function(villa, dontRetry) {
                 // If the list was never populated, try populating it once
@@ -2574,7 +2609,7 @@ function(Property,   $filter,   $state)
                     idx = 0;
                 }
 
-                $state.go('villa.description', {slug: this.list[idx].slug});;
+                $state.go($state.current.name, {slug: this.list[idx].slug});;
             },
             getIndex: function(villa) {
                 for (var idx = 0; idx < this.list.length; idx++) {
@@ -2847,20 +2882,16 @@ angular.module('cateredTo')
 .service('loadGoogleMapAPI', [
 
         '$window', '$q',
-function($window,   $q) {
-
+function($window,   $q)
+{
     var deferred = $q.defer();
 
-    // Load Google map API script
     function loadScript() {
-        // Use global document since Angular's $document is weak
         var script = document.createElement('script');
         script.src = '//maps.googleapis.com/maps/api/js?sensor=false&language=en&callback=initMap';
-
         document.body.appendChild(script);
     }
 
-    // Script loaded callback, send resolve
     $window.initMap = function () {
         deferred.resolve();
     }
@@ -2873,55 +2904,126 @@ function($window,   $q) {
 
 .directive('googleMap', [
 
-        '$rootScope', 'loadGoogleMapAPI',
-function($rootScope,   loadGoogleMapAPI)
+        'loadGoogleMapAPI',
+function(loadGoogleMapAPI)
 {
+    var markerList = {};
+
+    function buildMarkers(map, models, makeInfoWindows)
+    {
+        for (var i = 0; i < models.length; i++) {
+            buildMarker(map, models[i], makeInfoWindows);
+        }
+    }
+
+    function buildMarker(map, model, makeInfoWindows)
+    {
+        var coords = model.coords;
+
+        var marker = new google.maps.Marker({
+            position: new google.maps.LatLng(coords.latitude, coords.longitude),
+            map: map
+        });
+
+        markerList[model.strPropId] = marker;
+
+        if (makeInfoWindows) {
+            google.maps.event.addListener(marker, 'click', function() {
+                var infoWindow = buildInfoWindow(model);
+                infoWindow.open(map, marker);
+            });
+        }
+    }
+
+    function updateMarkers(map, models, makeInfoWindows)
+    {
+        var newMarkerList = {};
+        var strPropId;
+        for (var i = 0; i < models.length; i++) {
+            strPropId = models[i].strPropId;
+            if (markerList[strPropId]) {
+                markerList[strPropId].setMap(map);
+            }
+            else {
+                buildMarker(map, models[i], makeInfoWindows);
+            }
+
+            newMarkerList[models[i].strPropId] = true;
+        }
+
+        for (strPropId in markerList) {
+            if (!newMarkerList[strPropId]) {
+                markerList[strPropId].setMap(null);
+            }
+        }
+    }
+
+    function link(scope, elem, attrs)
+    {
+        // We need a center!
+        if (!angular.isDefined(scope.center)) {
+            return;
+        }
+
+        // Initialize the map
+        scope.initialize = function()
+        {
+            scope.location = new google.maps.LatLng(scope.center.latitude, scope.center.longitude);
+
+            scope.mapOptions = {
+                zoom: scope.zoom ? scope.zoom : 12,
+                center: scope.location,
+                mapTypeId: google.maps.MapTypeId.HYBRID
+            };
+
+            scope.map = new google.maps.Map(document.getElementById(scope.mapId), scope.mapOptions);
+
+            if (angular.isDefined(scope.markers)) {
+                buildMarkers(scope.map, scope.markers, scope.makeInfoWindows);
+
+                scope.$watchCollection('markers', function(models)
+                {
+                    updateMarkers(scope.map, models, scope.makeInfoWindows);
+                });
+            }
+
+        }
+
+        // Loads google map script
+        loadGoogleMapAPI.then(function()
+        {
+            scope.initialize();
+        });
+    }
+
+    function buildInfoWindow(model)
+    {
+        return new google.maps.InfoWindow({
+            content: buildInfoWindowHtml(model)
+        });
+    }
+
+    function buildInfoWindowHtml(model)
+    {
+        console.log(model);
+        return '<div class="thumbnail-villa">' +
+            '<img class="thumbnail" src="' + model.first_pic.thumbURL + '" has-special="' + model.specials_count + '">' +
+            '<h3>' +
+                '<a title="' + model.strName + '" ng-href="#/' + model.slug + '">' + model.strName + '</a>' +
+            '</h3>' +
+            '<p>' + model.dblBeds + ' bed | ' + model.dblBaths + ' bath | sleeps ' + model.intOccu + '</p>' +
+        '</div>';
+    }
+
     return {
-        restrict: 'C',
+        restrict: 'EA',
         scope: {
             mapId: '@id',
             center: '=',
             zoom: '=',
-            markers: '='
+            markers: '=',
+            makeInfoWindows: '@'
         },
-        link: function( $scope, elem, attrs ) {
-
-            // We need a center!
-            if (angular.isDefined($scope.center)) {
-
-                // Initialize the map
-                $scope.initialize = function()
-                {
-                    $scope.location = new google.maps.LatLng($scope.center.latitude, $scope.center.longitude);
-
-                    $scope.mapOptions = {
-                        zoom: $scope.zoom ? $scope.zoom : 12,
-                        center: $scope.location
-                    };
-
-
-                    $scope.map = new google.maps.Map(document.getElementById($scope.mapId), $scope.mapOptions);
-
-                    if (angular.isDefined($scope.markers)) {
-
-                    }
-                    // for (var i = 0; i < $scope.markers.length; i++) {
-
-                    //     var coords = $scope.markers[i].coords;
-
-                    //     new google.maps.Marker({
-                    //         position: new google.maps.LatLng(coords.latitude, coords.longitude),
-                    //         map: $scope.map,
-                    //     });
-                    // }
-                }
-
-                // Loads google map script
-                loadGoogleMapAPI.then(function ()
-                {
-                    $scope.initialize();
-                });
-            }
-        }
+        link: link
     };
 }]);

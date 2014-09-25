@@ -4,25 +4,21 @@
 <div class="row">
     <div class="col-md-push-2 col-md-6 wysiwyg-wrap" ng-bind-html="page.trustedHtml"></div>
     <div class="col-md-push-2 col-md-2 hidden-xs hidden-sm thumbnail-column">
-        <picture ng-repeat="i in images" src="i.thumbURL" class="push-bottom"
-                has-special="i.property.specials_count" ui-sref="villa.description({slug: i.property.slug})">
-
-        </picture>
+        <div picture ng-repeat="i in images" src="i.thumbURL" class="push-bottom"
+                has-special="i.property.specials_count"
+                ui-sref="villa.description({slug: i.property.slug})">
+        </div>
     </div>
 </div>
 
  <!-- picture browser -->
-<div class="col-sm-12 picture-feed-component home-page push-bottom">
-    <a class="icon-previous-arrow" ng-click="previous()"></a>
-    <a class="icon-next-arrow" ng-click="next()"></a>
-    <div class="left-nav" ng-click="previous()"></div>
-    <div class="right-nav" ng-click="next()"></div>
-
-    <ul>
-        <li class="thumbnail-villa" ng-repeat="villa in properties" ng-style="feedStyle($index)">
-            <picture src="villa.first_pic.thumbURL" has-special="villa.specials_count" ui-sref="villa.description({slug: i.property.slug})"></picture>
-            <h3><a ui-sref="villa.description({strId: villa.strPropId})" title="{{villa.strName}}">{{villa.strName}}</a></h3>
-            <p><span>{{villa.dblBeds}} bed</span><span>{{villa.dblBaths}} bath</span><span>sleeps {{villa.intOccu}}</span></p>
-        </li>
-    </ul>
+<div feed class="home-page push-bottom">
+    <div item class="thumbnail-villa" ng-repeat="villa in properties">
+        <div picture src="villa.first_pic.thumbURL"
+            has-special="villa.specials_count"
+            ui-sref="villa.description({slug: i.property.slug})">
+        </div>
+        <h3><a ui-sref="villa.description({strId: villa.strPropId})" title="{{villa.strName}}">{{villa.strName}}</a></h3>
+        <p><span>{{villa.dblBeds}} bedrooms</span><span>{{villa.dblBaths}} bath</span><span>sleeps {{villa.intOccu}}</span></p>
+    </div>
 </div>
