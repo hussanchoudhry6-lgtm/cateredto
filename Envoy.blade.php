@@ -1,6 +1,6 @@
 @servers([
     'dev' => 'dev.cateredto.designwerk.co.uk',
-    'live' => 'cateredto.designwerkusa.com',
+    'live' => 'dw-app-lv-01.designwerk.co.uk',
 ])
 
 @setup
