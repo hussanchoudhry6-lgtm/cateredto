@@ -20,7 +20,7 @@ body {
         &::before, .ie & {
             content: '';
             position: absolute;
-            top: 20px;
+            top: 10px;
             width: 104%;
             height: 790px;
             background: url("../images/masthead.jpg");
@@ -33,12 +33,12 @@ body {
             @include bp(max,lg) {
                 width: 129%;
                 left: -210px;
-                top: 0;
+                top: -50px;
             }
 
             @include bp(max,md) {
-                height: 406px;
-                top: -13px;
+                height: 452px;
+                top: -55px;
                 width: 130%;
                 left: 0;
             }
