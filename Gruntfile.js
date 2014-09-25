@@ -9,7 +9,8 @@ module.exports = function(grunt) {
                     debugInfo: false
                 },
                 files: {
-                    'public/styles/main.css' : 'public/styles/main.scss'
+                    'public/styles/main.css' : 'public/styles/main.scss',
+                    'public/styles/main.ie.css' : 'public/styles/main.ie.scss'
                 }
             }
         },
