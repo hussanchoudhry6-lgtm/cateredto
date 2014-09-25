@@ -1289,7 +1289,9 @@ function($scope,   slug,   $state)
 {
     $scope.special = findSpecial($scope.specials, slug);
     $scope.details.strPromotionCode = $scope.special.coupon;
-    $scope.properties = $scope.special.all_properties ? $scope.search.results.list : $scope.special.properties;
+    $scope.properties = $scope.special.all_properties ?
+            $scope.search.results.list
+            : lookupProperties($scope.special);
 
     $scope.head.set({
         title: 'Catered To - Specials'
@@ -1304,6 +1306,17 @@ function($scope,   slug,   $state)
         }
 
         $state.go('specials');
+    }
+
+    function lookupProperties(special)
+    {
+        var list = [];
+        for (var i = 0; i < special.property_specials.length; i++) {
+            var id = special.property_specials[i].property_id;
+            list.push($scope.lookupProperty(id));
+        }
+
+        return list;
     }
 
 }]);

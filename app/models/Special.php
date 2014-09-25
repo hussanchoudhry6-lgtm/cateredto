@@ -155,7 +155,8 @@ class Special extends UniqueRefModel
     public function propertySpecials()
     {
         return $this->hasMany('PropertySpecial')
-                ->select('property_id', 'special_id');
+                ->select('property_id', 'special_id')
+                ->orderBy('order');
     }
 
     public function propertiesCount()

@@ -813,7 +813,7 @@ ul.search-nav li a .glyphicon {
   border-left: 2px solid #ec6c49;
   border-right: 2px solid #ec6c49;
 }
-.specials-page .special:hover .special-description-text, .specials-page .special:hover .villa-description {
+.specials-page .special:hover .special-heading {
   color: #ec6c49;
 }
 .specials-page .special a {
@@ -833,8 +833,8 @@ ul.search-nav li a .glyphicon {
 .specials-page .special .special-description .special-heading {
   text-transform: capitalize;
 }
-.specials-page .special .special-description .villa-stats {
-  color: #ec6c49;
+.specials-page .special .special-description .special-heading h3 {
+  margin-right: 10px;
 }
 .specials-page .special .thumbnail {
   width: 210px;

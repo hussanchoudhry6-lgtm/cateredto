@@ -23,7 +23,7 @@
             border-left: 2px solid $primary;
             border-right: 2px solid $primary;
 
-            .special-description-text, .villa-description {
+            .special-heading {
                 color: $primary;
             }
         }
@@ -62,10 +62,10 @@
 
             .special-heading {
                 text-transform: capitalize;
-            }
 
-            .villa-stats {
-                color: $primary;
+                h3 {
+                    margin-right: 10px;
+                }
             }
         }
 
