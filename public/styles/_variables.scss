@@ -9,7 +9,14 @@ $weakBlack: lighten(black, 20%); //rgb(60, 60, 60)
 
 /* Base font size */
 $basefont: 9px;
-$rem: $basefont;
+$rem: '';
+
+@if $IE == true {
+    $rem: $basefont;
+}
+@else {
+    $rem: 1rem;
+}
 
 /* $screen-tiny-min: 500px;
 $screen-sm-min: 768px;
@@ -27,5 +34,3 @@ $gutterWidth: 15px;
 $fontSexy: Farnham Display Light, Helvetica, Arial, sans-serif;
 $fontSexyBold: Farnham Text Semibold, Helvetica, Arial, sans-serif;
 $fontFormal: Whitney SSm A, Whitney SSm B, Helvetica, Arial, sans-serif;
-
-$IE: false;
