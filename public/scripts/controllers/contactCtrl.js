@@ -3,8 +3,8 @@
 angular.module('cateredTo')
 .controller('ContactCtrl', [
 
-        '$scope', '$http',
-function($scope,   $http)
+        '$scope', '$http', '$location',
+function($scope,   $http,   $location)
 {
     $scope.sent = false;
     $scope.form = {
@@ -12,10 +12,23 @@ function($scope,   $http)
         phone: null,
         email: null,
         comment: null,
+        captcha: null
     };
 
     $scope.sendEmail = function ()
     {
+        // if !isVisualCaptchaFilled
+        //    show error
+        //    return
+
+        var captcha = $scope.captcha.getCaptchaData();
+        if ( !captcha.valid ) {
+            alert('error');
+            return;
+        };
+
+        $scope.form[captcha.name] = captcha.value;
+
         $http.post('/contact', $scope.form)
         .success(function()
         {
@@ -26,17 +39,17 @@ function($scope,   $http)
     $scope.captchaOptions = {
         imgPath: '/images/captcha/',
         captcha: {
-            numberOfImages: 2,
+            numberOfImages: 5,
+            url: $location.protocol() + '://' + $location.host() + ':' + $location.port(),
             routes: {
                 start:'/captcha/start',
                 image:'/captcha/image',
-                audio:'/captcha/audio',
+                audio:'/captcha/audio'
             }
         },
         // use init callback to get captcha object
         init: function ( captcha ) { 
             $scope.captcha = captcha;
         }
-    }
-
+    };
 }]);
