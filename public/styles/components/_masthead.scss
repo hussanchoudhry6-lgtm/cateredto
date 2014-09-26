@@ -225,18 +225,21 @@
 
             @include bp(min,sm) {
                 display: block;
-                margin-top: 2 * $rem;
+                margin-top: 5 * $rem;
                 margin-bottom: 0;
+                font-size: 3.1 * $rem;
             }
 
             @include bp(min,md) {
                 margin-top: 7.2 * $rem;
                 margin-bottom: 0.5 * $rem;
+                font-size: 3.5 * $rem;
             }
 
             @include bp(min,lg) {
                 margin-top: 13 * $rem;
                 margin-bottom: 3 * $rem;
+                font-size: 3.5 * $rem;
             }
 
             small {
