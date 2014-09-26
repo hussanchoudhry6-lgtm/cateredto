@@ -136,7 +136,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
 
     $scope.strToDate = function(str)
     {
-        return new Date(str);
+        return date_create(str);
     }
 
     // Date stuff
@@ -180,7 +180,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
 
     $scope.$on('day.click', function(event, data)
     {
-        if (data.classes.disabled || data.classes.reserved) {
+        if (data.classes.disabled || data.classes.reserved || !data.date ) {
             return;
         }
 
@@ -232,27 +232,29 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
         var booked = $scope.villa.non_avail_dates;
         for (var idx = 0; idx < booked.length; idx++) {
 
-            var booking = booked[idx];
-            var inDiff = dateCmp(date, new Date(booking.dtFromDate));
+            var booking = booked[idx]; 
+            var inDiff = dateCmp(date, date_create(booking.dtFromDate));
             if (inDiff < 0) {
                 continue;
             }
 
-            var outDiff = dateCmp(date, new Date(booking.dtToDate));
+            var outDiff = dateCmp(date, date_create(booking.dtToDate));
             if (outDiff > 0) {
                 continue;
             }
 
             var nxtBooking = booked[idx+1];
             if (nxtBooking) {
-                var nxtInDiff = dateCmp(date, new Date(nxtBooking.dtFromDate));
+                var nxtInDiff = dateCmp(date, date_create(nxtBooking.dtFromDate));
                 if (nxtInDiff == 0 && outDiff == 0) {
                     return 'checkinout';
                 }
             }
+
             if (inDiff == 0) {
                 return 'checkin';
             }
+
             if (outDiff == 0) {
                 return 'checkout';
             }
@@ -294,8 +296,8 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
             return 0;
         }
 
-        var one = new Date(checkin.getFullYear(), checkin.getMonth(), checkin.getDate());
-        var two = new Date(checkout.getFullYear(), checkout.getMonth(), checkout.getDate());
+        var one = new Date(checkin.getFullYear(), checkin.getMonth(), checkin.getDate() );
+        var two = new Date(checkout.getFullYear(), checkout.getMonth(), checkout.getDate() );
 
         var millisecondsPerDay = 1000 * 60 * 60 * 24;
         var millisBetween = two.getTime() - one.getTime();
@@ -313,10 +315,9 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
 
         var booked = $scope.villa.non_avail_dates;
         for (var idx = 0; idx < booked.length; idx++) {
-
             var booking = booked[idx];
-            var from = new Date(booking.dtFromDate);
-            var to = new Date(booking.dtToDate);
+            var from = date_create(booking.dtFromDate);
+            var to = date_create(booking.dtToDate);
             if (from >= d.checkin && from < d.checkout) {
                 return true;
             }
@@ -349,6 +350,15 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
         }
 
         return list;
+    }
+
+    function date_create(str)
+    {
+        var d = new Date();
+        var parts = str.substr(0, 10).split('-');
+        d.setYear(parts[0]), d.setMonth(parts[1]), d.setDate(parts[2]);
+
+        return d;
     }
 
     init();
