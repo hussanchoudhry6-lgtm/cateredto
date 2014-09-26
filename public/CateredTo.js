@@ -19,22 +19,29 @@ function($modal)
                 message: function() { return message; },
                 callback: function() { return callback; }
             },
-            controller: ['$scope', '$modalInstance', 'title', 'message', 'callback', function($scope, $modalInstance, title, message, callback)
-            {
-                $scope.title = title ? title : 'Alert';
-                $scope.message = message;
-                $scope.callback = callback;
-
-                $scope.ok = function() {
-                    if ($scope.callback) {
-                        $scope.callback();
-                    }
-                    $modalInstance.close();
-                }
-            }]
+            controller: 'DwAlertCtrl'
         });
     };
 }])
+
+
+.controller('DwAlertCtrl', [
+
+        '$scope', '$modalInstance', 'title', 'message', 'callback',
+function($scope,   $modalInstance,   title,   message,   callback)
+{
+    $scope.title = title ? title : 'Alert';
+    $scope.message = message;
+    $scope.callback = callback;
+
+    $scope.ok = function() {
+        if ($scope.callback) {
+            $scope.callback();
+        }
+        $modalInstance.close();
+    }
+}])
+
 
 .run([
         '$templateCache',
@@ -71,26 +78,33 @@ function($modal)
                 message: function() { return message; },
                 callback: function() { return callback; }
             },
-            controller: ['$scope', '$modalInstance', 'title', 'message', 'callback', function($scope, $modalInstance, title, message, callback)
-            {
-                $scope.title = title ? title : 'Alert';
-                $scope.message = message;
-                $scope.callback = callback;
-
-                $scope.yes = function() {
-                    if ($scope.callback) {
-                        $scope.callback();
-                    }
-                    $modalInstance.close();
-                }
-
-                $scope.no = function() {
-                    $modalInstance.close();
-                }
-            }]
+            controller: 'DwConfirmCtrl'
         });
     };
 }])
+
+
+.controller('DwConfirmCtrl', [
+
+        '$scope', '$modalInstance', 'title', 'message', 'callback',
+function($scope,   $modalInstance,   title,   message,   callback)
+{
+    $scope.title = title ? title : 'Alert';
+    $scope.message = message;
+    $scope.callback = callback;
+
+    $scope.yes = function() {
+        if ($scope.callback) {
+            $scope.callback();
+        }
+        $modalInstance.close();
+    }
+
+    $scope.no = function() {
+        $modalInstance.close();
+    }
+}])
+
 
 .run([
         '$templateCache',
@@ -805,8 +819,8 @@ function( $scope )
 angular.module('cateredTo')
 .controller('ContactCtrl', [
 
-        '$scope', '$http',
-function($scope,   $http)
+        '$scope', '$http', '$location',
+function($scope,   $http,   $location)
 {
     $scope.sent = false;
     $scope.form = {
@@ -814,10 +828,23 @@ function($scope,   $http)
         phone: null,
         email: null,
         comment: null,
+        captcha: null
     };
 
     $scope.sendEmail = function ()
     {
+        // if !isVisualCaptchaFilled
+        //    show error
+        //    return
+
+        var captcha = $scope.captcha.getCaptchaData();
+        if ( !captcha.valid ) {
+            alert('error');
+            return;
+        };
+
+        $scope.form[captcha.name] = captcha.value;
+
         $http.post('/contact', $scope.form)
         .success(function()
         {
@@ -828,19 +855,19 @@ function($scope,   $http)
     $scope.captchaOptions = {
         imgPath: '/images/captcha/',
         captcha: {
-            numberOfImages: 2,
+            numberOfImages: 5,
+            url: $location.protocol() + '://' + $location.host() + ':' + $location.port(),
             routes: {
                 start:'/captcha/start',
                 image:'/captcha/image',
-                audio:'/captcha/audio',
+                audio:'/captcha/audio'
             }
         },
         // use init callback to get captcha object
         init: function ( captcha ) { 
             $scope.captcha = captcha;
         }
-    }
-
+    };
 }]);
 ;'use strict';
 

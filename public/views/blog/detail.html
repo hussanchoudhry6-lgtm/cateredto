@@ -8,7 +8,10 @@
         </div>
 
         <time ng-hide="recent" class="date">{{post.published_date | limitTo:10 | date : 'MM.dd.yyyy' }}</time>
-        <h4 class="push-bottom-half">{{post.title}}</h4>
+
+        <h4 class="push-bottom-half">
+            <a ui-sref="blog.detail({slug: post.slug})">{{post.title}}</a>
+        </h4>
 
         <div class="thumbnail push-bottom-half">
             <a ui-sref="blog.detail({slug: post.slug})"><img ng-src="{{post.links.image}}" /></a>

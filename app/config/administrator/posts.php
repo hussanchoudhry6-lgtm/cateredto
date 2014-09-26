@@ -211,7 +211,7 @@ return array(
      *
      * @type int
      */
-    'form_width' => 500,
+    'form_width' => 800,
 
     /**
      * The validation rules for the form, based on the Laravel validation class

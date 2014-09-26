@@ -163,8 +163,8 @@ return array(
      * @type array
      */
     'sort' => array(
-        'field' => 'updated_at',
-        'direction' => 'desc',
+        'field' => 'property_id',
+        'direction' => 'asc',
     ),
 
     /**

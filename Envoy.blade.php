@@ -1,7 +1,4 @@
-@servers([
-    'dev' => 'dev.cateredto.designwerk.co.uk',
-    'live' => 'dw-app-lv-01.designwerk.co.uk',
-])
+@servers(['dev' => 'dw-app-dv-01.designwerk.co.uk', 'live' => 'dw-app-lv-01.designwerk.co.uk'])
 
 @setup
     $project = 'Catered To';
