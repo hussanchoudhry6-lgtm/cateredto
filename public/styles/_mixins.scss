@@ -217,6 +217,7 @@
 @mixin bp ($bp,$point) {
 
     $dim: '';
+    $minus: 0;
 
     @if $point == tiny {
         $dim: $screen-tiny-min;
@@ -231,8 +232,12 @@
         $dim: $screen-lg-min;
     }
 
+    @if $bp == max {
+        $minus: 1;
+    }
+
     @if $IE == false {
-        @media screen and ( #{$bp}-width: $dim ) {
+        @media screen and ( #{$bp}-width: ($dim - $minus) ) {
             @content;
         }
     }
