@@ -5,6 +5,7 @@ html {
 
 body {
     background: url('../images/bground.jpg');
+    min-height: 1024px;
 
     @include font-body;
     color: lighten($black,15%);

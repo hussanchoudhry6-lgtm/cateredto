@@ -46,8 +46,8 @@ h2.alt {
 }
 
 .h6 {
-  line-height: 14.4px;
-  font-size: 10.8px;
+  line-height: 18px;
+  font-size: 11.7px;
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -236,13 +236,16 @@ input.required, select.required, textarea.required {
   border-left-width: 2px;
 }
 
-#dw-icon {
+#footer-credit {
   position: relative;
-  left: 10px;
-  bottom: 10px;
-  padding: 10px;
-  color: #333333;
   font-size: 8.1px;
+  line-height: 1.5;
+  bottom: 30px;
+  text-align: center;
+}
+#footer-credit a {
+  font-weight: bold;
+  color: #333333;
 }
 
 html {
@@ -252,6 +255,7 @@ html {
 
 body {
   background: url("../images/bground.jpg");
+  min-height: 1024px;
   line-height: 17.1px;
   font-size: 11.7px;
   font-weight: 500;
@@ -273,7 +277,7 @@ body #content {
 body #content::before, .ie body #content {
   content: '';
   position: absolute;
-  top: 20px;
+  top: 10px;
   width: 104%;
   height: 790px;
   background: url("../images/masthead.jpg");
@@ -284,10 +288,10 @@ body #content::before, .ie body #content {
   z-index: -1;
   width: 129%;
   left: -210px;
-  top: 0;
+  top: -50px;
 }
-body #content.home #gradient {
-  top: -340px !important;
+body #content.home #body-content-container #gradient {
+  top: -100px;
 }
 body #content #body-content-container {
   position: relative;
@@ -748,8 +752,8 @@ ul.block-controls > li .dropdown-menu input[type=text] {
   opacity: 1;
 }
 #amenities-form label .txt {
-  line-height: 14.4px;
-  font-size: 10.8px;
+  line-height: 18px;
+  font-size: 11.7px;
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -757,7 +761,7 @@ ul.block-controls > li .dropdown-menu input[type=text] {
   word-spacing: 0;
   text-transform: initial;
   padding-left: 15%;
-  margin-bottom: 1.8px;
+  margin-bottom: 4.5px;
 }
 #amenities-form label input[type=checkbox] {
   display: none;
@@ -908,6 +912,13 @@ ul.search-nav li a .glyphicon {
   border-radius: 0;
   width: 100%;
   box-shadow: 2px 2px 4px 0 #C2C2C2;
+  /* &.main:after {
+      top: 0;
+      left: 0;
+      width: 184px;
+      height: 184px;
+      background-image: url('/images/special_banner-md.png');
+  } */
 }
 .thumbnail.main {
   width: 100%;
@@ -932,13 +943,6 @@ ul.search-nav li a .glyphicon {
   width: 33px;
   height: 47px;
   background-image: url("/images/special_banner.png");
-}
-.thumbnail.main:after {
-  top: 0;
-  left: 0;
-  width: 184px;
-  height: 184px;
-  background-image: url("/images/special_banner-md.png");
 }
 .thumbnail:hover .selectable:after {
   -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=30)";
@@ -1062,6 +1066,9 @@ ul.search-nav li a .glyphicon {
   height: 100%;
   width: 10px;
   cursor: pointer;
+}
+.feed-component .left-nav.disabled, .feed-component .right-nav.disabled {
+  opacity: 0.7;
 }
 .feed-component .left-nav {
   left: 0;
@@ -1361,8 +1368,8 @@ ul.search-nav li a .glyphicon {
   width: 70px;
 }
 .villa-details-page .amenities ul li {
-  line-height: 14.4px;
-  font-size: 10.8px;
+  line-height: 18px;
+  font-size: 11.7px;
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -1689,8 +1696,9 @@ ul.search-nav li a .glyphicon {
   text-transform: initial;
   color: #333333;
   display: none;
-  margin-top: 59.4px;
-  margin-bottom: 40.5px;
+  margin-top: 117px;
+  margin-bottom: 27px;
+  font-size: 31.5px;
 }
 #masthead #details #masthead-strapline small {
   line-height: 1.1;

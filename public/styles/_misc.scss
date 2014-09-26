@@ -207,12 +207,16 @@ input.required, select.required, textarea.required {
     border-left-width: 2px;
 }
 
-#dw-icon {
+#footer-credit {
     position: relative;
-    left: 10px;
-    bottom: 10px;
-    padding: 10px;
-    color: $weakBlack;
     font-size: 0.9 * $rem;
+    line-height: 1.5;
+    bottom: 30px;
+    text-align: center;
+
+    a {
+        font-weight: bold;
+        color: $weakBlack;
+    }
 }
 

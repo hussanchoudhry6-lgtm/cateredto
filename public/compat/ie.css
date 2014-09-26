@@ -69,3 +69,16 @@ header .navbar #header-navigation {
 .home-page .review {
     height: 210px;
 }
+
+.monthpane {
+    width: 50%;
+    height: 340px;
+}
+
+.day .bg {
+    border-width: 19px;
+}
+
+.day .txt {
+    top: 33%;
+}

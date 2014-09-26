@@ -45,13 +45,13 @@
 
     }
 
-    &.main:after {
+    /* &.main:after {
         top: 0;
         left: 0;
         width: 184px;
         height: 184px;
         background-image: url('/images/special_banner-md.png');
-    }
+    } */
 
     &:hover .selectable:after {
         -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=30)";
