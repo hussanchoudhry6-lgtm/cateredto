@@ -37,13 +37,13 @@
     </div>
     
     <div class="col-lg-8 col-md-7">
-        <form id="contact-form" name="ContactForm" >
-            <div class="booking-box" ng-hide="sent">
+        <form id="contact-form" class="push-bottom-half" name="ContactForm" >
+            <div class="booking-box push-bottom-half" ng-hide="sent">
                 <div class="row">
                     <div class="col-sm-6">
                         <div form-group="name" >
                              <div placehold="Name">
-                                <input type="text" ng-model="form.name" class="form-control required" required>
+                                <input type="text" ng-model="form.name" class="form-control  required" required>
                             </div>
                         </div>
                         <div form-group="phone">
@@ -76,7 +76,13 @@
             <div class="booking-box" ng-show="sent">
                 <h2>Thank you, we will contact you shortly.</h2>
             </div>
+            
+            <div form-group="visualcaptcha">
+                <div id="visualcaptcha" ng-hide="sent" captcha options="captchaOptions"></div>
+            </div>
+
         </form>
-        <div captcha options="captchaOptions"></div>
+        
+
     </div>
 </div>  

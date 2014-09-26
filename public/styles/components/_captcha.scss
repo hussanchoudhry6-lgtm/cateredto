@@ -1,3 +1,12 @@
+#visualcaptcha {
+    border: 2px solid $primary;
+    min-height: 0;
+}
+
+.visualCaptcha-explanation {
+    margin: 0;
+}
+
 .accessibility-description, .visualCaptcha-explanation, .status.valid {
     @include font-body;
     border-radius: 0;
@@ -8,4 +17,15 @@
 .visualCaptcha .audioField {
     border: 1px solid #ccc;
     border-radius: 0;
+}
+
+.visualCaptcha-possibilities .visualCaptcha-selected {
+    background: lighten($primary, 25%);
+    border: 0;
+    border-radius: 0;
+    padding: 11px;   
+}
+
+.visualCaptcha-button-group {
+    padding: 10px;
 }

@@ -12,6 +12,13 @@ class ContactController extends ClockworkController
 
     public function sendContactEmail()
     {
+        $error = $this->validateCaptcha();
+        if ($error) {
+            throw new ValidationException([
+                'captcha' => [$error],
+            ]);
+        }
+
         $input = Input::all();
         $rules = [
             'name' => 'required',
@@ -68,5 +75,40 @@ class ContactController extends ClockworkController
         });
 
         return Response::make('Email sent');
+    }
+
+    /**
+     * Check if the Captcha result is good
+     * @return Mixed
+     */
+    public function validateCaptcha()
+    {
+        $session = new SessionCaptcha();
+        $captcha = new Captcha($session);
+
+        $frontendData = $captcha->getFrontendData();
+
+        if ( ! $frontendData ) {
+            return Lang::get('error.captcha.none');
+        } else {
+            // If an image field name was submitted, try to validate it
+            if ( $imageAnswer = Input::get($frontendData[ 'imageFieldName' ]) ) {
+                if ( $captcha->validateImage( $imageAnswer ) ) {
+                    // Return false if the result is correct
+                    return false;
+                } else {
+                    return Lang::get('error.captcha.image');
+                }
+            } else if ( $audioAnswer = Input::get($frontendData[ 'audioFieldName' ]) ) {
+                if ( $captcha->validateAudio( $audioAnswer ) ) {
+                    // Return false if the result is correct
+                    return false;
+                } else {
+                    return Lang::get('error.captcha.audio');
+                }
+            } else {
+               return Lang::get('error.captcha.incomplete');
+            }
+        }
     }
 }

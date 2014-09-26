@@ -49,39 +49,4 @@ class CaptchaController extends BaseController {
         $captcha = new Captcha($session);
         return $captcha->streamImage(array(), $index, 0);
     }
-
-    /**
-     * Check if the Captcha result is good
-     * @return Mixed
-     */
-    public function send()
-    {
-        $session = new SessionCaptcha();
-        $captcha = new Captcha($session);
-
-        $frontendData = $captcha->getFrontendData();
-
-        if ( ! $frontendData ) {
-            return Lang::get('error.captcha.none');
-        } else {
-            // If an image field name was submitted, try to validate it
-            if ( $imageAnswer = Input::get($frontendData[ 'imageFieldName' ]) ) {
-                if ( $captcha->validateImage( $imageAnswer ) ) {
-                    // Return false if the result is correct
-                    return false;
-                } else {
-                    return Lang::get('error.captcha.image');
-                }
-            } else if ( $audioAnswer = Input::get($frontendData[ 'audioFieldName' ]) ) {
-                if ( $captcha->validateAudio( $audioAnswer ) ) {
-                    // Return false if the result is correct
-                    return false;
-                } else {
-                    return Lang::get('error.captcha.audio');
-                }
-            } else {
-               return Lang::get('error.captcha.incomplete');
-            }
-        }
-    }
 }
