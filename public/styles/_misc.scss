@@ -24,6 +24,15 @@ h2 {
     color: $primary;
 }
 
+a:focus {
+    color: $primary-dark;
+}
+
+button:focus {
+    background: $primary-dark !important;
+    border-color: $primary-dark !important;
+}
+
 .form-control {
     border-radius: 0;
     -webkit-appearance: none;

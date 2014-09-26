@@ -30,7 +30,7 @@
                     <a ng-click="navCollapsed = !navCollapsed" ui-sref="specials.listing"><i class="glyphicon glyphicon-star"></i>Specials</a>
                 </li>
                 <li dropdown class="clearfix">
-                    <a class="dropdown-toggle">About</a>
+                    <a href="#" class="dropdown-toggle">About</a>
                     <ul ng-click="navCollapsed = !navCollapsed" class="dropdown-menu" role="menu" aria-labelledby="menu3">
                         <li ng-repeat="page in pages">
                             <a ui-sref="page({id: page.slug})">{{ page.name }}</a></li>

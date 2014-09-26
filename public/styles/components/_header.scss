@@ -57,17 +57,11 @@ header {
             line-height: 0;
             text-align: right;
             float: right;
-            width: 480px;
+            width: 490px;
 
 
             @include bp(max,md) {
                 width: 600px;
-
-                 ul {
-                     li {
-                         margin-left: 40px !important;
-                     }
-                 }
             }
 
             @include bp(max,sm) {
@@ -130,7 +124,6 @@ header {
                 > li {
                     padding: 0 !important;
                     margin: 0;
-                    margin-left: 28px;
 
                     @include bp(max,sm) {
                         margin-left: 0;
@@ -140,12 +133,20 @@ header {
 
                     a {
                         @include nav-menu;
-                        padding: 5px;
+                        padding: 5px 17px;
                         color: #fff;
                         float: left;
 
+                        @include bp(max,md) {
+                            padding: 5px 23px;
+                        }
+
                         &:hover {
                             background: darken($primary,10%);
+                        }
+
+                        &:focus {
+                            background: $primary-dark;
                         }
 
                         i {
@@ -155,10 +156,6 @@ header {
 
                     &.open > a {
                         background: #E7471B;
-                    }
-
-                    &:first-child {
-                        margin-left: 0 !important;
                     }
                 }
 
