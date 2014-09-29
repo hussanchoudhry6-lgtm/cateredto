@@ -1,13 +1,16 @@
 
 <h1 class="push-bottom">{{page.name}}</h1>
 
-<div class="row">
+<div id="pages" class="row">
     <div class="col-md-push-2 col-md-6 wysiwyg-wrap" ng-bind-html="page.trustedHtml"></div>
     <div class="col-md-push-2 col-md-2 hidden-xs hidden-sm thumbnail-column">
-        <div picture ng-repeat="i in images" src="i.thumbURL" class="push-bottom"
-                has-special="i.property.specials_count"
-                ui-sref="villa.description({slug: i.property.slug})">
-        </div>
+
+        <img class="thumbnail push-bottom-half" 
+             ng-repeat="img in page.links"
+             ng-hide="img.url == '' "
+             ng-src="/uploads/images/pages/{{img.url}}"
+             alt="{{img.alt}}">
+
     </div>
 </div>
 

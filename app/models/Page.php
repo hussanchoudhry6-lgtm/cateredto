@@ -3,7 +3,7 @@
 class Page extends Eloquent
 {
     protected $guarded = array('id');
-    protected $appends = array();
+    protected $appends = array('links');
     protected $hidden = array();
 
     public function getSlugAttribute()
@@ -30,4 +30,22 @@ class Page extends Eloquent
         });
     }
 
+    public function getLinksAttribute()
+    {
+        return [
+            [
+                'url' => $this->side_image_one,
+                'alt' => $this->side_image_one_alt,
+            ],
+            [
+                'url' => $this->side_image_two,
+                'alt' => $this->side_image_two_alt,
+            ],
+            [
+                'url' => $this->side_image_three,
+                'alt' => $this->side_image_three_alt,
+            ],
+
+        ];
+    }
 }

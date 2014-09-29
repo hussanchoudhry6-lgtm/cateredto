@@ -60,6 +60,48 @@ return array(
                     return $model->exists;
                 },
         ),
+        'side_image_one' => array(
+            'title' => 'Side image one',
+            'type' => 'image',
+            'naming' => 'random',
+            'location' => public_path('uploads/images/pages/originals/'),
+            'size_limit' => 5,
+            'sizes' => array(
+                array(300, 600, 'auto', public_path('uploads/images/pages/'), 100 ),
+            ),
+        ),
+        'side_image_one_alt' => array(
+            'title' => 'Side image one ALT text',
+            'type' => 'text',
+        ),
+        'side_image_two' => array(
+            'title' => 'Side image two',
+            'type' => 'image',
+            'naming' => 'random',
+            'location' => public_path('uploads/images/pages/originals/'),
+            'size_limit' => 5,
+            'sizes' => array(
+                array(300, 600, 'auto', public_path('uploads/images/pages/'), 100 ),
+            ),
+        ),
+        'side_image_two_alt' => array(
+            'title' => 'Side image two ALT text',
+            'type' => 'text',
+        ),
+        'side_image_three' => array(
+            'title' => 'Side image three',
+            'type' => 'image',
+            'naming' => 'random',
+            'location' => public_path('uploads/images/pages/originals/'),
+            'size_limit' => 5,
+            'sizes' => array(
+                array(300, 600, 'auto', public_path('uploads/images/pages/'), 100 ),
+            ),
+        ),
+        'side_image_three_alt' => array(
+            'title' => 'Side image three ALT text',
+            'type' => 'text',
+        ),
         'content' => array(
             'title' => 'Page content',
             'type' => 'wysiwyg',
