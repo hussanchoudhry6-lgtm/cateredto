@@ -162,3 +162,5 @@ Route::group(array('prefix' => 'captcha'), function()
 ////
 // Testing
 Route::get('test/{method}', 'TestController@test');
+
+require(app_path('routes_redirects.php'));
