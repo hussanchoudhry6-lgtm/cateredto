@@ -163,7 +163,7 @@ ul {
   z-index: 9999;
 }
 #loading .large p {
-  color: white;
+  color: #ffffff;
 }
 #loading p {
   line-height: 1.1;
@@ -322,7 +322,7 @@ body #content #body-content-container #gradient {
   /* IE10+ */
   background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, white 60%);
   /* W3C */
-  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#00ffffff', endColorstr='#ffffff',GradientType=0 );
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#00ffffff', endColorstr='#ffffff',GradientType=0 );
   /* IE6-9 */
   z-index: -1;
   top: -140px;
@@ -379,7 +379,7 @@ header .navbar .brand {
   letter-spacing: 1.6px;
   word-spacing: 0;
   text-transform: initial;
-  color: white;
+  color: #ffffff;
   position: relative;
   top: 50%;
   -webkit-transform: translateY(-50%);
@@ -623,7 +623,7 @@ footer .footer-wrap ul#footer-social {
   right: 0;
 }
 .day.selected {
-  background-color: #cfba4b;
+  background-color: #CFBA4B;
 }
 .day.reserved {
   background-color: #ec6c49;
@@ -887,7 +887,7 @@ ul.search-nav li a .glyphicon {
 .specials-page .special .save {
   line-height: 13.5px;
   font-size: 11.7px;
-  color: white;
+  color: #ffffff;
   margin-top: 5px;
   padding: 5px;
   background: #ec6c49;
@@ -919,7 +919,7 @@ ul.search-nav li a .glyphicon {
   vertical-align: top;
   border-radius: 0;
   width: 100%;
-  box-shadow: 2px 2px 4px 0 #c2c2c2;
+  box-shadow: 2px 2px 4px 0 #C2C2C2;
   /* &.main:after {
       top: 0;
       left: 0;
@@ -969,7 +969,7 @@ ul.search-nav li a .glyphicon {
   background: -o-linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
   background: -ms-linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
   background: linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
-  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#fcfff4', endColorstr='#b3bead',GradientType=0 );
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fcfff4', endColorstr='#b3bead',GradientType=0 );
 }
 .thumbnail .selectable:after {
   -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
@@ -1351,7 +1351,7 @@ ul.search-nav li a .glyphicon {
   word-spacing: 0;
   text-transform: uppercase;
   display: block;
-  color: white;
+  color: #ffffff;
   text-align: center;
   padding: 2px 10px 1px;
   border-left: 1px solid #f19177;
@@ -1794,17 +1794,17 @@ a:focus, button:focus {
   word-spacing: 0;
   text-transform: uppercase;
   border-color: #b9bbbf;
-  background-color: white;
+  background-color: #ffffff;
   color: #1a1a1a;
 }
 .button.white.active, .active.btn.btn-success, .active.btn.btn-info, .active.btn.btn-danger, .modal .modal-content .white.active.btn {
   background-color: #ec6c49;
-  color: white;
+  color: #ffffff;
   border-color: #ec6c49;
 }
 .button.white.active.arrow:after, .active.arrow.btn.btn-success:after, .active.arrow.btn.btn-info:after, .active.arrow.btn.btn-danger:after, .modal .modal-content .white.active.arrow.btn:after {
-  border-right-color: white;
-  border-bottom-color: white;
+  border-right-color: #ffffff;
+  border-bottom-color: #ffffff;
 }
 .button.white.active:hover, .active.btn.btn-success:hover, .active.btn.btn-info:hover, .active.btn.btn-danger:hover, .modal .modal-content .white.active.btn:hover {
   background-color: #d33e16;
@@ -1826,15 +1826,15 @@ a:focus, button:focus {
   word-spacing: 0;
   text-transform: uppercase;
   background-color: #ec6c49;
-  color: white;
+  color: #ffffff;
   border-color: #ec6c49;
   text-align: center;
 }
 .button.orange.arrow-left::after, .modal .modal-content .orange.arrow-left.btn::after, .modal .modal-content .arrow-left.btn.btn-primary::after {
-  border-right-color: white;
+  border-right-color: #ffffff;
 }
 .button.orange.arrow-right::after, .modal .modal-content .orange.arrow-right.btn::after, .modal .modal-content .arrow-right.btn.btn-primary::after {
-  border-left-color: white;
+  border-left-color: #ffffff;
 }
 .button.orange:hover, .modal .modal-content .orange.btn:hover, .modal .modal-content .btn.btn-primary:hover {
   border-color: #d33e16;
@@ -1842,13 +1842,13 @@ a:focus, button:focus {
 }
 .button.orange.disabled, .modal .modal-content .orange.disabled.btn, .modal .modal-content .disabled.btn.btn-primary, .button.orange[disabled], .modal .modal-content .orange[disabled].btn, .modal .modal-content [disabled].btn.btn-primary {
   border-color: #e9e9ea;
-  background-color: white;
+  background-color: #ffffff;
   color: #b9bbbf;
   pointer: default;
 }
 .button.orange.disabled:hover, .modal .modal-content .orange.disabled.btn:hover, .modal .modal-content .disabled.btn.btn-primary:hover, .button.orange[disabled]:hover, .modal .modal-content .orange[disabled].btn:hover, .modal .modal-content [disabled].btn.btn-primary:hover {
   border-color: #e9e9ea;
-  background-color: white;
+  background-color: #ffffff;
 }
 .button.grey, .modal .modal-content .grey.btn {
   line-height: 34.2px;
@@ -1869,7 +1869,7 @@ a:focus, button:focus {
 .button.grey.toggled, .modal .modal-content .grey.toggled.btn {
   border-color: #ec6c49;
   background-color: #ec6c49;
-  color: white;
+  color: #ffffff;
 }
 .button.grey.toggled:hover, .modal .modal-content .grey.toggled.btn:hover {
   border-color: #d33e16;
@@ -1880,7 +1880,7 @@ a:focus, button:focus {
   background-color: #ec6c49;
 }
 .button.grey.toggled .glyphicon, .modal .modal-content .grey.toggled.btn .glyphicon {
-  color: white;
+  color: #ffffff;
 }
 .button.grey .glyphicon, .modal .modal-content .grey.btn .glyphicon {
   color: #ec6c49;
@@ -2262,7 +2262,7 @@ a:focus, button:focus {
   display: inline-block;
   padding: 0 5px;
   line-height: 20px;
-  background: white;
+  background: #ffffff;
   border: 1px solid #1a1a1a;
 }
 .blog-page .search-field input {
@@ -2372,7 +2372,7 @@ a:focus, button:focus {
   height: auto !important;
   border: 4.5px solid white;
   outline: 1px solid #ACACAC;
-  box-shadow: 2px 2px 4px 0 #c2c2c2;
+  box-shadow: 2px 2px 4px 0 #C2C2C2;
 }
 .blog-page .thumbnail-blog .description ul {
   padding-left: 16px;
@@ -2478,7 +2478,7 @@ a:focus, button:focus {
   border-radius: 50%;
   display: block;
   text-align: center;
-  color: white;
+  color: #ffffff;
   font-size: 22.5px;
 }
 .booking .progress-track .steps .step .step-label {
@@ -2544,7 +2544,7 @@ a:focus, button:focus {
 .booking-box {
   padding: 9px;
   border: 2px solid #b9bbbf;
-  background: white;
+  background: #ffffff;
 }
 @media (min-width: 768px) {
   .booking-box {
@@ -2688,7 +2688,7 @@ a:focus, button:focus {
   background: -o-linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
   background: -ms-linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
   background: linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
-  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#fcfff4', endColorstr='#b3bead',GradientType=0 );
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fcfff4', endColorstr='#b3bead',GradientType=0 );
 }
 .tickbox .check:after {
   -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
@@ -2757,7 +2757,7 @@ a:focus, button:focus {
   text-transform: initial;
   border-radius: 0;
   background: #ec6c49;
-  color: white;
+  color: #ffffff;
 }
 
 .visualCaptcha .audioField {
@@ -2775,3 +2775,5 @@ a:focus, button:focus {
 .visualCaptcha-button-group {
   padding: 10px;
 }
+
+/*# sourceMappingURL=main.ie.css.map */
