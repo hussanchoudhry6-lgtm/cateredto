@@ -1,11 +1,21 @@
 header {
-    position: relative;
+    position: fixed;
     background-color: $primary;
     z-index: 1;
     height: 36px;
+    width: 100%;
 
     @include bp(min,sm) {
         height: 24px;
+        width: 750px;
+    }
+
+    @include bp(min,md) {
+        width: 970px;
+    }
+
+    @include bp(min,lg) {
+        width: $screen-lg-min - 30;
     }
 
     .navbar {
