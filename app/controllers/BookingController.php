@@ -19,7 +19,8 @@ class BookingController extends ResourceController
         }
 
         $id = Session::get('booking_id');
-        $this->show($id);
+        
+        return $this->show($id);
     }
 
     public function store()
