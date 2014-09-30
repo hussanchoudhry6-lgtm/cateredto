@@ -65,7 +65,11 @@
         </div>
 
         <div class="clearfix">
-            <button class="button orange" ng-disabled="SendInquiryForm.$invalid" ng-click="sendEmail()">Send</button>
+            <button class="button orange" ng-disabled="SendInquiryForm.$invalid" ng-click="sendEmail()"
+                    analytics-on="click"
+                    analytics-category="Form"
+                    analytics-action="Completion"
+                    analytics-label="Villa Inquiry" >Send</button>
         </div>
 
         <div class="bottom-line">

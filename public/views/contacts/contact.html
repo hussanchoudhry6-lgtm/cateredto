@@ -68,7 +68,11 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6">
-                        <button type="submit" class="button orange" ng-disabled="ContactForm.$invalid" >Send</button type="submit">
+                        <button type="submit" class="button orange" ng-disabled="ContactForm.$invalid"
+                                analytics-on="click"
+                                analytics-category="Form"
+                                analytics-action="Completion"
+                                analytics-label="Contact Us" >Send</button type="submit">
                     </div>
                 </div>
             </div>

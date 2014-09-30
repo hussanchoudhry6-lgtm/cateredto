@@ -23,7 +23,11 @@
             <div class="clearfix">
                 <button class="button orange"
                         ng-click="mailingList.markAsSubscribed(); addSubscription(mailchimp);"
-                        ng-disabled="MailchimpSubscriptionForm.$invalid">Subscribe</button>
+                        ng-disabled="MailchimpSubscriptionForm.$invalid"
+                        analytics-on="click"
+                        analytics-category="Form"
+                        analytics-action="Completion"
+                        analytics-label="Email Opt-in" >Subscribe</button>
             </div>
             <div class="bottom-line">
                 <span class="asterisk">*</span> denotes required field
