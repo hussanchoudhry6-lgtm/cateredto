@@ -10,6 +10,10 @@ body {
     @include font-body;
     color: lighten($black,15%);
 
+    &.loading {
+        overflow: hidden !important;
+    }
+
     #content {
         position: relative;
         margin-bottom: 100px;
