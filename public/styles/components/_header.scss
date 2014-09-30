@@ -4,6 +4,7 @@ header {
     z-index: 1;
     height: 36px;
     width: 100%;
+    z-index: 999;
 
     @include bp(min,sm) {
         height: 24px;
