@@ -963,11 +963,11 @@ angular.module('cateredTo')
 .controller('IndexCtrl', [
 
         '$rootScope', 'Loading', 'Alert', 'ErrorHandler', '$modal', 'Search', 'Page',
-        '$window', '$timeout', 'Head', 'Details', 'MailingList', 'StartupInfo',
+        '$window', '$timeout', 'Head', 'Details', 'MailingList', 'StartupInfo', 'CookieStrip',
         '$location',
 
 function($scope,       Loading,   Alert,   ErrorHandler,   $modal,   Search,   Page,
-         $window,   $timeout,   Head,   Details,   MailingList,   StartupInfo,
+         $window,   $timeout,   Head,   Details,   MailingList,   StartupInfo,   CookieStrip,
          $location)
 {
     function init()
@@ -981,6 +981,7 @@ function($scope,       Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
     $scope.details = Details;
     $scope.mailingList = MailingList;
     $scope.startupInfo = StartupInfo;
+    $scope.cookieStrip = CookieStrip;
 
     $scope.isHome = false;
     $scope.navCollapsed = true;
@@ -1000,6 +1001,9 @@ function($scope,       Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
 
         // Decide whether to show the mailing list popup
         MailingList.decideToPopup();
+
+        // Decide whether to show the cookie policy strip
+        CookieStrip.decideToPopup();
 
         // Clear any validation errors from previous form submits
         ErrorHandler.clear();
@@ -2282,6 +2286,54 @@ angular.module('cateredTo')
         {id: '@id'}
     );
 }]);
+;'use strict';
+
+angular.module('cateredTo')
+.factory('CookieStrip', [
+
+        '$rootScope',
+function($scope)
+{
+    var storageKey = 'cookieStatement';
+    var lastTime;
+
+    $scope.cookieHide = true;
+
+    return {
+        decideToPopup: function()
+        {
+            // If we already got the last time value from storage
+            if (lastTime) {
+                return;
+            }
+
+            // Fetch it from storage
+            lastTime = localStorage.getItem(storageKey);
+
+            // If they have never seen the popup or
+            // If a week has passed since they last saw the popup
+            // Show the popup
+            var now = (new Date()).getTime();
+
+            //                                  ms     s    m    h   d
+            if (!lastTime || lastTime < now - (1000 * 60 * 60 * 24 * 7)) {
+                this.show();
+            }
+        },
+        hide: function()
+        {
+            var now = (new Date()).getTime();
+            localStorage.setItem(storageKey, now);
+            $scope.cookieHide = true;
+        },
+        show: function ()
+        {
+            $scope.cookieHide = false;
+        }
+    };
+
+}]);
+
 ;'use strict';
 
 angular.module('cateredTo')

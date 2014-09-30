@@ -278,17 +278,24 @@ input.required, select.required, textarea.required {
   width: 80%;
   display: inline-block;
 }
-#cookie-policy a {
+#cookie-policy p a {
+  text-decoration: underline;
+  color: #ffffff;
+}
+#cookie-policy p a:hover {
+  color: #d33e16;
+}
+#cookie-policy .remove {
   float: right;
 }
-#cookie-policy a::before {
+#cookie-policy .remove::before {
   display: inline-block;
   width: 20%;
   top: 7px;
   color: #ffffff;
   font-size: 24px;
 }
-#cookie-policy a::before:hover {
+#cookie-policy .remove::before:hover {
   color: #d33e16;
 }
 
