@@ -12,6 +12,15 @@ class BookingController extends ResourceController
         parent::__construct($model);
     }
 
+    public function index()
+    {
+        if (!Session::get('booking_id')) {
+            return Response::make("No booking ID.", 403);
+        }
+
+        $id = Session::get('booking_id');
+        $this->show($id);
+    }
 
     public function store()
     {

@@ -60,7 +60,7 @@ Route::get('villa-images', 'PropertyController@randomImages');
 ////
 // Bookings
 Route::resource('bookings', 'BookingController', array(
-    'only' => array('show', 'store', 'update'),
+    'only' => array('index', 'show', 'store', 'update'),
 ));
 
 Route::put('bookings/{id}/requote', 'BookingController@requotePromotionCode');
