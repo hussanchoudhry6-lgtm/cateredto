@@ -547,12 +547,12 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
     $stateProvider
     .state('booking', {
         abstract: true,
-        url: '/booking/{id}',
+        url: '/booking',
         templateUrl: 'views/booking/booking.html',
         controller: 'BookingCtrl',
         resolve: {
-            booking: ['Booking', '$stateParams', function(Booking, $stateParams) {
-                return Booking.get({id: $stateParams.id}).$promise.then(function(data) {
+            booking: ['Booking', function(Booking) {
+                return Booking.get().$promise.then(function(data) {
                     return data;
                 });
             }],
