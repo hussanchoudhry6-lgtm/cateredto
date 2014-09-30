@@ -7,7 +7,7 @@
 
         <img class="thumbnail push-bottom-half" 
              ng-repeat="img in page.links"
-             ng-hide="img.url == '' "
+             ng-hide="img.url == null "
              ng-src="/uploads/images/pages/{{img.url}}"
              alt="{{img.alt}}">
 
