@@ -19,29 +19,22 @@ function($modal)
                 message: function() { return message; },
                 callback: function() { return callback; }
             },
-            controller: 'DwAlertCtrl'
+            controller: ['$scope', '$modalInstance', 'title', 'message', 'callback', function($scope, $modalInstance, title, message, callback)
+            {
+                $scope.title = title ? title : 'Alert';
+                $scope.message = message;
+                $scope.callback = callback;
+
+                $scope.ok = function() {
+                    if ($scope.callback) {
+                        $scope.callback();
+                    }
+                    $modalInstance.close();
+                }
+            }]
         });
     };
 }])
-
-
-.controller('DwAlertCtrl', [
-
-        '$scope', '$modalInstance', 'title', 'message', 'callback',
-function($scope,   $modalInstance,   title,   message,   callback)
-{
-    $scope.title = title ? title : 'Alert';
-    $scope.message = message;
-    $scope.callback = callback;
-
-    $scope.ok = function() {
-        if ($scope.callback) {
-            $scope.callback();
-        }
-        $modalInstance.close();
-    }
-}])
-
 
 .run([
         '$templateCache',
@@ -78,33 +71,26 @@ function($modal)
                 message: function() { return message; },
                 callback: function() { return callback; }
             },
-            controller: 'DwConfirmCtrl'
+            controller: ['$scope', '$modalInstance', 'title', 'message', 'callback', function($scope, $modalInstance, title, message, callback)
+            {
+                $scope.title = title ? title : 'Alert';
+                $scope.message = message;
+                $scope.callback = callback;
+
+                $scope.yes = function() {
+                    if ($scope.callback) {
+                        $scope.callback();
+                    }
+                    $modalInstance.close();
+                }
+
+                $scope.no = function() {
+                    $modalInstance.close();
+                }
+            }]
         });
     };
 }])
-
-
-.controller('DwConfirmCtrl', [
-
-        '$scope', '$modalInstance', 'title', 'message', 'callback',
-function($scope,   $modalInstance,   title,   message,   callback)
-{
-    $scope.title = title ? title : 'Alert';
-    $scope.message = message;
-    $scope.callback = callback;
-
-    $scope.yes = function() {
-        if ($scope.callback) {
-            $scope.callback();
-        }
-        $modalInstance.close();
-    }
-
-    $scope.no = function() {
-        $modalInstance.close();
-    }
-}])
-
 
 .run([
         '$templateCache',

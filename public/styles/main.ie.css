@@ -358,10 +358,12 @@ body #content #body-content-container .view-container {
 }
 
 header {
-  position: relative;
+  position: fixed;
   background-color: #ec6c49;
   z-index: 1;
   height: 36px;
+  width: 100%;
+  width: 1170px;
 }
 header .navbar {
   height: 100%;
@@ -1527,6 +1529,7 @@ ul.search-nav li a .glyphicon {
 
 #masthead {
   position: relative;
+  margin-top: 24px;
 }
 #masthead .addthis_native_toolbox {
   min-height: 23px;
@@ -2774,6 +2777,10 @@ a:focus, button:focus {
 
 .visualCaptcha-button-group {
   padding: 10px;
+}
+
+#pages img {
+  height: auto !important;
 }
 
 /*# sourceMappingURL=main.ie.css.map */

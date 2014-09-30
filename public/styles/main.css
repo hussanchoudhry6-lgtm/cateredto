@@ -396,14 +396,26 @@ body #content #body-content-container .view-container {
 }
 
 header {
-  position: relative;
+  position: fixed;
   background-color: #ec6c49;
   z-index: 1;
   height: 36px;
+  width: 100%;
 }
 @media screen and (min-width: 769px) {
   header {
     height: 24px;
+    width: 750px;
+  }
+}
+@media screen and (min-width: 992px) {
+  header {
+    width: 970px;
+  }
+}
+@media screen and (min-width: 1200px) {
+  header {
+    width: 1170px;
   }
 }
 header .navbar {
@@ -1816,6 +1828,7 @@ ul.search-nav li a .glyphicon {
 
 #masthead {
   position: relative;
+  margin-top: 24px;
 }
 #masthead .addthis_native_toolbox {
   min-height: 23px;
@@ -3174,6 +3187,10 @@ a:focus, button:focus {
 
 .visualCaptcha-button-group {
   padding: 10px;
+}
+
+#pages img {
+  height: auto !important;
 }
 
 /*# sourceMappingURL=main.css.map */
