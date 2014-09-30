@@ -263,6 +263,35 @@ input.required, select.required, textarea.required {
   color: #333333;
 }
 
+#cookie-policy {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  line-height: 2;
+  padding: 10px 20px;
+  background: #ec6c49;
+  border-top: 1px solid #d33e16;
+  color: #ffffff;
+  z-index: 99999999;
+}
+#cookie-policy p {
+  width: 80%;
+  display: inline-block;
+}
+#cookie-policy a {
+  float: right;
+}
+#cookie-policy a::before {
+  display: inline-block;
+  width: 20%;
+  top: 7px;
+  color: #ffffff;
+  font-size: 24px;
+}
+#cookie-policy a::before:hover {
+  color: #d33e16;
+}
+
 html {
   -webkit-font-smoothing: antialiased !important;
   font-size: 9px;
@@ -280,6 +309,9 @@ body {
   word-spacing: 0;
   text-transform: initial;
   color: #404040;
+}
+body.loading {
+  overflow: hidden !important;
 }
 body #content {
   position: relative;

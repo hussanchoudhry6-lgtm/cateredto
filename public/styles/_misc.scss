@@ -229,3 +229,45 @@ input.required, select.required, textarea.required {
     }
 }
 
+#cookie-policy {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    line-height: 2;
+    padding: 10px 20px;
+    background: $primary;
+    border-top: 1px solid $primary-dark;
+    color: $white;
+    z-index: 99999999;
+
+    p {
+        width: 80%;
+        display: inline-block;
+
+        a {
+            text-decoration: underline;
+            color: $white;
+
+            &:hover {
+                color: $primary-dark;
+            }
+        }
+    }
+
+    .remove {
+        float: right;
+
+        &::before {
+            display: inline-block;
+            width: 20%;
+            top: 7px;
+            color: $white;
+            font-size: 24px;
+        }
+
+        &::before:hover {
+            color: $primary-dark;
+        }
+    }
+}
+
