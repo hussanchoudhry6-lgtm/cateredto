@@ -2768,7 +2768,7 @@ function(Property,   $filter,   $state)
         sortable: [
             {field: 'dblBeds',    label: 'Bedrooms'},
             {field: 'dblBaths',   label: 'Bathrooms'},
-            {field: 'strName',    label: 'Name'},
+            {field: 'strName',    label: 'Villa'},
             {field: 'intOccu',    label: 'Occupants'},
             {field: 'lowestRate', label: 'Price'}
         ],
