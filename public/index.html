@@ -51,7 +51,7 @@
             <div class="print-hide row" ng-include="'views/header.html'"></div>
 
             <div id="loading" ng-show="loading()">
-                <div class="small" ng-hide="sendBooking">
+                <div class="small" ng-show="!sendBooking">
                     <img class="push-bottom-half" src="images/loading_shell.gif" />
                     <p>Loading...</p>
                 </div>
