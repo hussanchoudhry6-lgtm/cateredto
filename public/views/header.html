@@ -96,7 +96,7 @@
             <!-- only in home state -->
             <div ng-show="isHome" class="search-block">
                 <!-- row -->
-                <h2 class="sub-heading">SEARCH OUR VACATION VILLAS</h2>
+                <h2 class="sub-heading">SEARCH OUR VILLAS</h2>
 
                 <div id="quick-search" class="orange-border left clearfix">
                     <ul class="row list-unstyled">
@@ -128,7 +128,7 @@
                                 </li>
 
                                 <li dropdown is-open="search.isopen.beds">
-                                    <a class="dropdown-toggle button arrow white" ng-class="{active: search.args.beds}">{{ search.args.beds }} Bedrooms</a>
+                                    <a class="dropdown-toggle button arrow white" ng-class="{active: search.args.beds}">{{ search.args.beds }} Bedroom</a>
                                     <ul class="dropdown-menu" role="menu" aria-label="number of bedrooms">
                                         <li><a ng-click="search.args.beds = null; search.isopen.beds = false;">Any</a></li>
                                         <li ng-repeat="n in [] | range : 1 : 6">

@@ -42,7 +42,7 @@
 
                 <li dropdown is-open="search.isopen.name">
                     <a class="dropdown-toggle button arrow white" ng-class="{active: search.args.name}">
-                        Villa Name
+                        Villa
                         <tiny>{{ search.args.name }}</tiny>
                     </a>
                     <div class="dropdown-menu" role="menu" aria-label="villa name">
@@ -52,7 +52,7 @@
                 </li>
 
                 <li dropdown is-open="search.isopen.beds">
-                    <a class="dropdown-toggle button arrow white" ng-class="{active: search.args.beds}">{{ search.args.beds }} Bedrooms</a>
+                    <a class="dropdown-toggle button arrow white" ng-class="{active: search.args.beds}">{{ search.args.beds }} Bedroom</a>
                     <ul class="dropdown-menu" role="menu" aria-label="number of bedrooms">
                         <li><a ng-click="search.args.beds = null; search.isopen.beds = false;">Any</a></li>
                         <li ng-repeat="n in [] | range : 1 : 6">
@@ -143,7 +143,7 @@
                 <h3>
                     <a ui-sref="villa.description({slug: villa.slug})" title="{{villa.strName}}">{{villa.strName}}</a>
                 </h3>
-                <p><span>{{villa.dblBeds}} bedrooms</span><span>{{villa.dblBaths}} bath</span><span>sleeps {{villa.intOccu}}</span></p>
+                <p><span>{{villa.dblBeds}} bedroom</span><span>{{villa.dblBaths}} bath</span><span>sleeps {{villa.intOccu}}</span></p>
             </div>
         </div>
     </div>
