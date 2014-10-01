@@ -153,14 +153,24 @@
 
         <div ng-if="!isMobile">
             <!-- main villa picture -->
-            <div picture src="selected.picture.largeURL" class="main push-bottom-half unclickable"
-                    has-special="villa.specials.length">
+            <div class="main-image-container">
+                <div picture src="cycle.selected.largeURL" class="main push-bottom-half unclickable"
+                        has-special="villa.specials.length">
+                </div>
+                <div class="image-cycle-controls">
+                    <button type="button" class="cycle-btn" ng-hide="cycle.isPlaying()" ng-click="cycle.play()">
+                        <span class="glyphicon glyphicon-play"></span>
+                    </button>
+                    <button type="button" class="cycle-btn" ng-show="cycle.isPlaying()" ng-click="cycle.stop()">
+                        <span class="glyphicon glyphicon-pause"></span>
+                    </button>
+                </div>
             </div>
 
             <!-- picture browser -->
-            <div feed class="push-bottom" slide-width="170" interval="3500">
+            <div feed class="push-bottom" slide-width="170">
                 <div item ng-repeat="p in villa.pictures">
-                    <div picture src="p.thumbURL" ng-click="selected.picture = p"></div>
+                    <div picture src="p.thumbURL" ng-click="cycle.stop(); cycle.select($index)"></div>
                 </div>
             </div>
         </div>

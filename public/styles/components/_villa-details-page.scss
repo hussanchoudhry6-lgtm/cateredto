@@ -21,6 +21,24 @@
     }
 }
 
+.main-image-container {
+    position: relative;
+
+    .image-cycle-controls {
+        position: absolute;
+        left: 40px;
+        bottom: 40px;
+
+        .cycle-btn {
+            border: 1px solid $grey;
+            background-color: $lightgrey;
+            font-size: 16px;
+            opacity: 0.8;
+            padding: 5px 6px;
+        }
+    }
+}
+
 .reserve-controls {
 
     .depart .dropdown-menu {

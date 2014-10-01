@@ -90,7 +90,7 @@ module.exports = function(grunt) {
         watch: {
             scripts: {
                 files: ['public/scripts/**/*.js'],
-                tasks: ['default']
+                tasks: ['dist']
             },
             vendor: {
                 files: ['public/components/**/*.js'],

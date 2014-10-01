@@ -3,12 +3,13 @@
 angular.module('cateredTo')
 .controller('VillaCtrl', [
 
-        '$scope', '$state',  '$modal', 'villa', 'Booking', '$filter', 'Favorite',
-function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite) {
-
+        '$scope', '$state',  '$modal', 'villa', 'Booking', '$filter', 'Favorite', '$interval',
+function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,   $interval)
+{
     function init()
     {
         recalcDetails();
+        $scope.cycle.play();
     }
 
     $scope.head.set({
@@ -19,9 +20,6 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
 
     $scope.villa = villa;
     $scope.markers = [villa];
-    $scope.selected = {
-        picture: villa.pictures[0],
-    };
 
     $scope.saved = false;
     $scope.inquirySent = false;
@@ -30,6 +28,47 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
     $scope.months = createMonthsList();
     $scope.today = new Date();
     $scope.today.setHours(12, 0, 0);
+
+
+    $scope.cycle = {
+        idx: 0,
+        selected: villa.pictures[0],
+        interval: null,
+        delay: 4200,
+        play: function()
+        {
+            if (!this.interval) {
+                this.interval = $interval(function()
+                {
+                    $scope.cycle.cycle();
+                }, this.delay);
+            }
+        },
+        stop: function()
+        {
+            if (this.interval) {
+                $interval.cancel(this.interval);
+                this.interval = null;
+            }
+        },
+        isPlaying: function()
+        {
+            return !!this.interval;
+        },
+        cycle: function()
+        {
+            if (++this.idx >= villa.pictures.length) {
+                this.idx = 0;
+            }
+            this.selected = villa.pictures[this.idx];
+        },
+        select: function(idx)
+        {
+            this.idx = idx;
+            this.selected = villa.pictures[idx];
+        }
+    };
+
 
     var maxOffset = 12;
     $scope.canNextQuarter = function()
@@ -218,21 +257,12 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
         return classes;
     }
 
-    $scope.isValidBooking = function()
-    {
-        var d = $scope.details;
-        if (!d.checkin || ! d.checkout) {
-            return false;
-        }
-        return !isOutOfRange(d.checkin) && !$scope.isClashedBooking();
-    }
-
     function bookedType(date)
     {
         var booked = $scope.villa.non_avail_dates;
         for (var idx = 0; idx < booked.length; idx++) {
 
-            var booking = booked[idx]; 
+            var booking = booked[idx];
             var inDiff = dateCmp(date, date_create(booking.dtFromDate));
             if (inDiff < 0) {
                 continue;
@@ -304,29 +334,6 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite)
         var days = millisBetween / millisecondsPerDay;
 
         return Math.floor(days);
-    }
-
-    $scope.isClashedBooking = function()
-    {
-        var d = $scope.details;
-        if (!d.checkin || !d.checkout) {
-            return false;
-        }
-
-        var booked = $scope.villa.non_avail_dates;
-        for (var idx = 0; idx < booked.length; idx++) {
-            var booking = booked[idx];
-            var from = date_create(booking.dtFromDate);
-            var to = date_create(booking.dtToDate);
-            if (from >= d.checkin && from < d.checkout) {
-                return true;
-            }
-
-            if (to > d.checkin && to <= d.checkout) {
-                return true;
-            }
-        }
-        return false;
     }
 
     function dateCmp(a, b)
