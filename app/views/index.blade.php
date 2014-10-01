@@ -43,6 +43,15 @@
                 document.createElement('time');
             </script>
         <![endif]-->
+
+        <!-- Cache common templates -->
+        <script type="text/ng-template" id="views/header.html">
+            [[ file_get_contents(public_path('views/header.html')) ]]
+        </script>
+        <script type="text/ng-template" id="views/footer.html">
+            [[ file_get_contents(public_path('views/footer.html')) ]]
+        </script>
+
     </head>
     <body ng-class="{loading: loading()}">
         <!-- header content footer -->
@@ -73,18 +82,21 @@
             </div>
 
         </section>
+
         <p id="footer-credit" >
             &copy; 2014 Catered To Vacation Homes<br/>Design &amp; Development by <a href="http://www.designwerk.co.uk" alt="Design and Development by Designwerk" target="_blank">Designwerk</a><br/>Marketing &amp; Consulting by <a href="http://www.momentuminteractive.com/" alt="Marketing and Consulting by Momentum Interactive" target="_blank">Momentum Interactive</a>
         </p>
+
         <!-- Cookie statement -->
         <div id="cookie-policy" class="clearfix" ng-hide="cookieHide">
             <p>By continuing to use our site you accept our <a ui-sref="page({id: 'cookie-policy'})">cookie policy</a></p>
             <a ng-click="cookieStrip.hide()" class="glyphicon glyphicon-remove remove"></a>
         </div>
-        <!-- header content footer ends -->
 
         <!-- Google Analytics -->
-        <script type="text/javascript" src="/analytics"></script>
+        <script type="text/javascript">
+            [[ $analytics ]]
+        </script>
         <!-- End Google Analytics -->
 
         <script>
@@ -106,7 +118,11 @@
 
         <!-- EVERYTHING -->
         <script type="text/javascript" src="vendor.min.js"></script>
-        <script type="text/javascript" src="CateredTo.min.js"></script>
+        <script type="text/javascript" src="CateredTo.js"></script>
+
+        <script type="text/javascript">
+            angular.module('cateredTo').factory('StartupInfo', function() { return [[ json_encode($startupInfo) ]]; });
+        </script>
 
     </body>
 </html>

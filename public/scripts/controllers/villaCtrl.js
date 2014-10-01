@@ -69,6 +69,11 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         }
     };
 
+    $scope.$on('$destroy', function()
+    {
+        $scope.cycle.stop();
+    });
+
 
     var maxOffset = 12;
     $scope.canNextQuarter = function()

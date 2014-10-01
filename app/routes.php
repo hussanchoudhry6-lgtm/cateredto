@@ -11,29 +11,16 @@
 |
 */
 
-Route::get('/', function()
-{
-    return Response::make(file_get_contents(public_path('index.html')));
-});
-
-
-////
-// Startup Info
-Route::get('startup', function()
+Route::get('', function()
 {
     $startup = StartupInfo::vague()->first();
     $startup->weather = Weather::vague()->first();
-    $startup->home_feed_offset = rand(0, Property::count() - 1);
-    return $startup;
-});
+    $startup->home_feed_offset = rand(0, Property::count() - 5);
 
-
-Route::get('analytics', function()
-{
-    $script = '';
+    $analytics = '';
     $id = Config::get('app.google_analytics.id');
     if (!empty($id)) {
-        $script = <<<EOF
+        $analytics = <<<EOF
         (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
         (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
         m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
@@ -43,7 +30,11 @@ Route::get('analytics', function()
 EOF;
     }
 
-    return Response::make($script, 200, ['Content-Type' => 'application/javascript']);
+    Blade::setContentTags('[[', ']]', false);
+    Blade::setContentTags('[[[', ']]]', true);
+    return View::make('index')
+            ->with('startupInfo', $startup)
+            ->with('analytics', $analytics);
 });
 
 

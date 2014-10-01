@@ -11,15 +11,9 @@ function($scope,   $timeout,   $interval)
         interval,
         paused;
 
-    $scope.offset = $scope.initial ? $scope.initial : 0;
+    $scope.offset = $scope.initialSlide ? $scope.initialSlide : 0;
     $scope.nSlides = 1;
 
-
-    function init()
-    {
-        capOffset();
-        console.log($scope.offset);
-    }
 
     $scope.canNext = function()
     {
@@ -75,6 +69,8 @@ function($scope,   $timeout,   $interval)
         slides.splice(index, 1);
     }
 
+    this.slidesLength = function() { return slides.length; }
+
     function capOffset()
     {
         if (!$scope.canNext()) {
@@ -84,6 +80,8 @@ function($scope,   $timeout,   $interval)
             }
         }
     }
+
+    this.capOffset = capOffset;
 
     function cycle()
     {
@@ -133,9 +131,6 @@ function($scope,   $timeout,   $interval)
             $scope.$broadcast('window.resize');
         }, 2000);
     });
-
-    init();
-
 }]);
 
 angular.module('cateredTo')
@@ -170,6 +165,7 @@ angular.module('cateredTo')
 
         calcBestFit();
         scope.play();
+        console.log('post link');
     }
 
     return {
@@ -178,9 +174,12 @@ angular.module('cateredTo')
         scope: {
             interval: '=',
             slideWidth: '@',
-            initial: '='
+            initialSlide: '='
         },
-        link: link,
+        compile: function()
+        {
+            return {pre: function() { console.log('pre-link'); }, post: link};
+        },
         controller: 'feedCtrl',
         template:
   '<div class="feed-component">'
@@ -205,6 +204,7 @@ angular.module('cateredTo')
         replace: true,
         link: function (scope, element, attrs, feedCtrl)
         {
+            console.log('adding slide');
             feedCtrl.addSlide(scope, element);
 
             scope.feedStyle = feedCtrl.feedStyle;
