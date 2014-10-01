@@ -1883,7 +1883,6 @@ angular.module('cateredTo')
 
         calcBestFit();
         scope.play();
-        console.log('post link');
     }
 
     return {
@@ -1894,10 +1893,7 @@ angular.module('cateredTo')
             slideWidth: '@',
             initialSlide: '='
         },
-        compile: function()
-        {
-            return {pre: function() { console.log('pre-link'); }, post: link};
-        },
+        link: link,
         controller: 'feedCtrl',
         template:
   '<div class="feed-component">'
@@ -1922,7 +1918,6 @@ angular.module('cateredTo')
         replace: true,
         link: function (scope, element, attrs, feedCtrl)
         {
-            console.log('adding slide');
             feedCtrl.addSlide(scope, element);
 
             scope.feedStyle = feedCtrl.feedStyle;
