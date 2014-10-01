@@ -128,9 +128,9 @@ function(loadGoogleMapAPI)
     {
         console.log(model);
         return '<div class="thumbnail-villa">' +
-            '<img class="thumbnail" src="' + model.first_pic.thumbURL + '" has-special="' + model.specials_count + '">' +
+            '<a href="#!/' + model.slug + '"><img class="thumbnail" src="' + model.first_pic.thumbURL + '" has-special="' + model.specials_count + '"></a>' +
             '<h3>' +
-                '<a title="' + model.strName + '" ng-href="#/' + model.slug + '">' + model.strName + '</a>' +
+                '<a title="' + model.strName + '" href="#!/' + model.slug + '">' + model.strName + '</a>' +
             '</h3>' +
             '<p>' + model.dblBeds + ' bed | ' + model.dblBaths + ' bath | sleeps ' + model.intOccu + '</p>' +
         '</div>';
