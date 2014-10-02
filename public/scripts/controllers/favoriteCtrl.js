@@ -7,6 +7,7 @@ angular.module('cateredTo')
 function($scope,   favorites,   $modal,   $http,   $q)
 {
     $scope.favorites = favorites;
+    $scope.search.results.list = favorites;
     $scope.selected = {};
 
     $scope.head.set({
@@ -37,7 +38,7 @@ function($scope,   favorites,   $modal,   $http,   $q)
                 shareUrl: ['$http', function($http)
                 {
                     return $http({
-                        url: '/favorites-url',
+                        url: '/api/favorites-url',
                         method: 'post',
                         params: {selection: Object.keys($scope.selected).join(',')}
                     })
@@ -68,7 +69,7 @@ function($scope,   $modalInstance,   $http,   shareUrl,   $timeout)
 
     $scope.send = function()
     {
-        $http.post("/favorites-send", $scope.email)
+        $http.post("/api/favorites-send", $scope.email)
         .success(function()
         {
             $modalInstance.dismiss('done');

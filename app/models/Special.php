@@ -84,7 +84,7 @@ class Special extends UniqueRefModel
             $rand = rand(0, $count - 1);
             $villa = $this->properties[$rand];
 
-            return $villa->first_pic->thumbURL;
+            return $villa->first_pic ? $villa->first_pic->thumbURL : null;
         }
 
         if ($this->all_properties) {

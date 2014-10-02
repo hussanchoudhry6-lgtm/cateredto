@@ -37,7 +37,10 @@ function(Property,   $filter,   $state)
         ],
         results: {
             list: [],
-            prev: function(villa, dontRetry) {
+            backState: 'villas',
+            backStateParams: {},
+            prev: function(villa, dontRetry)
+            {
                 // If the list was never populated, try populating it once
                 if (this.list.length == 0 && !dontRetry) {
                     search.updateResults(function()
@@ -56,7 +59,8 @@ function(Property,   $filter,   $state)
 
                 $state.go($state.current.name, {slug: this.list[idx].slug});;
             },
-            next: function(villa, dontRetry) {
+            next: function(villa, dontRetry)
+            {
                 // If the list was never populated, try populating it once
                 if (this.list.length == 0 && !dontRetry) {
                     search.updateResults(function()
@@ -75,7 +79,8 @@ function(Property,   $filter,   $state)
 
                 $state.go($state.current.name, {slug: this.list[idx].slug});;
             },
-            getIndex: function(villa) {
+            getIndex: function(villa)
+            {
                 for (var idx = 0; idx < this.list.length; idx++) {
                     if (this.list[idx].strPropId == villa.strPropId) {
                         return idx;
@@ -83,6 +88,10 @@ function(Property,   $filter,   $state)
                 }
 
                 throw 'Villa not found in results list';
+            },
+            backToList: function()
+            {
+                $state.go(this.backState, this.backStateParams);
             }
         },
         open: function($event, name)
@@ -137,16 +146,32 @@ function(Property,   $filter,   $state)
 
             return Property.query(args);
         },
+        fetchFavorites: function()
+        {
+            var args = {
+                favorites: true,
+            };
+
+            if (this.args.sort) {
+                args.sort = this.args.sort.field + ' ' + this.args.sortDirection;
+            }
+
+            return Property.query(args);
+        },
+        updateFavorites: function()
+        {
+            this.fetchFavorites().$promise.then(function(data) {
+                search.results.list = data;
+            });
+        },
         sortBy: function(sort)
         {
             this.args.sort = sort;
             this.isopen.sort = false;
-            this.updateResults();
         },
         flipSortDirection: function()
         {
             this.args.sortDirection = this.args.sortDirection == 'asc' ? 'desc' : 'asc';
-            this.updateResults();
         },
         searchOrGo: function()
         {
@@ -166,11 +191,11 @@ function(Property,   $filter,   $state)
         clear: function()
         {
             this.args = angular.copy(this._argsDefault);
+            this.args.sort = search.sortable[0];
         }
     }
 
     search.clear();
-    search.args.sort = search.sortable[0];
 
     return search;
 }]);

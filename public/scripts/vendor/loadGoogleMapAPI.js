@@ -15,7 +15,7 @@ function($window,   $q)
 
     $window.initMap = function () {
         deferred.resolve();
-    }
+    };
 
     loadScript();
 
@@ -107,8 +107,7 @@ function(loadGoogleMapAPI)
                     updateMarkers(scope.map, models, scope.makeInfoWindows);
                 });
             }
-
-        }
+        };
 
         // Loads google map script
         loadGoogleMapAPI.then(function()
@@ -126,7 +125,6 @@ function(loadGoogleMapAPI)
 
     function buildInfoWindowHtml(model)
     {
-        console.log(model);
         return '<div class="thumbnail-villa">' +
             '<a href="#!/' + model.slug + '"><img class="thumbnail" src="' + model.first_pic.thumbURL + '" has-special="' + model.specials_count + '"></a>' +
             '<h3>' +

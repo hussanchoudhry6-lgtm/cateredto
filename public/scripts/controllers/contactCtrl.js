@@ -29,7 +29,7 @@ function($scope,   $http,   $location)
 
         $scope.form[captcha.name] = captcha.value;
 
-        $http.post('/contact', $scope.form)
+        $http.post('/api/contact', $scope.form)
         .success(function()
         {
             $scope.sent = true;
@@ -48,7 +48,7 @@ function($scope,   $http,   $location)
             }
         },
         // use init callback to get captcha object
-        init: function ( captcha ) { 
+        init: function ( captcha ) {
             $scope.captcha = captcha;
         }
     };

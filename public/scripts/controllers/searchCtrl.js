@@ -26,7 +26,8 @@ function($scope,   $state,   options,   Search,   properties) {
         mapState(state);
     }
 
-    function mapState (state, init) {
+    function mapState (state, init)
+    {
         if (!state) {
             $scope.mapToggle = 'Show';
             if (!init) $state.go('villas');

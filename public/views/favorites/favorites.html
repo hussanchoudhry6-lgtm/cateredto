@@ -1,17 +1,34 @@
 <div id="villa-header">
     <h2>YOUR SAVED VILLAS</h2>
+
+    <div id="sort-by" class="clearfix">
+        <div class="push-bottom-half">
+            <p>SORT BY</p>
+        </div>
+        <div dropdown is-open="isopen.sort" class="push-bottom-half">
+            <a class="dropdown-toggle button white arrow small">{{search.args.sort.label}}</a>
+            <ul class="dropdown-menu" role="menu" aria-label="sort by">
+                <li ng-repeat="s in search.sortable">
+                    <a ng-click="search.sortBy(s); search.updateFavorites()">{{s.label}}</a>
+                </li>
+            </ul>
+        </div>
+        <div class="push-bottom-half">
+            <a class="button white small" ng-click="search.flipSortDirection(); search.updateFavorites()">{{search.args.sortDirection}}ending</a>
+        </div>
+    </div>
 </div>
 
 <div class="row villa-grid">
-    <div class="col-lg-3 col-md-4 col-sm-6 thumbnail-villa" ng-repeat="fav in favorites">
+    <div class="col-lg-3 col-md-4 col-sm-6 thumbnail-villa" ng-repeat="villa in search.results.list">
 
-        <div picture src="fav.property.first_pic.thumbURL" has-special="fav.property.specials_count"
-                ui-sref="villa.description({slug: fav.property.slug})">
+        <div picture src="villa.first_pic.thumbURL" has-special="villa.specials_count"
+                ui-sref="villa.description({slug: villa.slug})">
         </div>
         <h3>
-            <a ui-sref="villa.description({slug: fav.property.slug})">{{fav.property.strName}}</a>
+            <a ui-sref="villa.description({slug: villa.slug})">{{villa.strName}}</a>
         </h3>
-        <p>{{fav.property.dblBeds}} bed | {{fav.property.dblBaths}} bath | sleeps {{fav.property.intOccu}}</p>
+        <p>{{villa.dblBeds}} bed | {{villa.dblBaths}} bath | sleeps {{villa.intOccu}}</p>
     </div>
 </div>
 

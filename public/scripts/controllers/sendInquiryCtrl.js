@@ -21,7 +21,7 @@ function($scope,   $http,   Details,   villaName,   $filter,   $modalInstance)
 
     $scope.sendEmail = function ()
     {
-        $http.post('/inquiry', $scope.form)
+        $http.post('/api/inquiry', $scope.form)
         .success(function()
         {
             $modalInstance.close('done');

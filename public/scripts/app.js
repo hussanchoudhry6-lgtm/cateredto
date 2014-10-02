@@ -48,7 +48,7 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
         controller: 'BlogCtrl',
         resolve: {
             categories: ['$http', function($http) {
-                return $http.get('/categories').then(function(response) {
+                return $http.get('/api/categories').then(function(response) {
                     return response.data;
                 });
             }]
@@ -85,7 +85,7 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
             }],
             count: ['$http', '$stateParams', function($http, $stateParams) {
                 var args = {count: true, page: $stateParams.page, category: $stateParams.category, search: $stateParams.search};
-                return $http({url: '/posts', params: args}).then(function(response) {
+                return $http({url: '/api/posts', params: args}).then(function(response) {
                     return response.data;
                 });
             }]
@@ -125,12 +125,6 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
                     return data;
                 });
             }],
-            images: ['$http', function($http) {
-                return $http.get('/villa-images?n=3').then(function(response)
-                {
-                    return response.data;
-                });
-            }],
             properties: ['Property', function(Property) {
                 return Property.query().$promise.then(function(data) {
                     return data;
@@ -146,7 +140,7 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
         controller: 'SearchCtrl',
         resolve: {
             options: ['$http', function($http) {
-                return $http.get('/search/options').then(function(response) {
+                return $http.get('/api/search/options').then(function(response) {
                     return response.data;
                 });
             }],
@@ -202,8 +196,8 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
         templateUrl: 'views/favorites/favorites.html',
         controller: 'FavoriteCtrl',
         resolve: {
-            favorites: ['Favorite', function(Favorite) {
-                return Favorite.query().$promise.then(function(data) {
+            favorites: ['Search', function(Search) {
+                return Search.fetchFavorites().$promise.then(function(data) {
                     return data;
                 });
             }]
@@ -268,7 +262,7 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
                 });
             }],
             terms: ['$http', function($http) {
-                return $http.get('/content/Terms and Conditions').then(function(response) {
+                return $http.get('/api/content/Terms and Conditions').then(function(response) {
                     return response.data;
                 });
             }]

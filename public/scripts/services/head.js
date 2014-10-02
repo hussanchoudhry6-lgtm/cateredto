@@ -19,7 +19,7 @@ function()
             ogUrl: window.location.href,
             ogImage: '',
         }
-    }
+    };
 
     obj.set({});
 

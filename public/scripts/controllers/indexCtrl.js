@@ -27,7 +27,15 @@ function($scope,       Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
     $scope.isHome = false;
     $scope.navCollapsed = true;
     $scope.currentUrl = $location.absUrl();
+    $scope.backToResults = 'villas';
 
+    var backToResultsStates = [
+        'home',
+        'villas',
+        'villas.map',
+        'favorites',
+        'specials.detail'
+    ];
 
 
     Page.query().$promise.then(function(data)
@@ -55,6 +63,11 @@ function($scope,       Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
             $scope.details.checkout = $scope.search.args.checkout;
             $scope.details.intAdults = $scope.search.args.adults;
             $scope.details.intChildren = $scope.search.args.children;
+        }
+
+        if (backToResultsStates.indexOf(toState.name) != -1) {
+            $scope.search.results.backState = toState.name == 'home' ? 'villas' : toState.name;
+            $scope.search.results.backStateParams = toParams;
         }
     });
 

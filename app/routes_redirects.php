@@ -194,7 +194,7 @@ $redirects = [
 ];
 
 foreach ($redirects as $old => $new) {
-    Route::get($old, function()
+    Route::get($old, function() use ($hash, $new)
     {
         return Redirect::to($hash . $new, 301);
     });

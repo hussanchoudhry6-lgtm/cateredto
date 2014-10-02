@@ -97,6 +97,7 @@ class PropertyController extends ResourceController
         $this->filterOccupants($query, $input);
         $this->filterAmenities($query, $input);
         $this->filterAvailability($query, $input);
+        $this->filterFavorites($query, $input);
         $this->applySort($query, $input);
     }
 
@@ -156,6 +157,13 @@ class PropertyController extends ResourceController
             }
 
             $query->available($input['checkin'], $input['checkout']);
+        }
+    }
+
+    protected function filterFavorites($query, $input)
+    {
+        if (!empty($input['favorites'])) {
+            $query->has('favorite');
         }
     }
 
