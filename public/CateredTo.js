@@ -337,7 +337,7 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
         controller: 'BlogCtrl',
         resolve: {
             categories: ['$http', function($http) {
-                return $http.get('/categories').then(function(response) {
+                return $http.get('/api/categories').then(function(response) {
                     return response.data;
                 });
             }]
@@ -374,7 +374,7 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
             }],
             count: ['$http', '$stateParams', function($http, $stateParams) {
                 var args = {count: true, page: $stateParams.page, category: $stateParams.category, search: $stateParams.search};
-                return $http({url: '/posts', params: args}).then(function(response) {
+                return $http({url: '/api/posts', params: args}).then(function(response) {
                     return response.data;
                 });
             }]
@@ -414,12 +414,6 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
                     return data;
                 });
             }],
-            images: ['$http', function($http) {
-                return $http.get('/villa-images?n=3').then(function(response)
-                {
-                    return response.data;
-                });
-            }],
             properties: ['Property', function(Property) {
                 return Property.query().$promise.then(function(data) {
                     return data;
@@ -435,7 +429,7 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
         controller: 'SearchCtrl',
         resolve: {
             options: ['$http', function($http) {
-                return $http.get('/search/options').then(function(response) {
+                return $http.get('/api/search/options').then(function(response) {
                     return response.data;
                 });
             }],
@@ -491,8 +485,8 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
         templateUrl: 'views/favorites/favorites.html',
         controller: 'FavoriteCtrl',
         resolve: {
-            favorites: ['Favorite', function(Favorite) {
-                return Favorite.query().$promise.then(function(data) {
+            favorites: ['Search', function(Search) {
+                return Search.fetchFavorites().$promise.then(function(data) {
                     return data;
                 });
             }]
@@ -557,7 +551,7 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
                 });
             }],
             terms: ['$http', function($http) {
-                return $http.get('/content/Terms and Conditions').then(function(response) {
+                return $http.get('/api/content/Terms and Conditions').then(function(response) {
                     return response.data;
                 });
             }]
@@ -832,7 +826,7 @@ function($scope,   $http,   $location)
 
         $scope.form[captcha.name] = captcha.value;
 
-        $http.post('/contact', $scope.form)
+        $http.post('/api/contact', $scope.form)
         .success(function()
         {
             $scope.sent = true;
@@ -851,7 +845,7 @@ function($scope,   $http,   $location)
             }
         },
         // use init callback to get captcha object
-        init: function ( captcha ) { 
+        init: function ( captcha ) {
             $scope.captcha = captcha;
         }
     };
@@ -865,6 +859,7 @@ angular.module('cateredTo')
 function($scope,   favorites,   $modal,   $http,   $q)
 {
     $scope.favorites = favorites;
+    $scope.search.results.list = favorites;
     $scope.selected = {};
 
     $scope.head.set({
@@ -895,7 +890,7 @@ function($scope,   favorites,   $modal,   $http,   $q)
                 shareUrl: ['$http', function($http)
                 {
                     return $http({
-                        url: '/favorites-url',
+                        url: '/api/favorites-url',
                         method: 'post',
                         params: {selection: Object.keys($scope.selected).join(',')}
                     })
@@ -926,7 +921,7 @@ function($scope,   $modalInstance,   $http,   shareUrl,   $timeout)
 
     $scope.send = function()
     {
-        $http.post("/favorites-send", $scope.email)
+        $http.post("/api/favorites-send", $scope.email)
         .success(function()
         {
             $modalInstance.dismiss('done');
@@ -987,7 +982,15 @@ function($scope,       Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
     $scope.isHome = false;
     $scope.navCollapsed = true;
     $scope.currentUrl = $location.absUrl();
+    $scope.backToResults = 'villas';
 
+    var backToResultsStates = [
+        'home',
+        'villas',
+        'villas.map',
+        'favorites',
+        'specials.detail'
+    ];
 
 
     Page.query().$promise.then(function(data)
@@ -1015,6 +1018,11 @@ function($scope,       Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
             $scope.details.checkout = $scope.search.args.checkout;
             $scope.details.intAdults = $scope.search.args.adults;
             $scope.details.intChildren = $scope.search.args.children;
+        }
+
+        if (backToResultsStates.indexOf(toState.name) != -1) {
+            $scope.search.results.backState = toState.name == 'home' ? 'villas' : toState.name;
+            $scope.search.results.backStateParams = toParams;
         }
     });
 
@@ -1198,7 +1206,8 @@ function($scope,   $state,   options,   Search,   properties) {
         mapState(state);
     }
 
-    function mapState (state, init) {
+    function mapState (state, init)
+    {
         if (!state) {
             $scope.mapToggle = 'Show';
             if (!init) $state.go('villas');
@@ -1234,7 +1243,7 @@ function($scope,   $http,   Details,   villaName,   $filter,   $modalInstance)
 
     $scope.sendEmail = function ()
     {
-        $http.post('/inquiry', $scope.form)
+        $http.post('/api/inquiry', $scope.form)
         .success(function()
         {
             $modalInstance.close('done');
@@ -1253,7 +1262,7 @@ function($scope,   specials,   properties)
     var indexedProperties = indexList(properties);
 
     $scope.specials = specials;
-    $scope.search.results.list = properties;
+    $scope.allProperties = properties;
     $scope.selected = {
         special: null
     }
@@ -1293,8 +1302,8 @@ function($scope,   slug,   $state)
 {
     $scope.special = findSpecial($scope.specials, slug);
     $scope.details.strPromotionCode = $scope.special.coupon;
-    $scope.properties = $scope.special.all_properties ?
-            $scope.search.results.list
+    $scope.search.results.list = $scope.special.all_properties ?
+            $scope.allProperties
             : lookupProperties($scope.special);
 
     $scope.head.set({
@@ -2209,21 +2218,9 @@ function($resource) {
 angular.module('cateredTo')
 .factory('Property', ['restfulResource', function($resource) {
     var model = $resource(
-        '/properties/:id',
+        '/api/properties/:id',
         {id: '@strId'}
     );
-
-    model.prototype.templateUrl = 'views/search/mapWindow.html';
-
-    model.prototype.onClicked = function()
-    {
-        this.showWindow = true;
-    }
-
-    model.prototype.closeClick = function()
-    {
-        this.showWindow = false;
-    }
 
     return model;
 }]);
@@ -2231,17 +2228,17 @@ angular.module('cateredTo')
 angular.module('cateredTo')
 .factory('Booking', ['restfulResource', function($resource) {
     return $resource(
-        '/bookings/:id',
+        '/api/bookings/:id',
         {id: '@id'},
         {
             requote: {
                 method: 'PUT',
-                url: 'bookings/:id/requote',
+                url: '/api/bookings/:id/requote',
                 isArray: false
             },
             finalize: {
                 method: 'PUT',
-                url: 'bookings/:id/finalize',
+                url: '/api/bookings/:id/finalize',
                 isArray: false
             }
         }
@@ -2251,7 +2248,7 @@ angular.module('cateredTo')
 angular.module('cateredTo')
 .factory('Special', ['restfulResource', function($resource) {
     return $resource(
-        '/specials/:id',
+        '/api/specials/:id',
         {id: '@id'}
     );
 }]);
@@ -2259,7 +2256,7 @@ angular.module('cateredTo')
 angular.module('cateredTo')
 .factory('Favorite', ['restfulResource', function($resource) {
     return $resource(
-        '/favorites/:id',
+        '/api/favorites/:id',
         {id: '@id'}
     );
 }]);
@@ -2267,12 +2264,12 @@ angular.module('cateredTo')
 angular.module('cateredTo')
 .factory('Post', ['restfulResource', function($resource) {
     return $resource(
-        '/posts/:id',
+        '/api/posts/:id',
         {id: '@id'},
         {
             firstSticky: {
                 method: 'GET',
-                url: 'post-first',
+                url: '/api/post-first',
                 isArray: false
             },
         }
@@ -2282,7 +2279,7 @@ angular.module('cateredTo')
 angular.module('cateredTo')
 .factory('Page', ['restfulResource', function($resource) {
     return $resource(
-        '/pages/:id',
+        '/api/pages/:id',
         {id: '@id'}
     );
 }]);
@@ -2290,7 +2287,7 @@ angular.module('cateredTo')
 angular.module('cateredTo')
 .factory('Review', ['restfulResource', function($resource) {
     return $resource(
-        '/reviews/:id',
+        '/api/reviews/:id',
         {id: '@id'}
     );
 }]);
@@ -2679,7 +2676,7 @@ function()
             ogUrl: window.location.href,
             ogImage: '',
         }
-    }
+    };
 
     obj.set({});
 
@@ -2721,7 +2718,8 @@ function($modal,   $timeout)
             //                                  ms     s    m    h   d
             if (!lastTime || lastTime < now - (1000 * 60 * 60 * 24 * 7)) {
                 // Delay for 30sec on first visit
-                $timeout( this.popup ,30000);
+                lastTime = true;
+                $timeout(this.popup, 30000);
             }
         },
         popup: function()
@@ -2781,7 +2779,10 @@ function(Property,   $filter,   $state)
         ],
         results: {
             list: [],
-            prev: function(villa, dontRetry) {
+            backState: 'villas',
+            backStateParams: {},
+            prev: function(villa, dontRetry)
+            {
                 // If the list was never populated, try populating it once
                 if (this.list.length == 0 && !dontRetry) {
                     search.updateResults(function()
@@ -2800,7 +2801,8 @@ function(Property,   $filter,   $state)
 
                 $state.go($state.current.name, {slug: this.list[idx].slug});;
             },
-            next: function(villa, dontRetry) {
+            next: function(villa, dontRetry)
+            {
                 // If the list was never populated, try populating it once
                 if (this.list.length == 0 && !dontRetry) {
                     search.updateResults(function()
@@ -2819,7 +2821,8 @@ function(Property,   $filter,   $state)
 
                 $state.go($state.current.name, {slug: this.list[idx].slug});;
             },
-            getIndex: function(villa) {
+            getIndex: function(villa)
+            {
                 for (var idx = 0; idx < this.list.length; idx++) {
                     if (this.list[idx].strPropId == villa.strPropId) {
                         return idx;
@@ -2827,6 +2830,10 @@ function(Property,   $filter,   $state)
                 }
 
                 throw 'Villa not found in results list';
+            },
+            backToList: function()
+            {
+                $state.go(this.backState, this.backStateParams);
             }
         },
         open: function($event, name)
@@ -2881,16 +2888,32 @@ function(Property,   $filter,   $state)
 
             return Property.query(args);
         },
+        fetchFavorites: function()
+        {
+            var args = {
+                favorites: true,
+            };
+
+            if (this.args.sort) {
+                args.sort = this.args.sort.field + ' ' + this.args.sortDirection;
+            }
+
+            return Property.query(args);
+        },
+        updateFavorites: function()
+        {
+            this.fetchFavorites().$promise.then(function(data) {
+                search.results.list = data;
+            });
+        },
         sortBy: function(sort)
         {
             this.args.sort = sort;
             this.isopen.sort = false;
-            this.updateResults();
         },
         flipSortDirection: function()
         {
             this.args.sortDirection = this.args.sortDirection == 'asc' ? 'desc' : 'asc';
-            this.updateResults();
         },
         searchOrGo: function()
         {
@@ -2910,11 +2933,11 @@ function(Property,   $filter,   $state)
         clear: function()
         {
             this.args = angular.copy(this._argsDefault);
+            this.args.sort = search.sortable[0];
         }
     }
 
     search.clear();
-    search.args.sort = search.sortable[0];
 
     return search;
 }]);
@@ -3080,7 +3103,7 @@ function($window,   $q)
 
     $window.initMap = function () {
         deferred.resolve();
-    }
+    };
 
     loadScript();
 
@@ -3172,8 +3195,7 @@ function(loadGoogleMapAPI)
                     updateMarkers(scope.map, models, scope.makeInfoWindows);
                 });
             }
-
-        }
+        };
 
         // Loads google map script
         loadGoogleMapAPI.then(function()
@@ -3191,7 +3213,6 @@ function(loadGoogleMapAPI)
 
     function buildInfoWindowHtml(model)
     {
-        console.log(model);
         return '<div class="thumbnail-villa">' +
             '<a href="#!/' + model.slug + '"><img class="thumbnail" src="' + model.first_pic.thumbURL + '" has-special="' + model.specials_count + '"></a>' +
             '<h3>' +
