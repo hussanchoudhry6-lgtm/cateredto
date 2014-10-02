@@ -12,10 +12,13 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         $scope.cycle.play();
     }
 
+    var metaDesc = villa.strDesc.substr(0, 160);
+    metaDesc = metaDesc.substr(0, metaDesc.lastIndexOf(' '));
+
     $scope.head.set({
-        title: 'Catered To - ' + villa.strName,
-        description: villa.strDesc,
-        ogImage: villa.pictures[0].strURL
+        title: villa.strName + ' | Catered To',
+        description: metaDesc,
+        ogImage: window.location.protocol + '//' + window.location.host + villa.pictures[0].largeURL
     });
 
     $scope.villa = villa;

@@ -22,7 +22,7 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
 
 
     $scope.head.set({
-        title: 'Catered To - Booking'
+        title: 'Booking | Catered To'
     });
 
     var steps = {

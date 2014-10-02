@@ -590,7 +590,7 @@ function($scope,   categories,   $state)
     };
 
     $scope.head.set({
-        title: 'Catered To - Blog'
+        title: 'Blog | Catered To'
     });
 
     $scope.searchBlog = function()
@@ -635,7 +635,7 @@ function($scope,   post,   recent,   $sce,   $http)
     }
 
     $scope.head.set({
-        title: 'Catered To - ' + post.title,
+        title: post.title + ' | Catered To',
         description: post.meta_description,
         keywords: post.meta_keywords,
         ogImage: post.links.image
@@ -665,7 +665,7 @@ function($scope,   posts,   $sce,   count)
     $scope.count = parseInt(count);
 
     $scope.head.set({
-        title: 'Catered To - Blog'
+        title: 'Blog | Catered To'
     });
 
 
@@ -710,7 +710,7 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
 
 
     $scope.head.set({
-        title: 'Catered To - Booking'
+        title: 'Booking | Catered To'
     });
 
     var steps = {
@@ -863,7 +863,7 @@ function($scope,   favorites,   $modal,   $http,   $q)
     $scope.selected = {};
 
     $scope.head.set({
-        title: 'Catered To - Favorites'
+        title: 'Favorites | Catered To'
     });
 
     $scope.isSelected = function(fav)
@@ -1148,7 +1148,7 @@ function($scope,   $sce,   properties,   page,   images,   $rootScope)
     $scope.images = images;
 
     $scope.head.set({
-        title: 'Catered To - ' + page.name
+        title: page.name + ' | Catered To'
     });
 
     $scope.selected = {
@@ -1196,7 +1196,7 @@ function($scope,   $state,   options,   Search,   properties) {
     $scope.options = options;
 
     $scope.head.set({
-        title: 'Catered To - Search'
+        title: 'Search | Catered To'
     });
 
 
@@ -1268,7 +1268,7 @@ function($scope,   specials,   properties)
     }
 
     $scope.head.set({
-        title: 'Catered To - Specials'
+        title: 'Specials | Catered To'
     });
 
 
@@ -1307,7 +1307,7 @@ function($scope,   slug,   $state)
             : lookupProperties($scope.special);
 
     $scope.head.set({
-        title: 'Catered To - Specials'
+        title: 'Specials | Catered To'
     });
 
     function findSpecial(specials, slug)
@@ -1347,10 +1347,13 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         $scope.cycle.play();
     }
 
+    var metaDesc = villa.strDesc.substr(0, 160);
+    metaDesc = metaDesc.substr(0, metaDesc.lastIndexOf(' '));
+
     $scope.head.set({
-        title: 'Catered To - ' + villa.strName,
-        description: villa.strDesc,
-        ogImage: villa.pictures[0].strURL
+        title: villa.strName + ' | Catered To',
+        description: metaDesc,
+        ogImage: villa.pictures[0].largeURL
     });
 
     $scope.villa = villa;
@@ -2672,9 +2675,9 @@ function()
         _default: {
             title: 'Catered To Vaction Homes',
             description: 'Holiday rental villas on the Caribbean island of St. John',
-            keywords: 'St. John, Caribbean, Virgin Islands, British Virgin Islands, Holiday, Rent, Rental, Villa, Villas, Vacation, Island, Sun, Sea, Beach, Sand, Turquoise, Water',
+            keywords: 'St. John, Caribbean, Virgin Islands, British Virgin Islands, Holiday, Rent, Rental, Villa, Villas, Vacation, Vaction Rental, Villa Rental, Holiday Rental, Island, Sun, Sea, Beach, Sand, Turquoise, Water',
             ogUrl: window.location.href,
-            ogImage: '',
+            ogImage: window.location.host + '/images/cateredto_logo.png'
         }
     };
 

@@ -11,7 +11,7 @@ function($scope,   favorites,   $modal,   $http,   $q)
     $scope.selected = {};
 
     $scope.head.set({
-        title: 'Catered To - Favorites'
+        title: 'Favorites | Catered To'
     });
 
     $scope.isSelected = function(fav)

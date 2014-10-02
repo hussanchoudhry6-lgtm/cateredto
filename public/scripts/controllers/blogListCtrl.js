@@ -10,7 +10,7 @@ function($scope,   posts,   $sce,   count)
     $scope.count = parseInt(count);
 
     $scope.head.set({
-        title: 'Catered To - Blog'
+        title: 'Blog | Catered To'
     });
 
 

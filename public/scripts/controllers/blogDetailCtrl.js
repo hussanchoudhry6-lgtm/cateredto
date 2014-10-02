@@ -14,7 +14,7 @@ function($scope,   post,   recent,   $sce,   $http)
     }
 
     $scope.head.set({
-        title: 'Catered To - ' + post.title,
+        title: post.title + ' | Catered To',
         description: post.meta_description,
         keywords: post.meta_keywords,
         ogImage: post.links.image

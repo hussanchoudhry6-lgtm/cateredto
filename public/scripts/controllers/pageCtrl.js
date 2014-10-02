@@ -12,7 +12,7 @@ function($scope,   $sce,   properties,   page,   images,   $rootScope)
     $scope.images = images;
 
     $scope.head.set({
-        title: 'Catered To - ' + page.name
+        title: page.name + ' | Catered To'
     });
 
     $scope.selected = {
