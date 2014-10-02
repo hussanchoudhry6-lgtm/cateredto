@@ -117,7 +117,7 @@
 
         <!-- EVERYTHING -->
         <script type="text/javascript" src="vendor.min.js"></script>
-        <script type="text/javascript" src="CateredTo.js"></script>
+        <script type="text/javascript" src="CateredTo.min.js"></script>
 
         <script type="text/javascript">
             angular.module('cateredTo').factory('StartupInfo', function() { return [[ json_encode($startupInfo) ]]; });
