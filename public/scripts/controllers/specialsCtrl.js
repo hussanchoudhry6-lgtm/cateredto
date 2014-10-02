@@ -12,7 +12,7 @@ function($scope,   specials,   properties)
     $scope.allProperties = properties;
     $scope.selected = {
         special: null
-    }
+    };
 
     $scope.head.set({
         title: 'Specials | Catered To'
@@ -26,7 +26,7 @@ function($scope,   specials,   properties)
         }
 
         return null;
-    }
+    };
 
     function indexList(list)
     {

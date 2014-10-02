@@ -42,7 +42,7 @@ function(Property,   $filter,   $state)
             prev: function(villa, dontRetry)
             {
                 // If the list was never populated, try populating it once
-                if (this.list.length == 0 && !dontRetry) {
+                if (this.list.length === 0 && !dontRetry) {
                     search.updateResults(function()
                     {
                         search.results.prev(villa, true);
@@ -57,12 +57,12 @@ function(Property,   $filter,   $state)
                     idx = this.list.length - 1;
                 }
 
-                $state.go($state.current.name, {slug: this.list[idx].slug});;
+                $state.go($state.current.name, {slug: this.list[idx].slug});
             },
             next: function(villa, dontRetry)
             {
                 // If the list was never populated, try populating it once
-                if (this.list.length == 0 && !dontRetry) {
+                if (this.list.length === 0 && !dontRetry) {
                     search.updateResults(function()
                     {
                         search.results.next(villa, true);
@@ -77,7 +77,7 @@ function(Property,   $filter,   $state)
                     idx = 0;
                 }
 
-                $state.go($state.current.name, {slug: this.list[idx].slug});;
+                $state.go($state.current.name, {slug: this.list[idx].slug});
             },
             getIndex: function(villa)
             {
@@ -121,7 +121,7 @@ function(Property,   $filter,   $state)
 
             var amenities = [];
             for (var am in args.amenities) {
-                if (args.amenities[am] == true) {
+                if (args.amenities[am] === true) {
                     amenities.push(am);
                 }
             }
@@ -193,7 +193,7 @@ function(Property,   $filter,   $state)
             this.args = angular.copy(this._argsDefault);
             this.args.sort = search.sortable[0];
         }
-    }
+    };
 
     search.clear();
 

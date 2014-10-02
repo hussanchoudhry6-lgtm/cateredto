@@ -36,13 +36,13 @@ function($timeout)
 
             input.bind('blur', check);
 
-            function check () {
-                if (input[0] && input[0].value == '') {
+            function check() {
+                if (input[0] && input[0].value === '') {
                     placehold();
                 } else {
                     unplacehold();
                 }
-            };
+            }
 
             $timeout(function()
             {

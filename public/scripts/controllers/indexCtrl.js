@@ -7,7 +7,7 @@ angular.module('cateredTo')
         '$window', '$timeout', 'Head', 'Details', 'MailingList', 'StartupInfo', 'CookieStrip',
         '$location',
 
-function($scope,       Loading,   Alert,   ErrorHandler,   $modal,   Search,   Page,
+function($scope,       Loading,   alertModal,   ErrorHandler,   $modal,   Search,   Page,
          $window,   $timeout,   Head,   Details,   MailingList,   StartupInfo,   CookieStrip,
          $location)
 {
@@ -74,12 +74,14 @@ function($scope,       Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
     $scope.$on('$stateChangeError',
     function(event, toState, toParams, fromState, fromParams, error)
     {
-        Alert(error);
+        if (window.console) {
+            window.console.log('State change error', toState, toParams, fromState, fromParams, error);
+        }
     });
 
     $scope.$on('alert', function(event, msg)
     {
-        Alert(msg);
+        alertModal(msg);
     });
 
     $scope.$on('validation', function(event, messages)
@@ -102,7 +104,7 @@ function($scope,       Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
         if (!timeout) {
             timeout = checkLastResize();
         }
-    }
+    };
 
     function calcIsMobile()
     {
@@ -120,13 +122,13 @@ function($scope,       Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
             } else {
                 timeout = checkLastResize();
             }
-        }, 150)
+        }, 150);
     }
 
     function getWindowWidth()
     {
         if (window.innerWidth) {
-            return self.innerWidth;
+            return window.innerWidth;
         }
         else if (document.documentElement && document.documentElement.clientHeight) {
             return document.documentElement.clientWidth;

@@ -18,12 +18,12 @@ function($scope,   $timeout,   $interval)
     $scope.canNext = function()
     {
         return $scope.offset < slides.length - $scope.nSlides;
-    }
+    };
 
     $scope.canPrevious = function()
     {
         return $scope.offset > 0;
-    }
+    };
 
     $scope.next = function(num)
     {
@@ -34,7 +34,7 @@ function($scope,   $timeout,   $interval)
 
         $scope.offset += num;
         capOffset();
-    }
+    };
 
     $scope.previous = function(num)
     {
@@ -47,29 +47,29 @@ function($scope,   $timeout,   $interval)
         if (!$scope.canPrevious()) {
             $scope.offset = 0;
         }
-    }
+    };
 
     this.feedStyle = function(index)
     {
         return {
             left: (index * $scope.percent - $scope.offset * $scope.percent) + '%',
             width: ($scope.percent) + '%'
-        }
-    }
+        };
+    };
 
     this.addSlide = function(slide, element)
     {
         slide.$element = element;
         slides.push(slide);
-    }
+    };
 
     this.removeSlide = function(slide)
     {
         var index = slides.indexOf(slide);
         slides.splice(index, 1);
-    }
+    };
 
-    this.slidesLength = function() { return slides.length; }
+    this.slidesLength = function() { return slides.length; };
 
     function capOffset()
     {
@@ -109,12 +109,12 @@ function($scope,   $timeout,   $interval)
         if (!interval && $scope.interval) {
             interval = $interval(cycle, $scope.interval);
         }
-    }
+    };
 
     $scope.pause = function()
     {
         paused = true;
-    }
+    };
 
     $scope.stop = function()
     {
@@ -122,7 +122,7 @@ function($scope,   $timeout,   $interval)
             $interval.cancel(interval);
             interval = null;
         }
-    }
+    };
 
     $scope.$watch('nSlides', function()
     {
@@ -178,17 +178,17 @@ angular.module('cateredTo')
         link: link,
         controller: 'feedCtrl',
         template:
-  '<div class="feed-component">'
-+ '    <div class="left-nav" ng-click="stop(); previous()" ng-class="{disabled: !canPrevious()}">'
-+ '        <a class="icon-previous-arrow"></a></div>'
-+ '    <div class="right-nav" ng-click="stop(); next()" ng-class="{disabled: !canNext()}">'
-+ '        <a class="icon-next-arrow"></a></div>'
+'<div class="feed-component">'  +
+    '<div class="left-nav" ng-click="stop(); previous()" ng-class="{disabled: !canPrevious()}">' +
+        '<a class="icon-previous-arrow"></a></div>' +
+    '<div class="right-nav" ng-click="stop(); next()" ng-class="{disabled: !canNext()}">' +
+        '<a class="icon-next-arrow"></a></div>' +
 
-+ '    <div class="feed-items-container">'
-+ '        <div ng-transclude>'
-+ '    </div>'
-+ '</div>'
-    }
+    '<div class="feed-items-container">' +
+        '<div ng-transclude>' +
+    '</div>' +
+'</div>'
+    };
 });
 
 angular.module('cateredTo')
@@ -209,9 +209,9 @@ angular.module('cateredTo')
             });
         },
         template:
-  '<div class="feed-item" ng-style="feedStyle($index)">'
-+ '    <div ng-transclude>'
-+ '</div>'
+'<div class="feed-item" ng-style="feedStyle($index)">' +
+    '<div ng-transclude>' +
+'</div>'
     };
 });
 

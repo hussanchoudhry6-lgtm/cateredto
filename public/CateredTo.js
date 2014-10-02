@@ -600,7 +600,7 @@ function($scope,   categories,   $state)
             category: $scope.blog.category,
             page: $scope.blog.page
         });
-    }
+    };
 
     $scope.setCategory = function(slug)
     {
@@ -610,13 +610,13 @@ function($scope,   categories,   $state)
             $scope.blog.category = slug;
         }
         $scope.searchBlog();
-    }
+    };
 
     $scope.setPage = function(page)
     {
         $scope.blog.page = page;
         $scope.searchBlog();
-    }
+    };
 
 }]);
 ;'use strict';
@@ -632,7 +632,7 @@ function($scope,   post,   recent,   $sce,   $http)
     $scope.post.trustedHtml = $sce.trustAsHtml(post.content);
     $scope.imageGallery = {
         source: post.image_gallery ? post.image_gallery[0] : null
-    }
+    };
 
     $scope.head.set({
         title: post.title + ' | Catered To',
@@ -765,7 +765,7 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
     $scope.requote = function()
     {
         $scope.booking.$requote();
-    }
+    };
 
     $scope.stepName = function()
     {
@@ -793,15 +793,15 @@ function( $scope )
         init: function ( captcha ) {
             $scope.captcha = captcha;
         }
-    }
+    };
 }]);
 ;'use strict';
 
 angular.module('cateredTo')
 .controller('ContactCtrl', [
 
-        '$scope', '$http', '$location',
-function($scope,   $http,   $location)
+        '$scope', '$http', '$location', 'Alert',
+function($scope,   $http,   $location,   alertModal)
 {
     $scope.sent = false;
     $scope.form = {
@@ -812,6 +812,11 @@ function($scope,   $http,   $location)
         captcha: null
     };
 
+    $scope.head.set({
+        title: 'Contact Us | Catered To',
+        description: 'Inquire about our holiday villas on St. John, USVI.'
+    });
+
     $scope.sendEmail = function ()
     {
         // if !isVisualCaptchaFilled
@@ -820,9 +825,9 @@ function($scope,   $http,   $location)
 
         var captcha = $scope.captcha.getCaptchaData();
         if ( !captcha.valid ) {
-            alert('error');
+            alertModal('Please perform the captcha below.');
             return;
-        };
+        }
 
         $scope.form[captcha.name] = captcha.value;
 
@@ -831,7 +836,7 @@ function($scope,   $http,   $location)
         {
             $scope.sent = true;
         });
-    }
+    };
 
     $scope.captchaOptions = {
         imgPath: '/images/captcha/',
@@ -863,13 +868,14 @@ function($scope,   favorites,   $modal,   $http,   $q)
     $scope.selected = {};
 
     $scope.head.set({
-        title: 'Favorites | Catered To'
+        title: 'Favorites | Catered To',
+        description: 'My favorite holiday villas on St. John, USVI.'
     });
 
     $scope.isSelected = function(fav)
     {
-        return $scope.selected[fav.id] != undefined;
-    }
+        return $scope.selected[fav.id] !== undefined;
+    };
 
     $scope.toggleSelected = function(fav)
     {
@@ -878,7 +884,7 @@ function($scope,   favorites,   $modal,   $http,   $q)
         } else {
             $scope.selected[fav.id] = true;
         }
-    }
+    };
 
     $scope.shareFavorites = function()
     {
@@ -901,7 +907,7 @@ function($scope,   favorites,   $modal,   $http,   $q)
                 }]
             }
         });
-    }
+    };
 }]);
 
 
@@ -937,7 +943,7 @@ function($scope,   $modalInstance,   $http,   shareUrl,   $timeout)
         addthis.toolbox('#favorite_share_toolbox', null, {
             url: shareUrl
         });
-    }
+    };
 }]);
 ;'use strict';
 
@@ -951,7 +957,9 @@ function($scope,   properties,   posts,   reviews)
     $scope.posts = posts;
     $scope.reviews = reviews;
 
-    $scope.head.set({});
+    $scope.head.set({
+        description: 'Holiday rental villas on the Caribbean island of St. John'
+    });
 }]);
 ;'use strict';
 
@@ -962,7 +970,7 @@ angular.module('cateredTo')
         '$window', '$timeout', 'Head', 'Details', 'MailingList', 'StartupInfo', 'CookieStrip',
         '$location',
 
-function($scope,       Loading,   Alert,   ErrorHandler,   $modal,   Search,   Page,
+function($scope,       Loading,   alertModal,   ErrorHandler,   $modal,   Search,   Page,
          $window,   $timeout,   Head,   Details,   MailingList,   StartupInfo,   CookieStrip,
          $location)
 {
@@ -1029,12 +1037,14 @@ function($scope,       Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
     $scope.$on('$stateChangeError',
     function(event, toState, toParams, fromState, fromParams, error)
     {
-        Alert(error);
+        if (window.console) {
+            window.console.log('State change error', toState, toParams, fromState, fromParams, error);
+        }
     });
 
     $scope.$on('alert', function(event, msg)
     {
-        Alert(msg);
+        alertModal(msg);
     });
 
     $scope.$on('validation', function(event, messages)
@@ -1057,7 +1067,7 @@ function($scope,       Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
         if (!timeout) {
             timeout = checkLastResize();
         }
-    }
+    };
 
     function calcIsMobile()
     {
@@ -1075,13 +1085,13 @@ function($scope,       Loading,   Alert,   ErrorHandler,   $modal,   Search,   P
             } else {
                 timeout = checkLastResize();
             }
-        }, 150)
+        }, 150);
     }
 
     function getWindowWidth()
     {
         if (window.innerWidth) {
-            return self.innerWidth;
+            return window.innerWidth;
         }
         else if (document.documentElement && document.documentElement.clientHeight) {
             return document.documentElement.clientWidth;
@@ -1148,7 +1158,8 @@ function($scope,   $sce,   properties,   page,   images,   $rootScope)
     $scope.images = images;
 
     $scope.head.set({
-        title: page.name + ' | Catered To'
+        title: page.name + ' | Catered To',
+        description: page.content
     });
 
     $scope.selected = {
@@ -1159,8 +1170,8 @@ function($scope,   $sce,   properties,   page,   images,   $rootScope)
     {
         return {
             left: (index * 25 - $scope.selected.offset * 25) + '%'
-        }
-    }
+        };
+    };
 
     $scope.next = function()
     {
@@ -1168,7 +1179,7 @@ function($scope,   $sce,   properties,   page,   images,   $rootScope)
         if ($scope.selected.offset >= $scope.properties.length) {
             $scope.selected.offset = $scope.properties.length - 1;
         }
-    }
+    };
 
     $scope.previous = function()
     {
@@ -1176,7 +1187,7 @@ function($scope,   $sce,   properties,   page,   images,   $rootScope)
         if ($scope.selected.offset < 0) {
             $scope.selected.offset = 0;
         }
-    }
+    };
 }]);
 ;'use strict';
 
@@ -1204,7 +1215,7 @@ function($scope,   $state,   options,   Search,   properties) {
     {
         var state = ($state.current.name == 'villas') ;
         mapState(state);
-    }
+    };
 
     function mapState (state, init)
     {
@@ -1248,7 +1259,7 @@ function($scope,   $http,   Details,   villaName,   $filter,   $modalInstance)
         {
             $modalInstance.close('done');
         });
-    }
+    };
 
 }]);
 ;'use strict';
@@ -1265,7 +1276,7 @@ function($scope,   specials,   properties)
     $scope.allProperties = properties;
     $scope.selected = {
         special: null
-    }
+    };
 
     $scope.head.set({
         title: 'Specials | Catered To'
@@ -1279,7 +1290,7 @@ function($scope,   specials,   properties)
         }
 
         return null;
-    }
+    };
 
     function indexList(list)
     {
@@ -1307,7 +1318,8 @@ function($scope,   slug,   $state)
             : lookupProperties($scope.special);
 
     $scope.head.set({
-        title: 'Specials | Catered To'
+        title: $scope.special.title + ' | Catered To',
+        description: $scope.special.description
     });
 
     function findSpecial(specials, slug)
@@ -1347,13 +1359,10 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         $scope.cycle.play();
     }
 
-    var metaDesc = villa.strDesc.substr(0, 160);
-    metaDesc = metaDesc.substr(0, metaDesc.lastIndexOf(' '));
-
     $scope.head.set({
         title: villa.strName + ' | Catered To',
-        description: metaDesc,
-        ogImage: villa.pictures[0].largeURL
+        description: villa.strDesc,
+        ogImage: window.location.protocol + '//' + window.location.host + villa.pictures[0].largeURL
     });
 
     $scope.villa = villa;
@@ -1417,12 +1426,12 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
     $scope.canNextQuarter = function()
     {
         return $scope.monthOffset < maxOffset;
-    }
+    };
 
     $scope.canLastQuarter = function()
     {
         return $scope.monthOffset > 0;
-    }
+    };
 
     $scope.nextQuarter = function()
     {
@@ -1431,7 +1440,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
             $scope.months.splice(0, 3);
             $scope.months.push($scope.monthOffset + 3, $scope.monthOffset + 4, $scope.monthOffset + 5);
         }
-    }
+    };
 
     $scope.lastQuarter = function()
     {
@@ -1440,14 +1449,14 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
             $scope.months.splice(3, 3);
             $scope.months.splice(0, 0, $scope.monthOffset, $scope.monthOffset + 1, $scope.monthOffset + 2);
         }
-    }
+    };
 
     $scope.openFloorplan = function (argument) {
         var modalInstance = $modal.open({
             templateUrl: 'views/villa/floorplan.html',
             scope: $scope
         });
-    }
+    };
 
     $scope.openInquiryForm = function (argument) {
         var modalInstance = $modal.open({
@@ -1466,7 +1475,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         {
             $scope.inquirySent = true;
         });
-    }
+    };
 
     $scope.saveFavorite = function() {
         var favorite = new Favorite();
@@ -1475,7 +1484,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         {
             $scope.villa.favorite = favorite;
         });
-    }
+    };
 
     $scope.deleteFavorite = function() {
         var favorite = new Favorite($scope.villa.favorite);
@@ -1483,7 +1492,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         {
             $scope.villa.favorite = null;
         });
-    }
+    };
 
     $scope.getQuote = function()
     {
@@ -1502,7 +1511,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
                 $scope.booking = booking;
             }
         );
-    }
+    };
 
     $scope.bookNow = function()
     {
@@ -1514,12 +1523,12 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
                 $state.go('booking.details', {id: $scope.booking.id});
             });
         }
-    }
+    };
 
     $scope.strToDate = function(str)
     {
         return date_create(str);
-    }
+    };
 
     // Date stuff
     // @TODO refactor into a model
@@ -1593,12 +1602,12 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         var classes = {
             disabled: isOutOfRange(date),
             selected: isWithinSelection(date)
-        }
+        };
         if (cls) {
             classes[cls] = true;
         }
         return classes;
-    }
+    };
 
     function bookedType(date)
     {
@@ -1619,16 +1628,16 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
             var nxtBooking = booked[idx+1];
             if (nxtBooking) {
                 var nxtInDiff = dateCmp(date, date_create(nxtBooking.dtFromDate));
-                if (nxtInDiff == 0 && outDiff == 0) {
+                if (nxtInDiff === 0 && outDiff === 0) {
                     return 'checkinout';
                 }
             }
 
-            if (inDiff == 0) {
+            if (inDiff === 0) {
                 return 'checkin';
             }
 
-            if (outDiff == 0) {
+            if (outDiff === 0) {
                 return 'checkout';
             }
 
@@ -1644,7 +1653,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         }
 
         return bookedType(date) == 'reserved';
-    }
+    };
 
     function isWithinSelection(date)
     {
@@ -1652,15 +1661,15 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         if (!d.checkin) {
             return false;
         } else if (!d.checkout) {
-            return dateCmp(date, d.checkin) == 0;
+            return dateCmp(date, d.checkin) === 0;
         }
         return dateCmp(date, d.checkin) >= 0 && dateCmp(date, d.checkout) <= 0;
     }
 
     function isOutOfRange(date)
     {
-        return date < $scope.startupInfo.dMinStartDate
-                || date > $scope.startupInfo.dMaxStartDate;
+        return date < $scope.startupInfo.dMinStartDate ||
+                date > $scope.startupInfo.dMaxStartDate;
     }
 
     function daysBetween(checkin, checkout)
@@ -1706,7 +1715,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
     {
         var d = new Date();
         var parts = str.substr(0, 10).split('-');
-        d.setYear(parts[0]), d.setMonth(parts[1]), d.setDate(parts[2]);
+        d.setYear(parts[0]); d.setMonth(parts[1]); d.setDate(parts[2]);
 
         return d;
     }
@@ -1734,12 +1743,12 @@ function($scope,   $timeout,   $interval)
     $scope.canNext = function()
     {
         return $scope.offset < slides.length - $scope.nSlides;
-    }
+    };
 
     $scope.canPrevious = function()
     {
         return $scope.offset > 0;
-    }
+    };
 
     $scope.next = function(num)
     {
@@ -1750,7 +1759,7 @@ function($scope,   $timeout,   $interval)
 
         $scope.offset += num;
         capOffset();
-    }
+    };
 
     $scope.previous = function(num)
     {
@@ -1763,29 +1772,29 @@ function($scope,   $timeout,   $interval)
         if (!$scope.canPrevious()) {
             $scope.offset = 0;
         }
-    }
+    };
 
     this.feedStyle = function(index)
     {
         return {
             left: (index * $scope.percent - $scope.offset * $scope.percent) + '%',
             width: ($scope.percent) + '%'
-        }
-    }
+        };
+    };
 
     this.addSlide = function(slide, element)
     {
         slide.$element = element;
         slides.push(slide);
-    }
+    };
 
     this.removeSlide = function(slide)
     {
         var index = slides.indexOf(slide);
         slides.splice(index, 1);
-    }
+    };
 
-    this.slidesLength = function() { return slides.length; }
+    this.slidesLength = function() { return slides.length; };
 
     function capOffset()
     {
@@ -1825,12 +1834,12 @@ function($scope,   $timeout,   $interval)
         if (!interval && $scope.interval) {
             interval = $interval(cycle, $scope.interval);
         }
-    }
+    };
 
     $scope.pause = function()
     {
         paused = true;
-    }
+    };
 
     $scope.stop = function()
     {
@@ -1838,7 +1847,7 @@ function($scope,   $timeout,   $interval)
             $interval.cancel(interval);
             interval = null;
         }
-    }
+    };
 
     $scope.$watch('nSlides', function()
     {
@@ -1894,17 +1903,17 @@ angular.module('cateredTo')
         link: link,
         controller: 'feedCtrl',
         template:
-  '<div class="feed-component">'
-+ '    <div class="left-nav" ng-click="stop(); previous()" ng-class="{disabled: !canPrevious()}">'
-+ '        <a class="icon-previous-arrow"></a></div>'
-+ '    <div class="right-nav" ng-click="stop(); next()" ng-class="{disabled: !canNext()}">'
-+ '        <a class="icon-next-arrow"></a></div>'
+'<div class="feed-component">'  +
+    '<div class="left-nav" ng-click="stop(); previous()" ng-class="{disabled: !canPrevious()}">' +
+        '<a class="icon-previous-arrow"></a></div>' +
+    '<div class="right-nav" ng-click="stop(); next()" ng-class="{disabled: !canNext()}">' +
+        '<a class="icon-next-arrow"></a></div>' +
 
-+ '    <div class="feed-items-container">'
-+ '        <div ng-transclude>'
-+ '    </div>'
-+ '</div>'
-    }
+    '<div class="feed-items-container">' +
+        '<div ng-transclude>' +
+    '</div>' +
+'</div>'
+    };
 });
 
 angular.module('cateredTo')
@@ -1925,9 +1934,9 @@ angular.module('cateredTo')
             });
         },
         template:
-  '<div class="feed-item" ng-style="feedStyle($index)">'
-+ '    <div ng-transclude>'
-+ '</div>'
+'<div class="feed-item" ng-style="feedStyle($index)">' +
+    '<div ng-transclude>' +
+'</div>'
     };
 });
 
@@ -1970,7 +1979,7 @@ angular.module('cateredTo')
             for (var i = 0; i < $scope.days.length; i++) {
                 var obj = $scope.days[i];
 
-                obj.classes = obj.date ? $scope.classify()(obj.date) : {empty: true}
+                obj.classes = obj.date ? $scope.classify()(obj.date) : {empty: true};
             }
         });
     }
@@ -2013,7 +2022,7 @@ angular.module('cateredTo')
             return {
                 date: date,
                 classes: date ? scope.classify()(date) : {empty: true}
-            }
+            };
         }
     }
 
@@ -2023,19 +2032,19 @@ angular.module('cateredTo')
             ahead: '@',
             classify: '&'
         },
-        template: '<span class="monthpane">'
-                    + '<div class="month-header">'
-                        + '<span class="month-name">{{ first | date: \'MMMM\' }}</span>'
-                        + '<span class="year">{{ first | date: \'yyyy\' }}</span>'
-                    + '</div>'
-                    + '<div class="daypane">'
-                        + '<span class="day day-header" ng-repeat="dayName in daysOfWeek"><span class="txt">{{ dayName }}</span></span>'
-                        + '<span day ng-repeat="day in days" data="day"></span>'
-                    + '</div>'
-                + '</span>',
+        template: '<span class="monthpane">' +
+                    '<div class="month-header">' +
+                        '<span class="month-name">{{ first | date: \'MMMM\' }}</span>' +
+                        '<span class="year">{{ first | date: \'yyyy\' }}</span>' +
+                    '</div>' +
+                    '<div class="daypane">' +
+                        '<span class="day day-header" ng-repeat="dayName in daysOfWeek"><span class="txt">{{ dayName }}</span></span>' +
+                        '<span day ng-repeat="day in days" data="day"></span>' +
+                    '</div>' +
+                '</span>',
         link: link,
         controller: controller
-    }
+    };
 });
 
 angular.module('cateredTo')
@@ -2055,12 +2064,12 @@ angular.module('cateredTo')
         scope: {
             data: '='
         },
-        template: '<span class="day" ng-class="data.classes">'
-                    + '<div class="bg"></div>'
-                    + '<div class="txt">{{ data.date.getDate() }}</div>'
-                + '</span>',
+        template: '<span class="day" ng-class="data.classes">' +
+                    '<div class="bg"></div>' +
+                    '<div class="txt">{{ data.date.getDate() }}</div>' +
+                '</span>',
         link: link
-    }
+    };
 });
 
 ;'use strict';
@@ -2088,7 +2097,7 @@ function()
             } else {
                 angular.element(element).removeClass('fit-height');
             }
-        }
+        };
 
         scope.$on('window.resize', function()
         {
@@ -2104,7 +2113,7 @@ function()
                 'has-special': $scope.hasSpecial,
                 'selected': $scope.selected
             };
-        }
+        };
     }
     controller.$inject = ['$scope'];
 
@@ -2118,13 +2127,13 @@ function()
         replace: true,
         controller: controller,
         link: link,
-        template: '<span class="thumbnail" ng-class="classify()">'
-                    + '<a class="clipper">'
-                        + '<img ng-src="{{src}}"  />'
-                    + '</a>'
-                    + '<span ng-if="selectable" class="selectable"></span>'
-                + '</span>',
-    }
+        template: '<span class="thumbnail" ng-class="classify()">' +
+                    '<a class="clipper">' +
+                        '<img ng-src="{{src}}"  />' +
+                    '</a>' +
+                    '<span ng-if="selectable" class="selectable"></span>' +
+                '</span>',
+    };
 
 }]);
 ;angular.module('cateredTo')
@@ -2165,13 +2174,13 @@ function($timeout)
 
             input.bind('blur', check);
 
-            function check () {
-                if (input[0] && input[0].value == '') {
+            function check() {
+                if (input[0] && input[0].value === '') {
                     placehold();
                 } else {
                     unplacehold();
                 }
-            };
+            }
 
             $timeout(function()
             {
@@ -2365,7 +2374,7 @@ function($filter)
         {"a2": "AT", "name": "Austria"},
         {"a2": "AU", "name": "Australia"},
         {"a2": "AW", "name": "Aruba"},
-        {"a2": "AX", "name": "Åland Islands"},
+        {"a2": "AX", "name": "Aland Islands"},
         {"a2": "AZ", "name": "Azerbaijan"},
         {"a2": "BA", "name": "Bosnia and Herzegovina"},
         {"a2": "BB", "name": "Barbados"},
@@ -2671,13 +2680,18 @@ function()
             var head = angular.copy(this._default);
             angular.extend(head, obj);
             angular.extend(this, head);
+
+            if (this.description.length > 160) {
+                var desc = this.description.substr(0, 160);
+                this.description = desc.substr(0, desc.lastIndexOf(' '));
+            }
         },
         _default: {
             title: 'Catered To Vaction Homes',
-            description: 'Holiday rental villas on the Caribbean island of St. John',
+            description: '',
             keywords: 'St. John, Caribbean, Virgin Islands, British Virgin Islands, Holiday, Rent, Rental, Villa, Villas, Vacation, Vaction Rental, Villa Rental, Holiday Rental, Island, Sun, Sea, Beach, Sand, Turquoise, Water',
             ogUrl: window.location.href,
-            ogImage: window.location.host + '/images/cateredto_logo.png'
+            ogImage: window.location.protocol + '//' + window.location.host + '/images/cateredto_logo.png'
         }
     };
 
@@ -2787,7 +2801,7 @@ function(Property,   $filter,   $state)
             prev: function(villa, dontRetry)
             {
                 // If the list was never populated, try populating it once
-                if (this.list.length == 0 && !dontRetry) {
+                if (this.list.length === 0 && !dontRetry) {
                     search.updateResults(function()
                     {
                         search.results.prev(villa, true);
@@ -2802,12 +2816,12 @@ function(Property,   $filter,   $state)
                     idx = this.list.length - 1;
                 }
 
-                $state.go($state.current.name, {slug: this.list[idx].slug});;
+                $state.go($state.current.name, {slug: this.list[idx].slug});
             },
             next: function(villa, dontRetry)
             {
                 // If the list was never populated, try populating it once
-                if (this.list.length == 0 && !dontRetry) {
+                if (this.list.length === 0 && !dontRetry) {
                     search.updateResults(function()
                     {
                         search.results.next(villa, true);
@@ -2822,7 +2836,7 @@ function(Property,   $filter,   $state)
                     idx = 0;
                 }
 
-                $state.go($state.current.name, {slug: this.list[idx].slug});;
+                $state.go($state.current.name, {slug: this.list[idx].slug});
             },
             getIndex: function(villa)
             {
@@ -2866,7 +2880,7 @@ function(Property,   $filter,   $state)
 
             var amenities = [];
             for (var am in args.amenities) {
-                if (args.amenities[am] == true) {
+                if (args.amenities[am] === true) {
                     amenities.push(am);
                 }
             }
@@ -2938,7 +2952,7 @@ function(Property,   $filter,   $state)
             this.args = angular.copy(this._argsDefault);
             this.args.sort = search.sortable[0];
         }
-    }
+    };
 
     search.clear();
 
@@ -3011,7 +3025,7 @@ function()
         {a2: 'WV', name: 'WEST VIRGINIA'},
         {a2: 'WI', name: 'WISCONSIN'},
         {a2: 'WY', name: 'WYOMING'}
-    ]
+    ];
 });
 ;/**
  * angular-mailchimp

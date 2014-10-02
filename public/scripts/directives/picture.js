@@ -23,7 +23,7 @@ function()
             } else {
                 angular.element(element).removeClass('fit-height');
             }
-        }
+        };
 
         scope.$on('window.resize', function()
         {
@@ -39,7 +39,7 @@ function()
                 'has-special': $scope.hasSpecial,
                 'selected': $scope.selected
             };
-        }
+        };
     }
 
     return {
@@ -52,12 +52,12 @@ function()
         replace: true,
         controller: controller,
         link: link,
-        template: '<span class="thumbnail" ng-class="classify()">'
-                    + '<a class="clipper">'
-                        + '<img ng-src="{{src}}"  />'
-                    + '</a>'
-                    + '<span ng-if="selectable" class="selectable"></span>'
-                + '</span>',
-    }
+        template: '<span class="thumbnail" ng-class="classify()">' +
+                    '<a class="clipper">' +
+                        '<img ng-src="{{src}}"  />' +
+                    '</a>' +
+                    '<span ng-if="selectable" class="selectable"></span>' +
+                '</span>',
+    };
 
 }]);

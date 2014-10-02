@@ -106,6 +106,9 @@ module.exports = function(grunt) {
             }
         },
         jshint: {
+            options: {
+                "predef": ["angular", "window", "document", "localStorage", "addthis"]
+            },
             files: ['Gruntfile.js', 'public/scripts/**/*.js']
         }
     });
@@ -121,4 +124,4 @@ module.exports = function(grunt) {
     grunt.registerTask('dist',   ['concat:dist', 'ngAnnotate:dist', 'uglify:dist']);
     grunt.registerTask('vendor', ['concat:vendor', 'uglify:vendor']);
     grunt.registerTask('compat', ['concat:compat', 'uglify:compat']);
-}
+};

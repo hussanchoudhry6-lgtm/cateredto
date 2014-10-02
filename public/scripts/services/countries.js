@@ -21,7 +21,7 @@ function($filter)
         {"a2": "AT", "name": "Austria"},
         {"a2": "AU", "name": "Australia"},
         {"a2": "AW", "name": "Aruba"},
-        {"a2": "AX", "name": "Åland Islands"},
+        {"a2": "AX", "name": "Aland Islands"},
         {"a2": "AZ", "name": "Azerbaijan"},
         {"a2": "BA", "name": "Bosnia and Herzegovina"},
         {"a2": "BB", "name": "Barbados"},

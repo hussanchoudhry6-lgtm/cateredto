@@ -24,7 +24,7 @@ function($scope,   $state,   options,   Search,   properties) {
     {
         var state = ($state.current.name == 'villas') ;
         mapState(state);
-    }
+    };
 
     function mapState (state, init)
     {

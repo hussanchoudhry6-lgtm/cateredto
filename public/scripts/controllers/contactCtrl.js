@@ -3,8 +3,8 @@
 angular.module('cateredTo')
 .controller('ContactCtrl', [
 
-        '$scope', '$http', '$location',
-function($scope,   $http,   $location)
+        '$scope', '$http', '$location', 'Alert',
+function($scope,   $http,   $location,   alertModal)
 {
     $scope.sent = false;
     $scope.form = {
@@ -15,6 +15,11 @@ function($scope,   $http,   $location)
         captcha: null
     };
 
+    $scope.head.set({
+        title: 'Contact Us | Catered To',
+        description: 'Inquire about our holiday villas on St. John, USVI.'
+    });
+
     $scope.sendEmail = function ()
     {
         // if !isVisualCaptchaFilled
@@ -23,9 +28,9 @@ function($scope,   $http,   $location)
 
         var captcha = $scope.captcha.getCaptchaData();
         if ( !captcha.valid ) {
-            alert('error');
+            alertModal('Please perform the captcha below.');
             return;
-        };
+        }
 
         $scope.form[captcha.name] = captcha.value;
 
@@ -34,7 +39,7 @@ function($scope,   $http,   $location)
         {
             $scope.sent = true;
         });
-    }
+    };
 
     $scope.captchaOptions = {
         imgPath: '/images/captcha/',

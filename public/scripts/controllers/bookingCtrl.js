@@ -77,7 +77,7 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
     $scope.requote = function()
     {
         $scope.booking.$requote();
-    }
+    };
 
     $scope.stepName = function()
     {

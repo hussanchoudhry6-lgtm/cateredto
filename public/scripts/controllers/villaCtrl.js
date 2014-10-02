@@ -12,12 +12,9 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         $scope.cycle.play();
     }
 
-    var metaDesc = villa.strDesc.substr(0, 160);
-    metaDesc = metaDesc.substr(0, metaDesc.lastIndexOf(' '));
-
     $scope.head.set({
         title: villa.strName + ' | Catered To',
-        description: metaDesc,
+        description: villa.strDesc,
         ogImage: window.location.protocol + '//' + window.location.host + villa.pictures[0].largeURL
     });
 
@@ -82,12 +79,12 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
     $scope.canNextQuarter = function()
     {
         return $scope.monthOffset < maxOffset;
-    }
+    };
 
     $scope.canLastQuarter = function()
     {
         return $scope.monthOffset > 0;
-    }
+    };
 
     $scope.nextQuarter = function()
     {
@@ -96,7 +93,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
             $scope.months.splice(0, 3);
             $scope.months.push($scope.monthOffset + 3, $scope.monthOffset + 4, $scope.monthOffset + 5);
         }
-    }
+    };
 
     $scope.lastQuarter = function()
     {
@@ -105,14 +102,14 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
             $scope.months.splice(3, 3);
             $scope.months.splice(0, 0, $scope.monthOffset, $scope.monthOffset + 1, $scope.monthOffset + 2);
         }
-    }
+    };
 
     $scope.openFloorplan = function (argument) {
         var modalInstance = $modal.open({
             templateUrl: 'views/villa/floorplan.html',
             scope: $scope
         });
-    }
+    };
 
     $scope.openInquiryForm = function (argument) {
         var modalInstance = $modal.open({
@@ -131,7 +128,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         {
             $scope.inquirySent = true;
         });
-    }
+    };
 
     $scope.saveFavorite = function() {
         var favorite = new Favorite();
@@ -140,7 +137,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         {
             $scope.villa.favorite = favorite;
         });
-    }
+    };
 
     $scope.deleteFavorite = function() {
         var favorite = new Favorite($scope.villa.favorite);
@@ -148,7 +145,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         {
             $scope.villa.favorite = null;
         });
-    }
+    };
 
     $scope.getQuote = function()
     {
@@ -167,7 +164,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
                 $scope.booking = booking;
             }
         );
-    }
+    };
 
     $scope.bookNow = function()
     {
@@ -179,12 +176,12 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
                 $state.go('booking.details', {id: $scope.booking.id});
             });
         }
-    }
+    };
 
     $scope.strToDate = function(str)
     {
         return date_create(str);
-    }
+    };
 
     // Date stuff
     // @TODO refactor into a model
@@ -258,12 +255,12 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         var classes = {
             disabled: isOutOfRange(date),
             selected: isWithinSelection(date)
-        }
+        };
         if (cls) {
             classes[cls] = true;
         }
         return classes;
-    }
+    };
 
     function bookedType(date)
     {
@@ -284,16 +281,16 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
             var nxtBooking = booked[idx+1];
             if (nxtBooking) {
                 var nxtInDiff = dateCmp(date, date_create(nxtBooking.dtFromDate));
-                if (nxtInDiff == 0 && outDiff == 0) {
+                if (nxtInDiff === 0 && outDiff === 0) {
                     return 'checkinout';
                 }
             }
 
-            if (inDiff == 0) {
+            if (inDiff === 0) {
                 return 'checkin';
             }
 
-            if (outDiff == 0) {
+            if (outDiff === 0) {
                 return 'checkout';
             }
 
@@ -309,7 +306,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         }
 
         return bookedType(date) == 'reserved';
-    }
+    };
 
     function isWithinSelection(date)
     {
@@ -317,15 +314,15 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         if (!d.checkin) {
             return false;
         } else if (!d.checkout) {
-            return dateCmp(date, d.checkin) == 0;
+            return dateCmp(date, d.checkin) === 0;
         }
         return dateCmp(date, d.checkin) >= 0 && dateCmp(date, d.checkout) <= 0;
     }
 
     function isOutOfRange(date)
     {
-        return date < $scope.startupInfo.dMinStartDate
-                || date > $scope.startupInfo.dMaxStartDate;
+        return date < $scope.startupInfo.dMinStartDate ||
+                date > $scope.startupInfo.dMaxStartDate;
     }
 
     function daysBetween(checkin, checkout)
@@ -371,7 +368,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
     {
         var d = new Date();
         var parts = str.substr(0, 10).split('-');
-        d.setYear(parts[0]), d.setMonth(parts[1]), d.setDate(parts[2]);
+        d.setYear(parts[0]); d.setMonth(parts[1]); d.setDate(parts[2]);
 
         return d;
     }

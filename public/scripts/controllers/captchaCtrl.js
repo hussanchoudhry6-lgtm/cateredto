@@ -13,5 +13,5 @@ function( $scope )
         init: function ( captcha ) {
             $scope.captcha = captcha;
         }
-    }
+    };
 }]);

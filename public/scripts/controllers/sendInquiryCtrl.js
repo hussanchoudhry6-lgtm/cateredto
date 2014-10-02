@@ -26,6 +26,6 @@ function($scope,   $http,   Details,   villaName,   $filter,   $modalInstance)
         {
             $modalInstance.close('done');
         });
-    }
+    };
 
 }]);

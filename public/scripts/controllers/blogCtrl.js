@@ -27,7 +27,7 @@ function($scope,   categories,   $state)
             category: $scope.blog.category,
             page: $scope.blog.page
         });
-    }
+    };
 
     $scope.setCategory = function(slug)
     {
@@ -37,12 +37,12 @@ function($scope,   categories,   $state)
             $scope.blog.category = slug;
         }
         $scope.searchBlog();
-    }
+    };
 
     $scope.setPage = function(page)
     {
         $scope.blog.page = page;
         $scope.searchBlog();
-    }
+    };
 
 }]);

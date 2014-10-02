@@ -65,5 +65,5 @@ function()
         {a2: 'WV', name: 'WEST VIRGINIA'},
         {a2: 'WI', name: 'WISCONSIN'},
         {a2: 'WY', name: 'WYOMING'}
-    ]
+    ];
 });

@@ -13,7 +13,7 @@ angular.module('cateredTo')
             for (var i = 0; i < $scope.days.length; i++) {
                 var obj = $scope.days[i];
 
-                obj.classes = obj.date ? $scope.classify()(obj.date) : {empty: true}
+                obj.classes = obj.date ? $scope.classify()(obj.date) : {empty: true};
             }
         });
     }
@@ -55,7 +55,7 @@ angular.module('cateredTo')
             return {
                 date: date,
                 classes: date ? scope.classify()(date) : {empty: true}
-            }
+            };
         }
     }
 
@@ -65,19 +65,19 @@ angular.module('cateredTo')
             ahead: '@',
             classify: '&'
         },
-        template: '<span class="monthpane">'
-                    + '<div class="month-header">'
-                        + '<span class="month-name">{{ first | date: \'MMMM\' }}</span>'
-                        + '<span class="year">{{ first | date: \'yyyy\' }}</span>'
-                    + '</div>'
-                    + '<div class="daypane">'
-                        + '<span class="day day-header" ng-repeat="dayName in daysOfWeek"><span class="txt">{{ dayName }}</span></span>'
-                        + '<span day ng-repeat="day in days" data="day"></span>'
-                    + '</div>'
-                + '</span>',
+        template: '<span class="monthpane">' +
+                    '<div class="month-header">' +
+                        '<span class="month-name">{{ first | date: \'MMMM\' }}</span>' +
+                        '<span class="year">{{ first | date: \'yyyy\' }}</span>' +
+                    '</div>' +
+                    '<div class="daypane">' +
+                        '<span class="day day-header" ng-repeat="dayName in daysOfWeek"><span class="txt">{{ dayName }}</span></span>' +
+                        '<span day ng-repeat="day in days" data="day"></span>' +
+                    '</div>' +
+                '</span>',
         link: link,
         controller: controller
-    }
+    };
 });
 
 angular.module('cateredTo')
@@ -97,11 +97,11 @@ angular.module('cateredTo')
         scope: {
             data: '='
         },
-        template: '<span class="day" ng-class="data.classes">'
-                    + '<div class="bg"></div>'
-                    + '<div class="txt">{{ data.date.getDate() }}</div>'
-                + '</span>',
+        template: '<span class="day" ng-class="data.classes">' +
+                    '<div class="bg"></div>' +
+                    '<div class="txt">{{ data.date.getDate() }}</div>' +
+                '</span>',
         link: link
-    }
+    };
 });
 

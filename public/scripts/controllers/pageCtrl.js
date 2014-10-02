@@ -12,7 +12,8 @@ function($scope,   $sce,   properties,   page,   images,   $rootScope)
     $scope.images = images;
 
     $scope.head.set({
-        title: page.name + ' | Catered To'
+        title: page.name + ' | Catered To',
+        description: page.content
     });
 
     $scope.selected = {
@@ -23,8 +24,8 @@ function($scope,   $sce,   properties,   page,   images,   $rootScope)
     {
         return {
             left: (index * 25 - $scope.selected.offset * 25) + '%'
-        }
-    }
+        };
+    };
 
     $scope.next = function()
     {
@@ -32,7 +33,7 @@ function($scope,   $sce,   properties,   page,   images,   $rootScope)
         if ($scope.selected.offset >= $scope.properties.length) {
             $scope.selected.offset = $scope.properties.length - 1;
         }
-    }
+    };
 
     $scope.previous = function()
     {
@@ -40,5 +41,5 @@ function($scope,   $sce,   properties,   page,   images,   $rootScope)
         if ($scope.selected.offset < 0) {
             $scope.selected.offset = 0;
         }
-    }
+    };
 }]);

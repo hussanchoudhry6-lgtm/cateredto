@@ -11,7 +11,7 @@ function($scope,   post,   recent,   $sce,   $http)
     $scope.post.trustedHtml = $sce.trustAsHtml(post.content);
     $scope.imageGallery = {
         source: post.image_gallery ? post.image_gallery[0] : null
-    }
+    };
 
     $scope.head.set({
         title: post.title + ' | Catered To',

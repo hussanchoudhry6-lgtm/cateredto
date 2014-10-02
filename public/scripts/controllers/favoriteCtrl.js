@@ -11,13 +11,14 @@ function($scope,   favorites,   $modal,   $http,   $q)
     $scope.selected = {};
 
     $scope.head.set({
-        title: 'Favorites | Catered To'
+        title: 'Favorites | Catered To',
+        description: 'My favorite holiday villas on St. John, USVI.'
     });
 
     $scope.isSelected = function(fav)
     {
-        return $scope.selected[fav.id] != undefined;
-    }
+        return $scope.selected[fav.id] !== undefined;
+    };
 
     $scope.toggleSelected = function(fav)
     {
@@ -26,7 +27,7 @@ function($scope,   favorites,   $modal,   $http,   $q)
         } else {
             $scope.selected[fav.id] = true;
         }
-    }
+    };
 
     $scope.shareFavorites = function()
     {
@@ -49,7 +50,7 @@ function($scope,   favorites,   $modal,   $http,   $q)
                 }]
             }
         });
-    }
+    };
 }]);
 
 
@@ -85,5 +86,5 @@ function($scope,   $modalInstance,   $http,   shareUrl,   $timeout)
         addthis.toolbox('#favorite_share_toolbox', null, {
             url: shareUrl
         });
-    }
+    };
 }]);

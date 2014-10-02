@@ -10,5 +10,7 @@ function($scope,   properties,   posts,   reviews)
     $scope.posts = posts;
     $scope.reviews = reviews;
 
-    $scope.head.set({});
+    $scope.head.set({
+        description: 'Holiday rental villas on the Caribbean island of St. John'
+    });
 }]);

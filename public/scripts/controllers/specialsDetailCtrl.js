@@ -13,7 +13,8 @@ function($scope,   slug,   $state)
             : lookupProperties($scope.special);
 
     $scope.head.set({
-        title: 'Specials | Catered To'
+        title: $scope.special.title + ' | Catered To',
+        description: $scope.special.description
     });
 
     function findSpecial(specials, slug)
