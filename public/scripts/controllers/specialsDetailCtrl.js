@@ -8,8 +8,8 @@ function($scope,   slug,   $state)
 {
     $scope.special = findSpecial($scope.specials, slug);
     $scope.details.strPromotionCode = $scope.special.coupon;
-    $scope.properties = $scope.special.all_properties ?
-            $scope.search.results.list
+    $scope.search.results.list = $scope.special.all_properties ?
+            $scope.allProperties
             : lookupProperties($scope.special);
 
     $scope.head.set({

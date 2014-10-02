@@ -5,7 +5,7 @@
 
     <p class="special-text">{{ special.description }}</p>
 
-    <div class="special" ng-repeat="p in properties">
+    <div class="special" ng-repeat="p in search.results.list">
         <div class="row">
             <div class="col-sm-3">
                 <div picture src="p.first_pic.thumbURL" has-special="1" ui-sref="villa.description({slug: p.slug})"></div>

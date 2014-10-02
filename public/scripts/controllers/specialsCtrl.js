@@ -9,7 +9,7 @@ function($scope,   specials,   properties)
     var indexedProperties = indexList(properties);
 
     $scope.specials = specials;
-    $scope.search.results.list = properties;
+    $scope.allProperties = properties;
     $scope.selected = {
         special: null
     }
