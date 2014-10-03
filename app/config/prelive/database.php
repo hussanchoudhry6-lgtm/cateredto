@@ -36,7 +36,7 @@ return array(
         'mysql' => array(
             'driver'    => 'mysql',
             'host'      => '127.0.0.1',
-            'database'  => 'CateredTo_Prelive',
+            'database'  => 'cateredt_CateredTo_Prelive',
             'username'  => 'cateredt',
             'password'  => 'QWpo1209#',
             'charset'   => 'utf8',
