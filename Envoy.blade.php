@@ -11,6 +11,7 @@
     git fetch
     git checkout origin/master
     chown -R cateredto:cateredto app/storage public/uploads public/images/villas
+    rm -rf app/storage/views/*
 
     /usr/local/bin/composer self-update
     composer dumpautoload
