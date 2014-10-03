@@ -1,6 +1,5 @@
 /bootstrap/compiled.php
 /vendor
-/public/components
 /public/uploads
 /app/config/local
 /app/storage

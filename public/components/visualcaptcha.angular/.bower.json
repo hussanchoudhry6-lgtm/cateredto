@@ -1,0 +1,34 @@
+{
+  "name": "visualcaptcha.angular",
+  "version": "0.0.5",
+  "homepage": "http://visualcaptcha.net",
+  "authors": [
+    "emotionLoop <hello@emotionloop.com>"
+  ],
+  "main": "visualcaptcha.angular.js",
+  "keywords": [
+    "captcha",
+    "visualcaptcha",
+    "security",
+    "javascript",
+    "library",
+    "angular"
+  ],
+  "license": "MIT",
+  "ignore": [
+    "**/.*",
+    "node_modules",
+    "bower_components",
+    "test",
+    "tests"
+  ],
+  "_release": "0.0.5",
+  "_resolution": {
+    "type": "version",
+    "tag": "0.0.5",
+    "commit": "214c63ebea0f1d0d7420ee28b09a40ca05bc973a"
+  },
+  "_source": "git://github.com/emotionLoop/visualCaptcha-frontend-angular.git",
+  "_target": "~0.0.5",
+  "_originalSource": "visualcaptcha.angular"
+}
