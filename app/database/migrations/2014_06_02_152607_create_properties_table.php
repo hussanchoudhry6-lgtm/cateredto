@@ -14,6 +14,8 @@ class CreatePropertiesTable extends Migration {
 	{
 		Schema::create('properties', function(Blueprint $table)
 		{
+    		$table->engine = 'InnoDB';
+
 			$table->increments('id');
 			$table->string('strPropId', 3);
 			$table->string('strName', 100);

@@ -14,6 +14,8 @@ class CreateStandardAmenitiesTable extends Migration {
 	{
 		Schema::create('standard_amenities', function(Blueprint $table)
 		{
+    		$table->engine = 'InnoDB';
+
 			$table->increments('id');
 			$table->text('name');
 			$table->timestamps();

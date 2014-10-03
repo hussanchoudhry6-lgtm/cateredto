@@ -14,6 +14,8 @@ class CreateChargesTable extends Migration {
 	{
 		Schema::create('charges', function(Blueprint $table)
 		{
+    		$table->engine = 'InnoDB';
+
 			$table->increments('id');
 			$table->integer('booking_id')->unsigned();
 			$table->text('strDesc');

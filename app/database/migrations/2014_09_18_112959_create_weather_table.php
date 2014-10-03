@@ -14,6 +14,8 @@ class CreateWeatherTable extends Migration {
 	{
 		Schema::create('weather', function(Blueprint $table)
 		{
+    		$table->engine = 'InnoDB';
+
 			$table->increments('id');
 			$table->float('temperature');
 			$table->string('text');

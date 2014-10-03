@@ -12,7 +12,10 @@ class CreateUsersTable extends Migration {
 	 */
 	public function up()
 	{
-		Schema::create('users', function(Blueprint $table){
+		Schema::create('users', function(Blueprint $table)
+		{
+    		$table->engine = 'InnoDB';
+
 			$table->increments('id');
 			$table->string('username');
 			$table->string('password');

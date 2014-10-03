@@ -14,6 +14,8 @@ class CreateBookingsTable extends Migration {
 	{
 		Schema::create('bookings', function(Blueprint $table)
 		{
+    		$table->engine = 'InnoDB';
+
 			$table->increments('id');
 			$table->string('strProperty', 3);
 			$table->string('strCheckIn', 20);

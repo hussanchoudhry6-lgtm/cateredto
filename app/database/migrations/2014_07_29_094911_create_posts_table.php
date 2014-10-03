@@ -13,6 +13,8 @@ class CreatePostsTable extends Migration {
 	{
     	Schema::create('fbf_blog_posts', function($table)
         {
+            $table->engine = 'InnoDB';
+
             $table->increments('id');
             $table->string('title');
             $table->string('main_image')->nullable();

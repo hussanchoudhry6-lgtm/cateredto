@@ -14,6 +14,8 @@ class CreateRatesTable extends Migration {
 	{
 		Schema::create('rates', function(Blueprint $table)
 		{
+    		$table->engine = 'InnoDB';
+
 			$table->increments('id');
 			$table->string('property_id', 3);
 			$table->mediumInteger('year');

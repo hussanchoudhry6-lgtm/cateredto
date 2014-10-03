@@ -14,6 +14,8 @@ class CreatePagesTable extends Migration {
 	{
 		Schema::create('pages', function(Blueprint $table)
 		{
+    		$table->engine = 'InnoDB';
+
             $table->increments('id');
 			$table->string('name', 100);
             $table->string('slug', 30);

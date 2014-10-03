@@ -14,6 +14,8 @@ class CreateAmenitiesTable extends Migration {
 	{
 		Schema::create('amenities', function(Blueprint $table)
 		{
+    		$table->engine = 'InnoDB';
+
 			$table->increments('id');
 			$table->integer('property_id')->unsigned();
 			$table->string("strName");

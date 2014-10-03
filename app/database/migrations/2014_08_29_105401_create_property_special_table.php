@@ -14,6 +14,8 @@ class CreatePropertySpecialTable extends Migration {
 	{
 		Schema::create('property_special', function(Blueprint $table)
 		{
+    		$table->engine = 'InnoDB';
+
 			$table->increments('id');
 			$table->integer('property_id');
 			$table->integer('order');

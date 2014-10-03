@@ -14,6 +14,8 @@ class CreateSpecialsTable extends Migration {
 	{
 		Schema::create('specials', function(Blueprint $table)
 		{
+            $table->engine = 'InnoDB';
+
 			$table->increments('id');
             $table->string('title');
             $table->string('slug');

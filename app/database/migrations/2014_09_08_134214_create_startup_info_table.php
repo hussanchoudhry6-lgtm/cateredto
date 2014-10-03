@@ -14,6 +14,8 @@ class CreateStartupInfoTable extends Migration {
 	{
 		Schema::create('startup_info', function(Blueprint $table)
 		{
+    		$table->engine = 'InnoDB';
+
 			$table->increments('id');
 			$table->string('strName', 100);
 			$table->date('dMinStartDate');

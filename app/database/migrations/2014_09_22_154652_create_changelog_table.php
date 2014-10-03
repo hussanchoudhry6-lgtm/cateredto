@@ -14,6 +14,8 @@ class CreateChangelogTable extends Migration {
 	{
 		Schema::create('changelog', function(Blueprint $table)
 		{
+    		$table->engine = 'InnoDB';
+
 			$table->increments('id');
 			$table->string('strPropId', 15);
 			$table->string('dtChangedOn', 30);

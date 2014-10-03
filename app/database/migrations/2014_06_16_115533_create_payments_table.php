@@ -14,6 +14,8 @@ class CreatePaymentsTable extends Migration {
 	{
 		Schema::create('payments', function(Blueprint $table)
 		{
+    		$table->engine = 'InnoDB';
+
 			$table->increments('id');
 			$table->integer('booking_id')->unsigned();
 			$table->date('dtDuedate');

@@ -14,6 +14,8 @@ class AddSideImagesToPagesTable extends Migration {
 	{
 		Schema::table('pages', function(Blueprint $table)
 		{
+            $table->engine = 'InnoDB';
+
 			$table->string('side_image_one')->nullable();
             $table->string('side_image_one_alt')->nullable();
 
