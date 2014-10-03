@@ -64,10 +64,10 @@ return array(
             'title' => 'Side image one',
             'type' => 'image',
             'naming' => 'random',
-            'location' => public_path('uploads/images/pages/originals/'),
+            'location' => public_path(Config::get('cms.pages.imagedir')),
             'size_limit' => 5,
             'sizes' => array(
-                array(300, 600, 'auto', public_path('uploads/images/pages/'), 100 ),
+                array(300, 600, 'auto', public_path(Config::get('cms.pages.imagedir')), 100 ),
             ),
         ),
         'side_image_one_alt' => array(
@@ -78,10 +78,10 @@ return array(
             'title' => 'Side image two',
             'type' => 'image',
             'naming' => 'random',
-            'location' => public_path('uploads/images/pages/originals/'),
+            'location' => public_path(Config::get('cms.pages.imagedir')),
             'size_limit' => 5,
             'sizes' => array(
-                array(300, 600, 'auto', public_path('uploads/images/pages/'), 100 ),
+                array(300, 600, 'auto', public_path(Config::get('cms.pages.imagedir')), 100 ),
             ),
         ),
         'side_image_two_alt' => array(
@@ -92,10 +92,10 @@ return array(
             'title' => 'Side image three',
             'type' => 'image',
             'naming' => 'random',
-            'location' => public_path('uploads/images/pages/originals/'),
+            'location' => public_path(Config::get('cms.pages.imagedir')),
             'size_limit' => 5,
             'sizes' => array(
-                array(300, 600, 'auto', public_path('uploads/images/pages/'), 100 ),
+                array(300, 600, 'auto', public_path(Config::get('cms.pages.imagedir')), 100 ),
             ),
         ),
         'side_image_three_alt' => array(

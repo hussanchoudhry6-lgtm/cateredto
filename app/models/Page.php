@@ -32,20 +32,20 @@ class Page extends Eloquent
 
     public function getLinksAttribute()
     {
-        return [
-            [
-                'url' => $this->side_image_one,
-                'alt' => $this->side_image_one_alt,
-            ],
-            [
-                'url' => $this->side_image_two,
-                'alt' => $this->side_image_two_alt,
-            ],
-            [
-                'url' => $this->side_image_three,
-                'alt' => $this->side_image_three_alt,
-            ],
+        $images = [];
 
+        $fields = ['side_image_one', 'side_image_two', 'side_image_three'];
+        foreach ($fields as $field) {
+            if (!empty($this->$field)) {
+                $images[] = [
+                    'url' => asset(Config::get('cms.pages.imagedir') . $this->$field),
+                    'alt' => $this->side_image_one_alt,
+                ];
+            }
+        }
+
+        return [
+            'images' => $images,
         ];
     }
 }

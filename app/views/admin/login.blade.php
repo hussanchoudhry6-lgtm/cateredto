@@ -71,6 +71,10 @@
         margin-bottom: 0;
     }
 
+    .error-msg {
+        margin-top: 20px;
+    }
+
     a {
         display: inline-block;
         margin-top: 20px;
@@ -113,6 +117,9 @@
             <input id="password" type="password" name="password" placeholder="Password" />
         </div>
         <input id="login" type="submit" name="login" value="login" />
+        <div class="error-msg">
+            {{{ $message or '' }}}
+        </div>
     </form>
     <a href="/">Back to site</a>
 </div>

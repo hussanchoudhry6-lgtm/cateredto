@@ -5,10 +5,9 @@
     <div class="col-md-push-2 col-md-6 wysiwyg-wrap" ng-bind-html="page.trustedHtml"></div>
     <div class="col-md-push-2 col-md-2 hidden-xs hidden-sm thumbnail-column">
 
-        <img class="thumbnail push-bottom-half" 
-             ng-repeat="img in page.links"
-             ng-hide="img.url == null "
-             ng-src="/uploads/images/pages/{{img.url}}"
+        <img class="thumbnail push-bottom-half"
+             ng-repeat="img in page.links.images"
+             ng-src="{{img.url}}"
              alt="{{img.alt}}">
 
     </div>

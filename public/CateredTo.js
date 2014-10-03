@@ -1149,13 +1149,13 @@ function($scope)
 angular.module('cateredTo')
 .controller('PageCtrl', [
 
-        '$scope', '$sce', 'properties', 'page', 'images', '$rootScope',
-function($scope,   $sce,   properties,   page,   images,   $rootScope)
+        '$scope', '$sce', 'properties', 'page', '$rootScope',
+function($scope,   $sce,   properties,   page,   $rootScope)
 {
     $scope.page = page;
     $scope.page.trustedHtml = $sce.trustAsHtml(page.content);
     $scope.properties = properties;
-    $scope.images = images;
+
 
     $scope.head.set({
         title: page.name + ' | Catered To',

@@ -121,24 +121,29 @@ Route::group(['prefix' => 'api'], function()
 
 ////
 // Admin
-Route::get('login', function(){
+Route::get('login', function()
+{
 	return View::make('admin.login');
 });
 
-Route::get('logout', function(){
+Route::get('logout', function()
+{
 	Auth::logout();
 	return Redirect::to('/');
 });
 
-Route::post('login', function(){
-
+Route::post('login', function()
+{
 	$username = Input::get('username');
 	$password = Input::get('password');
 
-	if (Auth::attempt(array('username' => $username, 'password' => $password), true))
-	{
+	if (Auth::attempt(array('username' => $username, 'password' => $password), true)) {
 		return Redirect::intended('/admin/posts');
 	}
+    else {
+        return View::make('admin.login')
+                ->with('message', 'Incorrect username or password');
+    }
 });
 
 
@@ -151,9 +156,5 @@ Route::group(array('prefix' => 'captcha'), function()
     Route::get('image/{index?}', array('as' => 'captcha/image', 'uses'=>'CaptchaController@image'));
 });
 
-
-////
-// Testing
-Route::get('test/{method}', 'TestController@test');
 
 require(app_path('routes_redirects.php'));
