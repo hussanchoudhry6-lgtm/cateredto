@@ -41,7 +41,16 @@ class PropertyController extends ResourceController
             usort($arr, $this->resort);
         }
 
-        return Response::json($arr);
+        $show = [];
+        foreach ($arr as $prop) {
+            if (!isset($prop['first_pic']) || !empty($prop['rates'])) {
+                continue;
+            }
+
+            $show[] = $prop;
+        }
+
+        return Response::json($show);
     }
 
     /**

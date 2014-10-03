@@ -33,7 +33,10 @@ function($scope,   slug,   $state)
         var list = [];
         for (var i = 0; i < special.property_specials.length; i++) {
             var id = special.property_specials[i].property_id;
-            list.push($scope.lookupProperty(id));
+            var prop = $scope.lookupProperty(id);
+            if (prop) {
+                list.push();
+            }
         }
 
         return list;
