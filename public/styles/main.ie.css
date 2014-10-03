@@ -331,7 +331,7 @@ body #content::before, .ie body #content {
   background: url("../images/masthead.jpg");
   background-repeat: no-repeat;
   background-size: contain;
-  background-position-y: -110px;
+  background-position: 0 -110px;
   margin: 0 -15px;
   z-index: -1;
   width: 129%;
