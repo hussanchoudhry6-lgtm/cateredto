@@ -378,8 +378,8 @@ body #content::before, .ie body #content {
 }
 @media screen and (max-width: 991px) {
   body #content::before, .ie body #content {
-    height: 463px;
-    top: -66px;
+    height: 465px;
+    top: -55px;
     width: 130%;
     left: 0;
   }
