@@ -760,6 +760,7 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
                 }
 
                 ga = window.ga;
+                ga('require', 'ecommerce');
 
                 ga('ecommerce:addTransaction', {
                   'id': $scope.booking.id,
