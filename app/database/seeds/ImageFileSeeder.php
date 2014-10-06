@@ -53,7 +53,9 @@ class ImageFileSeeder extends Seeder
         }
 
         $bad = PictureInfo::whereNull('thumbURL')->count();
-        echo "There are [$bad] unresolved images.\n";
+        if ($bad) {
+            echo "There are [$bad] unresolved images.\n";
+        }
     }
 
     protected function ensureVillaDirectory(PictureInfo $pic)

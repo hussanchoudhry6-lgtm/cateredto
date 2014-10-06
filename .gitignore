@@ -14,3 +14,4 @@ Thumbs.db
 node_modules
 sftp-config.json
 .initialised
+public/wiki
