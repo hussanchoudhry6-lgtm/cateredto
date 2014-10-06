@@ -22,6 +22,14 @@ class PropertyReview extends UniqueRefModel
                 ->limit(2);
     }
 
+    public function scopeForProperty($query)
+    {
+        $query->useful()
+                ->where('show_on_property', 1)
+                ->orderBy(DB::raw('rand()'))
+                ->limit(5);
+    }
+
     public function scopeUseful($query)
     {
         $query->select('id', 'property_id', 'strPropId', 'strReview', 'strTitle', 'dblRating', 'strDisplayName');

@@ -774,7 +774,6 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
                     ga('ecommerce:addItem', {
                       'id': $scope.booking.id,
                       'name': $scope.booking.property.strName,
-                      'sku': $scope.booking.property.strPropId,
                       'price': $scope.booking.dblAmount,
                       'quantity': '1'
                     });
