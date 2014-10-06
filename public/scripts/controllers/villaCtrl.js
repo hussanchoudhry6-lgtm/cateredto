@@ -368,7 +368,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
     {
         var d = new Date();
         var parts = str.substr(0, 10).split('-');
-        d.setYear(parts[0]); d.setMonth(parts[1]); d.setDate(parts[2]);
+        d.setYear(parts[0]); d.setMonth(parts[1] - 1); d.setDate(parts[2]);
 
         return d;
     }
