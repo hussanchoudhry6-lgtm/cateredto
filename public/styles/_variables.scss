@@ -12,10 +12,10 @@ $basefont: 9px;
 $rem: '';
 
 @if $IE == true {
-    $rem: $basefont;
+    $rem: $basefont !global;
 }
 @else {
-    $rem: 1rem;
+    $rem: 1rem !global;
 }
 
 /* $screen-tiny-min: 500px;
