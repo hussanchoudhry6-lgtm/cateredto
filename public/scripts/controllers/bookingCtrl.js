@@ -65,7 +65,7 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
         'booking.confirmation': {
             name: 'confirmation',
             printButton: true,
-            initalise: function()
+            initialize: function()
             {
                 console.log('ecommerce start');
                 if (!window.ga) {
@@ -100,8 +100,8 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
     function(event, toState, toParams, fromState, fromParams)
     {
         $scope.step = currentStep();
-        if ($scope.step.initialise) {
-            $scope.step.initialise();
+        if ($scope.step.initialize) {
+            $scope.step.initialize();
         }
     });
 
