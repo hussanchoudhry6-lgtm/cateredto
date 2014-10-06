@@ -1200,6 +1200,9 @@ ul.search-nav li a .glyphicon {
     height: 25rem;
   }
 }
+.thumbnail.main.has-special:after {
+  cursor: default !important;
+}
 .thumbnail img, .thumbnail a > img {
   width: 100%;
   max-width: none;
@@ -1219,6 +1222,7 @@ ul.search-nav li a .glyphicon {
   width: 33px;
   height: 47px;
   background-image: url("/images/special_banner.png");
+  cursor: pointer;
 }
 .thumbnail:hover .selectable:after {
   -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=30)";
@@ -2628,11 +2632,32 @@ a:focus, button:focus {
 .blog-page .search-field .glyphicon:hover {
   color: #1a1a1a;
 }
+.blog-page .chevron, .blog-page .category-filter a:hover h2.alt::before, .blog-page .category-filter a.active h2.alt::before {
+  content: '\e080';
+  position: relative;
+  display: inline-block;
+  font-family: 'Glyphicons Halflings';
+  font-size: 12px;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 0.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin-left: -14px;
+}
 .blog-page .category-filter a {
   color: #1a1a1a;
 }
-.blog-page .category-filter a:hover, .blog-page .category-filter a.active {
+.blog-page .category-filter a:hover h2.alt::before {
+  opacity: 0.5;
+  color: #b9bbbf;
+}
+.blog-page .category-filter a.active h2.alt::before {
+  opacity: 1;
   color: #ec6c49;
+}
+.blog-page .thumbnail-blog {
+  cursor: pointer;
 }
 .blog-page .thumbnail-blog.listings {
   padding-bottom: 3rem;

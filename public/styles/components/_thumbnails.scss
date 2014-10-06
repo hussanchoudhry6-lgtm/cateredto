@@ -18,6 +18,10 @@
         @include bp(max,sm) {
             height: 25 * $rem;
         }
+
+        &.has-special:after {
+            cursor: default !important
+        }
     }
 
     img, a > img {
@@ -42,7 +46,7 @@
         width: 33px;
         height: 47px;
         background-image: url('/images/special_banner.png');
-
+        cursor: pointer;
     }
 
     /* &.main:after {

@@ -57,18 +57,41 @@
         }
     }
 
+    .chevron {
+        content: '\e080';
+        position: relative;
+        display: inline-block;
+        font-family: 'Glyphicons Halflings';
+        font-size: 12px;
+        font-style: normal;
+        font-weight: normal;
+        line-height: 0.5;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        margin-left: -14px;
+    }
+
     .category-filter {
 
         a {
             color: $black;
 
-            &:hover, &.active {
+            &:hover h2.alt::before {
+                @extend .chevron;
+                opacity: 0.5;
+                color: $grey;
+            }
+
+            &.active h2.alt::before {
+                @extend .chevron;
+                opacity: 1;
                 color: $primary;
             }
         }
     }
 
     .thumbnail-blog {
+        cursor: pointer;
 
         &.listings {
             padding-bottom: 3 * $rem;
