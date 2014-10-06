@@ -67,31 +67,32 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
             printButton: true,
             initialize: function()
             {
-                console.log('ecommerce start');
                 if (!window.ga) {
                     return;
                 }
 
                 ga = window.ga;
-                ga('require', 'ecommerce');
+                ga(function()
+                {
+                    ga('require', 'ecommerce');
 
-                ga('ecommerce:addTransaction', {
-                  'id': $scope.booking.id,
-                  'revenue': $scope.booking.dblAmount,
-                  'tax': $scope.booking.dblTax,
-                  'shipping': $scope.booking.blnAcceptCSA ? $scope.booking.dblCSAAmount : 0
+                    ga('ecommerce:addTransaction', {
+                      'id': $scope.booking.id,
+                      'revenue': $scope.booking.dblAmount,
+                      'tax': $scope.booking.dblTax,
+                      'shipping': $scope.booking.blnAcceptCSA ? $scope.booking.dblCSAAmount : 0
+                    });
+
+                    ga('ecommerce:addItem', {
+                      'id': $scope.booking.id,
+                      'name': $scope.booking.property.strName,
+                      'sku': $scope.booking.property.strPropId,
+                      'price': $scope.booking.dblAmount,
+                      'quantity': '1'
+                    });
+
+                    ga('ecommerce:send');
                 });
-
-                ga('ecommerce:addItem', {
-                  'id': $scope.booking.id,
-                  'name': $scope.booking.property.strName,
-                  'sku': $scope.booking.property.strPropId,
-                  'price': $scope.booking.dblAmount,
-                  'quantity': '1'
-                });
-
-                ga('ecommerce:send');
-                console.log('ecommerce done');
             }
         },
     };
@@ -119,5 +120,7 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
     {
         return steps[$state.current.name];
     }
+
+    init();
 
 }]);
