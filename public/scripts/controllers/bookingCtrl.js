@@ -67,6 +67,7 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
             printButton: true,
             initalise: function()
             {
+                console.log('ecommerce start');
                 if (!window.ga) {
                     return;
                 }
@@ -90,6 +91,7 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
                 });
 
                 ga('ecommerce:send');
+                console.log('ecommerce done');
             }
         },
     };
