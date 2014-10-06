@@ -2203,7 +2203,7 @@ a:focus, button:focus {
   display: block;
   width: 100%;
   height: 100%;
-  padding: 0 5px;
+  padding: 0 10px;
   cursor: pointer;
   position: relative;
   border: 1px solid transparent;
@@ -2233,7 +2233,7 @@ a:focus, button:focus {
 .button.arrow::after, .modal .modal-content .arrow.btn::after {
   content: '';
   position: absolute;
-  right: 0.5em;
+  right: 10px;
   top: 50%;
   margin-top: -0.5em;
   border: 0.5em solid transparent;
@@ -2241,8 +2241,8 @@ a:focus, button:focus {
   border-bottom-color: #ec6c49;
 }
 .button.white, .btn.btn-success, .btn.btn-info, .btn.btn-danger, .modal .modal-content .white.btn {
-  line-height: 3.8rem;
-  font-size: 1.5rem;
+  line-height: 4.4rem;
+  font-size: 1.3rem;
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -2273,7 +2273,7 @@ a:focus, button:focus {
   line-height: 2rem;
 }
 .button.orange, .modal .modal-content .orange.btn, .modal .modal-content .btn.btn-primary {
-  line-height: 3.8rem;
+  line-height: 4.4rem;
   font-size: 1.7rem;
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
@@ -2307,7 +2307,7 @@ a:focus, button:focus {
   background-color: #ffffff;
 }
 .button.grey, .modal .modal-content .grey.btn {
-  line-height: 3.8rem;
+  line-height: 4.4rem;
   font-size: 2rem;
   font-weight: 500;
   font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
@@ -2412,9 +2412,12 @@ a:focus, button:focus {
 .icon-view-all-saved-dims{width:19px;height:10px} */
 /* SVG icons css - iconizr.com - ends  */
 .icons, .calendar-icon, .search-icon, .bed-icon, .bath-icon, .adults-icon, .children-icon, .location-icon {
+  position: relative;
+  top: 2px;
   display: inline-block;
   width: 16px;
   height: 16px;
+  margin-right: 10px;
 }
 
 .calendar-icon {

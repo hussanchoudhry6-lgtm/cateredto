@@ -53,9 +53,12 @@ $icon-list: calendar 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYA
             location 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAACNwAAAjcB9wZEwgAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAD0SURBVDiNhdOtSoRBFMbx3yyroM2kCF6D0QsQDILXYTOIRRS8By/BYNEgVsNWm2Az2gTDLstq8OtY3jC+zswOHDg8PM9/mHOYFBFKJ6WUsIFJREyLJoiIP4UlnGGKwBfucYj0z98LD3DbBUt1MQ+w3wuMu8q1vRbgLjPeYAHLuMr0UQswy4y7mb6d6W95ZtCb6XPWb2X9TtY/VLeA4+ymb1xj1JvBQesJ63hvbGGG1Sqgg5w0AEfNNXaARTwVwo8YzgUUph74xGbRWxI7yGUGOK/6GoA1TPCKlZpvqHIi4iWldIqPiBjXfKn2nSGlNOhgPzXPL3tqhOF5wWmSAAAAAElFTkSuQmCC4e95941a4de81ea58a358ab8f8156c50';
 
 .icons {
+    position: relative;
+    top: 2px;
     display: inline-block;
     width: 16px;
     height: 16px;
+    margin-right: 10px;
 }
 
 @each $icon in $icon-list {

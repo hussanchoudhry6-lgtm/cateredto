@@ -13,7 +13,6 @@ a, button {
         outline: 0 !important;
         background: $primary-dark !important;
         border-color: $primary-dark !important;
-        
     }
 }
 
@@ -29,7 +28,7 @@ a, button {
     display: block;
     width: 100%;
     height: 100%;
-    padding: 0 5px;
+    padding: 0 10px;
     cursor: pointer;
     position: relative;
     border: 1px solid transparent;
@@ -63,7 +62,7 @@ a, button {
         &::after {
             content: '';
             position: absolute;
-            right: 0.5em;
+            right: 10px;
             top: 50%;
             margin-top: -0.5em;
             border: 0.5em solid transparent;
