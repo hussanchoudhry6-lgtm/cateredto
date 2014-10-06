@@ -56,9 +56,10 @@
                 </li>
                 <li class="depart datepicker">
                     <a ng-click="details.checkoutPopulate(); search.open($event, 'checkout')" class="button arrow white"
-                            ng-class="{active: details.checkout}" datepicker-popup="dd-MMMM-yyyy"
-                            ng-model="details.checkout" is-open="search.isopen.checkout"
-                            datepicker-options="search.dateOptions" close-text="Close"
+                            ng-class="{active: details.checkout}"
+                            datepicker-popup="dd-MMMM-yyyy" ng-model="details.checkout"
+                            is-open="search.isopen.checkout" datepicker-options="search.dateOptions"
+                            date-disabled="dateDisabled(date, mode)" close-text="Close"
                             min-date="details.minCheckoutDate()" max-date="startupInfo.dMaxStartDate">
 
                         <i class="glyphicon glyphicon-calendar"></i> Depart
