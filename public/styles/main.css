@@ -260,7 +260,7 @@ input.required, select.required, textarea.required {
   position: relative;
   font-size: 0.9rem;
   line-height: 1.5;
-  bottom: 30px;
+  bottom: 70px;
   text-align: center;
 }
 #footer-credit a {
@@ -2025,8 +2025,8 @@ ul.search-nav li a .glyphicon {
   margin: 0;
 }
 #masthead #details .unit .top-wrap #weather .poweredby a {
-  color: #ec6c49;
   font-size: 0.75rem;
+  line-height: 2.3;
 }
 #masthead #details .unit .top-wrap #contacts {
   line-height: 2rem;
