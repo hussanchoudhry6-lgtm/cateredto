@@ -73,12 +73,12 @@
                     <div id="weather">
                         <p id="temperature">{{startupInfo.weather.temperature | number:0 }}<sup>&deg;</sup></p>
                         <p class="small">{{startupInfo.weather.text}}</p>
-                        <p class="small"><a target="_blank" href="http://forecast.io/">Powered by Forecast</a></p>
+                        <p class="small poweredby"><a target="_blank" href="http://forecast.io/">Powered by Forecast</a></p>
                     </div>
                     <div id="contacts">
                         <p class="tel">800-424-6641</p>
                         <p class="tel">340-776-6641</p>
-                        <a class="mailto small" ui-sref="contact">Contact us</a>
+                        <a class="mailto small" href="mailto:info@cateredto.com?subject=Website%20Inquiry">info@cateredto.com</a>
                     </div>
                 </div>
 
@@ -86,7 +86,7 @@
                     <p id="share" class="small">SHARE</p>
 
                     <!-- Go to www.addthis.com/dashboard to customize your tools -->
-                    <div class="addthis_native_toolbox"></div>
+                    <div class="addthis_sharing_toolbox"></div>
 
                     <a id="subscribe" ng-click="mailingList.popup()">SUBSCRIBE<div class="icon-crosshair icon-crosshair-dims"></div>
                     </a>
@@ -110,7 +110,7 @@
                                             min-date="startupInfo.dMinStartDate" max-date="startupInfo.dMaxStartDate"
                                             close-text="Close">
 
-                                        <i class="glyphicon glyphicon-calendar"></i> Arrive
+                                        <i class="calendar-icon"></i> Arrive
                                         <tiny>{{search.args.checkin | date : 'dd-MMMM-yyyy'}}</tiny>
                                     </a>
                                 </li>
@@ -122,13 +122,12 @@
                                             min-date="details.minSearchCheckoutDate()" max-date="startupInfo.dMaxStartDate"
                                             close-text="Close">
 
-                                        <i class="glyphicon glyphicon-calendar"></i> Depart
-                                        <tiny>{{search.args.checkout | date : 'dd-MMMM-yyyy'}}</tiny>
+                                        <i class="calendar-icon"></i> Depart <tiny>{{search.args.checkout | date : 'dd-MMMM-yyyy'}}</tiny>
                                     </a>
                                 </li>
 
                                 <li dropdown is-open="search.isopen.beds">
-                                    <a class="dropdown-toggle button arrow white" ng-class="{active: search.args.beds}">{{ search.args.beds }} Bedroom</a>
+                                    <a class="dropdown-toggle button arrow white" ng-class="{active: search.args.beds}"><i class="bed-icon"></i>{{ search.args.beds }} Bedroom</a>
                                     <ul class="dropdown-menu" role="menu" aria-label="number of bedrooms">
                                         <li><a ng-click="search.args.beds = null; search.isopen.beds = false;">Any</a></li>
                                         <li ng-repeat="n in [] | range : 1 : 6">
@@ -139,8 +138,7 @@
 
                                 <li>
                                     <a class="button arrow white" ng-class="{active: search.specific}" ng-click="search.isopen.name = true;">
-                                        Villa
-                                        <tiny>{{ search.specific.strName }}</tiny>
+                                        <i class="search-icon"></i> Villa <tiny>{{ search.specific.strName }}</tiny>
                                     </a>
                                     <input type="text" ng-model="search.specific" ng-show="search.isopen.name"
                                             id="specific-villa-search"
@@ -152,7 +150,7 @@
                                 </li>
                             </ul>
                         </li>
-                        <li class="col-sm-4 col-xs-12">
+                        <li id="home-search-button-wrap" class="row col-sm-4 col-xs-12">
                             <a class="button orange" id="home-search-button" ng-click="search.searchOrGo()">Search</a>
                         </li>
                     </ul>

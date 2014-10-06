@@ -61,22 +61,15 @@ header {
 
         #header-navigation {
             @include vertical-align-center;
-            display: block;
-            overflow: hidden;
-            margin: 0;
             padding: 0;
-            line-height: 0;
-            text-align: right;
             float: right;
-            width: 490px;
-
 
             @include bp(max,md) {
-                width: 600px;
+                /* width: 600px; */
             }
 
             @include bp(max,sm) {
-                width: 600px;
+                /* width: 600px; */
 
                 ul {
                      li {
@@ -131,6 +124,12 @@ header {
             @include transition(max-height 300ms ease-in-out);
 
             .navbar-nav {
+                margin: 0;
+                margin-right: -20px;
+
+                @include bp(max,md)     {
+                    margin-right: 80px;
+                }
 
                 > li {
                     padding: 0 !important;
@@ -144,7 +143,7 @@ header {
 
                     a {
                         @include nav-menu;
-                        padding: 5px 17px;
+                        padding: 5px 19px;
                         color: #fff;
                         float: left;
 

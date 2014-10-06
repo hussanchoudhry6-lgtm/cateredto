@@ -24,13 +24,12 @@ h2 {
     color: $primary;
 }
 
-a:focus {
-    color: $primary-dark;
+*:focus {
+    outline: 0;
 }
 
-button:focus {
-    background: $primary-dark !important;
-    border-color: $primary-dark !important;
+a:focus {
+    color: $primary-dark;
 }
 
 .form-control {
@@ -139,7 +138,6 @@ ul {
         p {
             color: $white;
         }
-
     }
 
     p {
@@ -148,9 +146,7 @@ ul {
 }
 
 sup {
-    font-weight: bold;
-    top: -0.6em;
-    font-size: 60%;
+    top: -2.5 * $rem;
 }
 
 .orange-border {
@@ -199,9 +195,18 @@ sup {
 .datepicker {
 
     .btn[disabled] {
-        background-color: $grey;
+        background-color: $primary;
+    }
+
+    > ul {
+        border: 1px solid $grey;
     }
 }
+
+.btn-sm, .btn-group-sm, .btn {
+    border-radius: 0;
+    border: 0;
+} 
 
 .fader-50 {
     position: absolute;

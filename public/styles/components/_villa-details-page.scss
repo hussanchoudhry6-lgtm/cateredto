@@ -116,6 +116,11 @@
     .rate {
         @include font-rate;
         margin: 0;
+
+        sup {
+            font-weight: bold;
+            top: -12px;
+        }
     }
 
     .rate-info {

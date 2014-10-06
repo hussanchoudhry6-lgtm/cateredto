@@ -72,7 +72,7 @@
 }
 // VACATION VILLAS of ST. JOHN, USVI
 @mixin font-h1 () {
-    @include fonts($size:2.4 * $rem, $upper:true, $ls:1px, $weight:900);
+    @include fonts($size:2.4 * $rem, $upper:true, $ls:0.9px, $weight:900);
 }
 // Whatever your Holiday desires, we cater to you.
 @mixin strapline {
@@ -83,10 +83,13 @@
 }
 
 @mixin temperature {
-    @include fonts($size:5 * $rem);
+    @include fonts($size:7.5 * $rem);
 }
 @mixin font-contacts {
     @include fonts($font:'Whitney SSm A', $size:1.2 * $rem, $ls:1px);
+}
+@mixin font-subscriber {
+    @include fonts($font:'Whitney SSm A', $size:1.4 * $rem, $ls:1.5px);
 }
 
 
@@ -174,7 +177,7 @@
 
 
 @mixin font-small {
-    @include fonts($font:'Whitney SSm A', $size:1 * $rem, $ls:1px, $line:1.1 * $rem, $weight:600);
+    @include fonts($font:'Whitney SSm A', $size:1.2 * $rem, $ls:0.8px, $line:1.1 * $rem, $weight:600);
 }
 @mixin font-medium {
     @include fonts($font:'Whitney SSm A', $size:1.4 * $rem, $line:2 * $rem, $ls:1.5px);
