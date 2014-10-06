@@ -9,6 +9,11 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
     function init()
     {
         $scope.step = currentStep();
+
+        if (window.ga) {
+            ga = window.ga;
+            ga('require', 'ecommerce');
+        }
     }
 
 
@@ -73,25 +78,27 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
                 }
 
                 ga = window.ga;
-                ga('require', 'ecommerce');
 
-                ga('ecommerce:addTransaction', {
-                  'id': $scope.booking.id,
-                  'revenue': $scope.booking.dblAmount,
-                  'tax': $scope.booking.dblTax,
-                  'shipping': $scope.booking.blnAcceptCSA ? $scope.booking.dblCSAAmount : 0
+                ga(function()
+                {
+                    ga('ecommerce:addTransaction', {
+                      'id': $scope.booking.id,
+                      'revenue': $scope.booking.dblAmount,
+                      'tax': $scope.booking.dblTax,
+                      'shipping': $scope.booking.blnAcceptCSA ? $scope.booking.dblCSAAmount : 0
+                    });
+
+                    ga('ecommerce:addItem', {
+                      'id': $scope.booking.id,
+                      'name': $scope.booking.property.strName,
+                      'sku': $scope.booking.property.strPropId,
+                      'price': $scope.booking.dblAmount,
+                      'quantity': '1'
+                    });
+
+                    ga('ecommerce:send');
+                    console.log('ecommerce done');
                 });
-
-                ga('ecommerce:addItem', {
-                  'id': $scope.booking.id,
-                  'name': $scope.booking.property.strName,
-                  'sku': $scope.booking.property.strPropId,
-                  'price': $scope.booking.dblAmount,
-                  'quantity': '1'
-                });
-
-                ga('ecommerce:send');
-                console.log('ecommerce done');
             }
         },
     };
@@ -119,5 +126,7 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
     {
         return steps[$state.current.name];
     }
+
+    init();
 
 }]);
