@@ -1,4 +1,6 @@
-## Catered To
+# Catered To
+
+Catered To is a Vaction Rentals company based in St John, US Virgin Islands, Caribbean. This website is made to improve the online brand image, provide a better user experience when browsing their villas, and allow them to book online.
 
 ## Requires
 
