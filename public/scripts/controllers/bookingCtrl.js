@@ -9,11 +9,6 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
     function init()
     {
         $scope.step = currentStep();
-
-        if (window.ga) {
-            ga = window.ga;
-            ga('require', 'ecommerce');
-        }
     }
 
 
@@ -72,15 +67,15 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
             printButton: true,
             initialize: function()
             {
-                console.log('ecommerce start');
                 if (!window.ga) {
                     return;
                 }
 
                 ga = window.ga;
-
                 ga(function()
                 {
+                    ga('require', 'ecommerce');
+
                     ga('ecommerce:addTransaction', {
                       'id': $scope.booking.id,
                       'revenue': $scope.booking.dblAmount,
@@ -97,7 +92,6 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
                     });
 
                     ga('ecommerce:send');
-                    console.log('ecommerce done');
                 });
             }
         },
