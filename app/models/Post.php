@@ -47,6 +47,24 @@ class Post extends Fbf\LaravelBlog\Post
                 ->limit(3);
     }
 
+    public function getMetaAttribute()
+    {
+        $images = [];
+        $images[] = [
+            'url' => $this->imageUrl('original'),
+        ];
+
+        $images[] = Config::get('seo.logo');
+
+        return [
+            'title' => $this->title,
+            'description' => metaTruncate($this->summary, 160),
+            'keywords' => metaTruncate($this->meta_keywords, 160),
+            'ogUrl' => url("/#!/blog/{$this->slug}"),
+            'ogImages' => $images,
+        ];
+    }
+
     public function getLinksAttribute()
     {
         return [

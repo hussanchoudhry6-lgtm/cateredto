@@ -30,6 +30,29 @@ class Page extends Eloquent
         });
     }
 
+    public function getMetaAttribute()
+    {
+        $images = [];
+        $fields = ['side_image_one', 'side_image_two', 'side_image_three'];
+        foreach ($fields as $field) {
+            if (!empty($this->$field)) {
+                $images[] = [
+                    'url' => asset(Config::get('cms.pages.imagedir') . $this->$field),
+                ];
+            }
+        }
+
+        $images[] = Config::get('seo.logo');
+
+        return [
+            'title' => $this->name,
+            'description' => metaTruncate($this->description, 160),
+            'keywords' => metaTruncate(strip_tags($this->content), 160),
+            'ogUrl' => url("/#!/about/{$this->slug}"),
+            'ogImages' => $images,
+        ];
+    }
+
     public function getLinksAttribute()
     {
         $images = [];

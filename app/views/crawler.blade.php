@@ -18,9 +18,15 @@
 
         @foreach ($meta['ogImages'] as $img)
         <meta property="og:image" content="[[ $img['url'] ]]" />
+        @if (isset($img['type'])
         <meta property="og:image:type" content="[[ $img['type'] ]]" />
+        @endif
+        @if (isset($img['width'])
         <meta property="og:image:width" content="[[ $img['width'] ]]" />
+        @endif
+        @if (isset($img['height'])
         <meta property="og:image:height" content="[[ $img['height'] ]]" />
+        @endif
         @endforeach
 
     </head>

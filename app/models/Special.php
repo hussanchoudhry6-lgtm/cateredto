@@ -66,6 +66,25 @@ class Special extends UniqueRefModel
         });
     }
 
+    public function getMetaAttribute()
+    {
+        $images = [];
+        $images[] = [
+            'url' => asset($this->getThumbUrl()),
+            'type' => 'image/jpeg',
+        ];
+
+        $images[] = Config::get('seo.logo');
+
+        return [
+            'title' => $this->title,
+            'description' => metaTruncate($this->description, 160),
+            'keywords' => metaTruncate($this->description, 160),
+            'ogUrl' => url("/#!/specials/{$this->slug}"),
+            'ogImages' => $images,
+        ];
+    }
+
     public function getLinksAttribute()
     {
         return [
