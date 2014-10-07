@@ -7,6 +7,13 @@ footer {
         h5 {
             @include font-footer;
             margin: 0;
+
+            @include bp(max,sm) {
+                margin-right: -15px;
+                margin-left: -15px;
+                margin-bottom: 1.5 * $rem;
+                text-align: center;
+            }
         }
 
         small {
@@ -22,6 +29,10 @@ footer {
         #flipkey-widget {
             padding: 0;
             text-align: right;
+
+            @include bp(max,sm){
+                text-align: center;
+            }
         }
     }
 
@@ -41,7 +52,7 @@ footer {
 
                 a {
                     @include font-footer-links;
-                    color: white;
+                    color: $white;
                 }
 
                 &:first-child {

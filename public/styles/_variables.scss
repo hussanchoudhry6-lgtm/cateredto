@@ -1,11 +1,10 @@
 $primary: #ec6c49; //#ec6c49
 $primary-dark: darken($primary,15%); //#e4331a
 $secondary: #CFBA4B; //#65BE02
-$white: #ffffff;
+$white: #fff;
 $grey: #b9bbbf;
 $lightgrey: #e9e9ea;
-$black: lighten(black, 10%); //rgb(25, 25, 25)
-$weakBlack: lighten($black, 20%); //rgb(60, 60, 60)
+$black: lighten(black, 25%); //rgb(25, 25, 25)
 
 /* Base font size */
 $basefont: 9px;

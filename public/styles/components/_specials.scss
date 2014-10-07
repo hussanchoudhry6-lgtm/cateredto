@@ -1,5 +1,11 @@
 .specials-page {
 
+    .specials-title {
+        @include font-specials-title;
+        padding-bottom: 5px;
+        color: $black;
+    }
+
     .special-text {
         font-size: 1.5 * $rem;
         margin: 20px 0 40px;

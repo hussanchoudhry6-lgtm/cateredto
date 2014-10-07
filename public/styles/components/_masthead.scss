@@ -135,7 +135,7 @@
 
                     a {
                         display: inline-block;
-                        color: $weakBlack;
+                        color: $black;
                         margin-top: 36px;
                     }
                 }
@@ -168,22 +168,17 @@
                     display: block;
                     width: 100%;
                     padding: 4px;
-                    background-color: #fff;
+                    background-color: $white;
                     border: 1px solid #3C3C3B;
 
                     &:hover {
-                        color: #fff;
+                        color: $white;
                         background-color: $primary;
                     }
 
-                    .icon-crosshair-dims {
-                        position: absolute;
-                        right: 7px;
-                        top: 4px;
-                    }
-
-                    .icon-social-count {
-                        margin-right: 5px !important;
+                    .glyphicon-plus {
+                        float: right;
+                        top: 0;
                     }
                 }
             }
@@ -204,6 +199,10 @@
                 position: absolute;
                 height: 2.5em;
                 z-index: 1;
+                right: 0;
+                width: 206.3%;
+                border: 1px solid $grey;
+                padding: 13px 10px;
             }
 
             #home-search-button-wrap {
@@ -226,7 +225,7 @@
 
         #masthead-strapline {
             @include strapline;
-            color: $weakBlack;
+            color: $black;
             display: none;
 
 

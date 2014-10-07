@@ -2,14 +2,14 @@
     position: relative;
     margin-bottom: 0;
     padding: 0.5 * $rem;
-    background-color: #FFF;
-    border: 1px solid #ACACAC;
+    background-color: $white;
+    border: 1px solid lighten($grey,0%);
     display: inline-block;
     vertical-align: top;
     border-radius: 0;
     width: 100%;
 
-    @include box-shadow(2px 2px 4px 0 #C2C2C2);
+    @include box-shadow(2px 2px 4px 0 lighten($grey,0%));
 
     &.main {
         width: 100%;
@@ -111,7 +111,7 @@
 
     h3 {
         text-align: center;
-        margin: .5 * $rem 0;
+        margin: 1 * $rem 0 0.5 * $rem 0;
         line-height: 0;
 
         a {
@@ -136,6 +136,11 @@
 
             &:first-child {
                 border-left: 0;
+                padding-left: 0;
+            }
+
+             &:last-child {
+                padding-right: 0;
             }
         }
     }

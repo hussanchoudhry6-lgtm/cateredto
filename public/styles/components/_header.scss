@@ -144,7 +144,7 @@ header {
                     a {
                         @include nav-menu;
                         padding: 5px 19px;
-                        color: #fff;
+                        color: $white;
                         float: left;
 
                         @include bp(max,md) {
@@ -175,7 +175,7 @@ header {
                     margin: 0;
                     padding: 0;
                     list-style: none;
-                    background-color: #fff;
+                    background-color: $white;
                     background-clip: padding-box;
 
                     border: 0;
@@ -197,7 +197,7 @@ header {
 
                             &:hover {
                                 background: $primary;
-                                color: white;
+                                color: $white;
                             }
                         }
                     }

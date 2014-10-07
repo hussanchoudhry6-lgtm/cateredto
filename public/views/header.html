@@ -88,7 +88,7 @@
                     <!-- Go to www.addthis.com/dashboard to customize your tools -->
                     <div class="addthis_sharing_toolbox"></div>
 
-                    <a id="subscribe" ng-click="mailingList.popup()">SUBSCRIBE<div class="icon-crosshair icon-crosshair-dims"></div>
+                    <a id="subscribe" ng-click="mailingList.popup()">SUBSCRIBE<div class="glyphicon glyphicon-plus"></div>
                     </a>
                 </div>
             </div>
@@ -136,7 +136,7 @@
                                     </ul>
                                 </li>
 
-                                <li>
+                                <li class="search-field">
                                     <a class="button arrow white" ng-class="{active: search.specific}" ng-click="search.isopen.name = true;">
                                         <i class="search-icon"></i> Villa <tiny>{{ search.specific.strName }}</tiny>
                                     </a>
@@ -150,7 +150,7 @@
                                 </li>
                             </ul>
                         </li>
-                        <li id="home-search-button-wrap" class="row col-sm-3 col-xs-12">
+                        <li id="home-search-button-wrap" class="row col-sm-3 col-xs-12 ">
                             <a class="button orange" id="home-search-button" ng-click="search.searchOrGo()">Search</a>
                         </li>
                     </ul>
