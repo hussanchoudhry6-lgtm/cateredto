@@ -97,10 +97,10 @@ class Property extends UniqueRefModel
     {
         return [
             'title' => $this->strName,
-            'description' => $this->strDesc,
-            'keywords' => '',
-            'ogUrl' => '',
-            'ogImage' => asset($this->firstPic->largeURL),
+            'description' => metaTruncate($this->strDesc, 160),
+            'keywords' => metaTruncate($this->strDesc, 160),
+            'ogUrl' => url("/#!/{$this->slug}"),
+            'ogImage' => asset($this->firstPic->thumbURL),
         ];
     }
 
