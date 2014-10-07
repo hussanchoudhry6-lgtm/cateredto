@@ -2,7 +2,7 @@
 <html xmlns:ng="http://angularjs.org">
     <head>
         <meta name="fragment" content="!">
-        <title>[[ $meta['title'] ]] | [[ Config::get('seo.default.title') ]]</title>
+        <title>[[ $meta['title'] ]] | [[ Config::get('seo.title') ]]</title>
         <meta charset="UTF-8">
         <meta name="description" content="[[ $meta['description'] ]]">
         <meta name="keywords" content="[[ $meta['keywords'] ]] ]]">
@@ -11,7 +11,7 @@
 
         <!-- facebook og tags -->
         <meta property="og:site_name" content="Catered To Vacation Homes" />
-        <meta property="og:title" content="[[ $meta['title'] ]] | [[ Config::get('seo.default.title') ]]" />
+        <meta property="og:title" content="[[ $meta['title'] ]] | [[ Config::get('seo.title') ]]" />
         <meta property="og:url" content="[[ $meta['ogUrl'] ]]" />
         <meta property="og:type" content="website" />
         <meta property="og:description" content="[[ $meta['description'] ]]" />
