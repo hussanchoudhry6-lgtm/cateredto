@@ -2,21 +2,21 @@
 <html xmlns:ng="http://angularjs.org">
     <head>
         <meta name="fragment" content="!">
-        <title>[[ $model->meta['title'] ]] | [[ Config::get('seo.default.title') ]]</title>
+        <title>[[ $meta['title'] ]] | [[ Config::get('seo.default.title') ]]</title>
         <meta charset="UTF-8">
-        <meta name="description" content="[[ $model->meta['description'] ]]">
-        <meta name="keywords" content="[[ $model->meta['keywords'] ]] ]]">
+        <meta name="description" content="[[ $meta['description'] ]]">
+        <meta name="keywords" content="[[ $meta['keywords'] ]] ]]">
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
         <link rel="icon" type="image/x-icon" href="favicon.ico">
 
         <!-- facebook og tags -->
         <meta property="og:site_name" content="Catered To Vacation Homes" />
-        <meta property="og:title" content="[[ $model->meta['title'] ]]" />
-        <meta property="og:url" content="[[ $model->meta['ogUrl'] ]]" />
+        <meta property="og:title" content="[[ $meta['title'] ]]" />
+        <meta property="og:url" content="[[ $meta['ogUrl'] ]]" />
         <meta property="og:type" content="website" />
-        <meta property="og:description" content="[[ $model->meta['description'] ]]" />
+        <meta property="og:description" content="[[ $meta['description'] ]]" />
 
-        @foreach ($model->meta['ogImages'] as $img)
+        @foreach ($meta['ogImages'] as $img)
         <meta property="og:image" content="[[ $img['url'] ]]" />
         <meta property="og:image:type" content="[[ $img['type'] ]]" />
         <meta property="og:image:width" content="[[ $img['width'] ]]" />
