@@ -35,9 +35,13 @@
             </address>
         </div>
     </div>
-    
+
     <div class="col-lg-8 col-md-7">
-        <form id="contact-form" class="push-bottom-half" name="ContactForm" ng-submit="sendEmail()">
+        <div class="ie-show">
+            <h2>Please upgrade your browser</h2>
+        </div>
+
+        <form id="contact-form" class="push-bottom-half ie-hide" name="ContactForm" ng-submit="sendEmail()">
             <div class="booking-box push-bottom-half" ng-hide="sent">
                 <div class="row">
                     <div class="col-sm-6">
@@ -80,13 +84,13 @@
             <div class="booking-box" ng-show="sent">
                 <h2>Thank you, we will contact you shortly.</h2>
             </div>
-            
+
             <div form-group="captcha">
                 <div id="visualcaptcha" ng-hide="sent" captcha options="captchaOptions"></div>
             </div>
 
         </form>
-        
+
 
     </div>
-</div>  
+</div>
