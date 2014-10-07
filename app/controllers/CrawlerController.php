@@ -4,15 +4,16 @@ class CrawlerController extends Controller
 {
     public function index($path)
     {
+        $meta = $this->checkForSection($path);
+        if ($meta) {
+            $this->show($meta);
+        }
+
         $patterns = [
             '/^\/specials\/([^\/]+)$/'    => 'Special',
             '/^\/blog\/([^\/]+)$/'        => 'Post',
             '/^\/about\/([^\/]+)$/'       => 'Page',
             '/^\/([^\/]+)$/'              => 'Property',
-
-
-            // '/^\/specials'              => 'Special',
-            // '/^\/blog'                  => 'Special',
         ];
 
         $class = null;
@@ -41,6 +42,50 @@ class CrawlerController extends Controller
         $meta['title'] .= ' | ' . Config::get('seo.title');
 
         return $this->show($model->meta);
+    }
+
+    protected function checkForSection($path)
+    {
+        $patterns = [
+            '/^\/specials$/' => array(
+                'title' => 'Specials',
+                'description' => 'Special offers on our vacation rental villas on St. John, USVI.',
+                'keywords' => 'special, special offer, deal, bargain ' . Config::get('seo.keywords'),
+                'ogUrl' => url('/#!/specials'),
+            ),
+            '/^\/blog$/' => array(
+                'title' => 'Blog',
+                'description' => 'The latest blog articles regarding St. John, USVI.',
+                'keywords' => 'blog, article, story, news ' . Config::get('seo.keywords'),
+                'ogUrl' => url('/#!/blog'),
+            ),
+            '/^\/villas$/' => array(
+                'title' => 'Search',
+                'description' => 'Find your perfect holiday villa on the island of St. John, USVI.',
+                'keywords' => 'search, find, choice, browse ' . Config::get('seo.keywords'),
+                'ogUrl' => url('/#!/blog'),
+            ),
+            '/^\/villas\/map$/' => array(
+                'title' => 'Map Search',
+                'description' => 'Find your perfect holiday villa by location on the island of St. John, USVI.',
+                'keywords' => 'search, find, choice, browse, map ' . Config::get('seo.keywords'),
+                'ogUrl' => url('/#!/villas/map'),
+            ),
+            '/^\/contact$/' => array(
+                'title' => 'Contact Us',
+                'description' => 'Inquire about our holiday villas on the island of St. John, USVI.',
+                'keywords' => 'contact, email, question, inquire, inquiry ' . Config::get('seo.keywords'),
+                'ogUrl' => url('/#!/contact'),
+            ),
+        ];
+
+        foreach ($patterns as $patt => $meta) {
+            if (preg_match($patt, $path)) {
+                return $meta;
+            }
+        }
+
+        return null;
     }
 
     protected function fallback()
