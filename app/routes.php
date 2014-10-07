@@ -11,10 +11,10 @@
 |
 */
 
-Route::get('', function($ignoreFragment=false)
+Route::get('/', function()
 {
     $escapedFragment = Input::get('_escaped_fragment_');
-    if (!$ignoreFragment && isset($escapedFragment)) {
+    if (isset($escapedFragment)) {
         $ctrl = App::make('CrawlerController');
         return $ctrl->index($escapedFragment);
     }
