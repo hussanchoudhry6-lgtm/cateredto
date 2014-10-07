@@ -38,6 +38,8 @@ class CrawlerController extends Controller
             return $this->fallback();
         }
 
+        $meta['title'] .= ' | ' . Config::get('seo.title');
+
         return $this->show($model->meta);
     }
 
