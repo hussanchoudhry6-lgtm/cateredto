@@ -12,10 +12,12 @@ h2 {
 
     &.orange {
         color: $primary;
+        margin-left: 0 !important;
     }
 
     &.alt {
         @include font-sub-headings-v2;
+        margin-left: 14px;
     }
 }
 

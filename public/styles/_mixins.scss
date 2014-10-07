@@ -102,16 +102,16 @@
 
 
 @mixin font-button-white {
-    @include fonts($font:'Whitney SSm A', $size:1.3 * $rem, $line:4.4 * $rem, $upper:true, $ls:1.5px);
+    @include fonts($font:'Whitney SSm A', $size:1.3 * $rem, $line:3.3, $upper:true, $ls:1.5px);
 }
 @mixin font-button-grey {
-    @include fonts($size:2 * $rem, $line:4.4 * $rem, $ls:2px, $upper:true);
+    @include fonts($size:2 * $rem, $line:2.2, $ls:2px, $upper:true);
 }
 @mixin font-button-orange {
-    @include fonts($font:'Whitney SSm A', $size:1.7 * $rem, $line:4.4 * $rem, $upper:true, $ls:4px);
+    @include fonts($font:'Whitney SSm A', $size:1.7 * $rem, $line:2.6, $upper:true, $ls:4px);
 }
 @mixin font-button-tiny {
-    @include fonts($font:'Whitney SSm A', $size:0.9 * $rem, $upper:true);
+    @include fonts($font:'Whitney SSm A', $size:0.9 * $rem, $ls:1.3px, $upper:true);
 }
 @mixin font-black-underline {
     @include fonts($font:'Whitney SSm A', $size:1.5 * $rem, $upper:true, $ls:4px);

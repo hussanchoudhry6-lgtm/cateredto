@@ -33,6 +33,7 @@ h2 {
 }
 h2.orange {
   color: #ec6c49;
+  margin-left: 0 !important;
 }
 h2.alt {
   line-height: 1.1;
@@ -43,6 +44,7 @@ h2.alt {
   letter-spacing: 2px;
   word-spacing: 0;
   text-transform: uppercase;
+  margin-left: 14px;
 }
 
 .h6 {
@@ -706,18 +708,39 @@ ul.block-controls > li {
   position: relative;
   float: left;
   display: inline-block;
-  width: 50%;
-  padding-left: 1.5%;
-  padding-right: 1.5%;
-  margin-bottom: 5.4px;
+  width: 47%;
+  margin: 0 1.5% 8.1px 1.5%;
 }
 ul.block-controls > li.wide {
   width: 100%;
 }
+ul.block-controls > li.open > a {
+  background: #d4d5d7;
+}
+ul.block-controls > li.search-field .dropdown-menu {
+  right: -1px;
+  left: auto;
+  width: 207.5%;
+}
+ul.block-controls > li.search-field .dropdown-menu input {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 13px 10px;
+  border: 1px solid #b9bbbf;
+}
 ul.block-controls > li .dropdown-menu {
-  left: 3%;
-  min-width: 94%;
   margin-top: -1px;
+  padding: 0;
+}
+ul.block-controls > li .dropdown-menu .children {
+  padding: 5px 10px;
+  margin-bottom: 5px;
+  border-bottom: 1px solid #d4d5d7;
+  color: #ec6c49;
+  background: #fcfcfc;
+  text-transform: uppercase;
+  font-size: 9px;
+  font-weight: bold;
 }
 ul.block-controls > li .dropdown-menu input[type=text] {
   width: auto;
@@ -752,18 +775,15 @@ ul.block-controls > li .dropdown-menu input[type=text] {
   line-height: 22px;
   margin: 0;
 }
-#sort-by > div > a i, #sort-by > div > p i {
-  color: #ec6c49;
-}
 
 #amenities-form {
-  margin-bottom: 18px;
+  margin-left: -1.5%;
+  margin-right: -1.5%;
 }
 #amenities-form label {
   position: relative;
-  width: 50%;
-  margin: 0 0 4.5px 0;
-  padding-right: 2%;
+  width: 47%;
+  margin: 0 1.5% 8.1px 1.5%;
   float: left;
   cursor: pointer;
 }
@@ -814,7 +834,6 @@ ul.block-controls > li .dropdown-menu input[type=text] {
   word-spacing: 0;
   text-transform: initial;
   padding-left: 15%;
-  margin-bottom: 4.5px;
 }
 #amenities-form label input[type=checkbox] {
   display: none;
@@ -1477,7 +1496,7 @@ ul.search-nav li a .glyphicon {
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
-  letter-spacing: 0;
+  letter-spacing: 1.3px;
   word-spacing: 0;
   text-transform: uppercase;
   display: block;
@@ -1776,7 +1795,7 @@ ul.search-nav li a .glyphicon {
   text-transform: initial;
   color: #4d4d4d;
   display: none;
-  margin-top: 117px;
+  margin-top: 90px;
   margin-bottom: 27px;
   font-size: 31.5px;
 }
@@ -1859,7 +1878,7 @@ a:focus, button:focus {
   border-bottom-color: #ec6c49;
 }
 .button.white, .btn.btn-success, .btn.btn-info, .btn.btn-danger, .modal .modal-content .white.btn {
-  line-height: 39.6px;
+  line-height: 3.3;
   font-size: 11.7px;
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
@@ -1891,7 +1910,7 @@ a:focus, button:focus {
   line-height: 18px;
 }
 .button.orange, .modal .modal-content .orange.btn, .modal .modal-content .btn.btn-primary {
-  line-height: 39.6px;
+  line-height: 2.6;
   font-size: 15.3px;
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
@@ -1925,7 +1944,7 @@ a:focus, button:focus {
   background-color: #ffffff;
 }
 .button.grey, .modal .modal-content .grey.btn {
-  line-height: 39.6px;
+  line-height: 2.2;
   font-size: 18px;
   font-weight: 500;
   font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
@@ -1970,13 +1989,13 @@ a:focus, button:focus {
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
-  letter-spacing: 0;
+  letter-spacing: 1.3px;
   word-spacing: 0;
   text-transform: uppercase;
   position: absolute;
   bottom: 3px;
-  left: 5px;
-  width: 80%;
+  left: 38px;
+  width: 69%;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -2030,12 +2049,11 @@ a:focus, button:focus {
 .icon-view-all-saved-dims{width:19px;height:10px} */
 /* SVG icons css - iconizr.com - ends  */
 .icons, .calendar-icon, .search-icon, .bed-icon, .bath-icon, .adults-icon, .children-icon, .location-icon {
-  position: relative;
-  top: 2px;
   display: inline-block;
   width: 16px;
   height: 16px;
-  margin-right: 10px;
+  margin-right: 6px;
+  vertical-align: sub;
 }
 
 .calendar-icon {
@@ -2043,7 +2061,7 @@ a:focus, button:focus {
 }
 
 .search-icon {
-  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAT0lEQVQ4y2NgoDFQgGKyNT+AYpgh/6GYaM0wDTBDiDIAXTOyIQQNwKUZHVOk+T+2gCVFM3KYkKUZwxByNCMbAgekasYANDGAGLlBZABZAAA6dYSKkmm/TAAAAABJRU5ErkJggg7cd4fd83f80182bd56f8b6fcc7e54387");
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAB+gAAAfoBF4pEbwAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAEBSURBVDiNldKxTsJQFADQQzcjcWJg0R9AE9HVhFkX/8KVXQYY+ATC7sgPkDjDaAwxwY3NiU0ddPI59DVpalukyUvT3HfP7Xv3CiEIIcAhxljiHWs8oJPtKVtZ8gU22GKCu4g94xv9SiBW3uARrUIwwQA/6FUB41i5VVNlhnUVsMSk9pxcIaBdjCU4w4v6J4t3i4EEbzjZARzH97YMeMJNo9FIaoBbfOK1LNiRtmpQcf4uvjCqm4O+tFUz6YUd4RT3MTlgWglEpCedvpBbHxhhGr9nGKL5B8hBbVzjEgeFWcjgRYZU9r4EHhb+boHmPkAzJuWR+b+BCmS1F5BD5ljh/Bf4+pgGT1yqvAAAAABJRU5ErkJgggb4422bed0ffdd408c20c727135fbe928");
 }
 
 .bed-icon {
@@ -2051,7 +2069,7 @@ a:focus, button:focus {
 }
 
 .bath-icon {
-  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAACNwAAAjcB9wZEwgAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAC8SURBVDiN7ZMxSkNREEXvGVKkEKwt7OICBEFchQtxC7b2YheyCGPjBiwVXEBaIVhaC+9YfXnJD6RIJw5Mc5lzB+YyqDmk6iD6jxoAN1X1UlVPAPsM6FMAzoGFeltVV621tyTfW8yn+j4yAE6A1yQfe5aeqhfqOkkmg6qugTvgWl3uIqvqsrX2PMAD+NtJjoFlr/VdVfMkZxtav0H9SnIETEfHgqk6U1e9PtkeVO+Bx6raSABQfRgZ//9CfgBqnm6DRS55CQAAAABJRU5ErkJgggcabcad1cda6f14ecaeebf1fa9a1189f4");
+  background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAxOC4wLjAsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIgImh0dHA6Ly93d3cudzMub3JnL0dyYXBoaWNzL1NWRy8xLjEvRFREL3N2ZzExLmR0ZCI+DQo8c3ZnIHZlcnNpb249IjEuMSIgaWQ9IkxheWVyXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4Ig0KCSB2aWV3Qm94PSIwIDAgMTYgMTYiIGVuYWJsZS1iYWNrZ3JvdW5kPSJuZXcgMCAwIDE2IDE2IiB4bWw6c3BhY2U9InByZXNlcnZlIj4NCjx0ZXh0IHRyYW5zZm9ybT0ibWF0cml4KDEgMCAwIDEgMi42MDE1IDEyLjk5OTkpIiBmb250LWZhbWlseT0iJ0hlbHZldGljYS1Cb2xkJyIgZm9udC1zaXplPSI2LjQ4MDIiPldDPC90ZXh0Pg0KPGc+DQoJPHJlY3QgeD0iMS43IiB5PSI1LjciIGZpbGw9Im5vbmUiIHdpZHRoPSIxMi42IiBoZWlnaHQ9IjkuMyIvPg0KCTxsaW5lIHgxPSIwLjgiIHkxPSI0LjgiIHgyPSIxNS4yIiB5Mj0iNC44Ii8+DQoJPHBhdGggZD0iTTAuOCw0LjhsMCwxMS4yaDE0LjVWNC44SDAuOHogTTE0LjMsMTVIMS43VjUuN2gxMi42VjE1eiIvPg0KPC9nPg0KPGc+DQoJPHBvbHlnb24gcG9pbnRzPSIxMi4zLDUuNCA4LDEgMy43LDUuNCAzLjMsNSA4LDAuMyAxMi43LDUgCSIvPg0KPC9nPg0KPC9zdmc+DQo=");
 }
 
 .adults-icon {
@@ -2226,8 +2244,8 @@ a:focus, button:focus {
 }
 .blog-page .search-field {
   position: relative;
-  display: inline-block;
-  padding: 0 5px;
+  display: block;
+  padding: 10px;
   line-height: 20px;
   background: #ffffff;
   border: 1px solid #1a1a1a;
@@ -2237,12 +2255,13 @@ a:focus, button:focus {
   background: transparent;
   padding: 0;
   text-transform: uppercase;
+  letter-spacing: 1.7px;
+  width: 92%;
 }
 .blog-page .search-field input:focus {
   outline: 0;
 }
 .blog-page .search-field .glyphicon {
-  color: #ec6c49;
   cursor: pointer;
 }
 .blog-page .search-field .glyphicon:hover {

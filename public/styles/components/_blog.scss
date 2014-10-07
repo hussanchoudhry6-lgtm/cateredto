@@ -30,8 +30,8 @@
 
     .search-field {
         position: relative;
-        display: inline-block;
-        padding: 0 5px;
+        display: block;
+        padding: 10px;
         line-height: 20px;
         background: $white;
         border: 1px solid $black;
@@ -41,6 +41,8 @@
             background: transparent;
             padding: 0;
             text-transform: uppercase;
+            letter-spacing: 1.7px;
+            width: 92%;
 
             &:focus {
                 outline: 0;
@@ -48,7 +50,6 @@
         }
 
         .glyphicon {
-            color: $primary;
             cursor: pointer;
 
             &:hover {
@@ -150,7 +151,6 @@
             ul {
                 padding-left: 16px;
             }
-
 
         }
 

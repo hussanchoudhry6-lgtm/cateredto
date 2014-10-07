@@ -37,7 +37,7 @@
                     </ul>
                 </li>
 
-                <li dropdown is-open="search.isopen.name">
+                <li class="search-field" dropdown is-open="search.isopen.name">
                     <a class="dropdown-toggle button arrow white" ng-class="{active: search.args.name}"><i class="search-icon"></i> Villa <tiny>{{ search.args.name }}</tiny>
                     </a>
                     <div class="dropdown-menu" role="menu" aria-label="villa name">
@@ -77,20 +77,18 @@
                 </li>
 
                 <li dropdown is-open="search.isopen.children">
-                    <a class="dropdown-toggle button arrow white" ng-class="{active: search.args.children}"><i class="children-icon"></i>{{ search.args.children }} Child{{ search.args.children==1 ? '' : 'ren' }}<tiny>7 and under</tiny></a>
+                    <a class="dropdown-toggle button arrow white" ng-class="{active: search.args.children}"><i class="children-icon"></i>{{ search.args.children }} Child{{ search.args.children==1 ? '' : 'ren' }}</a>
                     <ul class="dropdown-menu" role="menu" aria-label="number of bathrooms">
+                        <li class="children">(7 and under)</li>
                         <li><a ng-click="search.args.children = null; search.isopen.children = false;">None</a></li>
                         <li ng-repeat="n in [] | range : 1 : 16">
                             <a ng-click="search.args.children = n; search.isopen.children = false;">{{ n }} Child{{ n==1 ? '' : 'ren' }}</a>
                         </li>
                     </ul>
                 </li>
-
             </ul>
 
-            <h2>Select Amenities</h2>
-
-            <form id="amenities-form" class="clearfix">
+            <form id="amenities-form" class="clearfix push-bottom-half">
                 <label class="amenity" ng-repeat="a in options.amenities">
                     <input type="checkbox" ng-model="search.args.amenities[a]" ng-true-value="1" ng-false-value="0">
                     <span class="check"></span>
