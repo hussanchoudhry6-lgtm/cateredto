@@ -107,6 +107,8 @@ class Property extends UniqueRefModel
             }
         }
 
+        array_splice($images, 1, 0, [Config::get('seo.logo')]);
+
         return [
             'title' => $this->strName,
             'description' => metaTruncate($this->strDesc, 160),
