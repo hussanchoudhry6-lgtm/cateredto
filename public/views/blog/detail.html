@@ -13,14 +13,12 @@
             <a ui-sref="blog.detail({slug: post.slug})">{{post.title}}</a>
         </h4>
 
-        <div class="thumbnail push-bottom-half">
+        <div class="thumbnail push-bottom-half" >
             <a ui-sref="blog.detail({slug: post.slug})"><img ng-src="{{post.links.image}}" /></a>
         </div>
 
-        <h5 ng-show="recent" class="push-bottom-half">{{post.summary}}</h5>
+        <h5 ng-show="recent" class="push-bottom-half" ui-sref="blog.detail({slug: post.slug})">{{post.summary}}</h5>
         <div class="description push-bottom clearfix" ng-hide="recent" ng-bind-html="post.trustedHtml"></div>
-
-        <a ng-show="recent" class="read-more" ui-sref="blog.detail({slug: post.slug})">Read more</a>
 
         <div ng-if="post.image_gallery">
             <div feed class="push-bottom-half" slide-width="150" interval="5000" ng-if="post.image_gallery">
@@ -46,7 +44,6 @@
                 <div class="col-md-6 col-sm-12 col-xs-6 text-column">
                     <h4>{{post.title}}</h4>
                     <h5>{{post.summary}}</h5>
-                    <a class="read-more" ui-sref="blog.detail({slug: post.slug})">Read more</a>
                 </div>
             </div>
         </div>
