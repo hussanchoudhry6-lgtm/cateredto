@@ -33,7 +33,7 @@ class PictureInfo extends UniqueRefModel
     public function scopeFloorplan($query, $bool)
     {
         $like = $bool ? 'like' : 'not like';
-        $query->where('strImageName', $like, '%Floorplan%');
+        $query->where('strImageName', $like, '%Floor%plan%');
     }
 
     public function scopeRandom($query, $number)

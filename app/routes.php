@@ -11,31 +11,19 @@
 |
 */
 
-Route::get('', function()
+Route::get('', function($ignoreFragment=false)
 {
-    $startup = StartupInfo::vague()->first();
-    $startup->weather = Weather::vague()->first();
-    $startup->home_feed_offset = rand(0, Property::count() - 5);
-
-    $analytics = '';
-    $id = Config::get('app.google_analytics.id');
-    if (!empty($id)) {
-        $analytics = <<<EOF
-        (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-        m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-        })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-        ga('create', '$id', 'auto');
-EOF;
+    $escapedFragment = Input::get('_escaped_fragment_');
+    if (!$ignoreFragment && isset($escapedFragment)) {
+        $ctrl = App::make('CrawlerController');
+        return $ctrl->index($escapedFragment);
     }
 
-    Blade::setContentTags('[[', ']]', false);
-    Blade::setContentTags('[[[', ']]]', true);
-    return View::make('index')
-            ->with('startupInfo', $startup)
-            ->with('analytics', $analytics);
+    $ctrl = App::make('IndexController');
+    return $ctrl->index();
 });
+
+Route::get('sitemap.xml', 'SitemapController@index');
 
 Route::group(['prefix' => 'api'], function()
 {

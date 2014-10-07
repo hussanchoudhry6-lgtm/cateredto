@@ -2708,7 +2708,8 @@ function(Search,   StartupInfo)
 angular.module('cateredTo')
 .factory('Head', [
 
-function()
+        '$location',
+function($location)
 {
     var obj = {
         set: function(obj)

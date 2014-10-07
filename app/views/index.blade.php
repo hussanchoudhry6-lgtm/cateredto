@@ -3,10 +3,10 @@
 <!--[if lte IE 8]><html xmlns:ng="http://angularjs.org" id="ng-app" class="ie" ng-app="cateredTo" ng-controller="IndexCtrl"><![endif]-->
     <head>
         <meta name="fragment" content="!">
-        <title ng-bind="head.title">Catered To Vacation Homes</title>
+        <title ng-bind="head.title">[[ Config::get('seo.default.title') ]]</title>
         <meta charset="UTF-8">
-        <meta name="description" content="{{ head.description }}">
-        <meta name="keywords" content="{{ head.keywords }}">
+        <meta name="description" ng-attr-content="{{ head.description }}" content="[[ Config::get('seo.default.description') ]]">
+        <meta name="keywords" ng-attr-content="{{ head.keywords }}" content="[[ Config::get('seo.default.keywords') ]]">
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
         <link rel="icon" type="image/x-icon" href="favicon.ico">
         <!-- Visual Captcha CSS -->
@@ -21,11 +21,11 @@
 
         <!-- facebook og tags -->
         <meta property="og:site_name" content="Catered To Vacation Homes" />
-        <meta property="og:title" content="{{ (head.title) ? head.title : 'Catered To Vacation Homes' }}" />
-        <meta property="og:url" content="{{ head.ogUrl }}" />
+        <meta property="og:title" ng-attr-content="{{ head.title }}" content="[[ Config::get('seo.default.title') ]]" />
+        <meta property="og:url" ng-attr-content="{{ head.ogUrl }}" content="[[ Config::get('seo.default.ogUrl') ]]" />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="{{ head.ogImage }}" />
-        <meta property="og:description" content="{{ head.description }}" />
+        <meta property="og:image" ng-attr-content="{{ head.ogImage }}" content="[[ Config::get('seo.default.ogImage') ]]" />
+        <meta property="og:description" ng-attr-content="{{ head.description }}" content="[[ Config::get('seo.default.description') ]]" />
 
         <!--[if lte IE 8]>
             <script type="text/javascript" src="components/html5shiv/dist/html5shiv.min.js"></script>

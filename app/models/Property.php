@@ -93,6 +93,17 @@ class Property extends UniqueRefModel
         });
     }
 
+    public function getMetaAttribute()
+    {
+        return [
+            'title' => $this->strName,
+            'description' => $this->strDesc,
+            'keywords' => '',
+            'ogUrl' => '',
+            'ogImage' => asset($this->firstPic->largeURL),
+        ];
+    }
+
     public function getCoordsAttribute()
     {
         if (!isset($this->attributes['dblLatitude']) || !isset($this->attributes['dblLongitude'])) {
