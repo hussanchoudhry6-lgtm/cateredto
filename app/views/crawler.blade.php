@@ -14,8 +14,11 @@
         <meta property="og:title" content="[[ $model->meta['title'] ]]" />
         <meta property="og:url" content="[[ $model->meta['ogUrl'] ]]" />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="[[ $model->meta['ogImage'] ]]" />
         <meta property="og:description" content="[[ $model->meta['description'] ]]" />
+
+        @foreach ($model->meta['ogImages'] as $src)
+        <meta property="og:image" content="[[ $src ]]" />
+        @endforeach
 
     </head>
     <body>

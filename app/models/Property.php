@@ -95,12 +95,19 @@ class Property extends UniqueRefModel
 
     public function getMetaAttribute()
     {
+        $images = [];
+        for ($i = 0; i < 3; i++) {
+            if (isset($this->pictures[$i])) {
+                $images[] = asset($this->pictures[$i]->largeURL)
+            }
+        }
+
         return [
             'title' => $this->strName,
             'description' => metaTruncate($this->strDesc, 160),
             'keywords' => metaTruncate($this->strDesc, 160),
             'ogUrl' => url("/#!/{$this->slug}"),
-            'ogImage' => asset($this->firstPic->thumbURL),
+            'ogImages' => $images,
         ];
     }
 
