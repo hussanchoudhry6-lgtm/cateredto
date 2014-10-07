@@ -1862,34 +1862,42 @@ ul.search-nav li a .glyphicon {
 
 .review {
   position: relative;
+  padding: 0;
   margin-bottom: 0;
-  padding: 1rem 10%;
   border: 1px solid #b9bbbf;
   background: #fff;
   box-shadow: 3px 3px 4px 0px #c2c2c2;
 }
-.home-page .review {
-  height: 235px;
+.villa-details-page .review {
+  padding: 3rem 10%;
 }
-@media screen and (max-width: 1199px) {
-  .home-page .review {
-    min-height: 260px;
-  }
+.home-page .review {
+  height: 260px;
+}
+.home-page .review .vert-wrap {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  padding: 0 10%;
+  -webkit-transform: translateY(-50%);
+  -ms-transform: translateY(-50%);
+  transform: translateY(-50%);
 }
 @media screen and (max-width: 991px) {
   .home-page .review {
-    min-height: 320px;
+    height: 320px;
   }
 }
-@media screen and (max-width: 1199px) {
+@media screen and (max-width: 768px) {
   .home-page .review {
-    min-height: 0;
-    height: auto;
+    height: 270px;
+    margin-bottom: 1.5rem;
   }
 }
 .review h3 {
   line-height: 1.1;
-  font-size: 2.3rem;
+  font-size: 1.8rem;
   font-weight: 500;
   font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
   font-style: italic;
@@ -1927,12 +1935,13 @@ ul.search-nav li a .glyphicon {
   text-align: center;
   display: block;
   border-top: 1px solid #b9bbbf;
-  margin-top: 10px;
   padding-top: 10px;
+  width: 60%;
+  margin: 10px auto auto;
 }
 .review .rating {
   display: block;
-  margin: 10px;
+  margin-bottom: 10px;
   color: #ec6c49;
   letter-spacing: 5px;
   text-align: center;
@@ -2747,7 +2756,7 @@ a:focus, button:focus {
 }
 .blog-page .thumbnail-blog h4 {
   line-height: 1.1;
-  font-size: 2.3rem;
+  font-size: 1.8rem;
   font-weight: 500;
   font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
   font-style: italic;
@@ -2789,7 +2798,7 @@ a:focus, button:focus {
 }
 .blog-page .thumbnail-blog .description {
   line-height: 1.4;
-  font-size: 1.8rem;
+  font-size: 1.4rem;
   font-weight: 500;
   font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -2827,7 +2836,7 @@ a:focus, button:focus {
 
 .thumbnail-blog h4 {
   line-height: 1.1;
-  font-size: 2.3rem;
+  font-size: 1.8rem;
   font-weight: 500;
   font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
   font-style: italic;
@@ -2854,7 +2863,7 @@ a:focus, button:focus {
 .thumbnail-blog .thumbnail-column.landscape .thumbnail {
   width: 100%;
   max-width: 170px;
-  height: 120px;
+  height: 124px;
 }
 @media screen and (max-width: 768px) {
   .thumbnail-blog .thumbnail-column.landscape .thumbnail {
@@ -2896,7 +2905,7 @@ a:focus, button:focus {
 }
 .thumbnail-blog .text-column .description {
   line-height: 1.4;
-  font-size: 1.8rem;
+  font-size: 1.4rem;
   font-weight: 500;
   font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
   font-style: normal;

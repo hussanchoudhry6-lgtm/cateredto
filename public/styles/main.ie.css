@@ -1557,21 +1557,31 @@ ul.search-nav li a .glyphicon {
 
 .review {
   position: relative;
+  padding: 0;
   margin-bottom: 0;
-  padding: 9px 10%;
   border: 1px solid #b9bbbf;
   background: #fff;
   box-shadow: 3px 3px 4px 0px #c2c2c2;
 }
+.villa-details-page .review {
+  padding: 27px 10%;
+}
 .home-page .review {
-  height: 235px;
-  min-height: 260px;
-  min-height: 0;
-  height: auto;
+  height: 260px;
+}
+.home-page .review .vert-wrap {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  padding: 0 10%;
+  -webkit-transform: translateY(-50%);
+  -ms-transform: translateY(-50%);
+  transform: translateY(-50%);
 }
 .review h3 {
   line-height: 1.1;
-  font-size: 20.7px;
+  font-size: 16.2px;
   font-weight: 500;
   font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
   font-style: italic;
@@ -1609,12 +1619,13 @@ ul.search-nav li a .glyphicon {
   text-align: center;
   display: block;
   border-top: 1px solid #b9bbbf;
-  margin-top: 10px;
   padding-top: 10px;
+  width: 60%;
+  margin: 10px auto auto;
 }
 .review .rating {
   display: block;
-  margin: 10px;
+  margin-bottom: 10px;
   color: #ec6c49;
   letter-spacing: 5px;
   text-align: center;
@@ -2347,7 +2358,7 @@ a:focus, button:focus {
 }
 .blog-page .thumbnail-blog h4 {
   line-height: 1.1;
-  font-size: 20.7px;
+  font-size: 16.2px;
   font-weight: 500;
   font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
   font-style: italic;
@@ -2389,7 +2400,7 @@ a:focus, button:focus {
 }
 .blog-page .thumbnail-blog .description {
   line-height: 1.4;
-  font-size: 16.2px;
+  font-size: 12.6px;
   font-weight: 500;
   font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -2427,7 +2438,7 @@ a:focus, button:focus {
 
 .thumbnail-blog h4 {
   line-height: 1.1;
-  font-size: 20.7px;
+  font-size: 16.2px;
   font-weight: 500;
   font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
   font-style: italic;
@@ -2444,7 +2455,7 @@ a:focus, button:focus {
 .thumbnail-blog .thumbnail-column.landscape .thumbnail {
   width: 100%;
   max-width: 170px;
-  height: 120px;
+  height: 124px;
   height: 100px;
 }
 .thumbnail-blog .thumbnail-column.portrait .thumbnail {
@@ -2467,7 +2478,7 @@ a:focus, button:focus {
 }
 .thumbnail-blog .text-column .description {
   line-height: 1.4;
-  font-size: 16.2px;
+  font-size: 12.6px;
   font-weight: 500;
   font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
   font-style: normal;

@@ -130,7 +130,7 @@
 
 // Blog and review header
 @mixin font-heading {
-    @include fonts($font:'Farnham Text Semibold', $size:2.3 * $rem, $i:italic, $ls:2px);
+    @include fonts($font:'Farnham Text Semibold', $size:1.8 * $rem, $i:italic, $ls:2px);
     color: $primary;
 }
 
@@ -150,7 +150,7 @@
     @include fonts($size:2.6 * $rem, $line:3 * $rem);
 }
 @mixin font-blog-body {
-    @include fonts($size:1.8 * $rem, $line:1.4, $ls:1.2px);
+    @include fonts($size:1.4 * $rem, $line:1.4, $ls:1.2px);
 }
 @mixin font-blog-more {
     @include fonts($size:1.3 * $rem, $upper:true);

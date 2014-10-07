@@ -1,22 +1,33 @@
 .review {
     position: relative;
+    padding: 0;
     margin-bottom: 0;
-    padding: 1 * $rem 10%;
     border: 1px solid $grey;
     background: $white;
 
-    .home-page & {
-        height: 235px;
+    .villa-details-page & {
+        padding: 3 * $rem 10%;
+    }
 
-        @include bp(max,lg) {
-            min-height: 260px;
+    .home-page & {
+        height: 260px;
+
+        .vert-wrap {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            padding: 0 10%;
+            
+            @include transform(translateY(-50%));
         }
+        
         @include bp(max,md) {
-            min-height: 320px;
+            height: 320px;
         }
-        @include bp(max,lg) {
-            min-height: 0;
-            height: auto;
+        @include bp(max,sm) {
+            height: 270px;
+            margin-bottom: 1.5 * $rem;
         }
     }
 
@@ -42,13 +53,14 @@
         text-align: center;
         display: block;
         border-top: 1px solid $grey;
-        margin-top: 10px;
         padding-top: 10px;
+        width: 60%;
+        margin: 10px auto auto;
     }
 
     .rating {
         display: block;
-        margin: 10px;
+        margin-bottom: 10px;
         color: $primary;
         letter-spacing: 5px;
         text-align: center;

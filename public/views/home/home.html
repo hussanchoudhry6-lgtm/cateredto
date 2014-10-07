@@ -50,10 +50,12 @@
     <div class="row push-bottom">
         <div class="col-sm-6" ng-repeat="r in reviews">
             <blockquote class="review">
-                <div class="rating stars{{ r.dblRating | number : 0 }} glyphicon"></div>
-                <h3>{{ r.strTitle }}</h3>
-                <p>{{ r.strReview }}</p>
-                <cite>{{ r.strDisplayName }}</cite>
+                <div class="vert-wrap">
+                    <div class="rating stars{{ r.dblRating | number : 0 }} glyphicon"></div>
+                    <h3>{{ r.strTitle }}</h3>
+                    <p>{{ r.strReview }}</p>
+                    <cite>{{ r.strDisplayName }}</cite>
+                </div>
             </blockquote>
         </div>
     </div>

@@ -50,7 +50,7 @@
                             date-disabled="dateDisabled(date, mode)" close-text="Close"
                             min-date="startupInfo.dMinStartDate" max-date="startupInfo.dMaxStartDate">
 
-                        <i class="glyphicon glyphicon-calendar"></i> Arrive
+                        <i class="calendar-icon"></i> Arrive
                         <tiny>{{details.checkin | date : 'dd-MMMM-yyyy'}}</tiny>
                     </a>
                 </li>
@@ -62,14 +62,14 @@
                             date-disabled="dateDisabled(date, mode)" close-text="Close"
                             min-date="details.minCheckoutDate()" max-date="startupInfo.dMaxStartDate">
 
-                        <i class="glyphicon glyphicon-calendar"></i> Depart
+                        <i class="calendar-icon"></i> Depart
                         <tiny>{{details.checkout | date : 'dd-MMMM-yyyy'}}</tiny>
                     </a>
                 </li>
                 <li dropdown is-open="isopen.intAdults">
                     <a class="dropdown-toggle button arrow white"
                             ng-class="{active: details.intAdults}">
-                        {{ details.intAdults }} Adults
+                        <i class="adults-icon"></i>{{ details.intAdults }} Adults
                     </a>
                     <ul class="dropdown-menu">
                         <li ng-repeat="n in [] | range : 1 : villa.intOccu + 1">
@@ -80,9 +80,10 @@
                 <li dropdown is-open="isopen.intChildren">
                     <a class="dropdown-toggle button arrow white"
                             ng-class="{active: details.intChildren}">
-                        {{ details.intChildren }} Children<tiny>7 and under</tiny>
+                        <i class="children-icon"></i>{{ details.intChildren }} Children
                     </a>
                     <ul class="dropdown-menu">
+                        <li class="children">(7 and under)</li>
                         <li ng-repeat="n in [] | range : 0 : villa.intOccu - details.intAdults + 1">
                             <a ng-click="details.intChildren = n; isopen.intChildren = false;">{{n}}</a>
                         </li>
