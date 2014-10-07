@@ -8,10 +8,10 @@ return array(
     'ogUrl'       => url('/!#/'),
     'logo'        =>
     [
-        'url' => asset('images/cateredto_logo.png'),
+        'url' => asset('images/cateredto_logo_square.png'),
         'type' => 'image/png',
         'width' => 236,
-        'height' => 145,
+        'height' => 236,
     ],
     'ogImages'    => [
         [
