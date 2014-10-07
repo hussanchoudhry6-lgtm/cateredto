@@ -69,6 +69,9 @@ function($q,   Loading,   $rootScope,   $timeout)
             else if (data.validation) {
                 $rootScope.$emit('validation', data.validation);
             }
+            else if (rejection.status == 404) {
+                $rootScope.$emit('404', rejection.config.url);
+            }
             else {
                 $rootScope.$emit('alert', 'Something went wrong.');
             }

@@ -70,6 +70,11 @@ App::error(function(Designwerk\Common\ValidationException $ex, $code)
     ), 422);
 });
 
+App::error(function(Illuminate\Database\Eloquent\ModelNotFoundException $ex, $code)
+{
+    return Response::make('Not Found', 404);
+});
+
 /*
 |--------------------------------------------------------------------------
 | Maintenance Mode Handler

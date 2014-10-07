@@ -17,6 +17,12 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
     $urlRouterProvider.otherwise('/');
 
     $stateProvider
+    .state('404', {
+        url: '/404',
+        templateUrl: 'views/404.html'
+    });
+
+    $stateProvider
     .state('home', {
         url: '/',
         templateUrl: 'views/home/home.html',

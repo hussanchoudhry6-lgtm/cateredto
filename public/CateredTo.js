@@ -228,6 +228,9 @@ function($q,   Loading,   $rootScope,   $timeout)
             else if (data.validation) {
                 $rootScope.$emit('validation', data.validation);
             }
+            else if (rejection.status == 404) {
+                $rootScope.$emit('404', rejection.config.url);
+            }
             else {
                 $rootScope.$emit('alert', 'Something went wrong.');
             }
@@ -304,6 +307,12 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
         .hashPrefix('!');
 
     $urlRouterProvider.otherwise('/');
+
+    $stateProvider
+    .state('404', {
+        url: '/404',
+        templateUrl: 'views/404.html'
+    });
 
     $stateProvider
     .state('home', {
@@ -1001,11 +1010,11 @@ angular.module('cateredTo')
 
         '$rootScope', 'Loading', 'Alert', 'ErrorHandler', '$modal', 'Search', 'Page',
         '$window', '$timeout', 'Head', 'Details', 'MailingList', 'StartupInfo', 'CookieStrip',
-        '$location',
+        '$location', '$state',
 
 function($scope,       Loading,   alertModal,   ErrorHandler,   $modal,   Search,   Page,
          $window,   $timeout,   Head,   Details,   MailingList,   StartupInfo,   CookieStrip,
-         $location)
+         $location,   $state)
 {
     function init()
     {
@@ -1022,7 +1031,6 @@ function($scope,       Loading,   alertModal,   ErrorHandler,   $modal,   Search
 
     $scope.isHome = false;
     $scope.navCollapsed = true;
-    $scope.currentUrl = $location.absUrl();
     $scope.backToResults = 'villas';
 
     var backToResultsStates = [
@@ -1085,9 +1093,9 @@ function($scope,       Loading,   alertModal,   ErrorHandler,   $modal,   Search
         ErrorHandler.setValidationMessages(messages);
     });
 
-    $scope.$on('$locationChangeSuccess', function(event)
+    $scope.$on('404', function(event, url)
     {
-        $scope.currentUrl = $location.absUrl();
+        $state.go('404');
     });
 
     var lastResize = null;
