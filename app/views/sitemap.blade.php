@@ -26,7 +26,7 @@
 @foreach ($properties as $p)
     <url>
         <loc>{{ url("/#!/{$p->slug}") }}</loc>
-        <lastmod>{{ $p->updated_at }}</lastmod>
+        <lastmod>{{ substr($p->updated_at, 0, 10) }}</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.7</priority>
     </url>
@@ -42,7 +42,7 @@
 @foreach ($specials as $s)
     <url>
         <loc>{{ url("/#!/specials/{$s->slug}") }}</loc>
-        <lastmod>{{ $s->updated_at }}</lastmod>
+        <lastmod>{{ substr($s->updated_at, 0, 10) }}</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.6</priority>
     </url>
@@ -58,7 +58,7 @@
 @foreach ($posts as $p)
     <url>
         <loc>{{ url("/#!/blog/{$p->slug}") }}</loc>
-        <lastmod>{{ $p->updated_at }}</lastmod>
+        <lastmod>{{ substr($p->updated_at, 0, 10) }}</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
     </url>
@@ -67,7 +67,7 @@
 @foreach ($pages as $p)
     <url>
         <loc>{{ url("/#!/about/{$p->slug}") }}</loc>
-        <lastmod>{{ $p->updated_at }}</lastmod>
+        <lastmod>{{ substr($p->updated_at, 0, 10) }}</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
     </url>
