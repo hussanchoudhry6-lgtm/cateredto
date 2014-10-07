@@ -1,0 +1,76 @@
+.hidden-xs {
+    /* display: block !important; */
+}
+
+body #content {
+    width: 997px;
+}
+
+#masthead #details {
+    margin: 0;
+    width: 470px;
+    float: right;
+}
+
+#masthead .logo {
+    position: static;
+    left: 0;
+    top: 0;
+    float: left;
+    margin-top: 38px;
+}
+
+#masthead .logo h1 {
+    margin: 0;
+}
+
+header .navbar .brand {
+    top: 30%;
+}
+
+.navbar-toggle {
+    display: none;
+}
+
+header .navbar #header-navigation {
+    position: static;
+    overflow: visible;
+    text-align: left;
+    width: 465px;
+}
+
+#header-navigation ul li {
+    display: inline-block;
+}
+
+#masthead #details #quick-search #home-search-button {
+    margin-top: 0;
+}
+
+#amenities-form label {
+    position: static;
+}
+
+#amenities-form label .txt {
+    display: inline-block;
+    padding: 0;
+}
+
+#amenities-form label .check {
+    display: none;
+}
+
+#amenities-form label input[type="checkbox"] {
+    display: inline-block;
+    position: relative;
+    top: 3px;
+}
+
+.home-page .review {
+    height: 260px;
+}
+
+.home-page .review .vert-wrap {
+    margin-top: -17%;
+}
+

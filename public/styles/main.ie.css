@@ -726,7 +726,7 @@ ul.block-controls > li.wide {
   width: 100%;
 }
 ul.block-controls > li.open > a {
-  background: #d4d5d7;
+  background: #e1e2e4;
 }
 ul.block-controls > li.search-field .dropdown-menu {
   right: -1px;
@@ -884,7 +884,7 @@ ul.search-nav li a .glyphicon {
   line-height: 1.1;
   font-size: 23.4px;
   font-weight: 500;
-  font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+  font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
   font-style: normal;
   letter-spacing: 0.6px;
   word-spacing: 0;
@@ -1408,7 +1408,7 @@ ul.search-nav li a .glyphicon {
   line-height: 27px;
   font-size: 13.5px;
   font-weight: 500;
-  font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+  font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
   font-style: normal;
   letter-spacing: 2.4px;
   word-spacing: 0;
@@ -1931,20 +1931,13 @@ a:focus, button:focus {
   color: #404040;
 }
 .button.white.active, .active.btn.btn-success, .active.btn.btn-info, .active.btn.btn-danger, .modal .modal-content .white.active.btn {
-  background-color: #ec6c49;
-  color: #fff;
-  border-color: #ec6c49;
-}
-.button.white.active.arrow:after, .active.arrow.btn.btn-success:after, .active.arrow.btn.btn-info:after, .active.arrow.btn.btn-danger:after, .modal .modal-content .white.active.arrow.btn:after {
-  border-right-color: #fff;
-  border-bottom-color: #fff;
+  background-color: #b9bbbf;
 }
 .button.white.active:hover, .active.btn.btn-success:hover, .active.btn.btn-info:hover, .active.btn.btn-danger:hover, .modal .modal-content .white.active.btn:hover {
-  background-color: #d33e16;
-  border-color: #d33e16;
+  background-color: #e1e2e4;
 }
 .button.white:hover, .btn.btn-success:hover, .btn.btn-info:hover, .btn.btn-danger:hover, .modal .modal-content .white.btn:hover {
-  background: #e9e9ea;
+  background: #e1e2e4;
 }
 .button.white.small, .small.btn.btn-success, .small.btn.btn-info, .small.btn.btn-danger, .modal .modal-content .white.small.btn {
   line-height: 18px;
@@ -2415,8 +2408,6 @@ a:focus, button:focus {
   margin-bottom: 13.5px;
 }
 .blog-page .thumbnail-blog .description p img {
-  width: 100% !important;
-  height: auto !important;
   border: 4.5px solid white;
   outline: 1px solid #ACACAC;
   box-shadow: 2px 2px 4px 0 #C2C2C2;
@@ -2825,6 +2816,82 @@ a:focus, button:focus {
 
 #pages img {
   height: auto !important;
+}
+
+.hidden-xs {
+  /* display: block !important; */
+}
+
+body #content {
+  width: 997px;
+}
+
+#masthead #details {
+  margin: 0;
+  width: 470px;
+  float: right;
+}
+
+#masthead .logo {
+  position: static;
+  left: 0;
+  top: 0;
+  float: left;
+  margin-top: 38px;
+}
+
+#masthead .logo h1 {
+  margin: 0;
+}
+
+header .navbar .brand {
+  top: 30%;
+}
+
+.navbar-toggle {
+  display: none;
+}
+
+header .navbar #header-navigation {
+  position: static;
+  overflow: visible;
+  text-align: left;
+  width: 465px;
+}
+
+#header-navigation ul li {
+  display: inline-block;
+}
+
+#masthead #details #quick-search #home-search-button {
+  margin-top: 0;
+}
+
+#amenities-form label {
+  position: static;
+}
+
+#amenities-form label .txt {
+  display: inline-block;
+  padding: 0;
+}
+
+#amenities-form label .check {
+  display: none;
+}
+
+#amenities-form label input[type="checkbox"] {
+  display: inline-block;
+  position: relative;
+  top: 3px;
+}
+
+.home-page .review {
+  height: 260px;
+}
+
+.home-page .review .vert-wrap {
+  margin-top: -17%;
 }
 
 /*# sourceMappingURL=main.ie.css.map */

@@ -13,8 +13,7 @@
         <link media="all" rel="stylesheet" type="text/css" href="components/visualcaptcha.angular/visualcaptcha.css">
         <!-- Main CSS -->
         <!--[if (!IE) | (gte IE 9)]><!--><link media="all" rel="stylesheet" type="text/css" href="styles/main.css"><!--<![endif]-->
-        <!--[if lte IE 8]><link media="all" rel="stylesheet" type="text/css" href="styles/main.ie.css">
-        <link media="all" rel="stylesheet" type="text/css" href="styles/ie.css"><![endif]-->
+        <!--[if lte IE 8]><link media="all" rel="stylesheet" type="text/css" href="styles/main.ie.css"><![endif]-->
         <!-- Webtype -->
         <link media="all" rel="stylesheet" type="text/css" href="//cloud.webtype.com/css/6692c1c3-416c-4d84-99c5-b5c192e34e6d.css"  />
         <!-- Cloud typography -->
