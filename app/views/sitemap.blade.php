@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+    <url>
+        <loc>{{ url("/#!/") }}</loc>
+        <lastmod>{{ date('Y-m-d') }}</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>1</priority>
+    </url>
+
+    <url>
+        <loc>{{ url("/#!/contact") }}</loc>
+        <lastmod>{{ date('Y-m-d') }}</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+
+    <url>
+        <loc>{{ url("/#!/villas") }}</loc>
+        <lastmod>{{ date('Y-m-d') }}</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.5</priority>
+    </url>
+
+@foreach ($properties as $p)
+    <url>
+        <loc>{{ url("/#!/{$p->slug}") }}</loc>
+        <lastmod>{{ $p->updated_at }}</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.7</priority>
+    </url>
+@endforeach
+
+    <url>
+        <loc>{{ url("/#!/specials") }}</loc>
+        <lastmod>{{ date('Y-m-d') }}</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.5</priority>
+    </url>
+
+@foreach ($specials as $s)
+    <url>
+        <loc>{{ url("/#!/specials/{$s->slug}") }}</loc>
+        <lastmod>{{ $s->updated_at }}</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.6</priority>
+    </url>
+@endforeach
+
+    <url>
+        <loc>{{ url("/#!/blog") }}</loc>
+        <lastmod>{{ date('Y-m-d') }}</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+@foreach ($posts as $p)
+    <url>
+        <loc>{{ url("/#!/blog/{$p->slug}") }}</loc>
+        <lastmod>{{ $p->updated_at }}</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+    </url>
+@endforeach
+
+@foreach ($pages as $p)
+    <url>
+        <loc>{{ url("/#!/about/{$p->slug}") }}</loc>
+        <lastmod>{{ $p->updated_at }}</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+    </url>
+@endforeach
+
+</urlset>
