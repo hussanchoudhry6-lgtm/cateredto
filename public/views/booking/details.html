@@ -100,10 +100,10 @@
             </div>
             <div form-group="strState" ng-show="!booking.strProvince.length">
                 <div placehold="State" class="button arrow">
-                    <select ng-model="booking.strState" name="state"
-                            class="form-control required" ng-class="{empty: !booking.strState}">
-                        <option ng-selected="!booking.strState"></option>
-                        <option ng-repeat="s in UsStates" value="{{s.a2}}" ng-selected="booking.strState == s.a2">{{s.name}}</option>
+                    <input type="text" name="state" ng-model="booking.strState" class="form-control required ie-show">
+                    <select ng-model="booking.strState" name="state" ng-options="s.a2 as s.name for s in UsStates"
+                            class="form-control required ie-hide" ng-class="{empty: !booking.strState}">
+                        <option value=""></option>
                     </select>
                 </div>
             </div>
@@ -123,10 +123,10 @@
 
             <div form-group="strCountry">
                 <div placehold="Country" class="button arrow">
-                    <select ng-model="booking.strCountry" name="country"
-                            class="form-control required" ng-class="{empty: !booking.strCountry}">
-                        <option ng-selected="!booking.strCountry"></option>
-                        <option ng-repeat="s in Countries" value="{{s.a2}}" ng-selected="booking.strCountry == s.a2">{{s.name}}</option>
+                    <input type="text" name="country" ng-model="booking.strCountry" class="form-control required ie-show">
+                    <select ng-model="booking.strCountry" name="country" ng-options="c.a2 as c.name for c in Countries"
+                            class="form-control required ie-hide" ng-class="{empty: !booking.strCountry}">
+                        <option value=""></option>
                     </select>
                 </div>
             </div>

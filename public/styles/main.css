@@ -306,6 +306,17 @@ input.required, select.required, textarea.required {
   color: #d33e16;
 }
 
+.ie-show {
+  display: none;
+}
+
+html.ie .ie-show {
+  display: block;
+}
+html.ie .ie-hide {
+  display: none;
+}
+
 html {
   -webkit-font-smoothing: antialiased !important;
   font-size: 9px;
