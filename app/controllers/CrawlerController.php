@@ -91,7 +91,6 @@ class CrawlerController extends Controller
             }
         }
 
-
         return null;
     }
 

@@ -1,6 +1,6 @@
 <?php
 
-$hash = '#!/';
+$hash = '/#!/';
 
 $redirects = [
     // Villas
@@ -151,27 +151,6 @@ $redirects = [
     'reservation-policies'     => 'about/reservation-policies',
 
 
-    // BLog cat
-    'blog_cat/food-drink/'     => 'blog/food-drink',
-    'blog_cat/hiking/'         => 'blog/hiking',
-    'blog_cat/travel/'         => 'blog/travel',
-
-
-    // Blog posts
-    'blog_posts/cheeseburgers-in-paradise'                  => 'blog/cheeseburgers-in-paradise',
-    'blog_posts/hiking-st-john-the-reef-bay-trail'          => 'blog/hiking-st-john-the-reef-bay-trail',
-    'blog_posts/searching-for-sea-glass-on-st-john'         => 'blog/searching-for-sea-glass-on-st-john',
-    'blog_posts/the-josephines-greens-love-story'           => 'blog/the-josephines-greens-love-story',
-    'blog_posts/a-swashbucklers-dream'                      => 'blog/a-swashbucklers-dream',
-    'blog_posts/stjohn-holiday-travel-tips'                 => 'blog/stjohn-holiday-travel-tips',
-    'blog_posts/discover-catherineberg'                     => 'blog/discover-catherineberg',
-    'blog_posts/caneel-hill-trail'                          => 'blog/caneel-hill-trail',
-    'blog_posts/st-john-driving-tip-dodge-the-donkeysl'     => 'blog/st-john-driving-tip-dodge-the-donkeys',
-    'blog_posts/fishing-st-john'                            => 'blog/fishing-st-john',
-    'blog_posts/photograph-your-st-john-vacation'           => 'blog/photograph-your-st-john-vacation',
-    'blog_posts/save-on-st-john-shoulder-season-getaways'   => 'blog/save-on-st-john-shoulder-season-getaways',
-
-
     // Archived blogs
     '2013/*'                   => 'blog',
     '2014/*'                   => 'blog',
@@ -183,7 +162,6 @@ $redirects = [
     'villa-locations'          => 'villas/map',
     'specials'                 => 'specials',
     'blog'                     => 'blog',
-    'contact-us'               => 'contact',
     'contact-us'               => 'contact',
 
 
@@ -200,6 +178,24 @@ foreach ($redirects as $old => $new) {
     });
 };
 
+
+////
+// Catch blog slugs and categories
+Route::get('blog_posts/{slug}', function($slug)
+{
+    return Redirect::to($hash . "blog/$slug", 301);
+})
+->where('slug', '.*');
+
+Route::get('blog_cat/{slug}', function($slug)
+{
+    return Redirect::to($hash . "blog/search?page=1&category=$slug", 301);
+})
+->where('slug', '.*');
+
+
+////
+// Catch all redirect to homepage
 Route::get('{any}', function()
 {
     if (Request::ajax()) {

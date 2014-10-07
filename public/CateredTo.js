@@ -1373,7 +1373,7 @@ function($scope,   slug,   $state)
             var id = special.property_specials[i].property_id;
             var prop = $scope.lookupProperty(id);
             if (prop) {
-                list.push();
+                list.push(prop);
             }
         }
 
