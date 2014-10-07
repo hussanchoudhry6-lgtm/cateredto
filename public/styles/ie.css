@@ -67,5 +67,10 @@ header .navbar #header-navigation {
 }
 
 .home-page .review {
-    height: 210px;
+    height: 260px;
 }
+
+.home-page .review .vert-wrap {
+    margin-top: -17%;
+}
+
