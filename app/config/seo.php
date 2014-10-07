@@ -24,7 +24,7 @@ return array(
             'url' => asset('images/cateredto_logo.png'),
             'type' => 'image/png',
             'width' => 236,
-            'height' => 145,
+            'height' => 236,
         ],
     ],
 
