@@ -14,7 +14,7 @@
 
 .feed-component, {
     position: relative;
-    padding: 1 * $rem;
+    padding: 1 * $rem 1 * $rem 0;
 
     .icon-previous-arrow, .icon-next-arrow {
         position: absolute;
@@ -80,7 +80,7 @@
         }
 
         .feed-items-container {
-            height: 206px;
+            height: 194px;
         }
 
         .thumbnail {

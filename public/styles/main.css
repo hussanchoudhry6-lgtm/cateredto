@@ -1314,11 +1314,9 @@ ul.search-nav li a .glyphicon {
   letter-spacing: 0.1rem;
   word-spacing: 0;
   text-transform: uppercase;
-  height: 2rem;
   width: 100%;
   margin-bottom: 0;
   text-align: center;
-  height: 2rem;
   letter-spacing: 0;
 }
 @media screen and (min-width: 992px) {
@@ -1360,7 +1358,7 @@ ul.search-nav li a .glyphicon {
 
 .feed-component {
   position: relative;
-  padding: 1rem;
+  padding: 1rem 1rem 0;
 }
 .feed-component .icon-previous-arrow, .feed-component .carousel .carousel-control.left:before, .carousel .feed-component .carousel-control.left:before, .feed-component .icon-next-arrow, .feed-component .carousel .carousel-control.right:before, .carousel .feed-component .carousel-control.right:before {
   position: absolute;
@@ -1414,7 +1412,7 @@ ul.search-nav li a .glyphicon {
   height: 80%;
 }
 .home-page .feed-component .feed-items-container {
-  height: 206px;
+  height: 194px;
 }
 .home-page .feed-component .thumbnail {
   height: 160px;

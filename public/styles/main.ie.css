@@ -1091,11 +1091,9 @@ ul.search-nav li a .glyphicon {
   letter-spacing: 0.9px;
   word-spacing: 0;
   text-transform: uppercase;
-  height: 18px;
   width: 100%;
   margin-bottom: 0;
   text-align: center;
-  height: 18px;
   letter-spacing: 0;
 }
 .thumbnail-villa p span {
@@ -1128,7 +1126,7 @@ ul.search-nav li a .glyphicon {
 
 .feed-component {
   position: relative;
-  padding: 9px;
+  padding: 9px 9px 0;
 }
 .feed-component .icon-previous-arrow, .feed-component .carousel .carousel-control.left:before, .carousel .feed-component .carousel-control.left:before, .feed-component .icon-next-arrow, .feed-component .carousel .carousel-control.right:before, .carousel .feed-component .carousel-control.right:before {
   position: absolute;
@@ -1182,7 +1180,7 @@ ul.search-nav li a .glyphicon {
   height: 80%;
 }
 .home-page .feed-component .feed-items-container {
-  height: 206px;
+  height: 194px;
 }
 .home-page .feed-component .thumbnail {
   height: 160px;

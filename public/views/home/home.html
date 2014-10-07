@@ -26,9 +26,9 @@
 
     <!-- row -->
     <h2 class="sub-heading">BLOG ON ST.JOHN</h2>
-    <div class="row">
+    <div class="row push-bottom">
 
-        <div class="col-sm-4 thumbnail-blog push-bottom" ng-repeat="post in posts">
+        <div class="col-sm-4 thumbnail-blog" ng-repeat="post in posts">
             <div class="row">
                 <div class="col-md-6 col-sm-12 col-xs-6 thumbnail-column" ng-class="post.main_image_orientation">
                     <div picture src="post.links.thumb" ui-sref="blog.detail({slug: post.slug})"></div>

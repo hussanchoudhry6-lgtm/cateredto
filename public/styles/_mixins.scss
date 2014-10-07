@@ -125,7 +125,6 @@
 }
 @mixin font-thumb-spec {
     @include fonts($font:'Farnham Text Semibold', $size:1 * $rem, $upper:true, $ls:0.1 * $rem);
-    height: 2 * $rem;
 }
 
 
