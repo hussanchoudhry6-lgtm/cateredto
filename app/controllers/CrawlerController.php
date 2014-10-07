@@ -6,7 +6,7 @@ class CrawlerController extends Controller
     {
         $meta = $this->checkForSection($path);
         if ($meta) {
-            $this->show($meta);
+            return $this->show($meta);
         }
 
         $patterns = [
@@ -52,38 +52,45 @@ class CrawlerController extends Controller
                 'description' => 'Special offers on our vacation rental villas on St. John, USVI.',
                 'keywords' => 'special, special offer, deal, bargain ' . Config::get('seo.keywords'),
                 'ogUrl' => url('/#!/specials'),
+                'ogImages' => Config::get('seo.ogImages'),
             ),
             '/^\/blog$/' => array(
                 'title' => 'Blog',
                 'description' => 'The latest blog articles regarding St. John, USVI.',
                 'keywords' => 'blog, article, story, news ' . Config::get('seo.keywords'),
                 'ogUrl' => url('/#!/blog'),
+                'ogImages' => Config::get('seo.ogImages'),
             ),
             '/^\/villas$/' => array(
                 'title' => 'Search',
                 'description' => 'Find your perfect holiday villa on the island of St. John, USVI.',
                 'keywords' => 'search, find, choice, browse ' . Config::get('seo.keywords'),
-                'ogUrl' => url('/#!/blog'),
+                'ogUrl' => url('/#!/villas'),
+                'ogImages' => Config::get('seo.ogImages'),
             ),
             '/^\/villas\/map$/' => array(
                 'title' => 'Map Search',
                 'description' => 'Find your perfect holiday villa by location on the island of St. John, USVI.',
                 'keywords' => 'search, find, choice, browse, map ' . Config::get('seo.keywords'),
                 'ogUrl' => url('/#!/villas/map'),
+                'ogImages' => Config::get('seo.ogImages'),
             ),
             '/^\/contact$/' => array(
                 'title' => 'Contact Us',
                 'description' => 'Inquire about our holiday villas on the island of St. John, USVI.',
                 'keywords' => 'contact, email, question, inquire, inquiry ' . Config::get('seo.keywords'),
                 'ogUrl' => url('/#!/contact'),
+                'ogImages' => Config::get('seo.ogImages'),
             ),
         ];
 
         foreach ($patterns as $patt => $meta) {
             if (preg_match($patt, $path)) {
+                $meta['title'] .= ' | ' . Config::get('seo.title');
                 return $meta;
             }
         }
+
 
         return null;
     }
