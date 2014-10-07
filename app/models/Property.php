@@ -98,7 +98,11 @@ class Property extends UniqueRefModel
         $images = [];
         for ($i = 0; $i < 3; $i++) {
             if (isset($this->pictures[$i])) {
-                $images[] = asset($this->pictures[$i]->largeURL);
+                $images[] = [
+                    'url' => asset($this->pictures[$i]->largeURL),
+                    'width' => $this->pictures[$i]->intWidth,
+                    'height' => $this->pictures[$i]->intHeight,
+                ];
             }
         }
 
