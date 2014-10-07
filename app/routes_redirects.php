@@ -181,13 +181,13 @@ foreach ($redirects as $old => $new) {
 
 ////
 // Catch blog slugs and categories
-Route::get('blog_posts/{slug}', function($slug)
+Route::get('blog_posts/{slug}', function($slug) use ($hash)
 {
     return Redirect::to($hash . "blog/$slug", 301);
 })
 ->where('slug', '.*');
 
-Route::get('blog_cat/{slug}', function($slug)
+Route::get('blog_cat/{slug}', function($slug) use ($hash)
 {
     return Redirect::to($hash . "blog/search?page=1&category=$slug", 301);
 })
