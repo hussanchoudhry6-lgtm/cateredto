@@ -202,15 +202,15 @@
 
 
 @mixin font-specials-title {
-    @include fonts($size:2.6 * $rem, $ls:0.6px);
+    @include fonts($font:'Farnham Text Semibold', $size:2.6 * $rem, $ls:0.6px);
 }
 
 
 @mixin font-villa-name {
-    @include fonts($font:'Farnham Text Semibold',$size:3 * $rem, $ls:0.6px);
+    @include fonts($font:'Farnham Text Semibold', $size:3 * $rem, $ls:0.6px);
 }
 @mixin font-villa-name-amenities {
-    @include fonts($size:1.5 * $rem, $line:3 * $rem, $ls:2.4px);
+    @include fonts($font:'Farnham Text Semibold', $size:1.5 * $rem, $line:3 * $rem, $ls:2.4px);
 }
 @mixin font-villa-nav {
     @include fonts($font:'Whitney SSm A', $size:1.4 * $rem, $upper:true, $ls:0.2px);
