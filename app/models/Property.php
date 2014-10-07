@@ -96,9 +96,9 @@ class Property extends UniqueRefModel
     public function getMetaAttribute()
     {
         $images = [];
-        for ($i = 0; i < 3; i++) {
+        for ($i = 0; $i < 3; $i++) {
             if (isset($this->pictures[$i])) {
-                $images[] = asset($this->pictures[$i]->largeURL)
+                $images[] = asset($this->pictures[$i]->largeURL);
             }
         }
 
