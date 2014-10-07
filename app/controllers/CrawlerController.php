@@ -44,11 +44,11 @@ class CrawlerController extends Controller
     protected function fallback()
     {
         $meta = [
-            'title' => Config::get('seo.title'),
-            'description' => Config::get('seo.description'),
-            'keywords' => Config::get('seo.keywords'),
-            'ogUrl' => Config::get('seo.ogUrl'),
-            'ogImages' => Config::get('seo.ogImages'),
+            'title'         => Config::get('seo.title'),
+            'description'   => Config::get('seo.description'),
+            'keywords'      => Config::get('seo.keywords'),
+            'ogUrl'         => Config::get('seo.ogUrl'),
+            'ogImages'      => Config::get('seo.ogImages'),
         ];
 
         return $this->show($meta);
