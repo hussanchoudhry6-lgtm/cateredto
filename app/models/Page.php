@@ -46,7 +46,7 @@ class Page extends Eloquent
 
         return [
             'title' => $this->name,
-            'description' => metaTruncate($this->description, 160),
+            'description' => metaTruncate(strip_tags($this->content), 160),
             'keywords' => metaTruncate(strip_tags($this->content), 160),
             'ogUrl' => url("/#!/about/{$this->slug}"),
             'ogImages' => $images,

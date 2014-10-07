@@ -11,7 +11,7 @@
 
         <!-- facebook og tags -->
         <meta property="og:site_name" content="Catered To Vacation Homes" />
-        <meta property="og:title" content="[[ $meta['title'] ]]" />
+        <meta property="og:title" content="[[ $meta['title'] ]] | [[ Config::get('seo.default.title') ]]" />
         <meta property="og:url" content="[[ $meta['ogUrl'] ]]" />
         <meta property="og:type" content="website" />
         <meta property="og:description" content="[[ $meta['description'] ]]" />
