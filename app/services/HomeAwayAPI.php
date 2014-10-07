@@ -124,7 +124,7 @@ class HomeAwayAPI
     public function getReservationQuery($booking)
     {
         if (!$this->isConnected()) {
-            throw new AlertException('Sorry, we are unable to place your booking at this time.', 101);
+            throw new AlertException('Sorry, we are unable to place your booking at this time. Please send an inquiry instead.', 101);
         }
 
         $booking['strUserId'] = $this->user;
@@ -140,7 +140,7 @@ class HomeAwayAPI
     public function createBooking(Booking $booking, array $card)
     {
         if (!$this->isConnected()) {
-            throw new AlertException('Sorry, we are unable to place your booking at this time.', 101);
+            throw new AlertException('Sorry, we are unable to place your booking at this time. Please send an inquiry instead.', 101);
         }
 
         ////
