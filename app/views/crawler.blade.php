@@ -18,6 +18,7 @@
 
         @foreach ($model->meta['ogImages'] as $img)
         <meta property="og:image" content="[[ $img['url'] ]]" />
+        <meta property="og:image:type" content="[[ $img['type'] ]]" />
         <meta property="og:image:width" content="[[ $img['width'] ]]" />
         <meta property="og:image:height" content="[[ $img['height'] ]]" />
         @endforeach
