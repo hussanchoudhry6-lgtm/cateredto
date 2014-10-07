@@ -35,7 +35,7 @@ class Special extends UniqueRefModel
 
     public function scopeBasicFields($query)
     {
-        $query->select('id', 'title', 'slug', 'description', 'coupon', 'main_image', 'all_properties', 'type', 'amount', 'arrival_from', 'arrival_thru');
+        $query->select('id', 'title', 'slug', 'description', 'coupon', 'main_image', 'all_properties', 'type', 'amount', 'arrival_from', 'arrival_thru', 'hide_arrival_dates');
     }
 
     public function scopeVague($query)

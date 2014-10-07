@@ -106,7 +106,7 @@
                         <div class="price" ng-if="s.type == 'percent'">{{ s.amount }}% <small>off</small></div>
                         <div class="price" ng-if="s.type == 'fixes'">${{ s.amount }} <small>off</small></div>
                         <div>{{ s.title }}</div>
-                        <div class="arrival">Arrival <b>{{ s.arrival_from | date:'MM/dd/yyyy' }}</b> to <b>{{ s.arrival_thru | date:'MM/dd/yyyy' }}</b></div>
+                        <div class="arrival" ng-hide="s.hide_arrival_dates">Arrival <b>{{ s.arrival_from | date:'MM/dd/yyyy' }}</b> to <b>{{ s.arrival_thru | date:'MM/dd/yyyy' }}</b></div>
                     </div>
                     <span class="check" ng-class="{checked: details.isCouponSelected(s.coupon)}"></span>
                 </div>

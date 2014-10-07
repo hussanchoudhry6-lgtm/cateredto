@@ -120,6 +120,10 @@ return array(
 			'title' => 'Maximum Nights',
 			'value' => 89,
 		),
+		'hide_arrival_dates' => array(
+			'type' => 'bool',
+			'title' => 'Hide Arrival Dates'
+		),
 
 	),
 
