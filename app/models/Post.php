@@ -111,13 +111,13 @@ class Post extends Fbf\LaravelBlog\Post
 
     public function makeImageGallery()
     {
-        $pattern = '/<p>\s*<img[^>]+src="([^"]+)"[^>]*>\s*<\/p>\s*$/';
+        $pattern = '/(<p>)?[\s\n]*<img[^>]+src="(?<src>[^"]+)"[^>]*>[\s\n]*(<\/p>)?[\s\n]*$/';
         $sources = [];
         $content = $this->content;
 
         $match = preg_match($pattern, $content, $matches, PREG_OFFSET_CAPTURE);
         while ($match) {
-            $sources[] = $matches[1][0];
+            $sources[] = $matches['src'][0];
             $pos = $matches[0][1];
             $content = substr($content, 0, $pos);
             $match = preg_match($pattern, $content, $matches, PREG_OFFSET_CAPTURE);
