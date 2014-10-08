@@ -3,7 +3,6 @@
 class Page extends Eloquent
 {
     protected $guarded = array('id');
-    protected $appends = array('links');
     protected $hidden = array();
 
     public function getSlugAttribute()
@@ -28,6 +27,11 @@ class Page extends Eloquent
         {
             $page->attributes['slug'] = $page->getSlugAttribute();
         });
+    }
+
+    public function scopeVague($query)
+    {
+        $query->select('name', 'slug', 'show_header', 'show_footer');
     }
 
     public function getMetaAttribute()

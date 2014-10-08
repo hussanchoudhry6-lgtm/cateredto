@@ -10,12 +10,26 @@ class PageController extends ResourceController
     }
 
     /**
+     * Display a simple listing of the resources
+     *
+     * @return Response
+     */
+    public function index()
+    {
+        $models = Page::vague()->get();
+
+        return $models;
+    }
+
+    /**
      * Show all info for one page
      */
     public function show($id)
     {
         $model = Page::where('slug', $id)
                 ->firstOrFail();
+
+        $model->setAppends(['links']);
 
         return Response::json($model);
     }
