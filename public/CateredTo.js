@@ -1009,11 +1009,11 @@ angular.module('cateredTo')
 .controller('IndexCtrl', [
 
         '$rootScope', 'Loading', 'Alert', 'ErrorHandler', '$modal', 'Search', 'Page',
-        '$window', '$timeout', 'Head', 'Details', 'MailingList', 'StartupInfo', 'CookieStrip',
+        '$window', '$timeout', 'Head', 'Details', 'MailingList', 'StartupInfo',
         '$location', '$state',
 
 function($scope,       Loading,   alertModal,   ErrorHandler,   $modal,   Search,   Page,
-         $window,   $timeout,   Head,   Details,   MailingList,   StartupInfo,   CookieStrip,
+         $window,   $timeout,   Head,   Details,   MailingList,   StartupInfo, 
          $location,   $state)
 {
     function init()
@@ -1027,7 +1027,6 @@ function($scope,       Loading,   alertModal,   ErrorHandler,   $modal,   Search
     $scope.details = Details;
     $scope.mailingList = MailingList;
     $scope.startupInfo = StartupInfo;
-    $scope.cookieStrip = CookieStrip;
 
     $scope.isHome = false;
     $scope.navCollapsed = true;
@@ -1054,9 +1053,6 @@ function($scope,       Loading,   alertModal,   ErrorHandler,   $modal,   Search
 
         // Decide whether to show the mailing list popup
         MailingList.decideToPopup();
-
-        // Decide whether to show the cookie policy strip
-        CookieStrip.decideToPopup();
 
         // Clear any validation errors from previous form submits
         ErrorHandler.clear();
