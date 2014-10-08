@@ -5,6 +5,15 @@
 $screen-sm-min: 768px;
 $screen-md-min: 992px;
 $screen-lg-min: 1200px; */
+.thumbnail-border, .thumbnail, .blog-page .thumbnail-blog .description p img {
+  border: 1px solid #e9e9ea;
+  outline: 0;
+  padding: 0.5rem;
+  background-color: #fff;
+  border-radius: 0;
+  box-shadow: 2px 2px 4px 0 #b9bbbf;
+}
+
 h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, p, address {
   margin: 0;
 }
@@ -1234,14 +1243,9 @@ ul.search-nav li a .glyphicon {
 .thumbnail {
   position: relative;
   margin-bottom: 0;
-  padding: 0.5rem;
-  background-color: #fff;
-  border: 1px solid #b9bbbf;
   display: inline-block;
   vertical-align: top;
-  border-radius: 0;
   width: 100%;
-  box-shadow: 2px 2px 4px 0 #b9bbbf;
   /* &.main:after {
       top: 0;
       left: 0;
@@ -1402,7 +1406,7 @@ ul.search-nav li a .glyphicon {
 
 .feed-component {
   position: relative;
-  padding: 1rem 1rem 0;
+  padding: 1rem;
 }
 .feed-component .icon-previous-arrow, .feed-component .carousel .carousel-control.left:before, .carousel .feed-component .carousel-control.left:before, .feed-component .icon-next-arrow, .feed-component .carousel .carousel-control.right:before, .carousel .feed-component .carousel-control.right:before {
   position: absolute;
@@ -2814,13 +2818,12 @@ a:focus, button:focus {
 .blog-page .thumbnail-blog .description p {
   margin-bottom: 1.5rem;
 }
-.blog-page .thumbnail-blog .description p img {
-  border: 0.5rem solid white;
-  outline: 1px solid #ACACAC;
-  box-shadow: 2px 2px 4px 0 #C2C2C2;
-}
 .blog-page .thumbnail-blog .description ul {
   padding-left: 16px;
+}
+
+.image-gallery {
+  width: 100%;
 }
 
 .read-more {
