@@ -159,6 +159,9 @@ ul {
 #loading {
   text-align: center;
 }
+#loading img {
+  width: 100px;
+}
 #loading .small {
   position: fixed;
   left: 50%;
