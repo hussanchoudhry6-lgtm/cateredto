@@ -13,7 +13,7 @@ return array(
     |
     */
 
-    'debug' => true,
+    'debug' => false,
 
     /*
     |--------------------------------------------------------------------------
@@ -26,9 +26,9 @@ return array(
     |
     */
 
-    'url' => 'http://cateredto.designwerkusa.com',
+    'url' => 'http://cateredto.com',
     'google_analytics' => [
-        'id' => 'UA-725869-3',
+        'id' => 'UA-725869-2',
     ],
 
 );
