@@ -86,7 +86,7 @@ return array(
      * @type array
      */
     'rules' => array(
-        'property' => 'required',
+        'property_id' => 'required',
         'description' => 'required',
     ),
 
