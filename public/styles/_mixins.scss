@@ -34,6 +34,17 @@
 
 //------ font mixins ----------------//
 
+.thumbnail-border {
+    border: 1px solid $lightgrey;
+    outline: 0;
+    padding: 0.5 * $rem;
+    background-color: $white;
+    border-radius: 0;
+    @include box-shadow(2px 2px 4px 0 $grey);
+}
+
+//------ font mixins ----------------//
+
 @mixin fonts ($font:"Farnham Display Light", $size:1.6 * $rem, $line:1.1, $weight:500, $upper:false, $i:normal, $ls:0){
     line-height: $line;
     font-size: $size;

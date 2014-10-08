@@ -1,15 +1,10 @@
 .thumbnail {
+    @extend .thumbnail-border;
     position: relative;
     margin-bottom: 0;
-    padding: 0.5 * $rem;
-    background-color: $white;
-    border: 1px solid lighten($grey,0%);
     display: inline-block;
     vertical-align: top;
-    border-radius: 0;
     width: 100%;
-
-    @include box-shadow(2px 2px 4px 0 lighten($grey,0%));
 
     &.main {
         width: 100%;

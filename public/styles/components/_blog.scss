@@ -140,9 +140,8 @@
                 margin-bottom: 1.5 * $rem;
 
                 img {
-                    border: 0.5 * $rem solid white;
-                    outline: 1px solid #ACACAC;
-                    @include box-shadow(2px 2px 4px 0 #C2C2C2);
+                    
+                    @extend .thumbnail-border;
                 }
             }
 
@@ -151,6 +150,10 @@
             }
         }
     }
+}
+
+.image-gallery {
+    width: 100%;
 }
 
 .read-more {
