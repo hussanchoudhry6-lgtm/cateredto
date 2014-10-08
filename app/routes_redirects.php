@@ -64,8 +64,8 @@ $redirects = [
     'aurora'                                                => 'aurora',
     'aurora/aurfloorplan'                                   => 'aurora',
 
-    'seagrass-cottage'                                      => 'seagrass-cottage',
-    'seagrass-cottage/srsfloorplan'                         => 'seagrass-cottage',
+    'seagrass-cottage'                                      => 'sea-grass-cottage',
+    'seagrass-cottage/srsfloorplan'                         => 'sea-grass-cottage',
 
     'beach-garden'                                          => 'beach-garden',
     'beach-garden/rates'                                    => 'beach-garden',
@@ -113,8 +113,8 @@ $redirects = [
 
     'villa-lantano'                                         => 'villa-lantano',
 
-    'caneel-trailside'                                      => 'caneel-trailside',
-    'caneel-trailside/reviews'                              => 'caneel-trailside',
+    'caneel-trailside'                                      => 'caneel-trailside-cottage',
+    'caneel-trailside/reviews'                              => 'caneel-trailside-cottage',
 
     'villa-panache'                                         => 'villa-panache',
     'villa-panache/vpnfloorplan'                            => 'villa-panache',
@@ -128,8 +128,8 @@ $redirects = [
     'coqui'                                                 => 'coqui',
     'coqui/coqui-floorplan2'                                => 'coqui',
 
-    'hummingbird-hill'                                      => 'hummingbird-hill',
-    'hummingbird-hill/hmhfloorplan'                         => 'hummingbird-hill',
+    'hummingbird-hill'                                      => 'hummingbird',
+    'hummingbird-hill/hmhfloorplan'                         => 'hummingbird',
 
     'la-bella-vita'                                         => 'la-bella-vita',
     'la-bella-vita/la-bella-vita-floorplan'                 => 'la-bella-vita',
