@@ -19,7 +19,7 @@
             <li><a ng-href="http://www.pinterest.com/cateredto/" target="_blank">Pinterest</a></li>
         </ul>
         <ul id="footer-nav" class="contain-padding list-unstyled list-inline" >
-            <li ng-repeat="page in pages | filter:page.show_footer"><a ui-sref="page({id: page.slug})">{{ page.name }}</a></li>
+            <li ng-repeat="page in pages | filter:{show_footer:1}"><a ui-sref="page({id: page.slug})">{{ page.name }}</a></li>
             <li><a ui-sref="contact">Contact</a></li>
         </ul>
     </div>

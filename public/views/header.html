@@ -32,7 +32,7 @@
                 <li dropdown class="clearfix">
                     <a href="#" class="dropdown-toggle">About</a>
                     <ul ng-click="navCollapsed = !navCollapsed" class="dropdown-menu" role="menu" aria-labelledby="menu3">
-                        <li ng-repeat="page in pages | filter:page.show_header">
+                        <li ng-repeat="page in pages | filter:{show_header:1}">
                             <a ui-sref="page({id: page.slug})">{{ page.name }}</a></li>
                     </ul>
                 </li>

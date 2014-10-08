@@ -105,6 +105,13 @@ return array(
             'title' => 'Page content',
             'type' => 'wysiwyg',
         ),
+        'show_header' => array(
+            'title' => 'Show in header?',
+            'type' => 'bool',
+        ),'show_footer' => array(
+            'title' => 'Show in footer?',
+            'type' => 'bool',
+        ),
         'created_at' => array(
             'title' => 'Created',
             'type' => 'datetime',
