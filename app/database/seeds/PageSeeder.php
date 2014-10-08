@@ -17,6 +17,11 @@ class PageSeeder extends Seeder
                 'show_header' => true,
                 'content' => file_get_contents(app_path('database/data/reservation_policy.html')),
             ],
+            [
+                'name' => 'Cookie Policy',
+                'show_footer' => true,
+                'content' => file_get_contents(app_path('database/data/cookie_policy.html')),
+            ],
         ];
 
         foreach ($models as $data) {
