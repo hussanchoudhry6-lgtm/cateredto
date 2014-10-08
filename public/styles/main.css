@@ -319,6 +319,7 @@ html.ie .ie-hide {
 
 html {
   -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
   font-size: 9px;
 }
 
@@ -2474,7 +2475,8 @@ a:focus, button:focus {
 .icon-view-all-saved,.icon-view-all-saved\:regular{background-image:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20id%3D%22view-all-saved-Layer_1%22%20xml%3Aspace%3D%22preserve%22%20height%3D%2210%22%20viewBox%3D%220%200%2019.251%209.626%22%20width%3D%2219%22%20version%3D%221.1%22%20y%3D%220px%22%20x%3D%220px%22%20enable-background%3D%22new%200%200%2019.251%209.626%22%3E%09%09%3Cpath%20d%3D%22m17.326%200h-15.401c-1.059%200-1.925%200.866-1.925%201.925v5.775c0%201.059%200.866%201.925%201.925%201.925h15.401c1.059%200%201.925-0.866%201.925-1.925v-5.775c0-1.059-0.866-1.925-1.925-1.925zm0%207.7h-15.401v-5.775h15.401v5.775zm-0.962-4.793h-3.85v3.812h3.85v-3.812zm-9.626%200h-3.85v3.812h3.85v-3.812zm4.813%200h-3.851v3.812h3.85v-3.812z%22%20fill%3D%22%23EC6C49%22%2F%3E%3C%2Fsvg%3E');background-repeat:no-repeat}
 .icon-view-all-saved-dims{width:19px;height:10px} */
 /* SVG icons css - iconizr.com - ends  */
-.icons, .calendar-icon, .search-icon, .bed-icon, .bath-icon, .adults-icon, .children-icon, .location-icon {
+.icons, .bath-icon, .search-icon, .location-icon, .bed-icon, .adults-icon, .calendar-icon, .children-icon {
+  background-image: url(/images/ct_sprite.png);
   display: inline-block;
   width: 16px;
   height: 16px;
@@ -2482,32 +2484,32 @@ a:focus, button:focus {
   vertical-align: sub;
 }
 
-.calendar-icon {
-  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAACdgAAAnYB2mDjTwAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAC3SURBVDiN3dIhbkJREIXhb4CaqiIqiiHoGpIugC3ADroAktoKJBto2AA7IOke8JhaUkVFDZZWDKKPhNxgXqggnGQy4p/zi5sbmemQiJhDZj47kVO8VYEObo4Ou3go+l8F/83MTeAVU8zQrm62eCkEb7g74mNMmnjHLX6wxDcG6BaCkvfwFEhnpHFO+V8ErWqvMKrZXaB/EOwy87NOOyJ2XMIbXIEgsMY9Pmp2H/19a8NKkjVnjeEe3x4325ArMTQAAAAASUVORK5CYIIa511eff75293a88cfa4cd460bbc520a1");
+.bath-icon {
+  background-position: 0px -145px;
 }
 
 .search-icon {
-  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAB+gAAAfoBF4pEbwAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAEBSURBVDiNldKxTsJQFADQQzcjcWJg0R9AE9HVhFkX/8KVXQYY+ATC7sgPkDjDaAwxwY3NiU0ddPI59DVpalukyUvT3HfP7Xv3CiEIIcAhxljiHWs8oJPtKVtZ8gU22GKCu4g94xv9SiBW3uARrUIwwQA/6FUB41i5VVNlhnUVsMSk9pxcIaBdjCU4w4v6J4t3i4EEbzjZARzH97YMeMJNo9FIaoBbfOK1LNiRtmpQcf4uvjCqm4O+tFUz6YUd4RT3MTlgWglEpCedvpBbHxhhGr9nGKL5B8hBbVzjEgeFWcjgRYZU9r4EHhb+boHmPkAzJuWR+b+BCmS1F5BD5ljh/Bf4+pgGT1yqvAAAAABJRU5ErkJgggb4422bed0ffdd408c20c727135fbe928");
-}
-
-.bed-icon {
-  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAVCAQAAADlN6ZZAAAAfElEQVR4AdXOsQnCUAAE0Bf5na3WAYuUNhb2IUIcwSGsXOLP4BCOoDOInQsIGUHUb2ET0I913pUHxxmGhQB5d7WJlcJPhWRtp7GxVLr10nkRwMnMRVTqe+ocPgtXc+xNfQmg1uCY+xCdZQVsPbLtmKSV00ojf0WVnEo0BG8zSBzMfQzhLgAAAABJRU5ErkJgggab4d12e83ae6b06999e93a4d7826d41e");
-}
-
-.bath-icon {
-  background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAxOC4wLjAsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIgImh0dHA6Ly93d3cudzMub3JnL0dyYXBoaWNzL1NWRy8xLjEvRFREL3N2ZzExLmR0ZCI+DQo8c3ZnIHZlcnNpb249IjEuMSIgaWQ9IkxheWVyXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4Ig0KCSB2aWV3Qm94PSIwIDAgMTYgMTYiIGVuYWJsZS1iYWNrZ3JvdW5kPSJuZXcgMCAwIDE2IDE2IiB4bWw6c3BhY2U9InByZXNlcnZlIj4NCjx0ZXh0IHRyYW5zZm9ybT0ibWF0cml4KDEgMCAwIDEgMi42MDE1IDEyLjk5OTkpIiBmb250LWZhbWlseT0iJ0hlbHZldGljYS1Cb2xkJyIgZm9udC1zaXplPSI2LjQ4MDIiPldDPC90ZXh0Pg0KPGc+DQoJPHJlY3QgeD0iMS43IiB5PSI1LjciIGZpbGw9Im5vbmUiIHdpZHRoPSIxMi42IiBoZWlnaHQ9IjkuMyIvPg0KCTxsaW5lIHgxPSIwLjgiIHkxPSI0LjgiIHgyPSIxNS4yIiB5Mj0iNC44Ii8+DQoJPHBhdGggZD0iTTAuOCw0LjhsMCwxMS4yaDE0LjVWNC44SDAuOHogTTE0LjMsMTVIMS43VjUuN2gxMi42VjE1eiIvPg0KPC9nPg0KPGc+DQoJPHBvbHlnb24gcG9pbnRzPSIxMi4zLDUuNCA4LDEgMy43LDUuNCAzLjMsNSA4LDAuMyAxMi43LDUgCSIvPg0KPC9nPg0KPC9zdmc+DQo=");
-}
-
-.adults-icon {
-  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAQAAAC1+jfqAAAAAnNCSVQICFXsRgQAAAAJcEhZcwAABuwAAAbsAR51ODUAAAAZdEVYdFNvZnR3YXJlAHd3dy5pbmtzY2FwZS5vcmeb7jwaAAAA10lEQVQokWP4zwCBDM0MGxiEoOxkhk0MmlA2lOJi+AOkwqC8Z0CiDUUBkFHCsICBH4cJDNIM2xnuA+EeBl0GZYbjDC+A8AnDHISCMrhBMxjK4ez/DPL/GZgYQMCCAQbMGDgZEICLAargC1zoJwMyYIIpiGe4AhWKwK5AmEETKuTA8IPhF5T9HcwCOzIF7qy1DBwM1VC2NoiAmOAL1fWbwY7hHzCYIOAumIQGhwaYcgez/cDsbxAZJhRH/QOT75BIKihggUq9ZFgIdOg9MPstwxaGawyfIRIAd4Z3O3MOsGgAAAAASUVORK5CYII226bfe3242211b582106b6b2c1987012");
-}
-
-.children-icon {
-  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAQAAAC1+jfqAAAAAnNCSVQICFXsRgQAAAAJcEhZcwAAAG8AAABvAfGi3EMAAAAZdEVYdFNvZnR3YXJlAHd3dy5pbmtzY2FwZS5vcmeb7jwaAAABAklEQVQokYXRPSgEABQH8J+LbDJZZFEiMhgYbhXFYLAooywGSUkWm2zyPRguOhaDRdRtlPKRj0UdSTIqEVFKuWe4M+iKXu8t/9/wek/4u/Kj7E9gwIexoqDBoro8mBXSRWBRmMuDpDWdRaBZSnOg1afwpf1XnJAWtgIbXoRXO4Wo3KwaowU5yJlTIetKr9Wgyq2kfXfCvQzbboQnhzqMaDXszrQjWSFrj1IZ4US9A2/6jAgL2uSEnGpBSs5ukPYuoUuY0F3YoVsw79FmcC00apHTr8mxZ0eaBNMupYJlFyrUetATLDn/OdSwdVPBkJmgUkYymLRiPA9KgkTRJROF/u/d38jsxXI9TKLwAAAAAElFTkSuQmCC0fcfcedc0b73e82e807276ac4f97b74f");
+  background-position: -16px -145px;
 }
 
 .location-icon {
-  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAACNwAAAjcB9wZEwgAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAD0SURBVDiNhdOtSoRBFMbx3yyroM2kCF6D0QsQDILXYTOIRRS8By/BYNEgVsNWm2Az2gTDLstq8OtY3jC+zswOHDg8PM9/mHOYFBFKJ6WUsIFJREyLJoiIP4UlnGGKwBfucYj0z98LD3DbBUt1MQ+w3wuMu8q1vRbgLjPeYAHLuMr0UQswy4y7mb6d6W95ZtCb6XPWb2X9TtY/VLeA4+ymb1xj1JvBQesJ63hvbGGG1Sqgg5w0AEfNNXaARTwVwo8YzgUUph74xGbRWxI7yGUGOK/6GoA1TPCKlZpvqHIi4iWldIqPiBjXfKn2nSGlNOhgPzXPL3tqhOF5wWmSAAAAAElFTkSuQmCC4e95941a4de81ea58a358ab8f8156c50");
+  background-position: -32px -145px;
+}
+
+.bed-icon {
+  background-position: -48px -145px;
+}
+
+.adults-icon {
+  background-position: -64px -145px;
+}
+
+.calendar-icon {
+  background-position: -80px -145px;
+}
+
+.children-icon {
+  background-position: -96px -145px;
 }
 
 .modal-button, .modal .modal-content .btn, .modal .modal-content .button {

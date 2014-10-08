@@ -2,7 +2,7 @@
     <!-- Markup in single line because CSS white-space: pre-line applied -->
     <div class="col-md-3 amenities push-bottom">
 
-        <a class="floorplan push-bottom-half" ng-click="openFloorplan()" ng-if="villa.floorplan">
+        <a class="floorplan push-bottom" ng-click="openFloorplan()" ng-if="villa.floorplan">
             <h2 class="orange">Floorplan</h2>
             <img ng-src="images/floorplan_thumb.png" />
         </a>
@@ -17,13 +17,13 @@
         <div class="row" style="white-space:normal; padding:10px 0; margin:0; background:rgba(236, 108, 73, 0.08);">
             <div class="col-sm-6">
                 <h2 class="orange">Property amenities</h2>
-                <ul class="list-unstyled push-bottom-half">
+                <ul class="list-unstyled">
                     <li ng-repeat="c in villa.custom_amenities">{{ c.description }}</li>
                 </ul>
             </div>
             <div class="col-sm-6">
                 <h2 class="orange">Standard amenities</h2>
-                <ul class="list-unstyled push-bottom-half">
+                <ul class="list-unstyled">
                     <li ng-repeat="b in villa.standard_amenities">{{ b.name }}</li>
                 </ul>
             </div>
