@@ -121,7 +121,7 @@ function(Property,   $filter,   $state)
 
             var amenities = [];
             for (var am in args.amenities) {
-                if (args.amenities[am] === true) {
+                if (parseInt(args.amenities[am]) === 1) {
                     amenities.push(am);
                 }
             }
