@@ -14,7 +14,7 @@ return array(
      *
      * @type string
      */
-    'single' => 'pages',
+    'single' => 'page',
 
     /**
      * The class name of the Eloquent model that this config represents
@@ -54,7 +54,6 @@ return array(
         'slug' => array(
             'title' => 'Slug',
             'type' => 'text',
-            'editable' => false,
             'visible' => function($model)
                 {
                     return $model->exists;
@@ -129,17 +128,6 @@ return array(
         'name' => array(
             'title' => 'Name',
         ),
-    ),
-
-    'action_permissions'=> array(
-        'create' => function($model)
-        {
-            return false;
-        },
-        'delete' => function($model)
-        {
-            return false;
-        },
     ),
 
 );
