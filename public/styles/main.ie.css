@@ -14,7 +14,7 @@ $screen-lg-min: 1200px; */
   box-shadow: 2px 2px 4px 0 #b9bbbf;
 }
 
-h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, p, address {
+h1, h2, #pages h3, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, p, address {
   margin: 0;
 }
 
@@ -29,7 +29,7 @@ h1 {
   text-transform: uppercase;
 }
 
-h2 {
+h2, #pages h3 {
   line-height: 1.1;
   font-size: 15.3px;
   font-weight: 500;
@@ -40,11 +40,11 @@ h2 {
   text-transform: uppercase;
   margin-bottom: 5px;
 }
-h2.orange {
+h2.orange, #pages h3.orange {
   color: #ec6c49;
   margin-left: 0 !important;
 }
-h2.alt {
+h2.alt, #pages h3.alt {
   line-height: 1.1;
   font-size: 13.5px;
   font-weight: 500;
@@ -2313,7 +2313,7 @@ a:focus, button:focus {
 .blog-page .search-field .glyphicon:hover {
   color: #404040;
 }
-.blog-page .chevron, .blog-page .category-filter a:hover h2.alt::before, .blog-page .category-filter a.active h2.alt::before {
+.blog-page .chevron, .blog-page .category-filter a:hover h2.alt::before, .blog-page .category-filter a:hover #pages h3.alt::before, #pages .blog-page .category-filter a:hover h3.alt::before, .blog-page .category-filter a.active h2.alt::before, .blog-page .category-filter a.active #pages h3.alt::before, #pages .blog-page .category-filter a.active h3.alt::before {
   content: '\e080';
   position: relative;
   display: inline-block;
@@ -2329,11 +2329,11 @@ a:focus, button:focus {
 .blog-page .category-filter a {
   color: #404040;
 }
-.blog-page .category-filter a:hover h2.alt::before {
+.blog-page .category-filter a:hover h2.alt::before, .blog-page .category-filter a:hover #pages h3.alt::before, #pages .blog-page .category-filter a:hover h3.alt::before {
   opacity: 0.5;
   color: #b9bbbf;
 }
-.blog-page .category-filter a.active h2.alt::before {
+.blog-page .category-filter a.active h2.alt::before, .blog-page .category-filter a.active #pages h3.alt::before, #pages .blog-page .category-filter a.active h3.alt::before {
   opacity: 1;
   color: #ec6c49;
 }
@@ -2777,7 +2777,7 @@ a:focus, button:focus {
   word-spacing: 0;
   text-transform: initial;
 }
-#contact-wrap .booking-box h2 {
+#contact-wrap .booking-box h2, #contact-wrap .booking-box #pages h3, #pages #contact-wrap .booking-box h3 {
   margin: 0;
 }
 #contact-wrap #contact-form textarea {

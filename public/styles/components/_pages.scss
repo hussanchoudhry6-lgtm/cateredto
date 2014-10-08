@@ -3,4 +3,8 @@
     img {
         height: auto !important;
     }
+
+    h3 {
+        @extend h2;
+    }
 }
