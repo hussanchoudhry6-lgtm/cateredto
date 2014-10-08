@@ -70,8 +70,11 @@
                         </div>
                     </div>
                 </div>
+                <div form-group="captcha">
+                    <div id="visualcaptcha" ng-hide="sent" captcha options="captchaOptions"></div>
+                </div>
                 <div class="row">
-                    <div class="col-md-6">
+                    <div class="col-md-offset-6 col-md-6">
                         <button type="submit" class="button orange" ng-disabled="ContactForm.$invalid"
                                 analytics-on="click"
                                 analytics-category="Form"
@@ -83,10 +86,6 @@
 
             <div class="booking-box" ng-show="sent">
                 <h2>Thank you, we will contact you shortly.</h2>
-            </div>
-
-            <div form-group="captcha">
-                <div id="visualcaptcha" ng-hide="sent" captcha options="captchaOptions"></div>
             </div>
 
         </form>

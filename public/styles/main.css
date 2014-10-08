@@ -900,7 +900,7 @@ ul.block-controls > li {
   margin: 0 1.5% 0.9rem 1.5%;
 }
 ul.block-controls > li.wide {
-  width: 100%;
+  width: 97%;
 }
 ul.block-controls > li.open > a {
   background: #e1e2e4;
@@ -1138,6 +1138,9 @@ ul.search-nav li a .glyphicon {
 }
 .specials-page .special .special-description .special-heading h3 {
   margin-right: 10px;
+}
+.specials-page .special .special-description.lisings {
+  height: auto !important;
 }
 @media screen and (min-width: 1200px) {
   .specials-page .special .thumbnail {
@@ -2815,7 +2818,8 @@ a:focus, button:focus {
 .blog-page .thumbnail-blog .description ul {
   padding-left: 16px;
 }
-.blog-page .thumbnail-blog .read-more {
+
+.read-more {
   line-height: 1.1;
   font-size: 1.3rem;
   font-weight: 500;
@@ -3207,6 +3211,7 @@ a:focus, button:focus {
 #visualcaptcha {
   border: 2px solid #ec6c49;
   min-height: 0;
+  margin: 0;
 }
 
 .visualCaptcha-explanation {

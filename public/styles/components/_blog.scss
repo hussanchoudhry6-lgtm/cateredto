@@ -150,12 +150,12 @@
                 padding-left: 16px;
             }
         }
-
-        .read-more {
-            @include font-blog-more;
-            color: $primary;
-        }
     }
+}
+
+.read-more {
+    @include font-blog-more;
+    color: $primary;
 }
 
 

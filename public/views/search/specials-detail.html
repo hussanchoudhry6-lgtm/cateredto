@@ -26,9 +26,9 @@
 
             <div class="col-sm-3 price-save-col">
                 <a class="price-save-wrap" ui-sref="villa.description({slug: p.slug})">
-                    <h3 class="price" ng-if="special.type == 'percent'"><small class="block-sm">from</small> ${{ p.lowestRate * (100 - special.amount) / 100 }} <small>/week</small></h3>
+                    <h3 class="price" ng-if="special.type == 'percent'"><small class="block-sm">from</small> ${{ p.lowestRate * (100 - special.amount) / 100 }} <small>per week</small></h3>
                     <h3 class="save" ng-if="special.type == 'percent'">Book now and save <strong>${{ p.lowestRate * special.amount / 100 }}</strong></h3>
-                    <h3 class="price" ng-if="special.type == 'fixes'"><small class="block-sm">from</small> ${{ p.lowestRate - special.amount }} <small>/week</small></h3>
+                    <h3 class="price" ng-if="special.type == 'fixes'"><small class="block-sm">from</small> ${{ p.lowestRate - special.amount }} <small>per week</small></h3>
                     <h3 class="save" ng-if="special.type == 'fixes'">Book now and save <strong>${{ special.amount }}</strong></h3>
                 </a>
             </div>

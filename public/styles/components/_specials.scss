@@ -73,6 +73,10 @@
                     margin-right: 10px;
                 }
             }
+
+            &.lisings {
+                height: auto !important;
+            }
         }
 
         @include bp(min,lg) {
