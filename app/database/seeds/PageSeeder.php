@@ -9,10 +9,12 @@ class PageSeeder extends Seeder
         $models = [
             [
                 'name' => 'About St. John',
+                'show_header' => true,
                 'content' => file_get_contents(app_path('database/data/about_st_john.html')),
             ],
             [
                 'name' => 'Reservation Policy',
+                'show_header' => true,
                 'content' => file_get_contents(app_path('database/data/reservation_policy.html')),
             ],
         ];
