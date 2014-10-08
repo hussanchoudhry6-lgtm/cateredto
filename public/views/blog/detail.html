@@ -22,13 +22,13 @@
 
         <a ng-show="recent" class="read-more" >Read more</a>
 
-        <div ng-if="post.image_gallery">
+        <div class="push-bottom" ng-if="post.image_gallery">
             <div feed class="push-bottom-half" slide-width="150" interval="5000" ng-if="post.image_gallery">
                 <div item ng-repeat="source in post.image_gallery">
                     <div picture src="source" ng-click="imageGallery.source = source"></div>
                 </div>
             </div>
-            <div class="main push-bottom" picture src="imageGallery.source"></div>
+            <img class="thumbnail image-gallery" src="{{imageGallery.source}}" />
         </div>
     </div>
 </div>
