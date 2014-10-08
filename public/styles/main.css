@@ -2478,7 +2478,7 @@ a:focus, button:focus {
 .icon-view-all-saved,.icon-view-all-saved\:regular{background-image:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20id%3D%22view-all-saved-Layer_1%22%20xml%3Aspace%3D%22preserve%22%20height%3D%2210%22%20viewBox%3D%220%200%2019.251%209.626%22%20width%3D%2219%22%20version%3D%221.1%22%20y%3D%220px%22%20x%3D%220px%22%20enable-background%3D%22new%200%200%2019.251%209.626%22%3E%09%09%3Cpath%20d%3D%22m17.326%200h-15.401c-1.059%200-1.925%200.866-1.925%201.925v5.775c0%201.059%200.866%201.925%201.925%201.925h15.401c1.059%200%201.925-0.866%201.925-1.925v-5.775c0-1.059-0.866-1.925-1.925-1.925zm0%207.7h-15.401v-5.775h15.401v5.775zm-0.962-4.793h-3.85v3.812h3.85v-3.812zm-9.626%200h-3.85v3.812h3.85v-3.812zm4.813%200h-3.851v3.812h3.85v-3.812z%22%20fill%3D%22%23EC6C49%22%2F%3E%3C%2Fsvg%3E');background-repeat:no-repeat}
 .icon-view-all-saved-dims{width:19px;height:10px} */
 /* SVG icons css - iconizr.com - ends  */
-.icons, .bath-icon, .search-icon, .location-icon, .bed-icon, .adults-icon, .calendar-icon, .children-icon {
+.icons, .bath-icon, .search-icon, .location-icon, .bed-icon, .adults-icon, .calendar-icon, .children-icon, .nights-icon {
   background-image: url(/images/ct_sprite.png);
   display: inline-block;
   width: 16px;
@@ -2513,6 +2513,10 @@ a:focus, button:focus {
 
 .children-icon {
   background-position: -96px -145px;
+}
+
+.nights-icon {
+  background-position: -112px -145px;
 }
 
 .modal-button, .modal .modal-content .btn, .modal .modal-content .button {
@@ -2990,10 +2994,6 @@ a:focus, button:focus {
   margin: 0 auto;
   height: 120px;
   display: inherit;
-}
-.booking .reservation-details h3.villa-name {
-  height: 26px;
-  text-overflow: clip;
 }
 .booking .reservation-details .thumbnail {
   width: 100%;

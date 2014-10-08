@@ -61,15 +61,15 @@
                 </div>
             </div>
 
-            <h3 class="villa-name">{{booking.property.strName}}</h3>
+            <h3 class="villa-name push-bottom-half">{{booking.property.strName}}</h3>
             <div picture src="booking.property.first_pic.thumbURL"></div>
             <div class="core-details" ng-class="{'push-bottom': step.name != 'details'}">
-                <p><i class="glyphicon glyphicon-calendar"></i> Arrive: {{booking.strCheckIn }}</p>
-                <p><i class="glyphicon glyphicon-calendar"></i> Depart: {{booking.strCheckout }}</p>
-                <p><i class="glyphicon glyphicon-calendar"></i> Nights: {{booking.intNights}}</p>
+                <p><i class="calendar-icon"></i> Arrive: {{booking.strCheckIn }}</p>
+                <p><i class="calendar-icon"></i> Depart: {{booking.strCheckout }}</p>
+                <p><i class="nights-icon"></i> Nights: {{booking.intNights}}</p>
                 <ul class="block-controls clearfix">
-                    <li><span class="button white disabled">Adults: {{booking.intAdults}}</span></li>
-                    <li><span class="button white disabled">Children: {{booking.intChildren}}</span></li>
+                    <li><span class="button white disabled"><i class="adults-icon"></i>Adults: {{booking.intAdults}}</span></li>
+                    <li><span class="button white disabled"><i class="children-icon"></i>Children: {{booking.intChildren}}</span></li>
                 </ul>
             </div>
 
