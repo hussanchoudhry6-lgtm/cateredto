@@ -5,15 +5,16 @@ angular.module('cateredTo')
 
         '$rootScope', 'Loading', 'Alert', 'ErrorHandler', '$modal', 'Search', 'Page',
         '$window', '$timeout', 'Head', 'Details', 'MailingList', 'StartupInfo',
-        '$location', '$state',
+        '$location', '$state', 'DwHttpInterceptor',
 
 function($scope,       Loading,   alertModal,   ErrorHandler,   $modal,   Search,   Page,
-         $window,   $timeout,   Head,   Details,   MailingList,   StartupInfo, 
-         $location,   $state)
+         $window,   $timeout,   Head,   Details,   MailingList,   StartupInfo,
+         $location,   $state,   DwHttpInterceptor)
 {
     function init()
     {
         calcIsMobile();
+        DwHttpInterceptor.setLoadingDelay(3000);
     }
 
     $scope.head = Head;

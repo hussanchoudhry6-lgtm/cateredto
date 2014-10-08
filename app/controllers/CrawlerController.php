@@ -39,7 +39,7 @@ class CrawlerController extends Controller
             return $this->fallback();
         }
 
-        $meta['title'] .= ' | ' . Config::get('seo.title');
+        $meta['title'] .= ' | ' . Config::get('seo.title_tail');
 
         return $this->show($model->meta);
     }
@@ -86,7 +86,7 @@ class CrawlerController extends Controller
 
         foreach ($patterns as $patt => $meta) {
             if (preg_match($patt, $path)) {
-                $meta['title'] .= ' | ' . Config::get('seo.title');
+                $meta['title'] .= ' | ' . Config::get('seo.title_tail');
                 return $meta;
             }
         }

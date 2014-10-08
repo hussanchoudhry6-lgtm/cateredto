@@ -166,6 +166,7 @@ angular.module('dw-ng-commons')
 function($q,   Loading,   $rootScope,   $timeout)
 {
     var pending = 0;
+    var delay = 500;
 
     return {
         classify: function(name)
@@ -180,7 +181,7 @@ function($q,   Loading,   $rootScope,   $timeout)
         },
 
         // On request success
-        request: function (config)
+        request: function(config)
         {
             pending++;
             $timeout(function()
@@ -188,14 +189,14 @@ function($q,   Loading,   $rootScope,   $timeout)
                 if (pending > 0) {
                     Loading(true);
                 }
-            }, 500);
+            }, delay);
 
             // Return the config or wrap it in a promise if blank.
             return config || $q.when(config);
         },
 
         // On request failure
-        requestError: function (rejection)
+        requestError: function(rejection)
         {
             // console.log(rejection); // Contains the data about the error on the request.
 
@@ -204,7 +205,7 @@ function($q,   Loading,   $rootScope,   $timeout)
         },
 
         // On response success
-        response: function (response)
+        response: function(response)
         {
             if (--pending == 0) {
                 Loading(false);
@@ -215,7 +216,7 @@ function($q,   Loading,   $rootScope,   $timeout)
         },
 
         // On response failure
-        responseError: function (rejection)
+        responseError: function(rejection)
         {
             if (--pending == 0) {
                 Loading(false);
@@ -236,6 +237,11 @@ function($q,   Loading,   $rootScope,   $timeout)
             }
 
             return $q.reject(rejection);
+        },
+
+        setLoadingDelay: function(ms)
+        {
+            delay = parseInt(ms);
         }
     };
 }]);
@@ -1010,15 +1016,16 @@ angular.module('cateredTo')
 
         '$rootScope', 'Loading', 'Alert', 'ErrorHandler', '$modal', 'Search', 'Page',
         '$window', '$timeout', 'Head', 'Details', 'MailingList', 'StartupInfo',
-        '$location', '$state',
+        '$location', '$state', 'DwHttpInterceptor',
 
 function($scope,       Loading,   alertModal,   ErrorHandler,   $modal,   Search,   Page,
-         $window,   $timeout,   Head,   Details,   MailingList,   StartupInfo, 
-         $location,   $state)
+         $window,   $timeout,   Head,   Details,   MailingList,   StartupInfo,
+         $location,   $state,   DwHttpInterceptor)
 {
     function init()
     {
         calcIsMobile();
+        DwHttpInterceptor.setLoadingDelay(3000);
     }
 
     $scope.head = Head;
