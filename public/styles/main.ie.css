@@ -427,6 +427,7 @@ body #content #body-content-container .view-container {
 header {
   position: fixed;
   background-color: #ec6c49;
+  border-bottom: 1px solid #d33e16;
   z-index: 1;
   height: 36px;
   width: 100%;
@@ -466,7 +467,8 @@ header .navbar .brand drop {
 }
 header .navbar .navbar-header button {
   margin: 0;
-  padding: 11px;
+  padding: 10px;
+  border-radius: 0;
   float: none;
 }
 header .navbar .navbar-header button span {

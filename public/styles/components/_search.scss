@@ -102,6 +102,10 @@
         .txt {
             @include font-amenities;
             padding-left: 15%;
+
+            @include bp(max,sm) {
+                font-size: 1.1 * $rem;
+            }
         }
 
         input[type=checkbox] {
@@ -128,6 +132,10 @@ ul.search-nav {
             background-color: $lightgrey;
             color: $black;
             padding: 0 5px;
+
+            @include bp(max,sm) {
+                font-size: 0.9 * $rem;
+            }
 
             &:hover {
                 background-color: $grey;

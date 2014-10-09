@@ -1,6 +1,7 @@
 header {
     position: fixed;
     background-color: $primary;
+    border-bottom: 1px solid $primary-dark;
     z-index: 1;
     height: 36px;
     width: 100%;
@@ -49,7 +50,8 @@ header {
 
             button {
                 margin: 0;
-                padding: 11px;
+                padding: 10px;
+                border-radius: 0;
                 float: none;
 
 

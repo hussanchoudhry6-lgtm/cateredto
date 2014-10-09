@@ -119,7 +119,7 @@
                 <div class="push-bottom-half">
                     <a class="button white small" ng-click="search.flipSortDirection(); search.updateResults()">{{search.args.sortDirection}}ending</a>
                 </div>
-                <div class="pull-right push-bottom-half">
+                <div class="pull-right push-bottom-half" ng-hide="isMobile">
                     <a class="button white small" ng-click="toggleMap()">
                         <i class="glyphicon glyphicon-map-marker" ></i>
                         {{ mapToggle }} map</a>

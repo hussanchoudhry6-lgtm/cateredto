@@ -77,6 +77,10 @@ a, button {
         background: $white;
         color: $black;
 
+        @include bp(max,sm) {
+            font-size: 1 * $rem;
+        }
+
         &.active {
             background-color: $grey;
 

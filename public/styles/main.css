@@ -466,6 +466,7 @@ body #content #body-content-container .view-container {
 header {
   position: fixed;
   background-color: #ec6c49;
+  border-bottom: 1px solid #d33e16;
   z-index: 1;
   height: 36px;
   width: 100%;
@@ -526,7 +527,8 @@ header .navbar .brand drop {
 }
 header .navbar .navbar-header button {
   margin: 0;
-  padding: 11px;
+  padding: 10px;
+  border-radius: 0;
   float: none;
 }
 header .navbar .navbar-header button span {
@@ -1039,6 +1041,11 @@ ul.block-controls > li .dropdown-menu input[type=text] {
   text-transform: initial;
   padding-left: 15%;
 }
+@media screen and (max-width: 767px) {
+  #amenities-form label .txt {
+    font-size: 1.1rem;
+  }
+}
 #amenities-form label input[type=checkbox] {
   display: none;
 }
@@ -1061,6 +1068,11 @@ ul.search-nav li a {
   background-color: #e9e9ea;
   color: #404040;
   padding: 0 5px;
+}
+@media screen and (max-width: 767px) {
+  ul.search-nav li a {
+    font-size: 0.9rem;
+  }
 }
 ul.search-nav li a:hover {
   background-color: #b9bbbf;
@@ -2194,6 +2206,12 @@ ul.search-nav li a .glyphicon {
 #masthead #details #quick-search #home-search-button-wrap {
   padding: 0 0 0 10px;
 }
+@media screen and (max-width: 767px) {
+  #masthead #details #quick-search #home-search-button-wrap {
+    margin-left: 5px;
+    width: 93%;
+  }
+}
 #masthead #details #quick-search #home-search-button {
   margin-top: 0.6rem;
 }
@@ -2330,6 +2348,11 @@ a:focus, button:focus {
   border-color: #b9bbbf;
   background: #fff;
   color: #404040;
+}
+@media screen and (max-width: 767px) {
+  .button.white, .btn.btn-success, .btn.btn-info, .btn.btn-danger, .modal .modal-content .white.btn {
+    font-size: 1rem;
+  }
 }
 .button.white.active, .active.btn.btn-success, .active.btn.btn-info, .active.btn.btn-danger, .modal .modal-content .white.active.btn {
   background-color: #b9bbbf;
