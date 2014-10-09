@@ -1,10 +1,7 @@
 @import url(../components/bootstrap/dist/css/bootstrap.css);
 @import url(../components/angular-ui/build/angular-ui.css);
 /* Base font size */
-/* $screen-tiny-min: 500px;
-$screen-sm-min: 768px;
-$screen-md-min: 992px;
-$screen-lg-min: 1200px; */
+/* Screen break points */
 .thumbnail-border, .thumbnail, .blog-page .thumbnail-blog .description p img {
   border: 1px solid #e9e9ea;
   outline: 0;
@@ -105,7 +102,7 @@ small {
   padding-left: 30px;
   padding-right: 30px;
 }
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   .contain-padding {
     padding-left: 10px;
     padding-right: 10px;
@@ -387,7 +384,7 @@ body #content::before, .ie body #content {
     left: 0;
   }
 }
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   body #content::before, .ie body #content {
     width: 790px;
   }
@@ -395,7 +392,7 @@ body #content::before, .ie body #content {
 body #content.home #body-content-container #gradient {
   top: -100px;
 }
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   body #content.home #body-content-container #gradient {
     top: -400px;
     height: 350px;
@@ -425,7 +422,7 @@ body #content #body-content-container #gradient {
   /* IE6-9 */
   z-index: -1;
 }
-@media screen and (min-width: 769px) {
+@media screen and (min-width: 768px) {
   body #content #body-content-container #gradient {
     top: -140px;
     height: 390px;
@@ -474,7 +471,7 @@ header {
   width: 100%;
   z-index: 999;
 }
-@media screen and (min-width: 769px) {
+@media screen and (min-width: 768px) {
   header {
     height: 24px;
     width: 750px;
@@ -551,7 +548,7 @@ header .navbar #header-navigation {
     /* width: 600px; */
   }
 }
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   header .navbar #header-navigation {
     /* width: 600px; */
   }
@@ -559,7 +556,7 @@ header .navbar #header-navigation {
     margin-left: 0 !important;
   }
 }
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   header .navbar #header-navigation {
     position: absolute;
     top: 36px;
@@ -610,7 +607,7 @@ header .navbar #header-navigation .navbar-nav > li {
   padding: 0 !important;
   margin: 0;
 }
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   header .navbar #header-navigation .navbar-nav > li {
     margin-left: 0;
     border-top: 1px solid #fff;
@@ -678,7 +675,7 @@ header .navbar #header-navigation .navbar-nav .dropdown-menu li a:hover {
 header .navbar #header-navigation.in {
   max-height: 2000px;
 }
-@media screen and (min-width: 769px) {
+@media screen and (min-width: 768px) {
   header .navbar #header-navigation.in {
     max-height: none;
   }
@@ -699,7 +696,7 @@ footer #footer-strapline h5 {
   text-transform: uppercase;
   margin: 0;
 }
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   footer #footer-strapline h5 {
     margin-right: -15px;
     margin-left: -15px;
@@ -726,7 +723,7 @@ footer #footer-strapline #flipkey-widget {
   padding: 0;
   text-align: right;
 }
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   footer #footer-strapline #flipkey-widget {
     text-align: center;
   }
@@ -772,7 +769,7 @@ footer .footer-wrap ul#footer-social {
   border: 1px solid #B9BBBF;
   display: inline-block;
 }
-@media screen and (min-width: 769px) {
+@media screen and (min-width: 768px) {
   .monthpane {
     width: 50%;
     min-height: 360px;
@@ -844,7 +841,7 @@ footer .footer-wrap ul#footer-social {
   border-color: transparent;
   border-width: 2.5rem;
 }
-@media screen and (min-width: 769px) {
+@media screen and (min-width: 768px) {
   .day .bg {
     border-width: 2.4rem;
   }
@@ -976,7 +973,7 @@ ul.block-controls > li .dropdown-menu input[type=text] {
   margin: 0;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   #advanced-search .depart .dropdown-menu {
     left: auto !important;
     right: 3%;
@@ -1116,7 +1113,7 @@ ul.search-nav li a .glyphicon {
 .specials-page .special:hover .special-heading {
   color: #ec6c49;
 }
-@media screen and (min-width: 769px) {
+@media screen and (min-width: 768px) {
   .specials-page .special {
     margin: 20px 0;
   }
@@ -1129,7 +1126,7 @@ ul.search-nav li a .glyphicon {
   height: 180px;
   max-width: 335px;
 }
-@media screen and (min-width: 769px) {
+@media screen and (min-width: 768px) {
   .specials-page .special .thumbnail {
     height: 100px;
   }
@@ -1178,7 +1175,7 @@ ul.search-nav li a .glyphicon {
 .specials-page .special .price .block-sm {
   display: inline;
 }
-@media screen and (min-width: 769px) {
+@media screen and (min-width: 768px) {
   .specials-page .special .price .block-sm {
     display: block;
   }
@@ -1226,7 +1223,7 @@ ul.search-nav li a .glyphicon {
     height: auto;
   }
 }
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   .specials-page .special .villa-name {
     margin-top: 10px;
   }
@@ -1261,7 +1258,7 @@ ul.search-nav li a .glyphicon {
   width: 100%;
   height: 50rem;
 }
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   .thumbnail.main {
     height: 25rem;
   }
@@ -1523,7 +1520,7 @@ ul.search-nav li a .glyphicon {
   max-width: 335px;
   height: 200px;
 }
-@media screen and (min-width: 769px) {
+@media screen and (min-width: 768px) {
   .villa-grid .thumbnail {
     height: 200px;
   }
@@ -1685,7 +1682,7 @@ ul.search-nav li a .glyphicon {
   text-transform: initial;
   display: inline-block;
 }
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   .villa-stats {
     font-size: 1.2rem;
   }
@@ -1694,7 +1691,7 @@ ul.search-nav li a .glyphicon {
   padding: 1px 10px;
   border-left: 1px solid #404040;
 }
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   .villa-stats span {
     padding: 1px 5px;
   }
@@ -1702,7 +1699,7 @@ ul.search-nav li a .glyphicon {
 .villa-stats span:first-child {
   border: none;
 }
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   .villa-stats span:first-child {
     padding-left: 0;
   }
@@ -1757,7 +1754,7 @@ ul.search-nav li a .glyphicon {
 .villa-details-page ul.villa-nav li a.active {
   background-color: #d33e16;
 }
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   .villa-details-page ul.villa-nav {
     display: block;
   }
@@ -1860,7 +1857,7 @@ ul.search-nav li a .glyphicon {
   color: #b9bbbf;
   cursor: default;
 }
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   .villa-details-page .availability .datepicker-legend {
     display: block;
   }
@@ -1900,7 +1897,7 @@ ul.search-nav li a .glyphicon {
     height: 320px;
   }
 }
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   .home-page .review {
     height: 270px;
     margin-bottom: 1.5rem;
@@ -2031,7 +2028,7 @@ ul.search-nav li a .glyphicon {
     margin-left: 50px;
   }
 }
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   #masthead .logo h1 {
     width: 151px;
     height: 95px;
@@ -2042,7 +2039,7 @@ ul.search-nav li a .glyphicon {
   width: 100%;
   margin-top: 16rem;
 }
-@media screen and (min-width: 769px) {
+@media screen and (min-width: 768px) {
   #masthead #details {
     margin-top: 24rem;
     float: none;
@@ -2200,7 +2197,7 @@ ul.search-nav li a .glyphicon {
 #masthead #details #quick-search #home-search-button {
   margin-top: 0.6rem;
 }
-@media screen and (min-width: 769px) {
+@media screen and (min-width: 768px) {
   #masthead #details #quick-search {
     padding-right: 0;
     border-right: 0;
@@ -2221,7 +2218,7 @@ ul.search-nav li a .glyphicon {
   color: #404040;
   display: none;
 }
-@media screen and (min-width: 769px) {
+@media screen and (min-width: 768px) {
   #masthead #details #masthead-strapline {
     display: block;
     margin-top: 3rem;
@@ -2857,7 +2854,7 @@ a:focus, button:focus {
 .thumbnail-blog .thumbnail-column {
   padding-right: 0px;
 }
-@media screen and (min-width: 769px) {
+@media screen and (min-width: 768px) {
   .thumbnail-blog .thumbnail-column {
     text-align: center;
   }
@@ -2872,7 +2869,7 @@ a:focus, button:focus {
   max-width: 170px;
   height: 124px;
 }
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   .thumbnail-blog .thumbnail-column.landscape .thumbnail {
     height: 100px;
   }
