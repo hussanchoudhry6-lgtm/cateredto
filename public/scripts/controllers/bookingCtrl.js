@@ -71,7 +71,7 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
                     return;
                 }
 
-                ga = window.ga;
+                var ga = window.ga;
                 ga(function()
                 {
                     ga('require', 'ecommerce');

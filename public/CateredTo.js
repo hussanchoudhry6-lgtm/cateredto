@@ -785,7 +785,7 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
                     return;
                 }
 
-                ga = window.ga;
+                var ga = window.ga;
                 ga(function()
                 {
                     ga('require', 'ecommerce');
@@ -2018,6 +2018,8 @@ angular.module('cateredTo')
 
 
 
+"use strict";
+
 angular.module('cateredTo')
 .directive('focusMe', [
 
@@ -2215,6 +2217,8 @@ function()
     };
 
 }]);
+
+"use strict";
 
 angular.module('cateredTo')
 .directive('placehold', [
@@ -3194,6 +3198,8 @@ angular.module('mailchimp', ['ng', 'ngResource', 'ngSanitize'])
       );
     };
   }]);
+
+"use strict";
 
 // Lazy loading of Google Map API
 angular.module('cateredTo')

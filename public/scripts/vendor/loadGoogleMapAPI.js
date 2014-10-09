@@ -1,3 +1,5 @@
+"use strict";
+
 // Lazy loading of Google Map API
 angular.module('cateredTo')
 .service('loadGoogleMapAPI', [

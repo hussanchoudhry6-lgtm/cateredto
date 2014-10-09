@@ -1,3 +1,5 @@
+"use strict";
+
 module.exports = function(grunt) {
 
     grunt.initConfig({
@@ -103,7 +105,7 @@ module.exports = function(grunt) {
         },
         jshint: {
             options: {
-                predef: ["angular", "window", "document", "localStorage", "addthis"],
+                predef: ["angular", "window", "document", "localStorage", "addthis", "google", "module"],
                 globalstrict: true
             },
             files: ['Gruntfile.js', 'public/scripts/**/*.js']
@@ -118,7 +120,7 @@ module.exports = function(grunt) {
     grunt.loadNpmTasks('grunt-contrib-jshint');
 
     grunt.registerTask('default', ['dist', 'vendor', 'compat', 'sass']);
-    grunt.registerTask('dist',   ['concat:dist', 'ngAnnotate:dist', 'uglify:dist']);
+    grunt.registerTask('dist',   ['jshint', 'concat:dist', 'ngAnnotate:dist', 'uglify:dist']);
     grunt.registerTask('vendor', ['concat:vendor', 'uglify:vendor']);
     grunt.registerTask('compat', ['concat:compat', 'uglify:compat']);
 };
