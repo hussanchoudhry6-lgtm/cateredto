@@ -47,7 +47,10 @@ class RefreshProperties extends Command {
 			$updater->refreshAllProperties();
 		}
 
-		$this->call('db:seed', array('--class' => 'ImageFileSeeder'));
+
+        $downloader = App::make('ImageDownloader');
+        $downloader->ensureMainDir();
+        $downloader->processPictures();
 	}
 
 	/**

@@ -107,8 +107,9 @@ class ApplyChangeLog extends Command {
 		}
 
 		if ($numChanges) {
-			$this->call('db:seed', array('--class' => 'ImageFileSeeder'));
-			$this->call('changelog:apply');
+	        $downloader = App::make('ImageDownloader');
+	        $downloader->ensureMainDir();
+	        $downloader->processPictures();
 		}
 	}
 
