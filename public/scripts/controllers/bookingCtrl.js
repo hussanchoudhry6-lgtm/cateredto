@@ -77,17 +77,22 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
                     ga('require', 'ecommerce');
 
                     ga('ecommerce:addTransaction', {
-                      'id': $scope.booking.id,
-                      'revenue': $scope.booking.dblAmount,
-                      'tax': $scope.booking.dblTax,
-                      'shipping': $scope.booking.blnAcceptCSA ? $scope.booking.dblCSAAmount : 0
+                        'id': $scope.booking.id,
+                        'affiliation': '',
+                        'revenue': $scope.booking.dblAmount,
+                        'shipping': ($scope.booking.blnAcceptCSA ? $scope.booking.dblCSAAmount : 0),
+                        'tax': $scope.booking.dblTax,
+                        'currency': 'USD'
                     });
 
                     ga('ecommerce:addItem', {
-                      'id': $scope.booking.id,
-                      'name': $scope.booking.property.strName,
-                      'price': $scope.booking.dblAmount,
-                      'quantity': '1'
+                        'id': $scope.booking.id,
+                        'name': $scope.booking.property.strName,
+                        'sku': $scope.booking.property.strPropId,
+                        'category': 'Villa Reservation',
+                        'price': $scope.booking.dblAmount,
+                        'quantity': '1',
+                        'currency': 'USD'
                     });
 
                     ga('ecommerce:send');

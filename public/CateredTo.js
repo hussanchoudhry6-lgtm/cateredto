@@ -1,7 +1,8 @@
 'use strict';
 
 angular.module('dw-ng-commons', ['ui.bootstrap']);
-;'use strict';
+
+'use strict';
 
 angular.module('dw-ng-commons')
 .factory('Alert', [
@@ -53,7 +54,8 @@ function($templateCache)
 + '</div>'
     );
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('dw-ng-commons')
 .factory('Confirm', [
@@ -110,7 +112,8 @@ function($templateCache)
 + '</div>'
     );
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('dw-ng-commons')
 .factory('ErrorHandler', [
@@ -140,7 +143,8 @@ function()
         }
     };
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('dw-ng-commons')
 .factory('Loading', [
@@ -157,7 +161,8 @@ function()
         return loading;
     }
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('dw-ng-commons')
 .factory('DwHttpInterceptor', [
@@ -245,7 +250,8 @@ function($q,   Loading,   $rootScope,   $timeout)
         }
     };
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('dw-ng-commons')
 .directive('formGroup', [
@@ -296,7 +302,8 @@ function()
         }]
     }
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('cateredTo', ['ui.router', 'restfulResource', 'ui.bootstrap', 'dw-ng-commons',
         'seo', 'ngTouch', 'angulartics', 'angulartics.google.analytics', 'mailchimp', 'visualCaptcha'])
@@ -586,7 +593,8 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
     });
 
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('cateredTo')
 .controller('BlogCtrl', [
@@ -634,7 +642,8 @@ function($scope,   categories,   $state)
     };
 
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('cateredTo')
 .controller('BlogDetailCtrl', [
@@ -668,7 +677,8 @@ function($scope,   post,   recent,   $sce,   $http)
     }
 
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('cateredTo')
 .controller('BlogListCtrl', [
@@ -701,7 +711,8 @@ function($scope,   posts,   $sce,   count)
     $scope.blog.pages = pages;
 
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('cateredTo')
 .controller('BookingCtrl', [
@@ -780,17 +791,22 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
                     ga('require', 'ecommerce');
 
                     ga('ecommerce:addTransaction', {
-                      'id': $scope.booking.id,
-                      'revenue': $scope.booking.dblAmount,
-                      'tax': $scope.booking.dblTax,
-                      'shipping': $scope.booking.blnAcceptCSA ? $scope.booking.dblCSAAmount : 0
+                        'id': $scope.booking.id,
+                        'affiliation': '',
+                        'revenue': $scope.booking.dblAmount,
+                        'shipping': ($scope.booking.blnAcceptCSA ? $scope.booking.dblCSAAmount : 0),
+                        'tax': $scope.booking.dblTax,
+                        'currency': 'USD'
                     });
 
                     ga('ecommerce:addItem', {
-                      'id': $scope.booking.id,
-                      'name': $scope.booking.property.strName,
-                      'price': $scope.booking.dblAmount,
-                      'quantity': '1'
+                        'id': $scope.booking.id,
+                        'name': $scope.booking.property.strName,
+                        'sku': $scope.booking.property.strPropId,
+                        'category': 'Villa Reservation',
+                        'price': $scope.booking.dblAmount,
+                        'quantity': '1',
+                        'currency': 'USD'
                     });
 
                     ga('ecommerce:send');
@@ -826,7 +842,8 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
     init();
 
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('cateredTo')
 .controller('CaptchaCtrl', [
@@ -843,7 +860,8 @@ function( $scope )
         }
     };
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('cateredTo')
 .controller('ContactCtrl', [
@@ -903,7 +921,8 @@ function($scope,   $http,   $location,   alertModal)
         }
     };
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('cateredTo')
 .controller('FavoriteCtrl', [
@@ -993,7 +1012,8 @@ function($scope,   $modalInstance,   $http,   shareUrl,   $timeout)
         });
     };
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('cateredTo')
 .controller('HomeCtrl', [
@@ -1009,7 +1029,8 @@ function($scope,   properties,   posts,   reviews)
         description: 'Holiday rental villas on the Caribbean island of St. John'
     });
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('cateredTo')
 .controller('IndexCtrl', [
@@ -1157,7 +1178,8 @@ function($scope,       Loading,   alertModal,   ErrorHandler,   $modal,   Search
     init();
 
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('cateredTo')
 .controller('MapCtrl', [
@@ -1188,7 +1210,8 @@ function($scope)
     };
 
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('cateredTo')
 .controller('PageCtrl', [
@@ -1233,7 +1256,8 @@ function($scope,   $sce,   properties,   page,   $rootScope)
         }
     };
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('cateredTo')
 .controller('SearchCtrl', [
@@ -1275,7 +1299,8 @@ function($scope,   $state,   options,   Search,   properties) {
     init();
 
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('cateredTo')
 .controller('SendInquiryCtrl', [
@@ -1306,7 +1331,8 @@ function($scope,   $http,   Details,   villaName,   $filter,   $modalInstance)
     };
 
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('cateredTo')
 .controller('SpecialsCtrl', [
@@ -1347,7 +1373,8 @@ function($scope,   specials,   properties)
     }
 
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('cateredTo')
 .controller('SpecialsDetailCtrl', [
@@ -1392,7 +1419,8 @@ function($scope,   slug,   $state)
     }
 
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('cateredTo')
 .controller('VillaCtrl', [
@@ -1770,7 +1798,8 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
     init();
 
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('cateredTo')
 .controller('feedCtrl', [
@@ -1988,7 +2017,8 @@ angular.module('cateredTo')
 });
 
 
-;angular.module('cateredTo')
+
+angular.module('cateredTo')
 .directive('focusMe', [
 
         '$timeout', '$parse',
@@ -2011,7 +2041,8 @@ function($timeout,   $parse) {
         }
     };
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('cateredTo')
 .directive('monthpane', function()
@@ -2119,7 +2150,8 @@ angular.module('cateredTo')
     };
 });
 
-;'use strict';
+
+'use strict';
 
 angular.module('cateredTo')
 .directive('picture', [
@@ -2183,7 +2215,8 @@ function()
     };
 
 }]);
-;angular.module('cateredTo')
+
+angular.module('cateredTo')
 .directive('placehold', [
 
         '$timeout',
@@ -2236,7 +2269,8 @@ function($timeout)
         }
     };
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('cateredTo')
 .filter('range',
@@ -2254,7 +2288,8 @@ function()
         return input;
     };
 });
-;'use strict';
+
+'use strict';
 
 angular.module('restfulResource', ['ngResource'])
 .factory('restfulResource', [
@@ -2350,7 +2385,8 @@ angular.module('cateredTo')
         {id: '@id'}
     );
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('cateredTo')
 .factory('CookieStrip', [
@@ -2398,7 +2434,8 @@ function($scope)
 
 }]);
 
-;'use strict';
+
+'use strict';
 
 angular.module('cateredTo')
 .factory('Countries', [
@@ -2660,7 +2697,8 @@ function($filter)
 
     return $filter('orderBy')(countries, 'name', false);
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('cateredTo')
 .factory('Details', [
@@ -2714,7 +2752,8 @@ function(Search,   StartupInfo)
     return obj;
 
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('cateredTo')
 .factory('Head', [
@@ -2748,7 +2787,8 @@ function($location)
     return obj;
 
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('cateredTo')
 .factory('MailingList', [
@@ -2805,7 +2845,8 @@ function($modal,   $timeout)
 
 }]);
 
-;'use strict';
+
+'use strict';
 
 angular.module('cateredTo')
 .factory('Search', [
@@ -3006,7 +3047,8 @@ function(Property,   $filter,   $state)
 
     return search;
 }]);
-;'use strict';
+
+'use strict';
 
 angular.module('cateredTo')
 .factory('UsStates',
@@ -3075,7 +3117,8 @@ function()
         {a2: 'WY', name: 'WYOMING'}
     ];
 });
-;/**
+
+/**
  * angular-mailchimp
  * http://github.com/keithio/angular-mailchimp
  * License: MIT
@@ -3151,7 +3194,8 @@ angular.module('mailchimp', ['ng', 'ngResource', 'ngSanitize'])
       );
     };
   }]);
-;// Lazy loading of Google Map API
+
+// Lazy loading of Google Map API
 angular.module('cateredTo')
 .service('loadGoogleMapAPI', [
 

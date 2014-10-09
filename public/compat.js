@@ -87,7 +87,8 @@ if (!Array.prototype.map) {
     return A;
   };
 }
-;/*
+
+/*
     json2.js
     2014-02-04
 

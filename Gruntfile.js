@@ -17,7 +17,7 @@ module.exports = function(grunt) {
         concat: {
             options: {
                 // define a string to put between each file in the concatenated output
-                separator: ';'
+                // separator: ';'
             },
             dist: {
                 dest: 'public/<%= pkg.name %>.js',
@@ -67,10 +67,6 @@ module.exports = function(grunt) {
             }
         },
         uglify: {
-            options: {
-                // the banner is inserted at the top of the output
-                banner: '/*! <%= pkg.name %> <%= grunt.template.today("dd-mm-yyyy") %> */\n'
-            },
             dist: {
                 files: {
                     'public/<%= pkg.name %>.min.js': ['<%= concat.dist.dest %>']
