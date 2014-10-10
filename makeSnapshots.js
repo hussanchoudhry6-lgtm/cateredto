@@ -11,7 +11,7 @@ var crawler = {
     {
         var crawler = this;
         var page = webPage.create();
-        page.open('http://local.cateredto/sitemap.xml', function(status)
+        page.open('public/sitemap.xml', function(status)
         {
             if (status !== 'success') {
                 console.log('Unable to access network');

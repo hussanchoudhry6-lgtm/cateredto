@@ -23,7 +23,10 @@ Route::get('/', function()
     return $ctrl->index();
 });
 
-Route::get('sitemap.xml', 'SitemapController@index');
+Route::get('sitemap.xml', function()
+{
+    return View::make('sitemap');
+});
 
 Route::group(['prefix' => 'api'], function()
 {
