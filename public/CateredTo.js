@@ -1059,7 +1059,9 @@ function($scope,       Loading,   alertModal,   ErrorHandler,   $modal,   Search
     $scope.startupInfo = StartupInfo;
 
     $scope.isHome = false;
-    $scope.navCollapsed = true;
+    $scope.nav = {
+        collapsed: true
+    };
     $scope.backToResults = 'villas';
 
     var backToResultsStates = [
@@ -1080,6 +1082,7 @@ function($scope,       Loading,   alertModal,   ErrorHandler,   $modal,   Search
     function(event, toState, toParams, fromState, fromParams)
     {
         $scope.isHome = toState.name == 'home';
+        $scope.nav.collapsed = true;
 
         // Decide whether to show the mailing list popup
         MailingList.decideToPopup();

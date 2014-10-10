@@ -9,7 +9,7 @@
 
         <div class="navbar-header">
             <button type="button"
-                    ng-click="navCollapsed = !navCollapsed"
+                    ng-click="nav.collapsed = !nav.collapsed"
                     class="navbar-toggle">
 
                <span class="icon-bar"></span>
@@ -20,27 +20,28 @@
         </div>
 
         <div id="header-navigation"  class="collapse navbar-collapse"
-            ng-class="!navCollapsed && 'in'" >
+            ng-class="!nav.collapsed && 'in'">
 
             <ul class="nav navbar-nav">
                 <li class="clearfix">
-                    <a ng-click="navCollapsed = !navCollapsed" ui-sref="villas">Villas</a>
+                    <a ui-sref="villas">Villas</a>
                 </li>
                 <li class="clearfix">
-                    <a ng-click="navCollapsed = !navCollapsed" ui-sref="specials.listing"><i class="glyphicon glyphicon-star"></i>Specials</a>
+                    <a ui-sref="specials.listing"><i class="glyphicon glyphicon-star"></i>Specials</a>
                 </li>
                 <li dropdown class="clearfix">
                     <a href="#" class="dropdown-toggle">About</a>
-                    <ul ng-click="navCollapsed = !navCollapsed" class="dropdown-menu" role="menu" aria-labelledby="menu3">
-                        <li ng-repeat="page in pages | filter:{show_header:1}">
-                            <a ui-sref="page({id: page.slug})">{{ page.name }}</a></li>
+                    <ul class="dropdown-menu" role="menu" aria-labelledby="menu3">
+                        <li ng-repeat="page in pages | filter:{show_header: 1}">
+                            <a ui-sref="page({id: page.slug})">{{ page.name }}</a>
+                        </li>
                     </ul>
                 </li>
                 <li class="clearfix">
-                    <a ng-click="navCollapsed = !navCollapsed" ui-sref="blog.main">Blog</a>
+                    <a ui-sref="blog.main">Blog</a>
                 </li>
                 <li class="clearfix">
-                    <a ng-click="navCollapsed = !navCollapsed" ui-sref="contact">Contact</a>
+                    <a ui-sref="contact">Contact</a>
                 </li>
 
             </ul>
