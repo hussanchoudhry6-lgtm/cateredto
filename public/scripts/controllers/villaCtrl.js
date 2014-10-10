@@ -171,6 +171,10 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
     {
         $scope.getQuote().then(function() {
             var live = ['cateredto.com', 'www.cateredto.com'];
+            if (window.console) {
+                window.console.log($location.host());
+                window.console.log($location.protocol());
+            }
             if (live.indexOf($location.host()) !== -1 && $location.protocol() == 'http') {
                 window.location.href = 'http://' + $location.host() + '/#!/booking/details';
             }
