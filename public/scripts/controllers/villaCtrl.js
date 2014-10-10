@@ -3,8 +3,8 @@
 angular.module('cateredTo')
 .controller('VillaCtrl', [
 
-        '$scope', '$state',  '$modal', 'villa', 'Booking', '$filter', 'Favorite', '$interval', 'Loading',
-function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,   $interval,   loading)
+        '$scope', '$state',  '$modal', 'villa', 'Booking', '$filter', 'Favorite', '$interval', 'Loading', '$location',
+function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,   $interval,   loading,   $location)
 {
     function init()
     {
@@ -169,14 +169,15 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
 
     $scope.bookNow = function()
     {
-        if ($scope.booking) {
-            $state.go('booking.details', {id: $scope.booking.id});
-        }
-        else {
-            $scope.getQuote().then(function() {
+        $scope.getQuote().then(function() {
+            var live = ['cateredto.com', 'www.cateredto.com'];
+            if (live.indexOf($location.host()) !== -1 && $location.protocol() == 'http') {
+                window.location.href = 'http://' + $location.host() + '/#!/booking/details';
+            }
+            else {
                 $state.go('booking.details', {id: $scope.booking.id});
-            });
-        }
+            }
+        });
     };
 
     $scope.strToDate = function(str)
