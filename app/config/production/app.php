@@ -26,7 +26,7 @@ return array(
     |
     */
 
-    'url' => 'http://cateredto.com',
+    'url' => 'https://cateredto.com',
     'google_analytics' => [
         'id' => 'UA-725869-2',
     ],
