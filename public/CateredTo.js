@@ -1430,8 +1430,8 @@ function($scope,   slug,   $state)
 angular.module('cateredTo')
 .controller('VillaCtrl', [
 
-        '$scope', '$state',  '$modal', 'villa', 'Booking', '$filter', 'Favorite', '$interval', 'Loading', '$location',
-function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,   $interval,   loading,   $location)
+        '$scope', '$state',  '$modal', 'villa', 'Booking', '$filter', 'Favorite', '$interval', 'Loading', '$location', '$window',
+function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,   $interval,   loading,   $location,   $window)
 {
     function init()
     {
@@ -1598,13 +1598,8 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
     {
         $scope.getQuote().then(function() {
             var live = ['cateredto.com', 'www.cateredto.com'];
-            if (window.console) {
-                window.console.log($location.host());
-                window.console.log($location.protocol());
-
-            }
             if (live.indexOf($location.host()) !== -1 && $location.protocol() == 'http') {
-                window.location.href = 'http://' + $location.host() + '/#!/booking/details';
+                $window.location.href = 'https://' + $location.host() + '/#!/booking/details';
             }
             else {
                 $state.go('booking.details', {id: $scope.booking.id});
