@@ -42,7 +42,7 @@
             padding: 0;
             text-transform: uppercase;
             letter-spacing: 1.7px;
-            width: 92%;
+            width: 90%;
 
             &:focus {
                 outline: 0;
@@ -51,6 +51,7 @@
 
         .glyphicon {
             cursor: pointer;
+            float: right;
 
             &:hover {
                 color: $black;
@@ -92,7 +93,6 @@
     }
 
     .thumbnail-blog {
-        cursor: pointer;
 
         &.listings {
             padding-bottom: 3 * $rem;
@@ -140,7 +140,6 @@
                 margin-bottom: 1.5 * $rem;
 
                 img {
-                    
                     @extend .thumbnail-border;
                 }
             }

@@ -367,7 +367,7 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
     })
     .state('blog.main', {
         url: '',
-        templateUrl: 'views/blog/detail.html',
+        templateUrl: 'views/blog/landing.html',
         controller: 'BlogDetailCtrl',
         resolve: {
             post: ['Post', '$stateParams', function(Post, $stateParams) {

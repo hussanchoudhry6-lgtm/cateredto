@@ -330,7 +330,7 @@ body {
   background: url("../images/bground.jpg");
   min-height: 1024px;
   line-height: 20.7px;
-  font-size: 12.6px;
+  font-size: 13.5px;
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;
@@ -2304,13 +2304,14 @@ a:focus, button:focus {
   padding: 0;
   text-transform: uppercase;
   letter-spacing: 1.7px;
-  width: 92%;
+  width: 90%;
 }
 .blog-page .search-field input:focus {
   outline: 0;
 }
 .blog-page .search-field .glyphicon {
   cursor: pointer;
+  float: right;
 }
 .blog-page .search-field .glyphicon:hover {
   color: #404040;
@@ -2338,9 +2339,6 @@ a:focus, button:focus {
 .blog-page .category-filter a.active h2.alt::before, .blog-page .category-filter a.active #pages h3.alt::before, #pages .blog-page .category-filter a.active h3.alt::before {
   opacity: 1;
   color: #ec6c49;
-}
-.blog-page .thumbnail-blog {
-  cursor: pointer;
 }
 .blog-page .thumbnail-blog.listings {
   padding-bottom: 27px;
@@ -2798,7 +2796,7 @@ a:focus, button:focus {
 
 .accessibility-description, .visualCaptcha-explanation, .status.valid {
   line-height: 20.7px;
-  font-size: 12.6px;
+  font-size: 13.5px;
   font-weight: 500;
   font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
   font-style: normal;

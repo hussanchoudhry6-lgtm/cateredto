@@ -34,11 +34,9 @@
                     <div picture src="post.links.thumb" ui-sref="blog.detail({slug: post.slug})"></div>
                 </div>
                 <div class="col-md-6 col-sm-12 col-xs-6 text-column">
-                    <a ui-sref="blog.detail({slug: post.slug})">
-                        <h4>{{post.title}}</h4>
-                        <p class="description">{{post.summary}}</p>
-                        <a class="read-more" >Read more</a>
-                    </a>
+                    <h4><a ui-sref="blog.detail({slug: post.slug})">{{post.title}}</a></h4>
+                    <p class="description">{{post.summary}}</p>
+                    <a class="read-more" ui-sref="blog.detail({slug: post.slug})">Read more</a>
                 </div>
             </div>
         </div>
