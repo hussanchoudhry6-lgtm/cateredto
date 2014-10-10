@@ -10,10 +10,10 @@
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
         <link rel="icon" type="image/x-icon" href="favicon.ico">
         <!-- Visual Captcha CSS -->
-        <link media="all" rel="stylesheet" type="text/css" href="components/visualcaptcha.angular/visualcaptcha.css">
+        <link media="all" rel="stylesheet" type="text/css" href="/components/visualcaptcha.angular/visualcaptcha.css">
         <!-- Main CSS -->
-        <!--[if (!IE) | (gte IE 9)]><!--><link media="all" rel="stylesheet" type="text/css" href="styles/main.css"><!--<![endif]-->
-        <!--[if lte IE 8]><link media="all" rel="stylesheet" type="text/css" href="styles/main.ie.css"><![endif]-->
+        <!--[if (!IE) | (gte IE 9)]><!--><link media="all" rel="stylesheet" type="text/css" href="/styles/main.css"><!--<![endif]-->
+        <!--[if lte IE 8]><link media="all" rel="stylesheet" type="text/css" href="/styles/main.ie.css"><![endif]-->
         <!-- Webtype -->
         <link media="all" rel="stylesheet" type="text/css" href="//cloud.webtype.com/css/6692c1c3-416c-4d84-99c5-b5c192e34e6d.css"  />
         <!-- Cloud typography -->
@@ -28,11 +28,11 @@
         <meta property="og:description" ng-attr-content="{{ head.description }}" content="[[ Config::get('seo.description') ]]" />
 
         <!--[if lte IE 8]>
-            <script type="text/javascript" src="components/html5shiv/dist/html5shiv.min.js"></script>
-            <script type="text/javascript" src="components/respondJs/dest/respond.matchmedia.addListener.min.js"></script>
-            <script type="text/javascript" src="components/respondJs/dest/respond.min.js"></script>
-            <link media="all" rel="stylesheet" type="text/css" href="compat/grid.css" />
-            <link media="all" rel="stylesheet" type="text/css" href="compat/ie.css" />
+            <script type="text/javascript" src="/components/html5shiv/dist/html5shiv.min.js"></script>
+            <script type="text/javascript" src="/components/respondJs/dest/respond.matchmedia.addListener.min.js"></script>
+            <script type="text/javascript" src="/components/respondJs/dest/respond.min.js"></script>
+            <link media="all" rel="stylesheet" type="text/css" href="/compat/grid.css" />
+            <link media="all" rel="stylesheet" type="text/css" href="/compat/ie.css" />
             <script type="text/javascript" src="/compat.min.js"></script>
             <script type="text/javascript">
                 document.createElement('header');
@@ -61,11 +61,11 @@
 
             <div id="loading" ng-show="loading()">
                 <div class="small" ng-show="!sendBooking">
-                    <img class="push-bottom-half" src="images/loading_shell.gif" />
+                    <img class="push-bottom-half" src="/images/loading_shell.gif" />
                     <p>Loading...</p>
                 </div>
                 <div class="large" ng-show="sendBooking">
-                    <img class="push-bottom-half" src="images/loading_shell.gif" />
+                    <img class="push-bottom-half" src="/images/loading_shell.gif" />
                     <p >Please wait, we are processing your booking</p>
                 </div>
             </div>
@@ -110,8 +110,8 @@
         </script>
 
         <!-- EVERYTHING -->
-        <script type="text/javascript" src="vendor.min.js"></script>
-        <script type="text/javascript" src="CateredTo.min.js"></script>
+        <script type="text/javascript" src="/vendor.min.js"></script>
+        <script type="text/javascript" src="/CateredTo.min.js"></script>
 
         <script type="text/javascript">
             angular.module('cateredTo').factory('StartupInfo', function() { return [[ json_encode($startupInfo) ]]; });

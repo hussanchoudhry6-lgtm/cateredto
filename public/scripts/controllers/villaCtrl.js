@@ -3,8 +3,8 @@
 angular.module('cateredTo')
 .controller('VillaCtrl', [
 
-        '$scope', '$state',  '$modal', 'villa', 'Booking', '$filter', 'Favorite', '$interval',
-function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,   $interval)
+        '$scope', '$state',  '$modal', 'villa', 'Booking', '$filter', 'Favorite', '$interval', 'Loading',
+function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,   $interval,   loading)
 {
     function init()
     {
@@ -158,6 +158,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         booking.intChildren = $scope.details.intChildren;
         booking.strPromotionCode = $scope.details.strPromotionCode;
 
+        loading(true);
         return booking.$create(
             function()
             {

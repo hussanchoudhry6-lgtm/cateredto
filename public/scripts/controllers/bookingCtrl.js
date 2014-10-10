@@ -3,8 +3,8 @@
 angular.module('cateredTo')
 .controller('BookingCtrl', [
 
-        '$scope', 'booking', 'UsStates', 'Countries', '$state', '$sce', 'terms', '$rootScope',
-function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms,   $rootScope)
+        '$scope', 'booking', 'UsStates', 'Countries', '$state', '$sce', 'terms', '$rootScope', 'Loading',
+function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms,   $rootScope,   loading)
 {
     function init()
     {
@@ -51,6 +51,8 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
             {
                 $rootScope.sendBooking = true;
                 $scope.booking = angular.extend($scope.booking, $scope.card);
+
+                loading(true);
                 $scope.booking.$finalize(function()
                 {
                     $rootScope.sendBooking = false;

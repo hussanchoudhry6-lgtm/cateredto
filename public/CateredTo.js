@@ -717,8 +717,8 @@ function($scope,   posts,   $sce,   count)
 angular.module('cateredTo')
 .controller('BookingCtrl', [
 
-        '$scope', 'booking', 'UsStates', 'Countries', '$state', '$sce', 'terms', '$rootScope',
-function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms,   $rootScope)
+        '$scope', 'booking', 'UsStates', 'Countries', '$state', '$sce', 'terms', '$rootScope', 'Loading',
+function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms,   $rootScope,   loading)
 {
     function init()
     {
@@ -765,6 +765,8 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
             {
                 $rootScope.sendBooking = true;
                 $scope.booking = angular.extend($scope.booking, $scope.card);
+
+                loading(true);
                 $scope.booking.$finalize(function()
                 {
                     $rootScope.sendBooking = false;
@@ -1425,8 +1427,8 @@ function($scope,   slug,   $state)
 angular.module('cateredTo')
 .controller('VillaCtrl', [
 
-        '$scope', '$state',  '$modal', 'villa', 'Booking', '$filter', 'Favorite', '$interval',
-function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,   $interval)
+        '$scope', '$state',  '$modal', 'villa', 'Booking', '$filter', 'Favorite', '$interval', 'Loading',
+function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,   $interval,   loading)
 {
     function init()
     {
@@ -1580,6 +1582,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         booking.intChildren = $scope.details.intChildren;
         booking.strPromotionCode = $scope.details.strPromotionCode;
 
+        loading(true);
         return booking.$create(
             function()
             {

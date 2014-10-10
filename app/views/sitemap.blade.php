@@ -3,9 +3,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
     <url>
-        <loc>{{{ url("/#!/") }}}</loc>
+        <loc>{{{ url("/#!") . '/' }}}</loc>
         <lastmod>{{{ date('Y-m-d') }}}</lastmod>
-        <changefreq>daily</changefreq>
+        <changefreq>weekly</changefreq>
         <priority>1</priority>
     </url>
 
@@ -19,14 +19,14 @@
     <url>
         <loc>{{{ url("/#!/villas") }}}</loc>
         <lastmod>{{{ date('Y-m-d') }}}</lastmod>
-        <changefreq>daily</changefreq>
+        <changefreq>weekly</changefreq>
         <priority>0.5</priority>
     </url>
 
     <url>
         <loc>{{{ url("/#!/villas/map") }}}</loc>
         <lastmod>{{{ date('Y-m-d') }}}</lastmod>
-        <changefreq>daily</changefreq>
+        <changefreq>weekly</changefreq>
         <priority>0.4</priority>
     </url>
 
@@ -34,8 +34,22 @@
     <url>
         <loc>{{{ url("/#!/{$p->slug}") }}}</loc>
         <lastmod>{{{ substr($p->updated_at, 0, 10) }}}</lastmod>
-        <changefreq>daily</changefreq>
+        <changefreq>weekly</changefreq>
         <priority>0.7</priority>
+    </url>
+
+    <url>
+        <loc>{{{ url("/#!/{$p->slug}/rates") }}}</loc>
+        <lastmod>{{{ substr($p->updated_at, 0, 10) }}}</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.4</priority>
+    </url>
+
+    <url>
+        <loc>{{{ url("/#!/{$p->slug}/reviews") }}}</loc>
+        <lastmod>{{{ substr($p->updated_at, 0, 10) }}}</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.4</priority>
     </url>
 @endforeach
 
