@@ -26,7 +26,7 @@ return array(
     |
     */
 
-    'url' => 'http://prelive.cateredto.com',
+    'url' => 'http://dev.cateredto.com',
     'google_analytics' => [
         'id' => 'UA-725869-3',
     ],
