@@ -14,7 +14,7 @@ var crawler = {
         page.open('public/sitemap.xml', function(status)
         {
             if (status !== 'success') {
-                console.log('Unable to access network');
+                console.log('Sitemap does not exist, please render it with artisan first.');
                 phantom.exit();
             }
 
