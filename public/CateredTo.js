@@ -693,16 +693,10 @@ function($scope,   posts,   $sce,   count)
         title: 'Blog | Catered To'
     });
 
-
-    // Trust the HTML
-    for (var i in posts) {
-        posts[i].trustedHtml = $sce.trustAsHtml(posts[i].content);
-    }
-
     // Find out number of pages
     var perPage = 3;
     var pages = [1];
-    i = 2;
+    var i = 2;
     while (count > (i - 1) * perPage) {
         pages.push(i);
         i++;
