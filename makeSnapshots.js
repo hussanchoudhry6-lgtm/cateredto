@@ -81,11 +81,9 @@ var crawler = {
     },
     getSnapshotFilename: function(hashPath)
     {
-        hashPath = hashPath.replace(/^\//, '');
-        if (hashPath == '') {
-            return 'index.html';
-        }
-        return hashPath + '.html';
+        hashPath += '/index.html';
+        hashPath = hashPath.replace(/^\/+/, '');
+        return hashPath;
     }
 };
 
