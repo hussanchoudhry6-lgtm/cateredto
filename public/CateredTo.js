@@ -613,7 +613,7 @@ function($scope,   categories,   $state)
     };
 
     $scope.head.set({
-        title: 'Blog | Catered To'
+        title: 'Blog'
     });
 
     $scope.searchBlog = function()
@@ -659,7 +659,7 @@ function($scope,   post,   recent,   $sce,   $http)
     };
 
     $scope.head.set({
-        title: post.title + ' | Catered To',
+        title: post.title,
         description: post.meta_description,
         keywords: post.meta_keywords,
         ogImage: post.links.image
@@ -690,7 +690,7 @@ function($scope,   posts,   $sce,   count)
     $scope.count = parseInt(count);
 
     $scope.head.set({
-        title: 'Blog | Catered To'
+        title: 'Blog'
     });
 
     // Find out number of pages
@@ -730,7 +730,7 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
 
 
     $scope.head.set({
-        title: 'Booking | Catered To'
+        title: 'Booking'
     });
 
     var steps = {
@@ -875,7 +875,7 @@ function($scope,   $http,   $location,   alertModal)
     };
 
     $scope.head.set({
-        title: 'Contact Us | Catered To',
+        title: 'Contact Us',
         description: 'Inquire about our holiday villas on St. John, USVI.'
     });
 
@@ -931,7 +931,7 @@ function($scope,   favorites,   $modal,   $http,   $q)
     $scope.selected = {};
 
     $scope.head.set({
-        title: 'Favorites | Catered To',
+        title: 'Favorites',
         description: 'My favorite holiday villas on St. John, USVI.'
     });
 
@@ -1022,7 +1022,7 @@ function($scope,   properties,   posts,   reviews)
     $scope.reviews = reviews;
 
     $scope.head.set({
-        description: 'Holiday rental villas on the Caribbean island of St. John'
+        description: 'The on-island experts for St. John, USVI villas and vacation rentals since 1989. Whatever your holiday desires, we cater to you!'
     });
 }]);
 
@@ -1224,7 +1224,7 @@ function($scope,   $sce,   properties,   page,   $rootScope)
 
 
     $scope.head.set({
-        title: page.name + ' | Catered To',
+        title: page.name,
         description: page.content
     });
 
@@ -1274,7 +1274,7 @@ function($scope,   $state,   options,   Search,   properties) {
     $scope.options = options;
 
     $scope.head.set({
-        title: 'Search | Catered To'
+        title: 'Search'
     });
 
 
@@ -1348,7 +1348,7 @@ function($scope,   specials,   properties)
     };
 
     $scope.head.set({
-        title: 'Specials | Catered To'
+        title: 'Specials'
     });
 
 
@@ -1388,7 +1388,7 @@ function($scope,   slug,   $state)
             : lookupProperties($scope.special);
 
     $scope.head.set({
-        title: $scope.special.title + ' | Catered To',
+        title: $scope.special.title,
         description: $scope.special.description
     });
 
@@ -1434,7 +1434,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
     }
 
     $scope.head.set({
-        title: villa.strName + ' | Catered To',
+        title: villa.strName,
         description: villa.strDesc,
         ogImage: window.location.protocol + '//' + window.location.host + villa.pictures[0].largeURL
     });
@@ -2773,13 +2773,18 @@ function($location)
             angular.extend(head, obj);
             angular.extend(this, head);
 
+            if (this.title != this._default.title) {
+                this.title = this.title + ' | ' + this._default.title_tail;
+            }
+
             if (this.description.length > 160) {
                 var desc = this.description.substr(0, 160);
                 this.description = desc.substr(0, desc.lastIndexOf(' '));
             }
         },
         _default: {
-            title: 'Catered To Vaction Homes',
+            title: 'Catered To Vacation Homes | St. John, USVI Villa Rentals',
+            title_tail: 'Catered To Vacation Homes',
             description: '',
             keywords: 'St. John, Caribbean, Virgin Islands, British Virgin Islands, Holiday, Rent, Rental, Villa, Villas, Vacation, Vaction Rental, Villa Rental, Holiday Rental, Island, Sun, Sea, Beach, Sand, Turquoise, Water',
             ogUrl: window.location.href,

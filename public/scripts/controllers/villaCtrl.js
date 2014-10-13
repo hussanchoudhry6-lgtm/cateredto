@@ -13,7 +13,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
     }
 
     $scope.head.set({
-        title: villa.strName + ' | Catered To',
+        title: villa.strName,
         description: villa.strDesc,
         ogImage: window.location.protocol + '//' + window.location.host + villa.pictures[0].largeURL
     });

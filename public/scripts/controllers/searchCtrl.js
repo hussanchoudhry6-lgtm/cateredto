@@ -16,7 +16,7 @@ function($scope,   $state,   options,   Search,   properties) {
     $scope.options = options;
 
     $scope.head.set({
-        title: 'Search | Catered To'
+        title: 'Search'
     });
 
 

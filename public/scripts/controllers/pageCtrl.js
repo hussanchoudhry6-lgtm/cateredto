@@ -12,7 +12,7 @@ function($scope,   $sce,   properties,   page,   $rootScope)
 
 
     $scope.head.set({
-        title: page.name + ' | Catered To',
+        title: page.name,
         description: page.content
     });
 

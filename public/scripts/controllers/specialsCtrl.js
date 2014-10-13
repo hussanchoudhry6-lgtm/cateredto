@@ -15,7 +15,7 @@ function($scope,   specials,   properties)
     };
 
     $scope.head.set({
-        title: 'Specials | Catered To'
+        title: 'Specials'
     });
 
 

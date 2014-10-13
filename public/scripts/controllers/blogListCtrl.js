@@ -10,7 +10,7 @@ function($scope,   posts,   $sce,   count)
     $scope.count = parseInt(count);
 
     $scope.head.set({
-        title: 'Blog | Catered To'
+        title: 'Blog'
     });
 
     // Find out number of pages

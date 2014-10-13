@@ -16,7 +16,7 @@ function($scope,   $http,   $location,   alertModal)
     };
 
     $scope.head.set({
-        title: 'Contact Us | Catered To',
+        title: 'Contact Us',
         description: 'Inquire about our holiday villas on St. John, USVI.'
     });
 

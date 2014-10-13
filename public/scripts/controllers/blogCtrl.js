@@ -17,7 +17,7 @@ function($scope,   categories,   $state)
     };
 
     $scope.head.set({
-        title: 'Blog | Catered To'
+        title: 'Blog'
     });
 
     $scope.searchBlog = function()

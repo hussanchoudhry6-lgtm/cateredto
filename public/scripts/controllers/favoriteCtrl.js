@@ -11,7 +11,7 @@ function($scope,   favorites,   $modal,   $http,   $q)
     $scope.selected = {};
 
     $scope.head.set({
-        title: 'Favorites | Catered To',
+        title: 'Favorites',
         description: 'My favorite holiday villas on St. John, USVI.'
     });
 

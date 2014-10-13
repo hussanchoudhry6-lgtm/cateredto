@@ -13,7 +13,7 @@ function($scope,   slug,   $state)
             : lookupProperties($scope.special);
 
     $scope.head.set({
-        title: $scope.special.title + ' | Catered To',
+        title: $scope.special.title,
         description: $scope.special.description
     });
 
