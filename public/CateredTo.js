@@ -790,7 +790,7 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
                         'id': $scope.booking.id,
                         'affiliation': '',
                         'revenue': parseFloat($scope.booking.dblTotalGoods),
-                        'shipping': ($scope.booking.blnAcceptCSA ? $scope.booking.dblCSAAmount : 0),
+                        'shipping': 0,
                         'tax': parseFloat($scope.booking.dblTotalTax),
                         'currency': 'USD'
                     };
@@ -805,11 +805,11 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
                         'currency': 'USD'
                     };
 
-                    if (window.console) {
-                        window.console.log($scope.booking);
-                        window.console.log(trans);
-                        window.console.log(item);
-                    }
+                    // if (window.console) {
+                    //     window.console.log($scope.booking);
+                    //     window.console.log(trans);
+                    //     window.console.log(item);
+                    // }
 
                     ga('ecommerce:addTransaction', trans);
                     ga('ecommerce:addItem', item);
