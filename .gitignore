@@ -16,3 +16,4 @@ sftp-config.json
 .initialised
 public/wiki
 public/.htaccess
+public/sitemap.xml

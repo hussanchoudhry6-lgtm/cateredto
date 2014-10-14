@@ -19,3 +19,4 @@ Artisan::add(new RenderCrontab());
 Artisan::add(new RefreshProperties());
 Artisan::add(new RefreshReviews());
 Artisan::add(new RenderSitemap());
+Artisan::add(new RenderSeoCsv());

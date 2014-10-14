@@ -9,7 +9,7 @@
  * Created with VisualCaptcha
  * A library from EmotionLoop
  * http://visualcaptcha.net
- * 
+ *
  */
 
 class CaptchaController extends BaseController {
@@ -35,7 +35,12 @@ class CaptchaController extends BaseController {
     {
         $session = new SessionCaptcha();
         $captcha = new Captcha($session);
-        return $captcha->streamAudio(array(), $type);
+        $res = $captcha->streamAudio(array(), $type);
+        if ($res !== false) {
+            return $res;
+        }
+
+        return Response::make('Invalid audio slot', 404);
     }
 
     /**
@@ -47,6 +52,11 @@ class CaptchaController extends BaseController {
     {
         $session = new SessionCaptcha();
         $captcha = new Captcha($session);
-        return $captcha->streamImage(array(), $index, 0);
+        $res = $captcha->streamImage(array(), $index, 0);
+        if ($res !== false) {
+            return $res;
+        }
+
+        return Response::make('Invalid image slot', 404);
     }
 }
