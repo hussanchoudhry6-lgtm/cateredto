@@ -78,16 +78,16 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
                 {
                     ga('require', 'ecommerce');
 
-                    ga('ecommerce:addTransaction', {
+                    var trans = {
                         'id': $scope.booking.id,
                         'affiliation': '',
                         'revenue': $scope.booking.dblAmount,
                         'shipping': ($scope.booking.blnAcceptCSA ? $scope.booking.dblCSAAmount : 0),
                         'tax': $scope.booking.dblTax,
                         'currency': 'USD'
-                    });
+                    };
 
-                    ga('ecommerce:addItem', {
+                    var item = {
                         'id': $scope.booking.id,
                         'name': $scope.booking.property.strName,
                         'sku': $scope.booking.property.strPropId,
@@ -95,8 +95,15 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
                         'price': $scope.booking.dblAmount,
                         'quantity': '1',
                         'currency': 'USD'
-                    });
+                    };
 
+                    if (window.console) {
+                        window.console.log(trans);
+                        window.console.log(item);
+                    }
+
+                    ga('ecommerce:addTransaction', trans);
+                    ga('ecommerce:addItem', item);
                     ga('ecommerce:send');
                 });
             }
