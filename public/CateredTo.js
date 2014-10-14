@@ -789,9 +789,9 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
                     var trans = {
                         'id': $scope.booking.id,
                         'affiliation': '',
-                        'revenue': $scope.booking.dblTotalGoods,
+                        'revenue': parseFloat($scope.booking.dblTotalGoods),
                         'shipping': ($scope.booking.blnAcceptCSA ? $scope.booking.dblCSAAmount : 0),
-                        'tax': $scope.booking.dblTotalTax,
+                        'tax': parseFloat($scope.booking.dblTotalTax),
                         'currency': 'USD'
                     };
 
@@ -800,12 +800,13 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
                         'name': $scope.booking.property.strName,
                         'sku': $scope.booking.property.strPropId,
                         'category': 'Villa Reservation',
-                        'price': $scope.booking.dblTotalGoods,
+                        'price': parseFloat($scope.booking.dblTotalGoods),
                         'quantity': '1',
                         'currency': 'USD'
                     };
 
                     if (window.console) {
+                        window.console.log($scope.booking);
                         window.console.log(trans);
                         window.console.log(item);
                     }
