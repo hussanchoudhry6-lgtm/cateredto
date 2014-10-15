@@ -164,6 +164,7 @@ $redirects = [
     'blog'                     => 'blog',
     'contact-us'               => 'contact',
 
+    'blog_posts/hiking-st-john-the-reef-bay-trail' => 'blog/hiking-st-john-the-bay-reef-trail',
 
     // No longer exist
     'availability'                                => 'villas',
