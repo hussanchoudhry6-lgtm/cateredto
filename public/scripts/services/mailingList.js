@@ -52,8 +52,7 @@ function($modal,   $timeout,   $analytics)
             localStorage.setItem(storageKey, 'subscribed');
             $analytics.eventTrack('Completion', {
                 category: 'Form',
-                label: 'Subscribe',
-                value: 1
+                label: 'Subscribe'
             });
         }
     };

@@ -1004,8 +1004,7 @@ function($scope,   $modalInstance,   $http,   shareUrl,   $timeout,   $analytics
             $modalInstance.dismiss('done');
             $analytics.eventTrack('Completion', {
                 category: 'Form',
-                label: 'Properties-Shared',
-                value: 1
+                label: 'Properties-Shared'
             });
         });
     };
@@ -1341,8 +1340,7 @@ function($scope,   $http,   Details,   villaName,   $filter,   $modalInstance,  
             $modalInstance.close('done');
             $analytics.eventTrack('Completion', {
                 category: 'Form',
-                label: 'Villa Inquiry',
-                value: 1
+                label: 'Villa Inquiry'
             });
         });
     };
@@ -1579,8 +1577,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
             $scope.villa.favorite = favorite;
             $analytics.eventTrack('Saved', {
                 category: 'Selection',
-                label: 'Properties',
-                value: 1
+                label: 'Properties'
             });
         });
     };
@@ -2877,8 +2874,7 @@ function($modal,   $timeout,   $analytics)
             localStorage.setItem(storageKey, 'subscribed');
             $analytics.eventTrack('Completion', {
                 category: 'Form',
-                label: 'Subscribe',
-                value: 1
+                label: 'Subscribe'
             });
         }
     };

@@ -140,8 +140,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
             $scope.villa.favorite = favorite;
             $analytics.eventTrack('Saved', {
                 category: 'Selection',
-                label: 'Properties',
-                value: 1
+                label: 'Properties'
             });
         });
     };

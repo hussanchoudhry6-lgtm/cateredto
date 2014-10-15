@@ -27,8 +27,7 @@ function($scope,   $http,   Details,   villaName,   $filter,   $modalInstance,  
             $modalInstance.close('done');
             $analytics.eventTrack('Completion', {
                 category: 'Form',
-                label: 'Villa Inquiry',
-                value: 1
+                label: 'Villa Inquiry'
             });
         });
     };

@@ -76,8 +76,7 @@ function($scope,   $modalInstance,   $http,   shareUrl,   $timeout,   $analytics
             $modalInstance.dismiss('done');
             $analytics.eventTrack('Completion', {
                 category: 'Form',
-                label: 'Properties-Shared',
-                value: 1
+                label: 'Properties-Shared'
             });
         });
     };
