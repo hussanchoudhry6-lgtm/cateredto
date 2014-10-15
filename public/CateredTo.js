@@ -985,8 +985,8 @@ function($scope,   favorites,   $modal,   $http,   $q)
 angular.module('cateredTo')
 .controller('FavoriteModalCtrl', [
 
-        '$scope', '$modalInstance', '$http', 'shareUrl', '$timeout',
-function($scope,   $modalInstance,   $http,   shareUrl,   $timeout)
+        '$scope', '$modalInstance', '$http', 'shareUrl', '$timeout', '$analytics',
+function($scope,   $modalInstance,   $http,   shareUrl,   $timeout,   $analytics)
 {
     $scope.email = {
         to: null,
@@ -1002,6 +1002,11 @@ function($scope,   $modalInstance,   $http,   shareUrl,   $timeout)
         .success(function()
         {
             $modalInstance.dismiss('done');
+            $analytics.eventTrack('Completion', {
+                category: 'Form',
+                label: 'Properties-Shared',
+                value: 1
+            });
         });
     };
 
@@ -1312,8 +1317,8 @@ function($scope,   $state,   options,   Search,   properties) {
 angular.module('cateredTo')
 .controller('SendInquiryCtrl', [
 
-        '$scope', '$http', 'Details', 'villaName', '$filter', '$modalInstance',
-function($scope,   $http,   Details,   villaName,   $filter,   $modalInstance)
+        '$scope', '$http', 'Details', 'villaName', '$filter', '$modalInstance', '$analytics',
+function($scope,   $http,   Details,   villaName,   $filter,   $modalInstance,   $analytics)
 {
     $scope.sent = false;
     $scope.form = {
@@ -1334,6 +1339,11 @@ function($scope,   $http,   Details,   villaName,   $filter,   $modalInstance)
         .success(function()
         {
             $modalInstance.close('done');
+            $analytics.eventTrack('Completion', {
+                category: 'Form',
+                label: 'Villa Inquiry',
+                value: 1
+            });
         });
     };
 
@@ -1432,8 +1442,10 @@ function($scope,   slug,   $state)
 angular.module('cateredTo')
 .controller('VillaCtrl', [
 
-        '$scope', '$state',  '$modal', 'villa', 'Booking', '$filter', 'Favorite', '$interval', 'Loading', '$location', '$window',
-function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,   $interval,   loading,   $location,   $window)
+        '$scope', '$state',  '$modal', 'villa', 'Booking', '$filter', 'Favorite',
+        '$interval', 'Loading', '$location', '$window', '$analytics',
+function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
+        $interval,   loading,   $location,   $window,    $analytics)
 {
     function init()
     {
@@ -1565,6 +1577,11 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         favorite.$save(function()
         {
             $scope.villa.favorite = favorite;
+            $analytics.eventTrack('Saved', {
+                category: 'Selection',
+                label: 'Properties',
+                value: 1
+            });
         });
     };
 
@@ -2811,8 +2828,8 @@ function($location)
 angular.module('cateredTo')
 .factory('MailingList', [
 
-        '$modal', '$timeout',
-function($modal,   $timeout)
+        '$modal', '$timeout', '$analytics',
+function($modal,   $timeout,   $analytics)
 {
     var storageKey = 'subscribe';
     var lastTime;
@@ -2858,6 +2875,11 @@ function($modal,   $timeout)
         markAsSubscribed: function()
         {
             localStorage.setItem(storageKey, 'subscribed');
+            $analytics.eventTrack('Completion', {
+                category: 'Form',
+                label: 'Subscribe',
+                value: 1
+            });
         }
     };
 

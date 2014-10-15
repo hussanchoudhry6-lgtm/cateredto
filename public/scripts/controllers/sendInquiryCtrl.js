@@ -3,8 +3,8 @@
 angular.module('cateredTo')
 .controller('SendInquiryCtrl', [
 
-        '$scope', '$http', 'Details', 'villaName', '$filter', '$modalInstance',
-function($scope,   $http,   Details,   villaName,   $filter,   $modalInstance)
+        '$scope', '$http', 'Details', 'villaName', '$filter', '$modalInstance', '$analytics',
+function($scope,   $http,   Details,   villaName,   $filter,   $modalInstance,   $analytics)
 {
     $scope.sent = false;
     $scope.form = {
@@ -25,6 +25,11 @@ function($scope,   $http,   Details,   villaName,   $filter,   $modalInstance)
         .success(function()
         {
             $modalInstance.close('done');
+            $analytics.eventTrack('Completion', {
+                category: 'Form',
+                label: 'Villa Inquiry',
+                value: 1
+            });
         });
     };
 

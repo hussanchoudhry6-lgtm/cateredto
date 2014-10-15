@@ -3,8 +3,10 @@
 angular.module('cateredTo')
 .controller('VillaCtrl', [
 
-        '$scope', '$state',  '$modal', 'villa', 'Booking', '$filter', 'Favorite', '$interval', 'Loading', '$location', '$window',
-function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,   $interval,   loading,   $location,   $window)
+        '$scope', '$state',  '$modal', 'villa', 'Booking', '$filter', 'Favorite',
+        '$interval', 'Loading', '$location', '$window', '$analytics',
+function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
+        $interval,   loading,   $location,   $window,    $analytics)
 {
     function init()
     {
@@ -136,6 +138,11 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         favorite.$save(function()
         {
             $scope.villa.favorite = favorite;
+            $analytics.eventTrack('Saved', {
+                category: 'Selection',
+                label: 'Properties',
+                value: 1
+            });
         });
     };
 

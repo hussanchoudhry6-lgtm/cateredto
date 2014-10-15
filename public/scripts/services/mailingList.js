@@ -3,8 +3,8 @@
 angular.module('cateredTo')
 .factory('MailingList', [
 
-        '$modal', '$timeout',
-function($modal,   $timeout)
+        '$modal', '$timeout', '$analytics',
+function($modal,   $timeout,   $analytics)
 {
     var storageKey = 'subscribe';
     var lastTime;
@@ -50,6 +50,11 @@ function($modal,   $timeout)
         markAsSubscribed: function()
         {
             localStorage.setItem(storageKey, 'subscribed');
+            $analytics.eventTrack('Completion', {
+                category: 'Form',
+                label: 'Subscribe',
+                value: 1
+            });
         }
     };
 

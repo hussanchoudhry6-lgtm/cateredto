@@ -57,8 +57,8 @@ function($scope,   favorites,   $modal,   $http,   $q)
 angular.module('cateredTo')
 .controller('FavoriteModalCtrl', [
 
-        '$scope', '$modalInstance', '$http', 'shareUrl', '$timeout',
-function($scope,   $modalInstance,   $http,   shareUrl,   $timeout)
+        '$scope', '$modalInstance', '$http', 'shareUrl', '$timeout', '$analytics',
+function($scope,   $modalInstance,   $http,   shareUrl,   $timeout,   $analytics)
 {
     $scope.email = {
         to: null,
@@ -74,6 +74,11 @@ function($scope,   $modalInstance,   $http,   shareUrl,   $timeout)
         .success(function()
         {
             $modalInstance.dismiss('done');
+            $analytics.eventTrack('Completion', {
+                category: 'Form',
+                label: 'Properties-Shared',
+                value: 1
+            });
         });
     };
 
