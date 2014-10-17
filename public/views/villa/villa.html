@@ -180,11 +180,16 @@
         <!-- navigation -->
         <div class="push-bottom-half">
             <ul class=" list-unstyled list-inline villa-nav">
-                <li><a ui-sref=".description" ui-sref-active="active">Description</a></li>
-                <li><a ui-sref=".map" ui-sref-active="active">Map</a></li>
-                <li><a ui-sref=".reviews" ui-sref-active="active">Reviews</a></li>
-                <li><a ui-sref=".rates" ui-sref-active="active">Rates</a></li>
-                <li><a ui-sref=".availability" ui-sref-active="active">Availability</a></li>
+                <li><a ui-sref=".description" ui-sref-active="active"
+                        ng-click="eCommerce.detail(villa, 'Description')">Description</a></li>
+                <li><a ui-sref=".map" ui-sref-active="active"
+                        ng-click="eCommerce.detail(villa, 'Map')">Map</a></li>
+                <li><a ui-sref=".reviews" ui-sref-active="active"
+                        ng-click="eCommerce.detail(villa, 'Reviews')">Reviews</a></li>
+                <li><a ui-sref=".rates" ui-sref-active="active"
+                        ng-click="eCommerce.detail(villa, 'Rates')">Rates</a></li>
+                <li><a ui-sref=".availability" ui-sref-active="active"
+                        ng-click="eCommerce.detail(villa, 'Availability')">Availability</a></li>
             </ul>
         </div>
 

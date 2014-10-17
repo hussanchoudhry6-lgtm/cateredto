@@ -5,11 +5,11 @@ angular.module('cateredTo')
 
         '$rootScope', 'Loading', 'Alert', 'ErrorHandler', '$modal', 'Search', 'Page',
         '$window', '$timeout', 'Head', 'Details', 'MailingList', 'StartupInfo',
-        '$location', '$state', 'DwHttpInterceptor',
+        '$location', '$state', 'DwHttpInterceptor', 'eCommerce',
 
 function($scope,       Loading,   alertModal,   ErrorHandler,   $modal,   Search,   Page,
          $window,   $timeout,   Head,   Details,   MailingList,   StartupInfo,
-         $location,   $state,   DwHttpInterceptor)
+         $location,   $state,   DwHttpInterceptor,   eCommerce)
 {
     function init()
     {
@@ -23,6 +23,7 @@ function($scope,       Loading,   alertModal,   ErrorHandler,   $modal,   Search
     $scope.details = Details;
     $scope.mailingList = MailingList;
     $scope.startupInfo = StartupInfo;
+    $scope.eCommerce = eCommerce;
 
     $scope.isHome = false;
     $scope.nav = {

@@ -165,22 +165,22 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         booking.strPromotionCode = $scope.details.strPromotionCode;
 
         loading(true);
-        return booking.$create(
-            function()
-            {
-                $scope.booking = booking;
-            }
-        );
+        return booking.$create(function()
+        {
+            $scope.booking = booking;
+        });
     };
 
     $scope.bookNow = function()
     {
-        $scope.getQuote().then(function() {
+        $scope.getQuote().then(function()
+        {
             var live = ['cateredto.com', 'www.cateredto.com'];
             if (live.indexOf($location.host()) !== -1 && $location.protocol() == 'http') {
                 $window.location.href = 'https://' + $location.host() + '/#!/booking/details';
             }
             else {
+                $scope.eCommerce.reserveNow($scope.booking);
                 $state.go('booking.details', {id: $scope.booking.id});
             }
         });
@@ -313,7 +313,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
             return false;
         }
 
-        return bookedType(date) == 'reserved';
+        return ['reserved', 'checkinout'].indexOf(bookedType(date)) !== -1;
     };
 
     function isWithinSelection(date)

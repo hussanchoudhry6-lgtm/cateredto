@@ -743,6 +743,7 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
                 $scope.booking = angular.extend($scope.booking, $scope.card);
                 $scope.booking.$update(function()
                 {
+                    $scope.eCommerce.step2($scope.booking);
                     $state.go('booking.summary');
                 });
             },
@@ -764,6 +765,7 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
                 $scope.booking.$finalize(function()
                 {
                     $rootScope.sendBooking = false;
+                    $scope.eCommerce.finalize($scope.booking);
                     $state.go('booking.confirmation');
                 });
             },
@@ -1045,11 +1047,11 @@ angular.module('cateredTo')
 
         '$rootScope', 'Loading', 'Alert', 'ErrorHandler', '$modal', 'Search', 'Page',
         '$window', '$timeout', 'Head', 'Details', 'MailingList', 'StartupInfo',
-        '$location', '$state', 'DwHttpInterceptor',
+        '$location', '$state', 'DwHttpInterceptor', 'eCommerce',
 
 function($scope,       Loading,   alertModal,   ErrorHandler,   $modal,   Search,   Page,
          $window,   $timeout,   Head,   Details,   MailingList,   StartupInfo,
-         $location,   $state,   DwHttpInterceptor)
+         $location,   $state,   DwHttpInterceptor,   eCommerce)
 {
     function init()
     {
@@ -1063,6 +1065,7 @@ function($scope,       Loading,   alertModal,   ErrorHandler,   $modal,   Search
     $scope.details = Details;
     $scope.mailingList = MailingList;
     $scope.startupInfo = StartupInfo;
+    $scope.eCommerce = eCommerce;
 
     $scope.isHome = false;
     $scope.nav = {
@@ -1602,22 +1605,22 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         booking.strPromotionCode = $scope.details.strPromotionCode;
 
         loading(true);
-        return booking.$create(
-            function()
-            {
-                $scope.booking = booking;
-            }
-        );
+        return booking.$create(function()
+        {
+            $scope.booking = booking;
+        });
     };
 
     $scope.bookNow = function()
     {
-        $scope.getQuote().then(function() {
+        $scope.getQuote().then(function()
+        {
             var live = ['cateredto.com', 'www.cateredto.com'];
             if (live.indexOf($location.host()) !== -1 && $location.protocol() == 'http') {
                 $window.location.href = 'https://' + $location.host() + '/#!/booking/details';
             }
             else {
+                $scope.eCommerce.reserveNow($scope.booking);
                 $state.go('booking.details', {id: $scope.booking.id});
             }
         });
@@ -1750,7 +1753,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
             return false;
         }
 
-        return bookedType(date) == 'reserved';
+        return ['reserved', 'checkinout'].indexOf(bookedType(date)) !== -1;
     };
 
     function isWithinSelection(date)
@@ -2778,6 +2781,106 @@ function(Search,   StartupInfo)
 
     return obj;
 
+}]);
+
+'use strict';
+
+angular.module('cateredTo')
+.factory('eCommerce', [
+
+function()
+{
+    return {
+        impression: function(idx, list, villa)
+        {
+            ga('require', 'ec');
+            ga('ec:addImpression', {
+                'id': villa.strPropId,
+                'name': villa.strName,
+                'category': 'Properties',
+                'brand': 'Catered To St. John',
+                'list': list,
+                'position': idx,
+            });
+
+            var product = this.product(villa);
+            product.position = idx;
+            product.list = list;
+
+            ga('ec:addProduct', product);
+            ga('ec:setAction', 'click');
+        },
+        detail: function(villa, section)
+        {
+            ga('require', 'ec');
+            var product = this.product(villa);
+
+            product.variant = section;
+            ga('ec:addProduct', product);
+            ga('ec:setAction', 'detail');
+
+            ga('send', 'event', 'UX', 'click', 'Villa Detail');
+        },
+        reserveNow: function(booking)
+        {
+            ga('require', 'ec');
+            var product = this.booking(booking);
+
+            ga('ec:addProduct', product);
+            ga('ec:setAction', 'add');
+            ga('send', 'event', 'UX', 'click', 'Add to cart');
+
+            ga('ec:addProduct', product);
+            ga('ec:setAction', 'checkout', {
+                'step': 1
+            });
+        },
+        step2: function(booking)
+        {
+            ga('require', 'ec');
+            var product = this.booking(booking);
+
+            ga('ec:addProduct', product);
+            ga('ec:setAction', 'checkout', {
+                'step': 2,
+                'option': booking.blnAcceptCSA ? 'CSA' : 'DECLINE-CSA'
+            });
+        },
+        finalize: function(booking)
+        {
+            ga('require', 'ec');
+            var product = this.booking(booking);
+
+            ga('ec:addProduct', product);
+            ga('ec:setAction', 'purchase', {
+                'id': booking.id,
+                'revenue': parseFloat(booking.dblTotalGoods),
+                'tax': parseFloat(booking.dblTotalTax),
+                'coupon': booking.strPromotionCode
+            });
+        },
+
+
+        // Helpers
+        product: function(villa)
+        {
+            return {
+                'id': villa.strPropId,
+                'name': villa.strName,
+                'category': 'Properties',
+                'brand': 'Catered To St. John',
+            };
+        },
+        booking: function(booking)
+        {
+            var product = this.product(booking.property);
+            product.price = parseFloat(booking.dblTotalGoods);
+            product.quantity = 1;
+            product.coupon = booking.strPromotionCode;
+
+            return product;
+        }
+    };
 }]);
 
 'use strict';

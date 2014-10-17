@@ -2,7 +2,7 @@
     <!-- Markup in single line because CSS white-space: pre-line applied -->
     <div class="col-md-3 amenities push-bottom">
 
-        <a class="floorplan push-bottom" ng-click="openFloorplan()" ng-if="villa.floorplan">
+        <a class="floorplan push-bottom" ng-click="openFloorplan(); eCommerce.detail(villa, 'Floorplan')" ng-if="villa.floorplan">
             <h2 class="orange">Floorplan</h2>
             <img ng-src="/images/floorplan_thumb.png" />
         </a>

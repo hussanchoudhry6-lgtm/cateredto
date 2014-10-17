@@ -132,7 +132,9 @@
 
         <div class="row villa-grid">
             <div class="col-lg-4 col-sm-6 thumbnail-villa" ng-repeat="villa in search.results.list | filter : {strName: search.args.name}">
-                <div picture src="villa.first_pic.thumbURL" has-special="villa.specials_count" ui-sref="villa.description({slug: villa.slug})"></div>
+                <div picture src="villa.first_pic.thumbURL" has-special="villa.specials_count"
+                        ui-sref="villa.description({slug: villa.slug})"
+                        ng-click="eCommerce.impression($index, 'Search', villa)"></div>
                 <h3>
                     <a ui-sref="villa.description({slug: villa.slug})" title="{{villa.strName}}">{{villa.strName}}</a>
                 </h3>

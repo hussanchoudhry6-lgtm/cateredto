@@ -105,7 +105,7 @@ module.exports = function(grunt) {
         },
         jshint: {
             options: {
-                predef: ["angular", "window", "document", "localStorage", "addthis", "google", "module"],
+                predef: ["angular", "window", "document", "localStorage", "addthis", "google", "module", "ga"],
                 globalstrict: true
             },
             files: ['Gruntfile.js', 'public/scripts/**/*.js']

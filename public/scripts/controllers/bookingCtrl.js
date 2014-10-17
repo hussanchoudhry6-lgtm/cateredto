@@ -35,6 +35,7 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
                 $scope.booking = angular.extend($scope.booking, $scope.card);
                 $scope.booking.$update(function()
                 {
+                    $scope.eCommerce.step2($scope.booking);
                     $state.go('booking.summary');
                 });
             },
@@ -56,6 +57,7 @@ function($scope,   booking,   UsStates,   Countries,   $state,   $sce,   terms, 
                 $scope.booking.$finalize(function()
                 {
                     $rootScope.sendBooking = false;
+                    $scope.eCommerce.finalize($scope.booking);
                     $state.go('booking.confirmation');
                 });
             },

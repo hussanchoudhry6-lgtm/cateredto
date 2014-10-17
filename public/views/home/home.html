@@ -6,8 +6,11 @@
 
         <div feed slide-width="270" interval="3500" initial-slide="startupInfo.home_feed_offset" ng-if="!isMobile">
             <div item class="thumbnail-villa" ng-repeat="villa in search.results.list">
-                <div picture src="villa.first_pic.thumbURL" has-special="villa.specials_count" ui-sref="villa.description({slug: villa.slug})"></div>
-                <h3><a ui-sref="villa.description({slug: villa.slug})" title="{{villa.strName}}">{{villa.strName}}</a></h3>
+                <div picture src="villa.first_pic.thumbURL" has-special="villa.specials_count"
+                        ui-sref="villa.description({slug: villa.slug})"
+                        ng-click="eCommerce.impression($index, 'Homepage', villa)"></div>
+                <h3><a ui-sref="villa.description({slug: villa.slug})"
+                        ng-click="eCommerce.impression($index, 'Homepage', villa)" title="{{villa.strName}}">{{villa.strName}}</a></h3>
                 <p><span>{{villa.dblBeds}} bedroom</span><span>{{villa.dblBaths}} bath</span><span>sleeps {{villa.intOccu}}</span></p>
             </div>
         </div>
@@ -15,8 +18,11 @@
         <div ng-if="isMobile">
             <div carousel>
                 <div slide class="thumbnail-villa" ng-repeat="villa in search.results.list">
-                    <div picture src="villa.first_pic.thumbURL" has-special="villa.specials_count" ui-sref="villa.description({slug: villa.slug})"></div>
-                    <h3><a ui-sref="villa.description({slug: villa.slug})" title="{{villa.strName}}">{{villa.strName}}</a></h3>
+                    <div picture src="villa.first_pic.thumbURL" has-special="villa.specials_count"
+                            ui-sref="villa.description({slug: villa.slug})"
+                            ng-click="eCommerce.impression($index, 'Homepage', villa)"></div>
+                    <h3><a ui-sref="villa.description({slug: villa.slug})"
+                            ng-click="eCommerce.impression($index, 'Homepage', villa)"title="{{villa.strName}}">{{villa.strName}}</a></h3>
                     <p><span>{{villa.dblBeds}} bedroom</span><span>{{villa.dblBaths}} bath</span><span>sleeps {{villa.intOccu}}</span></p>
                 </div>
             </div>
