@@ -18,3 +18,5 @@ public/wiki
 public/.htaccess
 public/sitemap.xml
 public/version.txt
+public/components
+error_log

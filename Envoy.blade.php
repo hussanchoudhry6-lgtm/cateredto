@@ -9,13 +9,13 @@
 
     git fetch
     git checkout origin/master
+    rm -rf app/storage/views/*
 
     php composer.phar self-update
     php composer.phar dumpautoload
-    php composer.phar update
+    php composer.phar update --no-dev
     php composer.phar dumpautoload
 
-    npm update -g bower
     bower update
 
     php artisan migrate --env=production
