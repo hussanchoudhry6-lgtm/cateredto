@@ -15,8 +15,10 @@
     php composer.phar dumpautoload
     php composer.phar update --no-dev
     php composer.phar dumpautoload
+    rm -rf app/storage/views/*
 
     bower update
+    rm -rf app/storage/views/*
 
     php artisan migrate --env=production
     php artisan lastcommit:render > public/version.txt

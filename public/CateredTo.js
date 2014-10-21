@@ -1769,8 +1769,8 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
 
     function isOutOfRange(date)
     {
-        return date < $scope.startupInfo.dMinStartDate ||
-                date > $scope.startupInfo.dMaxStartDate;
+        return date < date_create($scope.startupInfo.dMinStartDate) ||
+                date > date_create($scope.startupInfo.dMaxStartDate);
     }
 
     function daysBetween(checkin, checkout)
