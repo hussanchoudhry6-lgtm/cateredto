@@ -1,29 +1,25 @@
-@servers(['dev' => 'dw-app-dv-01.designwerk.co.uk', 'live' => 'dw-app-lv-01.designwerk.co.uk'])
+@servers(['dev' => 'dw-app-dv-01.designwerk.co.uk', 'live' => 'cateredt@cateredto.com'])
 
 @setup
     $project = 'Catered To';
 @endsetup
 
 @task('deploy-live', ['on' => 'live'])
-    sudo su -
-    cd /var/www/cateredto.designwerkusa.com
+    cd www/production
 
     git fetch
     git checkout origin/master
-    chown -R cateredto:cateredto app/storage public/uploads public/images/villas
-    rm -rf app/storage/views/*
 
-    /usr/local/bin/composer self-update
-    composer dumpautoload
-    composer update
-    composer dumpautoload
-    chown -R cateredto:cateredto app/storage public/uploads public/images/villas
+    php composer.phar self-update
+    php composer.phar dumpautoload
+    php composer.phar update
+    php composer.phar dumpautoload
 
     npm update -g bower
-    bower update --allow-root
+    bower update
 
     php artisan migrate --env=production
-    php artisan crontab:render cateredto /var/www/cateredto.designwerkusa.com production > /etc/cron.d/cateredto
+    php artisan lastcommit:render > public/version.txt
 @endtask
 
 @task('deploy-dev', ['on' => 'dev'])
