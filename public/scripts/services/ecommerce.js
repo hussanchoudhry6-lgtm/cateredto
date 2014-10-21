@@ -6,8 +6,30 @@ angular.module('cateredTo')
 function()
 {
     return {
+        promo: function(idx, special)
+        {
+            if (!ga) {
+                return;
+            }
+
+            ga('require', 'ec');
+            ga('ec:addPromo', {
+              'id': special.coupon,
+              'name': special.title,
+              'creative': 'Specials Listing',
+              'position': idx
+            });
+
+            // Send the promo_click action with an event.
+            ga('ec:setAction', 'promo_click');
+            ga('send', 'event', 'Promotions', 'click', special.title);
+        },
         impression: function(idx, list, villa)
         {
+            if (!ga) {
+                return;
+            }
+
             ga('require', 'ec');
             ga('ec:addImpression', {
                 'id': villa.strPropId,
@@ -27,6 +49,10 @@ function()
         },
         detail: function(villa, section)
         {
+            if (!ga) {
+                return;
+            }
+
             ga('require', 'ec');
             var product = this.product(villa);
 
@@ -38,6 +64,10 @@ function()
         },
         reserveNow: function(booking)
         {
+            if (!ga) {
+                return;
+            }
+
             ga('require', 'ec');
             var product = this.booking(booking);
 
@@ -52,6 +82,10 @@ function()
         },
         step2: function(booking)
         {
+            if (!ga) {
+                return;
+            }
+
             ga('require', 'ec');
             var product = this.booking(booking);
 
@@ -63,6 +97,10 @@ function()
         },
         finalize: function(booking)
         {
+            if (!ga) {
+                return;
+            }
+
             ga('require', 'ec');
             var product = this.booking(booking);
 
