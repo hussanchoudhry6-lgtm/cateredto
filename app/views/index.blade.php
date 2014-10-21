@@ -12,7 +12,7 @@
         <!-- Visual Captcha CSS -->
         <link media="all" rel="stylesheet" type="text/css" href="/components/visualcaptcha.angular/visualcaptcha.css">
         <!-- Main CSS -->
-        <!--[if (!IE) | (gte IE 9)]><!--><link media="all" rel="stylesheet" type="text/css" href="/styles/main.css"><!--<![endif]-->
+        <!--[if (!IE) | (gte IE 9)]><!--><link media="all" rel="stylesheet" type="text/css" href="/styles/main.css?[[ $version ]]"><!--<![endif]-->
         <!--[if lte IE 8]><link media="all" rel="stylesheet" type="text/css" href="/styles/main.ie.css"><![endif]-->
         <!-- Webtype -->
         <link media="all" rel="stylesheet" type="text/css" href="//cloud.webtype.com/css/6692c1c3-416c-4d84-99c5-b5c192e34e6d.css"  />
@@ -33,7 +33,7 @@
             <script type="text/javascript" src="/components/respondJs/dest/respond.min.js"></script>
             <link media="all" rel="stylesheet" type="text/css" href="/compat/grid.css" />
             <link media="all" rel="stylesheet" type="text/css" href="/compat/ie.css" />
-            <script type="text/javascript" src="/compat.min.js"></script>
+            <script type="text/javascript" src="/compat.min.js?[[ $version ]]"></script>
             <script type="text/javascript">
                 document.createElement('header');
                 document.createElement('section');
@@ -110,8 +110,8 @@
         </script>
 
         <!-- EVERYTHING -->
-        <script type="text/javascript" src="/vendor.min.js"></script>
-        <script type="text/javascript" src="/CateredTo.min.js"></script>
+        <script type="text/javascript" src="/vendor.min.js?[[ $version ]]"></script>
+        <script type="text/javascript" src="/CateredTo.min.js?[[ $version ]]"></script>
 
         <script type="text/javascript">
             angular.module('cateredTo').factory('StartupInfo', function() { return [[ json_encode($startupInfo) ]]; });

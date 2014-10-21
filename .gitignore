@@ -17,3 +17,4 @@ sftp-config.json
 public/wiki
 public/.htaccess
 public/sitemap.xml
+public/version.txt

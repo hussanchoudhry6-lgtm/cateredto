@@ -21,10 +21,18 @@ class IndexController extends Controller
 EOF;
         }
 
+        $filepath = public_path('version.txt');
+        if (file_exists($filepath)) {
+            $hash = file_get_contents($filepath);
+        } else {
+            $hash = uniqid();
+        }
+
         Blade::setContentTags('[[', ']]', false);
         Blade::setContentTags('[[[', ']]]', true);
         return View::make('index')
                 ->with('startupInfo', $startup)
-                ->with('analytics', $analytics);
+                ->with('analytics', $analytics)
+                ->with('version', $hash);
     }
 }

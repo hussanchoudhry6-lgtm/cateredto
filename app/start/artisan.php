@@ -20,3 +20,4 @@ Artisan::add(new RefreshProperties());
 Artisan::add(new RefreshReviews());
 Artisan::add(new RenderSitemap());
 Artisan::add(new RenderSeoCsv());
+Artisan::add(new RenderLastCommitHash());
