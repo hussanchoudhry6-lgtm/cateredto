@@ -46,27 +46,71 @@ class RefreshLastMinuteSpecial extends Command {
 
 		// Update valid dates
 		$today = date('Y-m-d');
-		$nextMonth = new Datetime();
+		$nextMonth = new DateTime();
 		$nextMonth->add(new DateInterval('P30D'));
-		$tomorrow = new Datetime();
+		$tomorrow = new DateTime();
 		$tomorrow->add(new DateInterval('P1D'));
 		$special->book_from = $today;
-		$special->book_thru = $tomorrow;
+		$special->book_thru = $tomorrow->format('Y-m-d');
 		$special->arrival_from = $today;
 		$special->arrival_thru = $nextMonth->format('Y-m-d');
 		$special->save();
 
 		// Refresh applicable properties
-		$list = Property::whereHas('nonAvailDates', function($query)
-		{
-			$oneMonth = new DateTime();
-			$oneMonth->add(new DateInterval('P30D'));
-			$query->where('dtToDate', '>=', date('Y-m-d'))
-					->where('dtFromDate', '<=', $oneMonth->format('Y-m-d'));
-
-		}, '=', 0)->get();
+		$list = $this->getPropertiesWithAvail($special->arrival_from, $special->arrival_thru);
 
 		$special->properties()->sync($list);
+	}
+
+	/**
+	 * Find properties with no bookings within the $start $stop
+	 */
+	protected function getPropertiesWithNoBookings($start, $stop)
+	{
+		return Property::whereHas('nonAvailDates', function($query) use ($start, $stop)
+        {
+            $query->where('dtToDate', '>=', $start)
+                    ->where('dtFromDate', '<=', $stop);
+
+        }, '=', 0)->get();
+	}
+
+	/**
+	 * Find properties with atleast a $interval bookable period within the $start $stop
+	 */
+	protected function getPropertiesWithAvail($start, $stop, $interval = 'P5D')
+	{
+		$list = Property::with(['nonAvailDates' => function($query) use ($start, $stop)
+		{
+            $query->where('dtToDate', '>=', $start)
+                    ->where('dtFromDate', '<=', $stop)
+					->orderBy('dtFromDate');
+
+		}])->get();
+
+		$newList = [];
+		foreach ($list as $prop) {
+			$last = $start;
+			foreach ($prop->nonAvailDates as $booking) {
+				$dt = new DateTime($booking->dtFromDate);
+				$dt->sub(new DateInterval($interval));
+
+				if ($dt->format('Y-m-d') > $last) {
+					$newList[] = $prop->id;
+					continue 2;
+				}
+
+				$last = $booking->dtToDate;
+			}
+
+			$dt = new DateTime($last);
+			$dt->add(new DateInterval($interval));
+			if ($dt->format('Y-m-d') < $stop) {
+				$newList[] = $prop->id;
+			}
+		}
+
+		return $newList;
 	}
 
 	/**
