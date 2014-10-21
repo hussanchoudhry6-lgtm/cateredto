@@ -2799,15 +2799,21 @@ function()
 
             ga('require', 'ec');
             ga('ec:addPromo', {
-              'id': special.coupon,
-              'name': special.title,
-              'creative': 'Specials Listing',
-              'position': idx
+                'id': special.coupon,
+                'name': special.title,
+                'creative': 'Specials Listing',
+                'position': idx
             });
 
-            // Send the promo_click action with an event.
             ga('ec:setAction', 'promo_click');
             ga('send', 'event', 'Promotions', 'click', special.title);
+
+            ga('ec:addPromo', {
+                'id': special.coupon,
+                'name': special.title,
+                'creative': 'Specials Listing',
+                'position': idx
+            });
         },
         impression: function(idx, list, villa)
         {
