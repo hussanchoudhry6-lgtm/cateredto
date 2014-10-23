@@ -75,6 +75,11 @@ App::error(function(Illuminate\Database\Eloquent\ModelNotFoundException $ex, $co
     return Response::make('Not Found', 404);
 });
 
+App::error(function(Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException $ex, $code)
+{
+    Log::error('MethodNotAllowed: [' . Request::method() . '] [' . Request::path() . ']');
+});
+
 /*
 |--------------------------------------------------------------------------
 | Maintenance Mode Handler
