@@ -4,9 +4,9 @@ angular.module('cateredTo')
 .controller('VillaCtrl', [
 
         '$scope', '$state',  '$modal', 'villa', 'Booking', '$filter', 'Favorite',
-        '$interval', 'Loading', '$location', '$window', '$analytics',
+        '$interval', 'Loading', '$location', '$window', '$analytics', '$sce',
 function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
-        $interval,   loading,   $location,   $window,    $analytics)
+        $interval,   loading,   $location,   $window,    $analytics,   $sce)
 {
     function init()
     {
@@ -21,6 +21,12 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
     });
 
     $scope.villa = villa;
+    villa.strDesc = villa.strDesc.replace(
+        /((http|https|ftp|ftps)\:\/\/[a-zA-Z0-9\-\.]+\.[a-zA-Z]{2,3}(\/\S*)?)/g,
+        '<a target="_blank" href="$1">$1</a>'
+    );
+    villa.strDesc = $sce.trustAsHtml(villa.strDesc);
+
     $scope.markers = [villa];
 
     $scope.saved = false;

@@ -1444,9 +1444,9 @@ angular.module('cateredTo')
 .controller('VillaCtrl', [
 
         '$scope', '$state',  '$modal', 'villa', 'Booking', '$filter', 'Favorite',
-        '$interval', 'Loading', '$location', '$window', '$analytics',
+        '$interval', 'Loading', '$location', '$window', '$analytics', '$sce',
 function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
-        $interval,   loading,   $location,   $window,    $analytics)
+        $interval,   loading,   $location,   $window,    $analytics,   $sce)
 {
     function init()
     {
@@ -1461,6 +1461,12 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
     });
 
     $scope.villa = villa;
+    villa.strDesc = villa.strDesc.replace(
+        /((http|https|ftp|ftps)\:\/\/[a-zA-Z0-9\-\.]+\.[a-zA-Z]{2,3}(\/\S*)?)/g,
+        '<a target="_blank" href="$1">$1</a>'
+    );
+    villa.strDesc = $sce.trustAsHtml(villa.strDesc);
+
     $scope.markers = [villa];
 
     $scope.saved = false;
@@ -2957,7 +2963,7 @@ function($location)
             description: '',
             keywords: 'St. John USVI, St. John, USVI, Caribbean, Virgin Islands, United States Virgin Islands, Holiday, Rent, Rental, Villa, Villas, Vacation, Vaction Rental, Villa Rental, Holiday Rental, Island, Sun, Sea, Beach, Sand',
             ogUrl: window.location.href,
-            ogImage: window.location.protocol + '//' + window.location.host + '/images/cateredto_logo.png'
+            ogImage: window.location.protocol + '//' + window.location.host + '/images/fbook-icon.png'
         }
     };
 

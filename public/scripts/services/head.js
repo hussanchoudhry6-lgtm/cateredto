@@ -28,7 +28,7 @@ function($location)
             description: '',
             keywords: 'St. John USVI, St. John, USVI, Caribbean, Virgin Islands, United States Virgin Islands, Holiday, Rent, Rental, Villa, Villas, Vacation, Vaction Rental, Villa Rental, Holiday Rental, Island, Sun, Sea, Beach, Sand',
             ogUrl: window.location.href,
-            ogImage: window.location.protocol + '//' + window.location.host + '/images/cateredto_logo.png'
+            ogImage: window.location.protocol + '//' + window.location.host + '/images/fbook-icon.png'
         }
     };
 
