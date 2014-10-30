@@ -287,21 +287,21 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
                 continue;
             }
 
+            if (inDiff === 0) {
+                return 'checkin';
+            }
+
             var outDiff = dateCmp(date, date_create(booking.dtToDate));
             if (outDiff > 0) {
                 continue;
             }
 
             var nxtBooking = booked[idx+1];
-            if (nxtBooking) {
+            if (outDiff === 0 && nxtBooking) {
                 var nxtInDiff = dateCmp(date, date_create(nxtBooking.dtFromDate));
-                if (nxtInDiff === 0 && outDiff === 0) {
+                if (nxtInDiff === 0) {
                     return 'checkinout';
                 }
-            }
-
-            if (inDiff === 0) {
-                return 'checkin';
             }
 
             if (outDiff === 0) {
@@ -361,6 +361,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         if (diff) {
             return diff;
         }
+
         diff = a.getMonth() - b.getMonth();
         if (diff) {
             return diff;
@@ -380,9 +381,9 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
 
     function date_create(str)
     {
-        var d = new Date();
-        var parts = str.substr(0, 10).split('-');
-        d.setYear(parts[0]); d.setMonth(parts[1] - 1); d.setDate(parts[2]);
+        str = str.substr(0, 10);
+        var d = new Date(str);
+        d.setHours(0, 0, 0);
 
         return d;
     }
