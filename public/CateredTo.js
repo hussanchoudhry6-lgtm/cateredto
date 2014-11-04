@@ -1821,9 +1821,10 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
 
     function date_create(str)
     {
-        str = str.substr(0, 10);
-        var d = new Date(str);
-        d.setHours(0, 0, 0);
+        str = str.substr(0, 10).split('-');
+        var d = new Date();
+        d.setFullYear(str[0], str[1], str[2]);
+        d.setHours(12, 0, 0);
 
         return d;
     }
