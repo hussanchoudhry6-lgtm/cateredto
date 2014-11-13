@@ -21,9 +21,9 @@ $_CONFIG = array(
 
 // GENERAL SETTINGS
 
-    'disabled' => true,
-    'uploadURL' => "upload",
-    'uploadDir' => "",
+    'disabled' => false,
+    'uploadURL' => "../../uploads",
+    'uploadDir' => "../../uploads",
     'theme' => "default",
 
     'types' => array(
