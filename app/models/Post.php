@@ -23,27 +23,26 @@ class Post extends Fbf\LaravelBlog\Post
         });
     }
 
-    public function scopeHome()
+    public function scopeHome($query)
     {
-        return static::live()
+        $query->live()
                 ->where('main_image', '>', '')
                 ->orderBy('is_sticky', 'desc')
                 ->orderBy('published_date', 'desc')
                 ->limit(3);
     }
 
-    public function scopeBlog()
+    public function scopeBlog($query)
     {
-        return static::live()
+        $query->live()
                 ->orderBy('is_sticky', 'desc')
                 ->orderBy('published_date', 'desc')
                 ->limit(3);
     }
 
-    public function scopeDetailed()
+    public function scopeDetailed($query)
     {
-        return static::live()
-                ->with('categories')
+        return $query->with('categories')
                 ->limit(3);
     }
 

@@ -10,6 +10,7 @@ function($scope,   post,   recent,   $sce,   $http)
     $scope.recent = recent;
     $scope.post.trustedHtml = $sce.trustAsHtml(post.content);
     $scope.imageGallery = {
+        list: post.image_gallery,
         source: post.image_gallery ? post.image_gallery[0] : null
     };
 

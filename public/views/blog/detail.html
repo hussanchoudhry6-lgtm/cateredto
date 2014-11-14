@@ -18,7 +18,7 @@
 
         <div class="description push-bottom clearfix" ng-hide="recent" ng-bind-html="post.trustedHtml"></div>
 
-        <div class="push-bottom" ng-if="post.image_gallery">
+        <div class="push-bottom" ng-if="post.image_gallery.list.length">
             <div feed class="push-bottom-half" slide-width="150" interval="5000" ng-if="post.image_gallery">
                 <div item ng-repeat="source in post.image_gallery">
                     <div picture src="source" ng-click="imageGallery.source = source"></div>

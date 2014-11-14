@@ -244,7 +244,7 @@ return array(
      */
     'link' => function($model)
         {
-            return $model->getUrl();
+            return '/#!/blog/' . $model->slug;
         },
 
 );
