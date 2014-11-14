@@ -1452,21 +1452,40 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
     {
         recalcDetails();
         $scope.cycle.play();
+        setHead();
+        villa.strDesc = villa.strDesc.replace(
+            /((http|https|ftp|ftps)\:\/\/[a-zA-Z0-9\-\.]+\.[a-zA-Z]{2,3}(\/\S*)?)/g,
+            '<a target="_blank" href="$1">$1</a>'
+        );
+        villa.strDesc = $sce.trustAsHtml(villa.strDesc);
     }
 
-    $scope.head.set({
-        title: villa.strName,
-        description: villa.strDesc,
-        ogImage: window.location.protocol + '//' + window.location.host + villa.pictures[0].largeURL
+    function setHead()
+    {
+        if ($state.includes('*.reviews') && $scope.villa.reviews[0]) {
+            $scope.head.set({
+                title: villa.strName + ' Reviews',
+                description: $scope.villa.reviews[0].strReview,
+                ogImage: window.location.protocol + '//' + window.location.host + $scope.villa.pictures[0].largeURL
+            });
+        }
+        else {
+            $scope.head.set({
+                title: $scope.villa.strName,
+                description: $scope.villa.strDesc,
+                ogImage: window.location.protocol + '//' + window.location.host + $scope.villa.pictures[0].largeURL
+            });
+        }
+    }
+
+    $scope.$on('$stateChangeSuccess', function($event, toState)
+    {
+        if (/^villa\./.test(toState.name)) {
+            setHead();
+        }
     });
 
     $scope.villa = villa;
-    villa.strDesc = villa.strDesc.replace(
-        /((http|https|ftp|ftps)\:\/\/[a-zA-Z0-9\-\.]+\.[a-zA-Z]{2,3}(\/\S*)?)/g,
-        '<a target="_blank" href="$1">$1</a>'
-    );
-    villa.strDesc = $sce.trustAsHtml(villa.strDesc);
-
     $scope.markers = [villa];
 
     $scope.saved = false;
