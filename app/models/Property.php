@@ -6,7 +6,36 @@
 class Property extends UniqueRefModel
 {
     protected $table = 'properties';
-    protected $guarded = array('id');
+    protected $fillable = array(
+        'strPropId',
+        'strName',
+        'slug',
+        'strAddress1',
+        'strAddress2',
+        'strCity',
+        'strState',
+        'strLocation',
+        'strCountry',
+        'strZip',
+        'strPhone',
+        'strDesc',
+        'dblBeds',
+        'dblBaths',
+        'strTurnDay',
+        'strUnitType',
+        'strComplex',
+        'strArea',
+        'strType',
+        'intOccu',
+        'dblRate',
+        'strPropertyHeadLine',
+        'strMapRef',
+        'dblLongitude',
+        'dblLatitude',
+        'intDefaultMapZoomLevel',
+        'dblAvgRating',
+        'strDescPlainText',
+    );
     protected $hidden = array('dblLongitude', 'dblLatitude', 'rates', 'hiddenSpecials', 'propertySpecials');
     protected $appends = array('coords', 'lowestRate', 'dblBeds', 'dblBaths');
     protected $uniqueKey = array('strPropId');
