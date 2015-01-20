@@ -88,9 +88,11 @@ class Property extends UniqueRefModel
             'pricing',
             'specials',
             'favorite'
-        )->with('reviews', function($query) {
-            $query->forProperty();
-        });
+        )->with(array(
+            'reviews' => function($query) {
+                $query->forProperty();
+            }
+        ));
     }
 
     /**
