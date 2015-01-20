@@ -42,6 +42,7 @@ return array(
 
 	'providers' => append_config(array(
 
+        'Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider',
 		'Clockwork\Support\Laravel\ClockworkServiceProvider',
 
 	)),

@@ -23,7 +23,8 @@
         "metrakit/visualcaptcha-laravel": "dev-master"
 	},
     "require-dev": {
-        "itsgoingd/clockwork": "dev-master"
+    "barryvdh/laravel-ide-helper": "~1.11",
+    "itsgoingd/clockwork": "dev-master"
     },
 	"autoload": {
 		"classmap": [

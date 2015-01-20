@@ -11,6 +11,8 @@ public/version.txt
 public/components
 error_log
 
+# https://github.com/barryvdh/laravel-ide-helper
+_ide_helper.php
 
 # Please use gitignore.io for a more comprehensive list of gitignore candidates...
 # https://www.gitignore.io/api/composer,laravel,osx,windows,linux,sass,bower,node,grunt,netbeans,sublimetext
