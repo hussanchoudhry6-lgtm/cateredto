@@ -86,10 +86,11 @@ class Property extends UniqueRefModel
             'customAmenities',
             'nonAvailDates',
             'pricing',
-            'reviews',
             'specials',
             'favorite'
-        );
+        )->with('reviews', function($query) {
+            $query->forProperty();
+        });
     }
 
     /**
@@ -262,8 +263,7 @@ class Property extends UniqueRefModel
 
     public function reviews()
     {
-        return $this->hasMany('PropertyReview')
-                ->forProperty();
+        return $this->hasMany('PropertyReview');
     }
 
     public function specials()

@@ -6,7 +6,47 @@
 class PropertyReview extends UniqueRefModel
 {
     protected $table = 'reviews';
-    protected $guarded = array('id');
+    protected $fillable = array(
+        'property_id',
+        'intReviewID',
+        'strProviderReviewID',
+        'strProvider',
+        'strCOID',
+        'strPropID',
+        'intQuoteNumber',
+        'dblRating',
+        'strReview',
+        'dtCheckInDate',
+        'intNights',
+        'dtReviewDate',
+        'dtManagerResponseDate',
+        'strGuestEmail',
+        'strManagerResponse',
+        'strTitle',
+        'strDisplayName',
+        'strReviewURL',
+        'dblValueRating',
+        'dblCheckInRating',
+        'dblLocationRating',
+        'dblCleanRating',
+        'dblComfortRating',
+        'dblServiceRating',
+        'strMostLiked',
+        'strLeastLiked',
+        'strPersonalTips',
+        'strReasonToSelect',
+        'strGuestAddnDetails',
+        'strRecommendToFriends',
+        'strRecommendToSingles',
+        'strRecommendToGroups',
+        'strRecommendToHandicap',
+        'strRecommendToOlder',
+        'strRecommendToRugged',
+        'strRecommendToLuxaryMinded',
+        'strRecommendToFamilyWithKids',
+        'strRecommendToFamilyWithTeenagers',
+        'strGuestRecommendation',
+    );
     protected $hidden = array();
     protected $uniqueKey = array('property_id', 'intReviewID');
 
