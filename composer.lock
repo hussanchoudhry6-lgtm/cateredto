@@ -4,7 +4,7 @@
         "Read more about it at http://getcomposer.org/doc/01-basic-usage.md#composer-lock-the-lock-file",
         "This file is @generated automatically"
     ],
-    "hash": "49485adb65fd42bd1f0b93ae6c6069c3",
+    "hash": "a7a31c4effdea6d587dbd26b7c8bb16c",
     "packages": [
         {
             "name": "classpreloader/classpreloader",
@@ -139,6 +139,45 @@
             "time": "2014-01-17 12:21:18"
         },
         {
+            "name": "designwerk/laravel-commons",
+            "version": "1.0.9",
+            "source": {
+                "type": "git",
+                "url": "git@bitbucket.org:dwrepos/laravel-commons.git",
+                "reference": "3202f28f3d95f0179a2f62cfa61db47a698030ee"
+            },
+            "require": {
+                "laravel/framework": "4.*"
+            },
+            "require-dev": {
+                "itsgoingd/clockwork": "dev-master"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "master": "1.0.x"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Designwerk\\Common\\": "src/Designwerk/Common/"
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "authors": [
+                {
+                    "name": "Julian Craske",
+                    "email": "julian@craske.net",
+                    "homepage": "http://designwerk.co.uk",
+                    "role": "Architect"
+                }
+            ],
+            "description": "General classes used across all applicable projects.",
+            "time": "2015-01-20 21:02:07"
+        },
+        {
             "name": "fbf/laravel-blog",
             "version": "dev-master",
             "source": {
@@ -251,7 +290,7 @@
             "version": "1.0.2",
             "source": {
                 "type": "git",
-                "url": "git@bitbucket.org:designwerk/laravel-administrator.git",
+                "url": "git@bitbucket.org:dwrepos/laravel-administrator.git",
                 "reference": "18a97b1c17ae9c99d91a6a8ce2c096119e6b7aaa"
             },
             "require": {
