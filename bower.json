@@ -6,7 +6,7 @@
     "angular-ui-router": "*",
     "angular-resource": "*",
     "bootstrap": "*",
-    "angular-bootstrap": "*",
+    "angular-bootstrap": "0.11.2",
     "dw-ng-commons": "git@bitbucket.org:dwrepos/angular-commons.git#~1.0.4",
     "angular-seo": "*",
     "angular-touch": "~1.2.23",
