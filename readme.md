@@ -35,7 +35,7 @@ Catered To is a Vaction Rentals company based in St John, US Virgin Islands, Car
 * Josh Lewis – josh@momentuminteractive.com (Marketing consultant)
 * Designwerk (Designers/Developers)
 
-### PLugin
+### Plugin
 
 FrozenNode/Laravel-Administrator used to manage:
 
@@ -43,3 +43,24 @@ FrozenNode/Laravel-Administrator used to manage:
 * Villas (Rates, Reviews, Custom/standard amenities)
 * Pages (About, Privacy, etc)
 * Specials
+
+## Setting up
+
+### Back End
+#### Laravel IDE Helper
+```
+php artisan ide-helper:generate
+```
+#### Clockwork Chrome Extension
+[https://github.com/itsgoingd/clockwork-chrome]()
+[https://chrome.google.com/webstore/detail/clockwork/dmggabnehkmmfmdffgajcflpdjlnoemp?hl=en]()
+
+
+### Front End
+```
+cd public 
+
+npm install grunt grunt-contrib-sass grunt-contrib-concat grunt-ng-annotate grunt-contrib-uglify grunt-contrib-watch grunt-contrib-jshint --save-dev 
+
+sudo apt-get install ruby-sass 
+```
