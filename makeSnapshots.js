@@ -88,3 +88,7 @@ var crawler = {
 };
 
 crawler.saveSitemapSnapshots();
+
+setTimeout(function(){
+    phantom.exit();
+}, 0);
