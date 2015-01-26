@@ -134,6 +134,8 @@ return array(
 
 		'HomeAwayServiceProvider',
 
+        'Indatus\Dispatcher\ServiceProvider',
+
 	),
 
 	/*
