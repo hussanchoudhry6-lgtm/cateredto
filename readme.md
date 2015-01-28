@@ -64,3 +64,31 @@ npm install grunt grunt-contrib-sass grunt-contrib-concat grunt-ng-annotate grun
 
 sudo apt-get install ruby-sass 
 ```
+
+
+
+
+### Hints & tips
+#### Weblink
+* Seed downloads all content
+*  ``` php artisan changelog:apply ``` checks for changes.
+
+
+#### SEO
+node.js & phantomjs
+Takes a html snapshot of every page on the site for google crawler to be served.
+[http://www.yearofmoo.com/2012/11/angularjs-and-seo.html]()
+
+#### Analytics
+* standard ga designwerkuk@gmail.com
+* ecommerce
+* goal tunnels
+
+#### Add This
+Social plugins digital@designwerk.co.uk
+
+#### Weather Account API
+digital@designwerk.co.uk
+
+#### Specials
+* To actually make specials work you have to add the discount code in the weblink admin panel
