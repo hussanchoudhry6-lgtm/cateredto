@@ -149,11 +149,8 @@ class Booking extends Eloquent
         $this->save();
     }
 
-    public function fetchQuote()
+    private function processData($args)
     {
-        $this->forgetQuote();
-
-        $args = array_only($this->toArray(), self::$basicFields);
         if (empty($args['intChildren'])) {
             $args['intChildren'] = 0;
         }
@@ -164,6 +161,45 @@ class Booking extends Eloquent
         $traverser->processData($this, $quote);
         $this->save();
         $traverser->processRelations($this, $quote);
+
+        return $this;
+    }
+
+    public function fetchQuote()
+    {
+        $cleanRent = null;
+        if (!empty($this->strPromotionCode)) {
+
+            $this->forgetQuote();
+            $testArgs = array_only($this->toArray(), self::$basicFields);
+            unset($testArgs['strPromotionCode']);
+            $this->processData($testArgs);
+
+            $cleanRent = $this->charges()->getResults()[0];
+        }
+
+        $this->forgetQuote();
+        $args = array_only($this->toArray(), self::$basicFields);
+        $this->processData($args);
+
+        if ($cleanRent) {
+            $charges = $this->charges()->getResults();
+            $discountedRent = $charges->shift();
+            $discount = new Charge([
+                'booking_id' => $this->id,
+                'strDesc' => "Promo",
+                'dblAmount' => -($cleanRent->dblAmount - $discountedRent->dblAmount),
+                'dblTax' => -($cleanRent->dblTax - $discountedRent->dblTax),
+                'enumType' => "Other",
+            ]);
+            $charges->prepend($cleanRent);
+            $charges->push($discount);
+
+            foreach ($charges as $charge) {
+                $charge->booking_id = $this->id;
+                $charge->save();
+            }
+        }
     }
 
     public function validateCard(array $card)

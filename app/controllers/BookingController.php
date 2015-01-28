@@ -114,6 +114,12 @@ class BookingController extends ResourceController
         return $this->show($id);
     }
 
+    /**
+     *
+     * @param integer $id
+     * @return Booking
+     * @throws AlertException
+     */
     protected function getBookingForUpdate($id)
     {
         if ($id != Session::get('booking_id')) {
