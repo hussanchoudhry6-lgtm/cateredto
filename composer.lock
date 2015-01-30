@@ -11,12 +11,12 @@
             "version": "1.0.2",
             "source": {
                 "type": "git",
-                "url": "https://github.com/mtdowling/ClassPreloader.git",
+                "url": "https://github.com/ClassPreloader/ClassPreloader.git",
                 "reference": "2c9f3bcbab329570c57339895bd11b5dd3b00877"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mtdowling/ClassPreloader/zipball/2c9f3bcbab329570c57339895bd11b5dd3b00877",
+                "url": "https://api.github.com/repos/ClassPreloader/ClassPreloader/zipball/2c9f3bcbab329570c57339895bd11b5dd3b00877",
                 "reference": "2c9f3bcbab329570c57339895bd11b5dd3b00877",
                 "shasum": ""
             },
@@ -140,11 +140,11 @@
         },
         {
             "name": "designwerk/laravel-commons",
-            "version": "1.0.9",
+            "version": "1.0.15",
             "source": {
                 "type": "git",
                 "url": "git@bitbucket.org:dwrepos/laravel-commons.git",
-                "reference": "3202f28f3d95f0179a2f62cfa61db47a698030ee"
+                "reference": "3ce86fb5f44acc33376bc43306cdeffc80d69446"
             },
             "require": {
                 "laravel/framework": "4.*"
@@ -155,7 +155,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "master": "1.0.x"
+                    "dev-master": "1.0.x"
                 }
             },
             "autoload": {
@@ -175,7 +175,7 @@
                 }
             ],
             "description": "General classes used across all applicable projects.",
-            "time": "2015-01-20 21:02:07"
+            "time": "2015-01-29 19:18:17"
         },
         {
             "name": "fbf/laravel-blog",
