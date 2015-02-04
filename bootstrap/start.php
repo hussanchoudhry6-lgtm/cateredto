@@ -26,13 +26,10 @@ $app = new Illuminate\Foundation\Application;
 
 $env = $app->detectEnvironment(function() {
 
-    $env = getenv('APP_ENV');
-    if ($env === false) {
-        $env = 'local';
-    }
+    $filename = __DIR__ . '/../.env.php';
 
-    return $env;
-
+    return file_exists($filename) ? file_get_contents(__DIR__ . '/../.env.php') : 'local';
+    
 });
 
 /*
