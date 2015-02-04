@@ -20,7 +20,7 @@
     "thujohn/rss": "dev-master",
     "frozennode/administrator": "~1.0.0",
     "guzzlehttp/guzzle": "~4.0",
-    "indatus/dispatcher": "1.4.*@dev",
+    "indatus/dispatcher": "~1.4",
     "metrakit/visualcaptcha-laravel": "dev-master"
   },
   "require-dev": {
