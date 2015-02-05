@@ -1,4 +1,4 @@
-@servers(['dev' => 'dw-app-dv-01.designwerk.co.uk', 'live' => 'cateredt@cateredto.com'])
+@servers(['dev' => 'dev.cateredto.com', 'live' => 'cateredt@cateredto.com'])
 
 @setup
     $project = 'Catered To';
@@ -22,6 +22,32 @@
 
     php artisan migrate --env=production
     php artisan lastcommit:render > public/version.txt
+@endtask
+
+@task('deploy-prelive', ['on' => 'live'])
+
+    cd www/prelive
+
+    php artisan down
+    git fetch
+    git checkout .
+    git checkout origin/master
+
+    echo 'prelive' > .env.php
+    
+    php composer.phar self-update
+    php composer.phar install
+
+    php artisan --env=prelive migrate
+    php artisan --env=prelive clear-compiled
+    php artisan --env=prelive dump-autoload
+    php artisan --env=prelive lastcommit:render > public/version.txt
+
+    rm -rf app/storage/views/*
+
+    php artisan properties:refresh --env=prelive &
+    php artisan up
+
 @endtask
 
 @task('deploy-dev', ['on' => 'dev'])
