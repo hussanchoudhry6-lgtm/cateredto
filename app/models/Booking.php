@@ -195,9 +195,9 @@ class Booking extends Eloquent
             $charges->prepend($cleanRent);
             $charges->push($discount);
 
+            $this->charges()->delete();
             foreach ($charges as $charge) {
-                $charge->booking_id = $this->id;
-                $charge->save();
+                $this->charges()->save(new Charge($charge->toArray()));
             }
         }
     }
