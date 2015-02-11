@@ -68,7 +68,7 @@ class ChangeLogUpdater
 
         $traverser = App::make('HATraverser');
         // $traverser->setLog(function($msg) {
-        //     $this->log($msg);
+        //     echo $msg . PHP_EOL;
         // });
 
         $traverser->updateRelations($prop, $relation);

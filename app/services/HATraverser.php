@@ -115,7 +115,8 @@ class HATraverser
                             $changed = false;
                             $keep[$ref] = true;
                             foreach ($obj->toArray() as $field => $value) {
-                                if ($existingObj->$field != $value) {
+                                if ($existingObj->$field != $value && !in_array($field, array('show_on_homepage', 'show_on_property'))) {
+                                    $this->log("Changing [$field] from [{$existingObj->$field}] to [$value].");
                                     $existingObj->$field = $value;
                                     $changed = true;
                                 }
@@ -185,11 +186,11 @@ class HATraverser
                 $name = lcfirst(substr($field, 3));
 
                 if (!method_exists($obj, $name)) {
-                    // $this->log("Relation doesn't exist [" . get_class($obj) . "->$name]");
+                    $this->log("Relation doesn't exist [" . get_class($obj) . "->$name]");
                     continue;
                 }
 
-                // $this->log("Relation [" . get_class($obj) . "->$name]");
+                $this->log("Relation [" . get_class($obj) . "->$name]");
                 $existing = $obj->$name;
                 if (!empty($existing)) {
                     $existing = $this->indexedList($existing);
