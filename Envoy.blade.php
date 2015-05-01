@@ -7,46 +7,51 @@
 @task('deploy-live', ['on' => 'live'])
     cd www/production
 
+    php composer.phar self-update
     git fetch
+
+    git checkout .
     git checkout origin/master
     rm -rf app/storage/views/*
 
-    php composer.phar self-update
-    php composer.phar dumpautoload
-    php composer.phar update --no-dev
-    php composer.phar dumpautoload
-    rm -rf app/storage/views/*
+    php composer.phar install --no-dev
+    bower install -F -p &
 
-    bower update
-    rm -rf app/storage/views/*
+    php artisan --env=production clear-compiled
+    php artisan --env=production dump-autoload
 
-    php artisan migrate --env=production
-    php artisan lastcommit:render > public/version.txt
+    php artisan --env=production migrate --force
+    php artisan --env=production lastcommit:render > public/version.txt
+    php artisan --env=production properties:refresh  &
+
+    rm -rf app/storage/views/*
+    
 @endtask
 
 @task('deploy-prelive', ['on' => 'live'])
 
     cd www/prelive
 
-    php artisan down
+    php composer.phar self-update
     git fetch
+
     git checkout .
     git checkout origin/master
-
-    echo 'prelive' > .env.php
-    
-    php composer.phar self-update
-    php composer.phar install
-
-    php artisan --env=prelive migrate
-    php artisan --env=prelive clear-compiled
-    php artisan --env=prelive dump-autoload
-    php artisan --env=prelive lastcommit:render > public/version.txt
-
     rm -rf app/storage/views/*
 
-    php artisan properties:refresh --env=prelive &
-    php artisan up
+    echo 'prelive' > .env.php
+
+    php composer.phar install
+    bower install -F -p &
+
+    php artisan --env=prelive clear-compiled
+    php artisan --env=prelive dump-autoload
+
+    php artisan --env=prelive migrate --force
+    php artisan --env=prelive lastcommit:render > public/version.txt
+    php artisan --env=prelive properties:refresh  &
+
+    rm -rf app/storage/views/*
 
 @endtask
 
