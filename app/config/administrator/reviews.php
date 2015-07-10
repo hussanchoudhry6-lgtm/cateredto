@@ -51,6 +51,12 @@ return array(
         'dtReviewDate' => array(
             'title' => 'Review Date',
         ),
+        'created_at' => array(
+            'title' => 'Created At',
+        ),
+        'updated_at' => array(
+            'title' => 'Updated At',
+        ),
     ),
 
     /**
