@@ -23,7 +23,7 @@ class Rate extends Eloquent
             return "Apr 12th $year to Dec 16th $year";
 
             case 'winter':
-            return "Jan 4th ".($year + 1)." to Apr 15th ".($year + 1);
+            return "Jan 4th ".($year)." to Apr 15th ".($year);
 
             case 'thanksgiving':
             return "Nov 22nd $year to Nov 29th $year";
