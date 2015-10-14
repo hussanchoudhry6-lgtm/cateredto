@@ -76,8 +76,8 @@ $redirects = [
     'villa-anansi'                                          => 'villa-anansi',
     'villa-anansi/vnsfloorplan'                             => 'villa-anansi',
 
-    'esprit'                                                => 'espirit',
-    'esprit/espfloorplan'                                   => 'espirit',
+    'esprit'                                                => 'esprit',
+    'esprit/espfloorplan'                                   => 'esprit',
 
     'chateau-la-tete-rouge'                                 => 'chateau-la-tete-rouge',
     'chateau-la-tete-rouge/ltrfloorplan'                    => 'chateau-la-tete-rouge',
