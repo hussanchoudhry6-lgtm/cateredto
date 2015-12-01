@@ -20,7 +20,7 @@ class Rate extends Eloquent
         switch (strtolower($type))
         {
             case 'summer':
-            return "Apr 16th ". ($year + 1) ." to Dec 17th ". ($year + 1);
+            return "Apr 16th ". ($year) ." to Dec 17th ". ($year);
 
             case 'winter':
             return "Jan 4th ".($year)." to Apr 15th ".($year);
