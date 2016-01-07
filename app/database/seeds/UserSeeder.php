@@ -7,7 +7,7 @@ class UserSeeder extends Seeder {
 	{
 		DB::table('users')->delete();
 		User::create([
-			'username' => 'admin',
+			'username' => 'cateredto',
 			'password' => Hash::make('password')
 		]);
 ;	}
