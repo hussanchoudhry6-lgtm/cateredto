@@ -14,13 +14,12 @@ error_log
 # https://github.com/barryvdh/laravel-ide-helper
 _ide_helper.php
 
-# Please use gitignore.io for a more comprehensive list of gitignore candidates...
-https://www.gitignore.io/api/composer,laravel,osx,windows,linux,sass,bower,node,grunt,netbeans,sublimetext,phpstorm,yeoman
-# Created by https://www.gitignore.io
+
+# Created by https://www.gitignore.io/api/composer,laravel,osx,windows,linux,sass,bower,node,grunt,netbeans,sublimetext,phpstorm,yeoman,vagrant
 
 ### Composer ###
 composer.phar
-vendor/
+/vendor/
 
 # Commit your application's lock file http://getcomposer.org/doc/01-basic-usage.md#composer-lock-the-lock-file
 # You may choose to ignore a library lock file http://getcomposer.org/doc/02-libraries.md#lock-file
@@ -28,10 +27,12 @@ vendor/
 
 
 ### Laravel ###
-/bootstrap/compiled.php
-.env.*.php
-.env.php
-.env
+vendor/
+node_modules/
+
+# Laravel 4 specific
+bootstrap/compiled.php
+app/storage/
 
 
 ### OSX ###
@@ -94,7 +95,7 @@ $RECYCLE.BIN/
 
 
 ### Sass ###
-.sass-cache
+.sass-cache/
 *.css.map
 
 
@@ -109,6 +110,7 @@ bower_components
 # Logs
 logs
 *.log
+npm-debug.log*
 
 # Runtime data
 pids
@@ -131,8 +133,14 @@ coverage
 build/Release
 
 # Dependency directory
-# https://www.npmjs.org/doc/misc/npm-faq.html#should-i-check-my-node_modules-folder-into-git
+# https://docs.npmjs.com/misc/faq#should-i-check-my-node-modules-folder-into-git
 node_modules
+
+# Optional npm cache directory
+.npm
+
+# Optional REPL history
+.node_repl_history
 
 
 ### grunt ###
@@ -150,7 +158,6 @@ nbbuild/
 dist/
 nbdist/
 nbactions.xml
-nb-configuration.xml
 .nb-gradle/
 
 
@@ -172,7 +179,7 @@ sftp-config.json
 
 
 ### PhpStorm ###
-# Covers JetBrains IDEs: IntelliJ, RubyMine, PhpStorm, AppCode, PyCharm
+# Covers JetBrains IDEs: IntelliJ, RubyMine, PhpStorm, AppCode, PyCharm, CLion, Android Studio and Webstorm
 
 *.iml
 
@@ -184,6 +191,7 @@ sftp-config.json
 # .idea/workspace.xml
 # .idea/tasks.xml
 # .idea/dictionaries
+# .idea/shelf
 
 # Sensitive or high-churn files:
 # .idea/dataSources.ids
@@ -218,6 +226,7 @@ atlassian-ide-plugin.xml
 com_crashlytics_export_strings.xml
 crashlytics.properties
 crashlytics-build.properties
+fabric.properties
 
 
 ### Yeoman ###
@@ -227,3 +236,7 @@ bower_components/
 
 build/
 dist/
+
+
+### Vagrant ###
+.vagrant/
