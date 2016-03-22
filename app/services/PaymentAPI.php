@@ -70,6 +70,7 @@ class PaymentAPI
 
         curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, self::TIMEOUT);
         curl_setopt($ch, CURLOPT_TIMEOUT, self::TIMEOUT);
+        curl_setopt($ch, CURLOPT_SSLVERSION, CURL_SSLVERSION_TLSv1_2);
 
         $response = curl_exec($ch);
         $errno = curl_errno($ch);
@@ -110,5 +111,3 @@ class PaymentAPI
         );
     }
 }
-
-

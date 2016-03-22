@@ -26,9 +26,15 @@ class HomeAwayAPI
         $this->strCOID = Config::get('homeaway.soap.coid');
 
         ini_set("default_socket_timeout", self::TIMEOUT);
+        $options = [
+            'ssl' => [
+                'crypto_method' => STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT
+            ]
+        ];
         $this->client = new SoapClient($this->wsdl, array(
             'connection_timeout' => self::TIMEOUT,
             'trace' => 1,
+            'stream_context' => stream_context_create($options)
         ));
     }
 
