@@ -306,7 +306,7 @@ function()
 'use strict';
 
 angular.module('cateredTo', ['ui.router', 'restfulResource', 'ui.bootstrap', 'dw-ng-commons',
-        'seo', 'ngTouch', 'angulartics', 'angulartics.google.analytics', 'mailchimp', 'visualCaptcha'])
+        'seo', 'angulartics', 'angulartics.google.analytics', 'mailchimp', 'visualCaptcha'])
 
 .config([
 
