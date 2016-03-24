@@ -30,7 +30,7 @@ return array(
 	'url' => 'http://localhost',
 
 	'google_analytics' => [
-		'id' => '',
+		'id' => 'UA-725869-3',
 	],
 
 	'weather' => [

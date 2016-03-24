@@ -28,7 +28,7 @@ return array(
 
     'url' => 'https://cateredto.com',
     'google_analytics' => [
-        'id' => 'UA-725869-2',
+        'id' => 'UA-725869-3',
     ],
 
 );
