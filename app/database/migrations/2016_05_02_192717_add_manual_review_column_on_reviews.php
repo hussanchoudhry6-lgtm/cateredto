@@ -15,6 +15,7 @@ class AddManualReviewColumnOnReviews extends Migration {
 		Schema::table('reviews', function(Blueprint $table)
 		{
 			$table->boolean('manual_review')->default(false);
+			$table->dropUnique('reviews_intreviewid_unique');
 		});
 	}
 
@@ -25,9 +26,10 @@ class AddManualReviewColumnOnReviews extends Migration {
 	 */
 	public function down()
 	{
-		Schema::table('properties', function(Blueprint $table)
+		Schema::table('reviews', function(Blueprint $table)
 		{
 			$table->dropColumn('manual_review');
+			$table->unique('intReviewID');
 		});
 	}
 
