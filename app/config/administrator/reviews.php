@@ -1,5 +1,7 @@
 <?php
 
+use Carbon\Carbon;
+
 return array(
 
     /**
@@ -48,6 +50,9 @@ return array(
             'title' => 'Home',
             'select' => "IF((:table).show_on_homepage, 'yes', 'no')",
         ),
+        'manual_review' => array(
+            'title' => 'Manual review'
+        ),
         'dtReviewDate' => array(
             'title' => 'Review Date',
         ),
@@ -69,21 +74,50 @@ return array(
             'title' => 'Property',
             'type' => 'relationship',
             'name_field' => 'strName',
-            'editable' => false,
+            'editable' => true,
+        ),
+        'strDisplayName' => array(
+            'title' => 'Customer Name',
+            'editable' => true,
         ),
         'dblRating' => array(
             'title' => 'Rating',
-            'editable' => false,
+            'type' => 'number',
+            'min_value' => 0.0,
+            'max_value' => 5.0,
+            'editable' => true,
+        ),
+        'dtCheckInDate' => array(
+            'title' => 'Check In Date',
+            'type' => 'date',
+            'editable' => true,
+        ),
+        'intNights' => array(
+            'title' => 'Nights Stayed',
+            'type' => 'number',
+            'editable' => true,
+        ),
+        'dtReviewDate' => array(
+            'title' => 'Review Date',
+            'type' => 'date',
+            'editable' => true,
+            'value' => Carbon::now()->toDateTimeString(),
         ),
         'strTitle' => array(
             'title' => 'Title',
             'type' => 'text',
-            'editable' => false,
+            'editable' => true,
         ),
         'strReview' => array(
             'title' => 'Review',
-            'type' => 'text',
-            'editable' => false,
+            'type' => 'textarea',
+            'editable' => true,
+        ),
+        'manual_review' => array(
+            'title' => 'Manual review',
+            'type' => 'bool',
+            'value' => true,
+            'visible' => false,
         ),
         'show_on_property' => array(
             'title' => 'Show on Property',
@@ -93,25 +127,10 @@ return array(
             'title' => 'Show on Home Page',
             'type' => 'bool',
         ),
-        'strDisplayName' => array(
-            'title' => 'Display Name',
-            'editable' => false,
-        ),
-        'dtCheckInDate' => array(
-            'title' => 'Check In Date',
-            'editable' => false,
-        ),
-        'intNights' => array(
-            'title' => 'Nights Stayed',
-            'editable' => false,
-        ),
-        'dtReviewDate' => array(
-            'title' => 'Review Date',
-            'editable' => false,
-        ),
         'strManagerResponse' => array(
             'title' => 'Manager Response',
-            'editable' => false,
+            'editable' => true,
+            'type' => 'textarea'
         ),
     ),
 
