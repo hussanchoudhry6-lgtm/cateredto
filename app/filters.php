@@ -46,6 +46,7 @@ Route::filter('cleanupFavorites', function()
         $lastMonth = $lastMonth->format('Y-m-d H:i:s');
 
         DB::table('users')
+                ->where('id', '!=', 3118)
                 ->where('created_at', '<', $lastMonth)
                 ->delete();
 
