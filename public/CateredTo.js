@@ -1454,11 +1454,17 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         recalcDetails();
         $scope.cycle.play();
         setHead();
+        checkWhetherToAddBeachFrontBanner();
         villa.strDesc = villa.strDesc.replace(
             /((http|https|ftp|ftps)\:\/\/[a-zA-Z0-9\-\.]+\.[a-zA-Z]{2,3}(\/\S*)?)/g,
             '<a target="_blank" href="$1">$1</a>'
         );
         villa.strDesc = $sce.trustAsHtml(villa.strDesc);
+    }
+
+    function checkWhetherToAddBeachFrontBanner()
+    {
+        $scope.showBeachFrontBanner = (villa.id === 8) ? true : false;
     }
 
     function setHead()

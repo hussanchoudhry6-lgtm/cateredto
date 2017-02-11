@@ -1402,6 +1402,15 @@ ul.search-nav li a .glyphicon {
   }
 }
 
+.show-beachfront-banner {
+  position: absolute;
+  top: -1px;
+  right: 7%;
+  width: 150px;
+  height: 47px;
+  z-index: 100000;
+}
+
 .icon-previous-arrow, .carousel .carousel-control.left:before {
   width: 17px;
   height: 17px;
