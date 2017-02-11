@@ -156,6 +156,9 @@
         <div ng-if="!isMobile">
             <!-- main villa picture -->
             <div class="main-image-container">
+                <div class="show-beachfront-banner" ng-if="showBeachFrontBanner">
+                    <img src="/images/beachfront_banner.png" />
+                </div>
                 <div picture src="cycle.selected.largeURL" class="main push-bottom-half unclickable"
                         has-special="villa.specials.length">
                 </div>

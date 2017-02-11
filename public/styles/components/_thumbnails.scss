@@ -152,3 +152,12 @@
         }
     }
 }
+
+.show-beachfront-banner {
+    position: absolute;
+    top: -1px;
+    right: 7%;
+    width: 150px;
+    height: 47px;
+    z-index: 100000;
+}
