@@ -1,4 +1,4 @@
-<table class="rates-table push-bottom">
+<table class="rates-table push-bottom" ng-if="villa.id !== 53">
     <thead>
         <tr ng-init="r = villa.pricing[0]">
             <td>Dates</td>
@@ -20,7 +20,7 @@
         <td ng-if="r.rate_12">${{ r.rate_12 | number }}</td>
     </tr>
 </table>
-<table class="rates-table">
+<table class="rates-table" ng-if="villa.id !== 53">
     <thead>
         <tr>
             <td>Holidays (Flat Rate)</td>
@@ -32,6 +32,10 @@
         <td>- ${{ r.rate_2 | number }} -</td>
     </tr>
 </table>
+
+<div ng-if="villa.id === 53">
+    Please <a href="https://www.cateredto.com/pdf/rates/53.pdf" target="_blank">click here</a> to Download a PDF to View Rates for this Villa
+</div>
 
 <div ng-repeat="s in villa.specials">
     {{ s.strDesc }}
