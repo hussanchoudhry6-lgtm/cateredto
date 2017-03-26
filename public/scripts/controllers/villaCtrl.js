@@ -10,6 +10,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
 {
     function init()
     {
+        overrideRatesDates();
         recalcDetails();
         $scope.cycle.play();
         setHead();
@@ -19,6 +20,18 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
             '<a target="_blank" href="$1">$1</a>'
         );
         villa.strDesc = $sce.trustAsHtml(villa.strDesc);
+    }
+
+    function overrideRatesDates()
+    {
+        for (var i = 0; i < villa.pricing.length; i++) {
+            if(villa.pricing[i].type === "Thanksgiving") {
+                villa.pricing[i].dates = "Nov 18th 2017 to Nov 25th 2017";
+            }
+            if(villa.pricing[i].type === "Presidents Day") {
+                villa.pricing[i].dates = "Feb 17th 2018 to Feb 24th 2018";
+            }
+        }
     }
 
     function checkWhetherToAddBeachFrontBanner()
