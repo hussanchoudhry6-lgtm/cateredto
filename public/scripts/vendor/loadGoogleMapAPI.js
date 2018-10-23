@@ -11,7 +11,7 @@ function($window,   $q)
 
     function loadScript() {
         var script = document.createElement('script');
-        script.src = '//maps.googleapis.com/maps/api/js?sensor=false&language=en&callback=initMap';
+        script.src = '//maps.googleapis.com/maps/api/js?key=AIzaSyAMO8VftIbAb6eI2eUhjBE5KZUzxejwmEs&sensor=false&language=en&callback=initMap';
         document.body.appendChild(script);
     }
 
