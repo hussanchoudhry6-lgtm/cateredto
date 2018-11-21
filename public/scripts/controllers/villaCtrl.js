@@ -66,8 +66,10 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
 
     $scope.villa = villa;
 
-    console.log('$scope.villa', $scope.villa);
-    
+    //hack specials not to show for
+    //https://cateredto.com/#!/2b-at-peter-bay
+    $scope.overrideHideSpecials = ($scope.villa.slug === '2b-at-peter-bay');
+
     $scope.markers = [villa];
 
     $scope.saved = false;
