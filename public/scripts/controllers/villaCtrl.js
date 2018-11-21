@@ -65,6 +65,9 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
     });
 
     $scope.villa = villa;
+
+    console.log('$scope.villa', $scope.villa);
+    
     $scope.markers = [villa];
 
     $scope.saved = false;
