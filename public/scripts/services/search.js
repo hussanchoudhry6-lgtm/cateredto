@@ -119,6 +119,8 @@ function(Property,   $filter,   $state)
         {
             var args = angular.copy(this.args);
 
+            console.log('args: ', args);
+
             var amenities = [];
             for (var am in args.amenities) {
                 if (parseInt(args.amenities[am]) === 1) {
