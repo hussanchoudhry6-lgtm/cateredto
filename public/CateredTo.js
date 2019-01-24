@@ -451,9 +451,8 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
         controller: 'SearchCtrl',
         resolve: {
             options: ['$http', function($http) {
-                return $http.get('/api/search/options').then(function(response) {
-                    return response.data;
-                });
+                var amenities = '{"amenities":["Air Conditioning","Pool","Hot Tub","Children Welcome"]}';
+                return JSON.parse(amenities);
             }],
             properties: ['Search', function(Search) {
                 return Search.fetchResults().$promise.then(function(data) {
