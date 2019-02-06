@@ -51,7 +51,7 @@ class PaymentAPI
         $data = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
         $data .= "<tokenForm><tokenType>CC</tokenType><value>$card</value></tokenForm>";
 
-        $time = time() * 1000;
+        $time = (time() + 900) * 1000;
         $url = $this->url . '?' . http_build_query(array(
             'time'     => $time,
             'digest'   => hash('sha256', $time . $this->apiKey),
