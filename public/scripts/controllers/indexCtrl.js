@@ -97,6 +97,7 @@ function($scope,       Loading,   alertModal,   ErrorHandler,   $modal,   Search
 
     $scope.$on('404', function(event, url)
     {
+        doRedirect();
         $state.go('404');
     });
 
