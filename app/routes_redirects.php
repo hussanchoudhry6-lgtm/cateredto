@@ -134,8 +134,8 @@ $redirects = [
     'la-bella-vita'                                         => 'la-bella-vita',
     'la-bella-vita/la-bella-vita-floorplan'                 => 'la-bella-vita',
 
-    'le-virage'                                             => 'le-virage',
-    'le-virage/lvrfloorplan'                                => 'le-virage',
+    'le-virage'                                             => 'southern-breeze',
+    'le-virage/lvrfloorplan'                                => 'southern-breeze',
 
     'mojo-rising'                                           => 'mojo-rising',
 
