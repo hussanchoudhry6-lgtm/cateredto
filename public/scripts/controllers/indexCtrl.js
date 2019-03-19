@@ -11,8 +11,14 @@ function($scope,       Loading,   alertModal,   ErrorHandler,   $modal,   Search
          $window,   $timeout,   Head,   Details,   MailingList,   StartupInfo,
          $location,   $state,   DwHttpInterceptor,   eCommerce)
 {
+    function doRedirect()
+    {
+        console.log('window.location.href: ', window.location.href);
+    }
+
     function init()
     {
+        doRedirect();
         calcIsMobile();
         DwHttpInterceptor.setLoadingDelay(3000);
     }
