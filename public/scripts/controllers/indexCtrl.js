@@ -13,7 +13,9 @@ function($scope,       Loading,   alertModal,   ErrorHandler,   $modal,   Search
 {
     function doRedirect()
     {
-        console.log('window.location.href: ', window.location.href);
+        if(window.location.href === 'https://cateredto.com/#!/le-virage') {
+            window.location.replace("https://cateredto.com/#!/southern-breeze");
+        }
     }
 
     function init()
