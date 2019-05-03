@@ -26,10 +26,16 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
     {
         for (var i = 0; i < villa.pricing.length; i++) {
             if(villa.pricing[i].type === "Thanksgiving") {
-                villa.pricing[i].dates = "Nov 18th 2017 to Nov 25th 2017";
+                villa.pricing[i].dates = "Nov 13th 2019 to Nov 30th 2019";
             }
             if(villa.pricing[i].type === "Presidents Day") {
                 villa.pricing[i].dates = "Feb 17th 2018 to Feb 24th 2018";
+            }
+            if((villa.pricing[i].year === 2020) && villa.pricing[i].type === "Summer") {
+                villa.pricing[i].dates = "Nov 13th 2019 to Nov 30th 2019";
+            }
+            if((villa.pricing[i].year === 2020) && villa.pricing[i].type === "Winter") {
+                villa.pricing[i].dates = "Jan 4th 2020 to Apr 17th 2020";
             }
         }
     }
