@@ -118,6 +118,7 @@
         </script>
         <script type="text/javascript" src="//www.googleadservices.com/pagead/conversion.js">
         </script>
+        <!-- Global site tag (gtag.js) - Google Ads: 803169929 --> <script async src="https://www.googletagmanager.com/gtag/js?id=AW-803169929"></script> <script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'AW-803169929'); </script> 
         <noscript>
         <div style="display:inline;">
         <img height="1" width="1" style="border-style:none;" alt="" src="//googleads.g.doubleclick.net/pagead/viewthroughconversion/1070116882/?value=0&amp;guid=ON&amp;script=0"/>
