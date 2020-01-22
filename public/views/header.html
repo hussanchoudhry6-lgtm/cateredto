@@ -58,46 +58,18 @@
             <a ui-sref="home">
                 <h1>
                     <img src="/images/cateredto_logo.png" alt="">
-                    <span>Catered To, St. John</span>
                 </h1>
             </a>
         </div>
 
         <!-- pull-right -->
         <div id="details">
-
-            <h2 class="lg hidden-xs">VACATION VILLAS <span>of</span> ST. JOHN, USVI</h2>
-
             <!-- row -->
-            <div class="unit clearfix push-bottom hidden-xs">
-                <div class="orange-border left top-wrap" >
-                    <div id="weather">
-                        <p id="temperature">{{startupInfo.weather.temperature | number:0 }}<sup>&deg;</sup></p>
-                        <p class="small">{{startupInfo.weather.text}}</p>
-                        <p class="small poweredby"><a target="_blank" href="http://forecast.io/">Powered by Forecast</a></p>
-                    </div>
-                    <div id="contacts">
-                        <p class="tel">800-424-6641</p>
-                        <p class="tel">340-776-6641</p>
-                        <a class="mailto small" href="mailto:info@cateredto.com?subject=Website%20Inquiry">info@cateredto.com</a>
-                    </div>
-                </div>
-
-                <div id="social" class="component orange-border left">
-                    <p id="share" class="small">SHARE</p>
-
-                    <!-- Go to www.addthis.com/dashboard to customize your tools -->
-                    <div class="addthis_sharing_toolbox"></div>
-
-                    <a id="subscribe" ng-click="mailingList.popup()">SUBSCRIBE<div class="glyphicon glyphicon-plus"></div>
-                    </a>
-                </div>
-            </div>
 
             <!-- only in home state -->
             <div ng-if="isHome" class="search-block">
                 <!-- row -->
-                <h2 class="sub-heading">SEARCH OUR VILLAS</h2>
+                <h2 class="sub-heading">SEARCH VILLAS</h2>
 
                 <div id="quick-search" class="orange-border left clearfix">
                     <ul class="row list-unstyled">
@@ -157,6 +129,26 @@
                     </ul>
                 </div>
             </div>
+            
+            <div class="unit clearfix push-bottom hidden-xs">
+                <div class="orange-border left top-wrap" >
+                    <div id="weather">
+                        <p id="temperature">{{startupInfo.weather.temperature | number:0 }}<sup>&deg;</sup></p>
+                        <p class="small">{{startupInfo.weather.text}}</p>
+                        <p class="small poweredby"><a target="_blank" href="http://forecast.io/">Powered by Forecast</a></p>
+                    </div>
+                    <div id="contacts">
+                        <p class="tel">340-776-6641</p>
+                        <a class="mailto small" href="mailto:info@cateredto.com?subject=Website%20Inquiry">info@cateredto.com</a>
+                    </div>
+                </div>
+                <div id="social" class="component orange-border left">
+                    <a id="subscribe" ng-click="mailingList.popup()">SUBSCRIBE<div class="glyphicon glyphicon-plus"></div>
+                    </a>
+                </div>
+
+            </div>
+
             <!-- row end -->
 
             <q id="masthead-strapline" class="hidden-xs" ng-show="isHome">Whatever your holiday desires, we cater to you. <small>&ndash; Our Promise</small> </q>

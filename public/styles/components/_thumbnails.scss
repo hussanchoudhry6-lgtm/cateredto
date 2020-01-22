@@ -40,7 +40,6 @@
         left: 7%;
         width: 33px;
         height: 47px;
-        background-image: url('/images/special_banner.png');
         cursor: pointer;
     }
 
@@ -111,6 +110,7 @@
 
         a {
             @include font-thumb-title;
+            font-weight: 700;
         }
     }
 

@@ -52,6 +52,11 @@
                 background-size: 150px 95px;
             }
         }
+
+        h2 {
+            padding: 10px;
+            color: $black;
+        }
     }
 
     #details {
@@ -68,7 +73,7 @@
 
         @include bp(min,md) {
             width: 460px;
-            margin-top: 0;
+            margin-top: 50px;
             float: right;
             margin-left: 0;
             margin-right: 0; 
@@ -77,7 +82,7 @@
 
         @include bp(min,lg) {
             width: 460px;
-            margin-top: 0;
+            margin-top: 50px;
             float: right;
         }
 
@@ -92,6 +97,8 @@
         }
 
         .unit {
+            margin-top: 20px;
+
             .top-wrap {
                 float: left;
                 width: 57.2%;
@@ -131,12 +138,12 @@
 
                     p {
                         margin: 0;
+                        font-weight: 700;
                     }
 
                     a {
                         display: inline-block;
                         color: $black;
-                        margin-top: 36px;
                     }
                 }
             }
