@@ -97,22 +97,6 @@
         </script>
         <!-- End Google Analytics -->
 
-        <script>
-            (function(d, s, id) {
-              var js, fjs = d.getElementsByTagName(s)[0];
-              if (d.getElementById(id)) {return;}
-              js = d.createElement(s); js.id = id;
-              js.src = "//s7.addthis.com/js/300/addthis_widget.js#pubid=ra-541964386990f157";
-              fjs.parentNode.insertBefore(js, fjs);
-            }(document, 'script', 'addthis-jssdk'));
-
-            var addthis_share = {
-                templates: {
-                    twitter: '{{title}} {{url}} via @cateredtostjohn #stjohn #usvi',
-                }
-            }
-        </script>
-
         <script type="text/javascript">
         /* <![CDATA[ */
         var google_conversion_id = 1070116882;
