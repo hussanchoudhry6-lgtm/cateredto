@@ -19,6 +19,8 @@
         <!-- Cloud typography -->
         <link media="all" rel="stylesheet" type="text/css" href="//cloud.typography.com/6993712/610724/css/fonts.css" />
 
+        <link rel="stylesheet" href="/scripts/vendor/angular-cookie-law.min.css">
+
         <!-- facebook og tags -->
         <meta property="og:site_name" content="Catered To Vacation Homes" />
         <meta property="og:title" ng-attr-content="{{ head.title }}" content="[[ Config::get('seo.title') ]]" />
@@ -54,6 +56,8 @@
 
     </head>
     <body ng-class="{loading: loading()}">
+        <cookie-law-banner position="bottom" message="Privacy Notice: Our site uses cookies for analytics and to improve our content and services. By continuing to use our site, you agree to our use of cookies. For more information, including how to change your settings, see our privacy policy."></cookie-law-banner>
+
         <!-- header content footer -->
         <section id="content" class="container transition" ng-class="{home: isHome}">
 
@@ -93,22 +97,6 @@
         </script>
         <!-- End Google Analytics -->
 
-        <script>
-            (function(d, s, id) {
-              var js, fjs = d.getElementsByTagName(s)[0];
-              if (d.getElementById(id)) {return;}
-              js = d.createElement(s); js.id = id;
-              js.src = "//s7.addthis.com/js/300/addthis_widget.js#pubid=ra-541964386990f157";
-              fjs.parentNode.insertBefore(js, fjs);
-            }(document, 'script', 'addthis-jssdk'));
-
-            var addthis_share = {
-                templates: {
-                    twitter: '{{title}} {{url}} via @cateredtostjohn #stjohn #usvi',
-                }
-            }
-        </script>
-
         <script type="text/javascript">
         /* <![CDATA[ */
         var google_conversion_id = 1070116882;
@@ -128,6 +116,8 @@
         <!-- EVERYTHING -->
         <script type="text/javascript" src="/vendor.min.js?[[ $version ]]"></script>
         <script type="text/javascript" src="/CateredTo.min.js?[[ $version ]]"></script>
+
+        <script src="/scripts/vendor/angular-cookie-law.min.js"></script>
 
         <script type="text/javascript">
             angular.module('cateredTo').factory('StartupInfo', function() { return [[ json_encode($startupInfo) ]]; });

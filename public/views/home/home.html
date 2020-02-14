@@ -1,7 +1,7 @@
 <div class="home-page">
 
     <!-- row -->
-    <h2 class="sub-heading">OUR VILLA COLLECTION</h2>
+    <h2 class="sub-heading">VILLA COLLECTION</h2>
     <div class="push-bottom">
 
         <div feed slide-width="270" interval="3500" initial-slide="startupInfo.home_feed_offset" ng-if="!isMobile">
@@ -31,6 +31,22 @@
     <!-- row end -->
 
     <!-- row -->
+    <h2 class="sub-heading">Reviews</h2>
+    <div class="row push-bottom">
+        <div class="col-sm-6" ng-repeat="r in reviews">
+            <blockquote class="review">
+                <div class="vert-wrap">
+                    <div class="rating stars{{ r.dblRating | number : 0 }} glyphicon"></div>
+                    <h3>{{ r.strTitle }}</h3>
+                    <p>{{ r.strReview }}</p>
+                    <cite>{{ r.strDisplayName }}</cite>
+                </div>
+            </blockquote>
+        </div>
+    </div>
+    <!-- row end -->
+
+    <!-- row -->
     <h2 class="sub-heading">BLOG ON ST.JOHN</h2>
     <div class="row">
 
@@ -47,22 +63,6 @@
             </div>
         </div>
 
-    </div>
-    <!-- row end -->
-
-    <!-- row -->
-    <h2 class="sub-heading">Reviews</h2>
-    <div class="row push-bottom">
-        <div class="col-sm-6" ng-repeat="r in reviews">
-            <blockquote class="review">
-                <div class="vert-wrap">
-                    <div class="rating stars{{ r.dblRating | number : 0 }} glyphicon"></div>
-                    <h3>{{ r.strTitle }}</h3>
-                    <p>{{ r.strReview }}</p>
-                    <cite>{{ r.strDisplayName }}</cite>
-                </div>
-            </blockquote>
-        </div>
     </div>
     <!-- row end -->
 
