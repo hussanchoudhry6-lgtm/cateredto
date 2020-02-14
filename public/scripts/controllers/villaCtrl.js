@@ -230,9 +230,13 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
     {
         $scope.getQuote().then(function()
         {
-            var live = ['cateredto.com', 'www.cateredto.com'];
+            var live = ['cateredto.com', 'www.cateredto.com', '165.227.12.145'];
             if (live.indexOf($location.host()) !== -1 && $location.protocol() == 'http') {
-                $window.location.href = 'https://' + $location.host() + '/#!/booking/details';
+                if($location.host() === '165.227.12.145') {
+                    $window.location.href = 'http://165.227.12.145/#!/booking/details';
+                } else {
+                    $window.location.href = 'https://' + $location.host() + '/#!/booking/details';
+                }
             }
             else {
                 $scope.eCommerce.reserveNow($scope.booking);
