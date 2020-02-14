@@ -36,11 +36,6 @@ class RefreshProperties extends ScheduledCommand {
 		} else {
             $updater->refreshAllProperties();
         }
-
-
-        $downloader = App::make('ImageDownloader');
-        $downloader->ensureMainDir();
-        $downloader->processPictures();
     }
 
     /**

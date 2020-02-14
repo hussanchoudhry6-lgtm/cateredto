@@ -46,7 +46,18 @@ return array(
 
 	'connections' => array(
 
-	),
+        'mysql' => array(
+            'driver'    => 'mysql',
+            'host'      => 'mariadb',
+            'database'  => 'cateredto',
+            'username'  => 'cateredto',
+            'password'  => 'cateredto',
+            'charset'   => 'utf8',
+            'collation' => 'utf8_unicode_ci',
+            'prefix'    => '',
+        ),
+
+    ),
 
 	/*
 	|--------------------------------------------------------------------------

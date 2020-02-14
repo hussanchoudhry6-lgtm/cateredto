@@ -16,13 +16,13 @@ class PictureInfo extends UniqueRefModel
     {
         parent::boot();
 
-        self::saving(function($model)
-        {
-            $match = preg_match('/\/(\d+).jpg$/', $model->strURL, $matches);
-            if ($match) {
-                $model->attributes['picture_num'] = $matches[1];
-            }
-        });
+        // self::saving(function($model)
+        // {
+        //     $match = preg_match('/\/(\d+).jpg$/', $model->strURL, $matches);
+        //     if ($match) {
+        //         $model->attributes['picture_num'] = $matches[1];
+        //     }
+        // });
     }
 
     public function scopeStandard($query)

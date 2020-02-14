@@ -133,6 +133,7 @@ return array(
 		'Frozennode\Administrator\AdministratorServiceProvider',
 
 		'HomeAwayServiceProvider',
+		'EscapiaServiceProvider',
 
         'Indatus\Dispatcher\ServiceProvider',
 
@@ -203,6 +204,7 @@ return array(
 		'View'            => 'Illuminate\Support\Facades\View',
 
 		'HA'              => 'HomeAwayFacade',
+		'Escapia'              => 'EscapiaFacade',
 
         // VisualCaptcha - Captcha library
         'Captcha'          => 'visualCaptcha\Captcha',

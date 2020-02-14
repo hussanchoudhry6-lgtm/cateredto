@@ -4,73 +4,249 @@ class ChangeLogUpdater
 {
     public function refreshAllProperties()
     {
-        $response = HA::getAllProperties();
-        foreach ($response->clsProperty as $prop) {
+        //change this to work with escapia
+        $properties = Escapia::getAllProperties();
+        foreach ($properties as $prop) {
+            echo $prop['id'];echo PHP_EOL;
             $this->updateProperty($prop);
         }
     }
 
     public function refreshProperty($strPropId)
     {
-        $response = HA::getPropertyDesc(array(
-            'strPropId' => $strPropId,
-            'blnSendNonAvail' => true,
-        ));
+        // $response = HA::getPropertyDesc(array(
+        //     'strPropId' => $strPropId,
+        //     'blnSendNonAvail' => true,
+        // ));
 
-        $this->updateProperty($response->clsProperty);
+        // print_r($response);
+        // die();
+
+        // $this->updateProperty($response->clsProperty);
     }
 
-    public function refreshAllReviews()
+    protected function updateProperty(array $prop)
     {
-        $list = Property::all();
-        foreach ($list as $prop) {
-            $this->updateReviews($prop);
+        echo 'Processing property with id: ' . $prop['id'];
+        echo PHP_EOL;
+        //do all escapia logic here
+        $propId = $prop['id'];
+
+        //flatten property data so can be used for CREATE and UPDATE
+        // 'id'    =>  substr($propId, 0, -1) . '2',
+        $propData = array(
+            'id'    =>  $propId,
+            'code'    =>  $prop['code'],
+            'name'  =>  $prop['name'],
+            'address_line_1'  =>  $prop['name'],
+            'address_line_2'  =>  $prop['Address']['AddressLine'],
+            'city'  =>  $prop['Address']['CityName'],
+            'state'  =>  $prop['Address']['StateProv'],
+            'location'  =>  '',
+            'country'  =>  $prop['Address']['CountryName'],
+            'zip'  =>  $prop['Address']['PostalCode'],
+            'phone'  =>  '',
+            'turn_day'  =>  'Any',
+            'unit_type'  =>  '',
+            'complex'  =>  '',
+            'type'  =>  $prop['CategoryCodes']['UnitCategory']['@attributes']['CodeDetail'],
+            'occu'  =>  $prop['@attributes']['MaxOccupancy'],
+            'rate'  =>  0,
+            'property_headline'  =>  $prop['UnitName'],
+            'map_ref'  =>  '',
+            'external_marketing_url'  =>  '',
+            'lat'  =>  $prop['position']['lat'],
+            'lng'  =>  $prop['position']['lng']
+        );
+
+        //if slug provided, use, if not construct from name
+        if (!isset($prop['url'])) {
+            $url = str_replace(' ', '-', $prop['name']);
+            $propData['slug'] = preg_replace('/\W+/', '', strtolower($url));
+        } else {
+            $propData['slug'] = str_replace('https://cateredto.com/#!/', '', $prop['url']);
         }
-    }
 
-    public function refreshReviews($strPropId)
-    {
-        $prop = Property::where('strPropId', $strPropId)->first();
-        if (!$prop) {
-            return;
+        //get description
+        foreach ($prop['Descriptions']['MultimediaDescriptions']['MultimediaDescription'] as $description) {
+            if(isset($description['TextItems']['TextItem'])) {
+                foreach ($description['TextItems']['TextItem'] as $descriptionItem) {
+                    if($descriptionItem['@attributes']['Title'] === 'Long Description') {
+                        $propData['description'] = $descriptionItem['Description'];
+                        $propData['description_plain_text'] = $descriptionItem['Description'];
+                    }
+                }
+            }
         }
 
-        $this->updateReviews($prop);
-    }
+        //get room info
+        foreach ($prop['CategoryCodes']['RoomInfo'] as $roomInfo) {
+            if($roomInfo['@attributes']['CodeDetail'] === 'Bedrooms') {
+                $propData['beds'] = $roomInfo['@attributes']['Quantity'];
+            }
 
-    protected function updateProperty(stdClass $data)
-    {
-        // $this->log('Property: ' . $data->strPropId);
-        $prop = Property::where('strPropId', $data->strPropId)->first();
-        if (!$prop) {
-            return;
+            if($roomInfo['@attributes']['CodeDetail'] === 'Bathrooms') {
+                $propData['baths'] = $roomInfo['@attributes']['Quantity'];
+            }
         }
 
-        $traverser = App::make('HATraverser');
-        // $traverser->setLog(function($msg) {
-        //     $this->log($msg);
-        // });
+        foreach ($prop['CategoryCodes']['CustomCategoryGroup'] as $customCategories) {
+            if($customCategories['@attributes']['Name'] === 'Area') {
+                $propData['area'] = $customCategories['CustomCategory']['@attributes']['CodeDetail'];
+            }
+        }
 
-        $traverser->processData($prop, $data);
-        $prop->save();
+        $propModel = Property::where('strPropId', $propData['id'])->first();
+        if (!$propModel) {
+            echo 'Adding property with id: ' . $prop['id'];
+            echo PHP_EOL;
+            //need to create new property here
+            $propModel = new Property;
 
-        $traverser->updateRelations($prop, $data);
-    }
+            
 
-    protected function updateReviews(Property $prop)
-    {
-        $reviews = HA::getReviews(array(
-            'strPropID' => $prop->strPropId,
-        ));
+            echo 'Added property with id: ' . $prop['id'];
+            echo PHP_EOL;
+        } else {
+            //update the property
+            echo 'Updating property with id: ' . $prop['id'];
+            echo PHP_EOL;
+        }
 
-        $relation = new stdClass();
-        $relation->arrReviews = $reviews;
+        $propModel->strPropId = $propData['id'];
+        $propModel->strName = $propData['name'];
 
-        $traverser = App::make('HATraverser');
-        // $traverser->setLog(function($msg) {
-        //     echo $msg . PHP_EOL;
-        // });
+        // $propModel->slug = $propData['slug'] . '2';
+        $propModel->slug = $propData['slug'];
+        $propModel->strAddress1 = $propData['address_line_1'];
+        $propModel->strAddress2 = $propData['address_line_2'];
+        $propModel->strCity = $propData['city'];
+        $propModel->strState = $propData['state'];
+        $propModel->strLocation = $propData['location'];
+        $propModel->strCountry = $propData['country'];
+        $propModel->strZip = $propData['zip'];
+        $propModel->strPhone = $propData['phone'];
+        $propModel->strDesc = $propData['description'];
+        $propModel->dblBeds = $propData['beds'];
+        $propModel->dblBaths = $propData['baths'];
+        $propModel->strTurnDay = $propData['turn_day'];
+        $propModel->strUnitType = $propData['unit_type'];
+        $propModel->strComplex = $propData['complex'];
+        $propModel->strArea = $propData['area'];
+        $propModel->strType = $propData['type'];
+        $propModel->intOccu = $propData['occu'];
+        $propModel->dblRate = $propData['rate'];
+        $propModel->strPropertyHeadLine = $propData['property_headline'];
+        $propModel->strMapRef = $propData['map_ref'];
+        $propModel->strDescPlainText = $propData['description_plain_text'];
+        $propModel->strExternalMarketingUrl = $propData['external_marketing_url'];
+        $propModel->strEscapiaId = $propData['code'];   
+        $propModel->dblLatitude = $propData['lat'];
+        $propModel->dblLongitude = $propData['lng'];
 
-        $traverser->updateRelations($prop, $relation);
+        $propModel->save();
+
+        //download the images
+        foreach ($prop['images'] as $index => $image) {
+            if(!PictureInfo::where('property_id', '=', $propModel->id)->where('strURL', '=', $image['large']['url'])->exists()) {
+                $propImage = new PictureInfo;
+                $propImage->property_id = $propModel->id;
+                $propImage->picture_num = $index + 1;
+                $propImage->strImageName = $image['large']['number'];
+                $propImage->strURL = $image['large']['url'];
+                $propImage->thumbURL = $image['thumbnail']['url'];
+                $propImage->largeURL = $image['large']['url'];
+                $propImage->intWidth = $image['large']['width'];
+                $propImage->intHeight = $image['large']['height'];
+                $propImage->blnHasLargeImage = 1;
+                $propImage->strImageHash = '';
+                $propImage->save();
+            }
+        }
+
+        //assign reviews
+        foreach ($prop['reviews'] as $review) {
+            //check if review already added
+            if (!PropertyReview::where('strProviderReviewID', '=', $review['id'])->exists()) {
+                $reviewObj = new PropertyReview;
+                $reviewObj->property_id = $propModel->id;
+                $reviewObj->intReviewID = 0;
+                $reviewObj->strProviderReviewID = $review['id'];
+                $reviewObj->strProvider = 'Escapia';
+                $reviewObj->strCOID = '';
+                $reviewObj->strPropID = $propModel->strPropId;
+                $reviewObj->intQuoteNumber = 0;
+                $reviewObj->dblRating = $review['rating'];
+                $reviewObj->strReview = $review['review'];
+                $reviewObj->dtCheckInDate = $review['checkInDate'];
+                $reviewObj->intNights = 0;
+                $reviewObj->dtReviewDate = $review['reviewData'];
+                $reviewObj->dtManagerResponseDate = '1969-12-31 19:00:00';
+                $reviewObj->strGuestEmail = '';
+                $reviewObj->strManagerResponse = '';
+                $reviewObj->strTitle = $review['title'];
+                $reviewObj->strDisplayName = $review['reviewerName'];
+                $reviewObj->strReviewURL = '';
+                $reviewObj->dblValueRating = 0;
+                $reviewObj->dblCheckInRating = 0;
+                $reviewObj->dblLocationRating = 0;
+                $reviewObj->dblCleanRating = 0;
+                $reviewObj->dblComfortRating = 0;
+                $reviewObj->dblServiceRating = 0;
+                $reviewObj->strMostLiked = '';
+                $reviewObj->strLeastLiked = '';
+                $reviewObj->strPersonalTips = '';
+                $reviewObj->strReasonToSelect = '';
+                $reviewObj->strGuestAddnDetails = '';
+                $reviewObj->strRecommendToFriends = '';
+                $reviewObj->strRecommendToSingles = '';
+                $reviewObj->strRecommendToGroups = '';
+                $reviewObj->strRecommendToHandicap = '';
+                $reviewObj->strRecommendToOlder = '';
+                $reviewObj->strRecommendToRugged = '';
+                $reviewObj->strRecommendToLuxaryMinded = '';
+                $reviewObj->strRecommendToFamilyWithKids = '';
+                $reviewObj->strRecommendToFamilyWithTeenagers = '';
+                $reviewObj->strGuestRecommendation = '';
+                $reviewObj->show_on_property = 1;
+                $reviewObj->show_on_homepage = 0;
+                $reviewObj->save();
+            }
+        }
+
+        //process availability
+        foreach ($prop['availability'] as $availability) {
+            if($availability['value'] === 'A') {
+                //check if there's an unavailable record for this date
+                //if so then delete
+                NonAvailDates::where('property_id', '=', $propModel->id)->where('dtFromDate', '=', $availability['start'])->where('dtToDate', '=', $availability['end'])->delete();
+            }
+
+            if($availability['value'] === 'U') {
+                if(!NonAvailDates::where('property_id', '=', $propModel->id)->where('dtFromDate', '=', $availability['start'])->where('dtToDate', '=', $availability['end'])->exists()) {
+                    //store record as unavailable
+                    $unavailableRecord = new NonAvailDates;
+                    $unavailableRecord->property_id = $propModel->id;
+                    $unavailableRecord->dtFromDate = $availability['start'];
+                    $unavailableRecord->dtToDate = $availability['end'];
+                    $unavailableRecord->strStayType = 'U';
+                    $unavailableRecord->intQuoteNum = 0;
+                    $unavailableRecord->save();
+                }
+            }
+        }
+
+        //assign custom amenities
+        foreach ($prop['amenities'] as $amenity) {
+            if(!CustomAmenity::where('property_id', '=', $propModel->id)->where('description', '=', $amenity)->exists()) {
+                $amenityRecord = new CustomAmenity;
+                $amenityRecord->property_id = $propModel->id;
+                $amenityRecord->description = $amenity;
+                $amenityRecord->save();
+            }
+        }
+
+        echo 'Finished processing property with id: ' . $prop['id'];
+        echo PHP_EOL;
     }
 }
