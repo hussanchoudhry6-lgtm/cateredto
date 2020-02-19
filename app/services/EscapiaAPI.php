@@ -100,7 +100,7 @@ class EscapiaAPI
 
             $imageProp = [];
             foreach ($imageLoop as $image) {
-                if($image['@attributes']['DimensionCategory'] === 'Thumbnail') {
+                if($image['@attributes']['DimensionCategory'] === 'Standard') {
                     $thumbnail = [];
                     $thumbnail['number'] = $image['@attributes']['UnitOfMeasureCode'];
                     $thumbnail['name'] = $image['@attributes']['Title'];
