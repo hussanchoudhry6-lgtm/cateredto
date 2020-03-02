@@ -117,7 +117,12 @@ class ChangeLogUpdater
         $propModel->strName = $propData['name'];
 
         // $propModel->slug = $propData['slug'] . '2';
-        $propModel->slug = $propData['slug'];
+
+        //dont update slug if already set, because of seo
+        if($propModel->slug === "" || $propModel->slug === null) {
+            $propModel->slug = $propData['slug'];
+        }
+
         $propModel->strAddress1 = $propData['address_line_1'];
         $propModel->strAddress2 = $propData['address_line_2'];
         $propModel->strCity = $propData['city'];
@@ -152,7 +157,7 @@ class ChangeLogUpdater
                 $propImage = new PictureInfo;
                 $propImage->property_id = $propModel->id;
                 $propImage->picture_num = $index + 1;
-                $propImage->strImageName = $image['large']['number'];
+                $propImage->strImageName = ($image['type'] === 'Floorplan') ? 'Floorplan' : $image['large']['number'];
                 $propImage->strURL = $image['large']['url'];
                 $propImage->thumbURL = $image['thumbnail']['url'];
                 $propImage->largeURL = $image['large']['url'];
