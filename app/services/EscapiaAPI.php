@@ -99,6 +99,9 @@ class EscapiaAPI
             $imageLoop = $images['ImageFormat'];
 
             $imageProp = [];
+            //add type
+            $imageProp['type'] = $images['@attributes']['Category'] === 'FloorPlan' ? 'Floorplan' : 'Exterior';
+
             foreach ($imageLoop as $image) {
                 if($image['@attributes']['DimensionCategory'] === 'Standard') {
                     $thumbnail = [];
