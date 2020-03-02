@@ -120,6 +120,7 @@
         margin-bottom: 0;
         text-align: center;
         letter-spacing: 0;
+        height: 24px;
 
         @include bp(min,md) {
             letter-spacing: 0.1 * $rem;
