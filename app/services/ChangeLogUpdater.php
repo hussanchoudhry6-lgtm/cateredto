@@ -220,23 +220,42 @@ class ChangeLogUpdater
         }
 
         //process availability
+        $startDate = null;
+        $endDate = null;
+        NonAvailDates::where('property_id', '=', $propModel->id)->delete();
+
         foreach ($prop['availability'] as $availability) {
-            if($availability['value'] === 'A') {
-                //check if there's an unavailable record for this date
-                //if so then delete
-                NonAvailDates::where('property_id', '=', $propModel->id)->where('dtFromDate', '=', $availability['start'])->where('dtToDate', '=', $availability['end'])->delete();
-            }
+            // if($availability['value'] === 'A') {
+            //     //check if there's an unavailable record for this date
+            //     //if so then delete
+            //     NonAvailDates::where('property_id', '=', $propModel->id)->where('dtFromDate', '=', $availability['start'])->where('dtToDate', '=', $availability['end'])->delete();
+            // }
 
             if($availability['value'] === 'U') {
-                if(!NonAvailDates::where('property_id', '=', $propModel->id)->where('dtFromDate', '=', $availability['start'])->where('dtToDate', '=', $availability['end'])->exists()) {
-                    //store record as unavailable
+                if(is_null($startDate)) {
+                    $startDate = $availability['start'];
+                } else {
+                    //chained
+                    //set end date
+                    $endDate = $availability['end'];
+                }
+            }
+
+            if($availability['value'] === 'A') {
+                if(!is_null($startDate) && !is_null($endDate)) {
+                    //means chain broken
+                    //add record
                     $unavailableRecord = new NonAvailDates;
                     $unavailableRecord->property_id = $propModel->id;
-                    $unavailableRecord->dtFromDate = $availability['start'];
-                    $unavailableRecord->dtToDate = $availability['end'];
+                    $unavailableRecord->dtFromDate = $startDate;
+                    $unavailableRecord->dtToDate = $endDate;
                     $unavailableRecord->strStayType = 'U';
                     $unavailableRecord->intQuoteNum = 0;
                     $unavailableRecord->save();
+
+                    //reset
+                    $startDate = null;
+                    $endDate = null;
                 }
             }
         }
