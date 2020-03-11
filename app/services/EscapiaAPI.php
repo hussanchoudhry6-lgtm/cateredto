@@ -191,7 +191,13 @@ class EscapiaAPI
                         $reviewModel = array();
                         $reviewModel['title'] = $review['@attributes']['Title'];
                         $reviewModel['reviewData'] = str_replace('T', ' ', $review['@attributes']['ReviewedDate']);
-                        $reviewModel['reviewerName'] = $review['@attributes']['ReviewerName'] ?? 'Anonymous';
+
+                        $reviewName = "Anonymous";
+                        if(isset($review['@attributes']['ReviewerName'])) {
+                            $reviewName = $review['@attributes']['ReviewerName'];
+                        }
+
+                        $reviewModel['reviewerName'] = $reviewName;
                         $reviewModel['checkInDate'] = $review['@attributes']['CheckIn'];
                         $reviewModel['review'] = $review['ReviewComment']['@attributes']['Comment'];
                         $reviewModel['id'] = $review['@attributes']['ReviewerID'];
