@@ -228,17 +228,41 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
 
     $scope.bookNow = function()
     {
-        $scope.getQuote().then(function()
-        {
-            var live = ['cateredto.com', 'www.cateredto.com'];
-            if (live.indexOf($location.host()) !== -1 && $location.protocol() == 'http') {
-                $window.location.href = 'https://' + $location.host() + '/#!/booking/details';
-            }
-            else {
-                $scope.eCommerce.reserveNow($scope.booking);
-                $state.go('booking.details', {id: $scope.booking.id});
-            }
-        });
+        var id = $scope.villa.strEscapiaId;
+        id = id.split('-');
+        id = id[1];
+
+        var arrive = $scope.details.strCheckIn;
+        var dept = formatDate(addDays(new Date(arrive), $scope.details.intNights));
+
+        var adults = $scope.details.intAdults;
+
+        var children = $scope.details.intChildren;
+
+        if(children === undefined) {
+            children = 0;
+        }
+
+        var params = 'arrive=' + arrive + '&depart=' + dept + '&adults=' + adults + '&children=' + children;
+        params = replaceAll(params, '/', '%2F');
+        var url = 'https://bookings-cateredto.escapia.com/Booking/RateDetails/' + id + '?' + params;
+// console.log('url: ', url);
+        $window.location.href = url;
+        // $scope.getQuote().then(function()
+        // {
+        //     var live = ['cateredto.com', 'www.cateredto.com', '165.227.12.145'];
+        //     if (live.indexOf($location.host()) !== -1 && $location.protocol() == 'http') {
+        //         if($location.host() === '165.227.12.145') {
+        //             $window.location.href = 'http://165.227.12.145/#!/booking/details';
+        //         } else {
+        //             $window.location.href = 'https://' + $location.host() + '/#!/booking/details';
+        //         }
+        //     }
+        //     else {
+        //         $scope.eCommerce.reserveNow($scope.booking);
+        //         $state.go('booking.details', {id: $scope.booking.id});
+        //     }
+        // });
     };
 
     $scope.strToDate = function(str)
@@ -436,6 +460,24 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         d.setHours(12, 0, 0);
 
         return d;
+    }
+
+    function addDays(date, days) {
+        var result = new Date(date);
+        result.setDate(date.getDate() + days);
+        return result;
+    }
+
+    function formatDate(date) {
+        return (date.getMonth() + 1) + '/' + date.getDate() + '/' + date.getFullYear();
+    }
+
+    function replaceAll(str, find, replace) {
+      return str.replace(new RegExp(escapeRegExp(find), 'g'), replace);
+    }
+
+    function escapeRegExp(string) {
+      return string.replace(/[.*+\-?^${}()|[\]\\]/g, '\\$&'); // $& means the whole matched string
     }
 
     init();

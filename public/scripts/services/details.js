@@ -15,7 +15,7 @@ function(Search,   StartupInfo)
         strPromotionCode: null,
         missingRequired: function()
         {
-            return !this.checkin || !this.checkout || !this.intAdults;
+            return !this.checkin || !this.checkout || !this.intAdults || (this.intNights < 5);
         },
         minCheckoutDate: function()
         {
