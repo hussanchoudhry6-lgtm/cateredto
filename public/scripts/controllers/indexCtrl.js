@@ -5,11 +5,11 @@ angular.module('cateredTo')
 
         '$rootScope', 'Loading', 'Alert', 'ErrorHandler', '$modal', 'Search', 'Page',
         '$window', '$timeout', 'Head', 'Details', 'MailingList', 'StartupInfo',
-        '$location', '$state', 'DwHttpInterceptor', 'eCommerce', '$transitions',
+        '$location', '$state', 'DwHttpInterceptor', 'eCommerce',
 
 function($scope,       Loading,   alertModal,   ErrorHandler,   $modal,   Search,   Page,
          $window,   $timeout,   Head,   Details,   MailingList,   StartupInfo,
-         $location,   $state,   DwHttpInterceptor,   eCommerce, $transitions)
+         $location,   $state,   DwHttpInterceptor,   eCommerce)
 {
     function doRedirect()
     {
@@ -53,37 +53,10 @@ function($scope,       Loading,   alertModal,   ErrorHandler,   $modal,   Search
         $scope.pages = data;
     });
 
-    // $scope.$on('$stateChangeSuccess',
-    // function(event, toState, toParams, fromState, fromParams)
-    // {
-    //     window.console.log('toState.name: ', toState.name);
-    //     $scope.isHome = toState.name == 'home';
-    //     $scope.nav.collapsed = true;
-
-    //     // Decide whether to show the mailing list popup
-    //     MailingList.decideToPopup();
-
-    //     // Clear any validation errors from previous form submits
-    //     ErrorHandler.clear();
-
-    //     // If we transition from a search state to villa detail, copy some search critera over to details
-    //     if (fromState.name == 'villas' || fromState.name == 'villas.map') {
-    //         $scope.details.checkin = $scope.search.args.checkin;
-    //         $scope.details.checkout = $scope.search.args.checkout;
-    //         $scope.details.intAdults = $scope.search.args.adults;
-    //         $scope.details.intChildren = $scope.search.args.children;
-    //     }
-
-    //     if (backToResultsStates.indexOf(toState.name) != -1) {
-    //         $scope.search.results.backState = toState.name == 'home' ? 'villas' : toState.name;
-    //         $scope.search.results.backStateParams = toParams;
-    //     }
-    // });
-
-    $transitions.onSuccess({},
-    function(transition)
+    $scope.$on('$stateChangeSuccess',
+    function(event, toState, toParams, fromState, fromParams)
     {
-        $scope.isHome = transition.to().name == 'home';
+        $scope.isHome = toState.name == 'home';
         $scope.nav.collapsed = true;
 
         // Decide whether to show the mailing list popup
@@ -93,16 +66,16 @@ function($scope,       Loading,   alertModal,   ErrorHandler,   $modal,   Search
         ErrorHandler.clear();
 
         // If we transition from a search state to villa detail, copy some search critera over to details
-        if (transition.from().name == 'villas' || transition.from().name == 'villas.map') {
+        if (fromState.name == 'villas' || fromState.name == 'villas.map') {
             $scope.details.checkin = $scope.search.args.checkin;
             $scope.details.checkout = $scope.search.args.checkout;
             $scope.details.intAdults = $scope.search.args.adults;
             $scope.details.intChildren = $scope.search.args.children;
         }
 
-        if (backToResultsStates.indexOf(transition.to().name) != -1) {
-            $scope.search.results.backState = transition.to().name == 'home' ? 'villas' : transition.to().name;
-            // $scope.search.results.backStateParams = toParams;
+        if (backToResultsStates.indexOf(toState.name) != -1) {
+            $scope.search.results.backState = toState.name == 'home' ? 'villas' : toState.name;
+            $scope.search.results.backStateParams = toParams;
         }
     });
 
