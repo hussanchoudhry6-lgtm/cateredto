@@ -4,7 +4,7 @@ return array(
     'soap' => array(
         'wsdl' => 'https://api.escapia.com/EVRNService.svc',
         'user' => 'CateredToVacationHomes',
-        'pass' => '2hkMaxHHa7',
+        'pass' => '0qe20nbRT4XsP9QMu63',
     ),
 
     'payment' => array(
