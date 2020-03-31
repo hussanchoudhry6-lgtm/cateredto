@@ -390,11 +390,7 @@ class EscapiaAPI
                         <!--Zero or more repetitions:-->
                         <ns:Criterion>
                             <ns:Address></ns:Address>
-                            <ns:UnitRef />
                             <ns:UnitRef PropertyManagerCode="2525"/>
-                            <ns:Region>
-                                <ns:CountryCode>US</ns:CountryCode>
-                            </ns:Region>
                             <ns:UnitStayCandidate>
                                 <ns:RoomCounts>
                                     <ns:RoomCount />
