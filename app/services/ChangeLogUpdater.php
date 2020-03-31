@@ -34,12 +34,17 @@ class ChangeLogUpdater
 
         //flatten property data so can be used for CREATE and UPDATE
         // 'id'    =>  substr($propId, 0, -1) . '2',
+        $address = $prop['Address']['AddressLine'];
+        if(is_array($address)) {
+            $address = join(", ",$address);
+        }
+
         $propData = array(
             'id'    =>  $propId,
             'code'    =>  $prop['code'],
             'name'  =>  $prop['name'],
             'address_line_1'  =>  $prop['name'],
-            'address_line_2'  =>  $prop['Address']['AddressLine'],
+            'address_line_2'  =>  $address,
             'city'  =>  $prop['Address']['CityName'],
             'state'  =>  $prop['Address']['StateProv'],
             'location'  =>  '',
