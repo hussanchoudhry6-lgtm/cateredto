@@ -236,9 +236,10 @@ class ChangeLogUpdater
             //     NonAvailDates::where('property_id', '=', $propModel->id)->where('dtFromDate', '=', $availability['start'])->where('dtToDate', '=', $availability['end'])->delete();
             // }
 
-            if($availability['value'] === 'U') {
+            if($availability['value'] === 'U' || $availability['value'] === 'O') {
                 if(is_null($startDate)) {
                     $startDate = $availability['start'];
+                    $endDate = $availability['end'];
                 } else {
                     //chained
                     //set end date
@@ -246,7 +247,7 @@ class ChangeLogUpdater
                 }
             }
 
-            if($availability['value'] === 'A') {
+            if($availability['value'] === 'A' || $availability['value'] === 'I') {
                 if(!is_null($startDate) && !is_null($endDate)) {
                     //means chain broken
                     //add record
