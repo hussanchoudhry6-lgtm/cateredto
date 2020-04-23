@@ -237,7 +237,7 @@ class EscapiaAPI
             $availabilityValue = array(
                 'start' =>  $startDate->format('Y-m-d'),
                 'end' =>  $nextDay->format('Y-m-d'),
-                'value' =>  ($availabilityLetter === 'A' || $availabilityLetter === 'I') ? 'A' : 'U'
+                'value' =>  $availabilityLetter
             );
 
             $availabilityValues[] = $availabilityValue;
