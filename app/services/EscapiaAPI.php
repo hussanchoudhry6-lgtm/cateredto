@@ -95,7 +95,42 @@ class EscapiaAPI
         //get images
         $propertyImages = [];
 
-        foreach ($property['Descriptions']['MultimediaDescriptions']['MultimediaDescription'][0]['ImageItems']['ImageItem'] as $images) {
+        if(array_keys($property['Descriptions']['MultimediaDescriptions']['MultimediaDescription'][0]['ImageItems']['ImageItem'])[0] === 0) {
+            //means its an array of images
+            foreach ($property['Descriptions']['MultimediaDescriptions']['MultimediaDescription'][0]['ImageItems']['ImageItem'] as $images) {
+                $imageLoop = $images['ImageFormat'];
+
+                $imageProp = [];
+                //add type
+                $imageProp['type'] = $images['@attributes']['Category'] === 'FloorPlan' ? 'Floorplan' : 'Exterior';
+
+                foreach ($imageLoop as $image) {
+                    if($image['@attributes']['DimensionCategory'] === 'Standard') {
+                        $thumbnail = [];
+                        $thumbnail['number'] = $image['@attributes']['UnitOfMeasureCode'];
+                        $thumbnail['name'] = $image['@attributes']['Title'];
+                        $thumbnail['fileName'] = $image['@attributes']['FileName'];
+                        $thumbnail['url'] = $image['URL'];
+
+                        $imageProp['thumbnail'] = $thumbnail;
+                    }
+
+                    if($image['@attributes']['DimensionCategory'] === 'Large') {
+                        $large = [];
+                        $large['number'] = $image['@attributes']['UnitOfMeasureCode'];
+                        $large['name'] = $image['@attributes']['Title'];
+                        $large['fileName'] = $image['@attributes']['FileName'];
+                        $large['url'] = $image['URL'];
+                        $large['width'] = $image['@attributes']['Width'];
+                        $large['height'] = $image['@attributes']['Height'];
+
+                        $imageProp['large'] = $large;
+                    }
+                }
+                $propertyImages[] = $imageProp;
+            }
+        } else {
+            $images = $property['Descriptions']['MultimediaDescriptions']['MultimediaDescription'][0]['ImageItems']['ImageItem'];
             $imageLoop = $images['ImageFormat'];
 
             $imageProp = [];
@@ -138,12 +173,15 @@ class EscapiaAPI
         );
 
         //get amenities
-        $services = $property['Services']['Service'];
         $propAmenities = array();
 
-        foreach ($services as $service) {
-            if(isset($service['@attributes']) && $service['@attributes']['CodeDetail'] === 'AMENITY') {
-                $propAmenities[] = ucwords($service['DescriptiveText']);
+        if(isset($property['Services']['Service'])) {
+            $services = $property['Services']['Service'];
+
+            foreach ($services as $service) {
+                if(isset($service['@attributes']) && $service['@attributes']['CodeDetail'] === 'AMENITY') {
+                    $propAmenities[] = ucwords($service['DescriptiveText']);
+                }
             }
         }
 
