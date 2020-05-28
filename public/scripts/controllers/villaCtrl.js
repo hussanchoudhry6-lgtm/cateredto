@@ -311,7 +311,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
 
     $scope.$on('day.click', function(event, data)
     {
-        if (data.classes.disabled || data.classes.reserved || !data.date ) {
+        if (data.classes.reserved || !data.date ) {
             return;
         }
 
