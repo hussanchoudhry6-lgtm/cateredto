@@ -157,7 +157,9 @@ class ChangeLogUpdater
         $propModel->save();
 
         //download the images
+        $addedImages = [];
         foreach ($prop['images'] as $index => $image) {
+            $addedImages[] = $image['large']['url'];
             if(!PictureInfo::where('property_id', '=', $propModel->id)->where('strURL', '=', $image['large']['url'])->exists()) {
                 $propImage = new PictureInfo;
                 $propImage->property_id = $propModel->id;
@@ -173,6 +175,8 @@ class ChangeLogUpdater
                 $propImage->save();
             }
         }
+        PictureInfo::where('property_id', '=', $propModel->id)->whereNotIn('strURL', $addedImages)->delete();
+
 
         //assign reviews
         foreach ($prop['reviews'] as $review) {
