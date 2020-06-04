@@ -97,11 +97,12 @@ class EscapiaAPI
 
         if(array_keys($property['Descriptions']['MultimediaDescriptions']['MultimediaDescription'][0]['ImageItems']['ImageItem'])[0] === 0) {
             //means its an array of images
-            foreach ($property['Descriptions']['MultimediaDescriptions']['MultimediaDescription'][0]['ImageItems']['ImageItem'] as $images) {
+            foreach ($property['Descriptions']['MultimediaDescriptions']['MultimediaDescription'][0]['ImageItems']['ImageItem'] as $index => $images) {
                 $imageLoop = $images['ImageFormat'];
 
                 $imageProp = [];
                 //add type
+                $imageProp['number'] = $index;
                 $imageProp['type'] = $images['@attributes']['Category'] === 'FloorPlan' ? 'Floorplan' : 'Exterior';
 
                 foreach ($imageLoop as $image) {

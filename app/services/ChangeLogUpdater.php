@@ -173,7 +173,13 @@ class ChangeLogUpdater
                 $propImage->blnHasLargeImage = 1;
                 $propImage->strImageHash = '';
                 $propImage->save();
+            } else {
+                $propImage = PictureInfo::where('strURL', '=', $image['large']['url'])->first();
             }
+
+            //save index
+            $propImage->picture_num = $image['number'];
+            $propImage->save();
         }
         PictureInfo::where('property_id', '=', $propModel->id)->whereNotIn('strURL', $addedImages)->delete();
 
