@@ -26,7 +26,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
     {
         for (var i = 0; i < villa.pricing.length; i++) {
             if(villa.pricing[i].type === "Thanksgiving") {
-                villa.pricing[i].dates = "Nov 13th 2019 to Nov 30th 2019";
+                villa.pricing[i].dates = "Nov 21st 2020 to Nov 27th 2020";
             }
             if(villa.pricing[i].type === "Presidents Day") {
                 villa.pricing[i].dates = "Feb 17th 2018 to Feb 24th 2018";
