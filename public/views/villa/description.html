@@ -13,7 +13,15 @@
             </ul>
         </div> -->
     </div>
-    <div class="col-md-9 villa-description push-bottom"><h2 class="orange">Description</h2><p ng-bind-html="villa.strDesc"></p>
+    <div class="col-md-9 villa-description push-bottom">
+        <h2 class="orange">Description</h2>
+        <div ng-if="villa.slug == 'waterfall-villa'">
+            <h3 style="font-size: 1.5rem;">
+                Check out our video:
+            </h3>
+            <div style="padding:56.25% 0 0 0;position:relative;"><iframe src="https://player.vimeo.com/video/205724054" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe></div><script src="https://player.vimeo.com/api/player.js"></script>
+        </div>
+        <p ng-bind-html="villa.strDesc"></p>
         <div class="row" style="white-space:normal; padding:10px 0; margin:0; background:rgba(236, 108, 73, 0.08);">
             <div class="col-sm-6">
                 <h2 class="orange">Property amenities</h2>
