@@ -243,11 +243,17 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
             children = 0;
         }
 
+        var promoCode = $scope.details.strPromotionCode;
+
         var params = 'arrive=' + arrive + '&depart=' + dept + '&adults=' + adults + '&children=' + children;
         params = replaceAll(params, '/', '%2F');
         var url = 'https://bookings-cateredto.escapia.com/Booking/RateDetails/' + id + '?' + params;
-// console.log('url: ', url);
+
+        if(promoCode !== null) {
+            url = url + "&promo=" + promoCode;
+        }
         $window.location.href = url;
+        
         // $scope.getQuote().then(function()
         // {
         //     var live = ['cateredto.com', 'www.cateredto.com', '165.227.12.145'];
