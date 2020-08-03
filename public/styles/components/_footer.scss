@@ -34,6 +34,13 @@ footer {
                 text-align: center;
             }
         }
+
+        @media (min-width: 992px) {
+            .flipkey-widget__two_logos {
+                position: relative;
+                top: 20px;
+            }
+        }
     }
 
     .footer-wrap {
