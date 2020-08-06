@@ -8,7 +8,7 @@ footer {
             @include font-footer;
             margin: 0;
 
-            @include bp(max,sm) {
+            @include bp(max,md) {
                 margin-right: -15px;
                 margin-left: -15px;
                 margin-bottom: 1.5 * $rem;
@@ -30,7 +30,7 @@ footer {
             padding: 0;
             text-align: right;
 
-            @include bp(max,sm){
+            @include bp(max,md){
                 text-align: center;
             }
         }
