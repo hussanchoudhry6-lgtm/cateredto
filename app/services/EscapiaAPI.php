@@ -116,16 +116,30 @@ class EscapiaAPI
                         $imageProp['thumbnail'] = $thumbnail;
                     }
 
-                    if($image['@attributes']['DimensionCategory'] === 'Large') {
-                        $large = [];
-                        $large['number'] = $image['@attributes']['UnitOfMeasureCode'];
-                        $large['name'] = $image['@attributes']['Title'];
-                        $large['fileName'] = $image['@attributes']['FileName'];
-                        $large['url'] = $image['URL'];
-                        $large['width'] = $image['@attributes']['Width'];
-                        $large['height'] = $image['@attributes']['Height'];
+                    if($imageProp['type'] === 'Floorplan') {
+                        if($image['@attributes']['DimensionCategory'] === 'Original') {
+                            $large = [];
+                            $large['number'] = $image['@attributes']['UnitOfMeasureCode'];
+                            $large['name'] = $image['@attributes']['Title'];
+                            $large['fileName'] = $image['@attributes']['FileName'];
+                            $large['url'] = $image['URL'];
+                            $large['width'] = $image['@attributes']['Width'];
+                            $large['height'] = $image['@attributes']['Height'];
 
-                        $imageProp['large'] = $large;
+                            $imageProp['large'] = $large;
+                        }
+                    } else {
+                        if($image['@attributes']['DimensionCategory'] === 'Large') {
+                            $large = [];
+                            $large['number'] = $image['@attributes']['UnitOfMeasureCode'];
+                            $large['name'] = $image['@attributes']['Title'];
+                            $large['fileName'] = $image['@attributes']['FileName'];
+                            $large['url'] = $image['URL'];
+                            $large['width'] = $image['@attributes']['Width'];
+                            $large['height'] = $image['@attributes']['Height'];
+
+                            $imageProp['large'] = $large;
+                        }
                     }
                 }
                 $propertyImages[] = $imageProp;
@@ -149,16 +163,30 @@ class EscapiaAPI
                     $imageProp['thumbnail'] = $thumbnail;
                 }
 
-                if($image['@attributes']['DimensionCategory'] === 'Large') {
-                    $large = [];
-                    $large['number'] = $image['@attributes']['UnitOfMeasureCode'];
-                    $large['name'] = $image['@attributes']['Title'];
-                    $large['fileName'] = $image['@attributes']['FileName'];
-                    $large['url'] = $image['URL'];
-                    $large['width'] = $image['@attributes']['Width'];
-                    $large['height'] = $image['@attributes']['Height'];
+                if($imageProp['type'] === 'Floorplan') {
+                    if($image['@attributes']['DimensionCategory'] === 'Original') {
+                        $large = [];
+                        $large['number'] = $image['@attributes']['UnitOfMeasureCode'];
+                        $large['name'] = $image['@attributes']['Title'];
+                        $large['fileName'] = $image['@attributes']['FileName'];
+                        $large['url'] = $image['URL'];
+                        $large['width'] = $image['@attributes']['Width'];
+                        $large['height'] = $image['@attributes']['Height'];
 
-                    $imageProp['large'] = $large;
+                        $imageProp['large'] = $large;
+                    }
+                } else {
+                    if($image['@attributes']['DimensionCategory'] === 'Large') {
+                        $large = [];
+                        $large['number'] = $image['@attributes']['UnitOfMeasureCode'];
+                        $large['name'] = $image['@attributes']['Title'];
+                        $large['fileName'] = $image['@attributes']['FileName'];
+                        $large['url'] = $image['URL'];
+                        $large['width'] = $image['@attributes']['Width'];
+                        $large['height'] = $image['@attributes']['Height'];
+
+                        $imageProp['large'] = $large;
+                    }
                 }
             }
             $propertyImages[] = $imageProp;
