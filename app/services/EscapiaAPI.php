@@ -129,7 +129,7 @@ class EscapiaAPI
                             $imageProp['large'] = $large;
                         }
                     } else {
-                        if($image['@attributes']['DimensionCategory'] === 'Large') {
+                        if($image['@attributes']['DimensionCategory'] === 'Original') {
                             $large = [];
                             $large['number'] = $image['@attributes']['UnitOfMeasureCode'];
                             $large['name'] = $image['@attributes']['Title'];
@@ -176,7 +176,7 @@ class EscapiaAPI
                         $imageProp['large'] = $large;
                     }
                 } else {
-                    if($image['@attributes']['DimensionCategory'] === 'Large') {
+                    if($image['@attributes']['DimensionCategory'] === 'Original') {
                         $large = [];
                         $large['number'] = $image['@attributes']['UnitOfMeasureCode'];
                         $large['name'] = $image['@attributes']['Title'];
