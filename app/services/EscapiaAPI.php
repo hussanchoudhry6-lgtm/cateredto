@@ -298,17 +298,29 @@ class EscapiaAPI
         $availabilityString = $response['sBody']['EVRN_UnitCalendarAvailRS']['UnitCalendarAvailSegments']['UnitCalendarAvailSegment']['DailyAvailability'];
         $availabilityLetters = str_split($availabilityString);
 
-        $availabilityValues = [];
-        foreach ($availabilityLetters as $availabilityLetter) {
-            $nextDay = $startDate->copy()->addDays(1);
+        $tmp = array_count_values($availabilityLetters);
+        if ($tmp['U'] >= (count($availabilityLetters) - 1)) {
+            //unavailable for 2 years
             $availabilityValue = array(
                 'start' =>  $startDate->format('Y-m-d'),
-                'end' =>  $nextDay->format('Y-m-d'),
-                'value' =>  $availabilityLetter
+                'end' =>  $endDate->format('Y-m-d'),
+                'value' =>  'U'
             );
 
             $availabilityValues[] = $availabilityValue;
-            $startDate = $startDate->addDays(1);
+        } else {
+            $availabilityValues = [];
+            foreach ($availabilityLetters as $availabilityLetter) {
+                $nextDay = $startDate->copy()->addDays(1);
+                $availabilityValue = array(
+                    'start' =>  $startDate->format('Y-m-d'),
+                    'end' =>  $nextDay->format('Y-m-d'),
+                    'value' =>  $availabilityLetter
+                );
+
+                $availabilityValues[] = $availabilityValue;
+                $startDate = $startDate->addDays(1);
+            }
         }
 
         $property['availability'] = $availabilityValues;

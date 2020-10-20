@@ -239,39 +239,54 @@ class ChangeLogUpdater
         $endDate = null;
         NonAvailDates::where('property_id', '=', $propModel->id)->delete();
 
-        foreach ($prop['availability'] as $availability) {
-            // if($availability['value'] === 'A') {
-            //     //check if there's an unavailable record for this date
-            //     //if so then delete
-            //     NonAvailDates::where('property_id', '=', $propModel->id)->where('dtFromDate', '=', $availability['start'])->where('dtToDate', '=', $availability['end'])->delete();
-            // }
+        if(count($prop['availability']) === 1) {
+            //just unavailable
+            $availability = $prop['availability'][0];
+            $startDate = $availability['start'];
+            $endDate = $availability['end'];
 
-            if($availability['value'] === 'U' || $availability['value'] === 'O') {
-                if(is_null($startDate)) {
-                    $startDate = $availability['start'];
-                    $endDate = $availability['end'];
-                } else {
-                    //chained
-                    //set end date
-                    $endDate = $availability['end'];
+            $unavailableRecord = new NonAvailDates;
+            $unavailableRecord->property_id = $propModel->id;
+            $unavailableRecord->dtFromDate = $startDate;
+            $unavailableRecord->dtToDate = $endDate;
+            $unavailableRecord->strStayType = 'U';
+            $unavailableRecord->intQuoteNum = 0;
+            $unavailableRecord->save();
+        } else {
+            foreach ($prop['availability'] as $availability) {
+                // if($availability['value'] === 'A') {
+                //     //check if there's an unavailable record for this date
+                //     //if so then delete
+                //     NonAvailDates::where('property_id', '=', $propModel->id)->where('dtFromDate', '=', $availability['start'])->where('dtToDate', '=', $availability['end'])->delete();
+                // }
+
+                if($availability['value'] === 'U' || $availability['value'] === 'O') {
+                    if(is_null($startDate)) {
+                        $startDate = $availability['start'];
+                        $endDate = $availability['end'];
+                    } else {
+                        //chained
+                        //set end date
+                        $endDate = $availability['end'];
+                    }
                 }
-            }
 
-            if($availability['value'] === 'A' || $availability['value'] === 'I') {
-                if(!is_null($startDate) && !is_null($endDate)) {
-                    //means chain broken
-                    //add record
-                    $unavailableRecord = new NonAvailDates;
-                    $unavailableRecord->property_id = $propModel->id;
-                    $unavailableRecord->dtFromDate = $startDate;
-                    $unavailableRecord->dtToDate = $endDate;
-                    $unavailableRecord->strStayType = 'U';
-                    $unavailableRecord->intQuoteNum = 0;
-                    $unavailableRecord->save();
+                if($availability['value'] === 'A' || $availability['value'] === 'I') {
+                    if(!is_null($startDate) && !is_null($endDate)) {
+                        //means chain broken
+                        //add record
+                        $unavailableRecord = new NonAvailDates;
+                        $unavailableRecord->property_id = $propModel->id;
+                        $unavailableRecord->dtFromDate = $startDate;
+                        $unavailableRecord->dtToDate = $endDate;
+                        $unavailableRecord->strStayType = 'U';
+                        $unavailableRecord->intQuoteNum = 0;
+                        $unavailableRecord->save();
 
-                    //reset
-                    $startDate = null;
-                    $endDate = null;
+                        //reset
+                        $startDate = null;
+                        $endDate = null;
+                    }
                 }
             }
         }
