@@ -38,10 +38,10 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
                 villa.pricing[i].dates = "Jan 4th 2020 to Apr 17th 2020";
             }
             if((villa.pricing[i].year === 2021) && villa.pricing[i].type === "Summer") {
-                villa.pricing[i].dates = "Apr 18th 2021 to Dec 16th 2021";
+                villa.pricing[i].dates = "Apr 17th 2021 to Dec 16th 2021";
             }
             if((villa.pricing[i].year === 2021) && villa.pricing[i].type === "Winter") {
-                villa.pricing[i].dates = "Jan 4th 2021 to Apr 17th 2021";
+                villa.pricing[i].dates = "Jan 4th 2021 to Apr 16th 2021";
             }
         }
     }
