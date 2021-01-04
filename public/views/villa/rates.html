@@ -28,7 +28,7 @@
         </tr>
     </thead>
     <tr class="season-rate" ng-repeat="r in villa.pricing | filter : {isHoliday: true}">
-        <td>{{ r.type }} {{ r.type == 'Christmas/New Years' ? '' : r.year }} <span> {{ '(' + r.dates + ')' }}</span></td>
+        <td>{{ r.type }} {{ r.type == 'Christmas/New Years' || r.type == 'Thanksgiving' ? '' : r.year }} <span> {{ '(' + r.dates + ')' }}</span></td>
         <td>- ${{ r.rate_2 | number }} -</td>
     </tr>
 </table>
