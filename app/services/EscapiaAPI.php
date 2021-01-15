@@ -299,7 +299,7 @@ class EscapiaAPI
         $availabilityLetters = str_split($availabilityString);
 
         $tmp = array_count_values($availabilityLetters);
-        if ($tmp['U'] >= (count($availabilityLetters) - 1)) {
+        if (count(array_keys($tmp, "U")) > 0 && $tmp['U'] >= (count($availabilityLetters) - 1)) {
             //unavailable for 2 years
             $availabilityValue = array(
                 'start' =>  $startDate->format('Y-m-d'),
