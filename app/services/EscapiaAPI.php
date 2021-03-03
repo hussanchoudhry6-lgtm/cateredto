@@ -530,6 +530,7 @@ class EscapiaAPI
                     </POS>
                     <UnitRef UnitCode="' . $propertyId . '"/>
                     <CalendarDateRange End="' . $endDate . '" Start="' . $startDate . '"/>
+                    <ShowHolds>true</ShowHolds>
                 </EVRN_UnitCalendarAvailRQ>
                 </soapenv:Body>
         </soapenv:Envelope>';

@@ -260,7 +260,7 @@ class ChangeLogUpdater
                 //     NonAvailDates::where('property_id', '=', $propModel->id)->where('dtFromDate', '=', $availability['start'])->where('dtToDate', '=', $availability['end'])->delete();
                 // }
 
-                if($availability['value'] === 'U' || $availability['value'] === 'O') {
+                if($availability['value'] === 'U' || $availability['value'] === 'O' || $availability['value'] === 'H') {
                     if(is_null($startDate)) {
                         $startDate = $availability['start'];
                         $endDate = $availability['end'];
