@@ -253,6 +253,8 @@ class ChangeLogUpdater
             $unavailableRecord->intQuoteNum = 0;
             $unavailableRecord->save();
         } else {
+            $lastInserted = null;
+
             foreach ($prop['availability'] as $availability) {
                 // if($availability['value'] === 'A') {
                 //     //check if there's an unavailable record for this date
@@ -283,11 +285,28 @@ class ChangeLogUpdater
                         $unavailableRecord->intQuoteNum = 0;
                         $unavailableRecord->save();
 
+                        $lastInserted = $endDate;
+
                         //reset
                         $startDate = null;
                         $endDate = null;
+                        $lastInserted = true;
                     }
                 }
+            }
+
+            if($lastInserted !== $prop['availability'][count($prop['availability']) - 1]['end']) {
+                $unavailableRecord = new NonAvailDates;
+                $unavailableRecord->property_id = $propModel->id;
+                $unavailableRecord->dtFromDate = $startDate;
+                $unavailableRecord->dtToDate = $endDate;
+                $unavailableRecord->strStayType = 'U';
+                $unavailableRecord->intQuoteNum = 0;
+                $unavailableRecord->save();
+
+                //reset
+                $startDate = null;
+                $endDate = null;
             }
         }
 
