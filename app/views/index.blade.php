@@ -17,7 +17,10 @@
         <!-- Webtype -->
         <link media="all" rel="stylesheet" type="text/css" href="//cloud.webtype.com/css/6692c1c3-416c-4d84-99c5-b5c192e34e6d.css"  />
         <!-- Cloud typography -->
-        <link media="all" rel="stylesheet" type="text/css" href="//cloud.typography.com/6993712/610724/css/fonts.css" />
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Catamaran:wght@100;200;300;400;500;600;700;800;900&display=swap');
+            @import url('https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700;900&display=swap');
+        </style>
 
         <link rel="stylesheet" href="/scripts/vendor/angular-cookie-law.min.css">
 

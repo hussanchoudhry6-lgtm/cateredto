@@ -50,9 +50,9 @@
     font-size: $size;
     font-weight: $weight;
     @if $font == 'Whitney SSm A' {
-        font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+        font-family: 'Catamaran', sans-serif;
     } @else {
-        font-family: $font, Helvetica, Arial, sans-serif;
+        font-family: 'Frank Ruhl Libre', serif;
     }
     font-style: $i;
     letter-spacing: $ls;

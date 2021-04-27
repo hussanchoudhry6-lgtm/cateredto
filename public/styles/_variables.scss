@@ -14,7 +14,7 @@ $rem: '';
     $rem: $basefont !global;
 }
 @else {
-    $rem: 1rem !global;
+    $rem: 1.1rem !global;
 }
 
 /* Screen break points */
