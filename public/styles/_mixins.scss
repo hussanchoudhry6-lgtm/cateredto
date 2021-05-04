@@ -87,7 +87,7 @@
 }
 // Whatever your Holiday desires, we cater to you.
 @mixin strapline {
-    @include fonts($font:'Farnham Text Semibold', $size:3.5 * $rem, $i:italic, $ls:2.5px);
+    @include fonts($font:'Farnham Text Semibold', $size:3.5 * $rem, $i:italic, $ls:1.5px);
 }
 @mixin strapline-small {
     @include fonts($size:1.8 * $rem, $upper:true, $i:italic, $ls:1.3px);
