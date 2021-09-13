@@ -208,7 +208,7 @@ class EscapiaAPI
             $services = $property['Services']['Service'];
 
             foreach ($services as $service) {
-                if(isset($service['@attributes']) && $service['@attributes']['CodeDetail'] === 'AMENITY') {
+                if(isset($service['@attributes']) && strtolower(($service['@attributes']['CodeDetail']) === strtolower('AMENITY') || strtolower($service['@attributes']['CodeDetail']) === strtolower('GENERAL'))) {
                     $propAmenities[] = ucwords($service['DescriptiveText']);
                 }
             }

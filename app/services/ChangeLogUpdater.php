@@ -311,14 +311,22 @@ class ChangeLogUpdater
         }
 
         //assign custom amenities
-        // foreach ($prop['amenities'] as $amenity) {
-        //     if(!CustomAmenity::where('property_id', '=', $propModel->id)->where('description', '=', $amenity)->exists()) {
-        //         $amenityRecord = new CustomAmenity;
-        //         $amenityRecord->property_id = $propModel->id;
-        //         $amenityRecord->description = $amenity;
-        //         $amenityRecord->save();
-        //     }
-        // }
+        foreach ($prop['amenities'] as $amenity) {
+            // print_r($amenity);die();
+            if(!CustomAmenity::where('property_id', '=', $propModel->id)->where('description', '=', $amenity)->exists()) {
+                $amenityRecord = new CustomAmenity;
+                $amenityRecord->property_id = $propModel->id;
+                $amenityRecord->description = $amenity;
+                $amenityRecord->save();
+            }
+
+            if(!Amenity::where('property_id', '=', $propModel->id)->where('strName', '=', $amenity)->exists()) {
+                $amenityRecord = new Amenity;
+                $amenityRecord->property_id = $propModel->id;
+                $amenityRecord->strName = $amenity;
+                $amenityRecord->save();
+            }
+        }
 
         echo 'Finished processing property with id: ' . $prop['id'];
         echo PHP_EOL;
