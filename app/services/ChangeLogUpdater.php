@@ -228,7 +228,7 @@ class ChangeLogUpdater
                 $reviewObj->strRecommendToFamilyWithKids = '';
                 $reviewObj->strRecommendToFamilyWithTeenagers = '';
                 $reviewObj->strGuestRecommendation = '';
-                $reviewObj->show_on_property = 1;
+                $reviewObj->show_on_property = 0;
                 $reviewObj->show_on_homepage = 0;
                 $reviewObj->save();
             }
