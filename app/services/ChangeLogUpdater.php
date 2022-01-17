@@ -328,7 +328,144 @@ class ChangeLogUpdater
             }
         }
 
+        // get all amenities
+        $amens = CustomAmenity::where('property_id', '=', $propModel->id)->get();
+        $customAmenities = [];
+
+        foreach ($amens as $amenity) {
+            $customAmenities[] = $amenity->description;
+        }
+        // print_r($customAmenities);die();
+
+        $res = CustomAmenity::where('property_id',$propModel->id)->delete();
+
+        $addedIndex = 0;
+        $addedAmen = [];
+
+        // add fixed order
+        // print_r($customAmenities);die();
+        foreach ($customAmenities as $amenity) {
+            if($this->contains(strtolower('Neighborhood:'), strtolower($amenity))) {
+                $amenityRecord = new CustomAmenity;
+                $amenityRecord->property_id = $propModel->id;
+                $amenityRecord->description = $amenity;
+                $amenityRecord->order = 0;
+                $amenityRecord->save();
+                $addedIndex++;
+                $addedAmen[] = $amenity;
+            }
+
+            if($this->contains(strtolower('Max Guests:'), strtolower($amenity))) {
+                $amenityRecord = new CustomAmenity;
+                $amenityRecord->property_id = $propModel->id;
+                $amenityRecord->description = $amenity;
+                $amenityRecord->order = 1;
+                $amenityRecord->save();
+                $addedIndex++;
+                $addedAmen[] = $amenity;
+            }
+
+            if($this->contains(strtolower('Children welcome:'), strtolower($amenity))) {
+                $amenityRecord = new CustomAmenity;
+                $amenityRecord->property_id = $propModel->id;
+                $amenityRecord->description = $amenity;
+                $amenityRecord->order = 2;
+                $amenityRecord->save();
+                $addedIndex++;
+                $addedAmen[] = $amenity;
+            }
+
+            if($this->contains(strtolower('Bedrooms:'), strtolower($amenity))) {
+                $amenityRecord = new CustomAmenity;
+                $amenityRecord->property_id = $propModel->id;
+                $amenityRecord->description = $amenity;
+                $amenityRecord->order = 3;
+                $amenityRecord->save();
+                $addedIndex++;
+                $addedAmen[] = $amenity;
+            }
+
+            if($this->contains(strtolower('Baths:'), strtolower($amenity))) {
+                $amenityRecord = new CustomAmenity;
+                $amenityRecord->property_id = $propModel->id;
+                $amenityRecord->description = $amenity;
+                $amenityRecord->order = 4;
+                $amenityRecord->save();
+                $addedIndex++;
+                $addedAmen[] = $amenity;
+            }
+
+            if($this->contains(strtolower('Beds:'), strtolower($amenity))) {
+                $amenityRecord = new CustomAmenity;
+                $amenityRecord->property_id = $propModel->id;
+                $amenityRecord->description = $amenity;
+                $amenityRecord->order = 5;
+                $amenityRecord->save();
+                $addedIndex++;
+                $addedAmen[] = $amenity;
+            }
+
+            if($this->contains(strtolower('A/C:'), strtolower($amenity)) || $this->contains(strtolower('Full AC:'), strtolower($amenity))) {
+                $amenityRecord = new CustomAmenity;
+                $amenityRecord->property_id = $propModel->id;
+                $amenityRecord->description = $amenity;
+                $amenityRecord->order = 6;
+                $amenityRecord->save();
+                $addedIndex++;
+                $addedAmen[] = $amenity;
+            }
+
+            if($this->contains(strtolower('Pool:'), strtolower($amenity))) {
+                $amenityRecord = new CustomAmenity;
+                $amenityRecord->property_id = $propModel->id;
+                $amenityRecord->description = $amenity;
+                $amenityRecord->order = 7;
+                $amenityRecord->save();
+                $addedIndex++;
+                $addedAmen[] = $amenity;
+            }
+
+            if($this->contains(strtolower('Spa:'), strtolower($amenity))) {
+                $amenityRecord = new CustomAmenity;
+                $amenityRecord->property_id = $propModel->id;
+                $amenityRecord->description = $amenity;
+                $amenityRecord->order = 8;
+                $amenityRecord->save();
+                $addedIndex++;
+                $addedAmen[] = $amenity;
+            }
+
+            if($this->contains(strtolower('Linen service:'), strtolower($amenity))) {
+                $amenityRecord = new CustomAmenity;
+                $amenityRecord->property_id = $propModel->id;
+                $amenityRecord->description = $amenity;
+                $amenityRecord->order = 9;
+                $amenityRecord->save();
+                $addedIndex++;
+                $addedAmen[] = $amenity;
+            }
+        }
+
+        sort($customAmenities);
+        // print_r($addedAmen);die();
+        foreach ($customAmenities as $amenity) {
+            if (!in_array($amenity, $addedAmen)) {
+                $amenityRecord = new CustomAmenity;
+                $amenityRecord->property_id = $propModel->id;
+                $amenityRecord->description = $amenity;
+                $amenityRecord->order = 9 + $addedIndex;
+                $amenityRecord->save();
+                $addedIndex++;
+            }
+        }
+
+
         echo 'Finished processing property with id: ' . $prop['id'];
         echo PHP_EOL;
+    }
+
+    public function contains($needle, $haystack)
+    {
+        return strpos($haystack, $needle) !== false;
     }
 }

@@ -260,7 +260,7 @@ class Property extends UniqueRefModel
     public function customAmenities()
     {
         return $this->hasMany('CustomAmenity')
-                ->select('property_id', 'description');
+                ->select('property_id', 'description', 'order')->orderBy('order');
     }
 
     public function reviews()
