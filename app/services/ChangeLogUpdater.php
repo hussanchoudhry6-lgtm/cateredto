@@ -415,7 +415,7 @@ class ChangeLogUpdater
                 $addedAmen[] = $amenity;
             }
 
-            if($this->contains(strtolower('Pool:'), strtolower($amenity))) {
+            if($this->contains(strtolower('Pool:'), strtolower($amenity)) || $this->contains(strtolower('Pool'), strtolower($amenity))) {
                 $amenityRecord = new CustomAmenity;
                 $amenityRecord->property_id = $propModel->id;
                 $amenityRecord->description = $amenity;
