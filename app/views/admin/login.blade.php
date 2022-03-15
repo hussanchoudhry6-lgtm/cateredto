@@ -124,7 +124,7 @@
     <a href="/">Back to site</a>
 </div>
 
-<p id="footer-credit" >&copy; 2020 Catered To Vacation Homes Design &amp; Development by <a href="http://www.designwerk.co.uk" alt="Design and Development by Designwerk" target="_blank">Designwerk</a> Marketing &amp; Consulting by <a href="http://www.momentuminteractive.com/" alt="Marketing and Consulting by Momentum Interactive" target="_blank">Momentum Interactive</a>
+<p id="footer-credit" >&copy; 2022 Catered To Vacation Homes Design &amp; Development by <a href="http://www.designwerk.co.uk" alt="Design and Development by Designwerk" target="_blank">Designwerk</a> Marketing &amp; Consulting by <a href="http://www.momentuminteractive.com/" alt="Marketing and Consulting by Momentum Interactive" target="_blank">Momentum Interactive</a>
 </p>
 
 
