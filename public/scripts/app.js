@@ -53,7 +53,15 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
                     redirect: 'follow'
                 };
 
-                return fetch("http://127.0.0.1:9001", requestOptions)
+                // return fetch("http://127.0.0.1:9001", requestOptions)
+                // .then(function(result) {
+                //     return result.json();
+                // })
+                // .catch(function(error) {
+                //     console.log('error', error)
+                // });
+
+                return fetch("http://109.169.46.78:9003", requestOptions)
                 .then(function(result) {
                     return result.json();
                 })
