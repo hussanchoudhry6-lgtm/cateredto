@@ -9,7 +9,7 @@ angular.uppercase=function(text){
 
 angular.module('cateredTo', ['ui.router', 'restfulResource', 'ui.bootstrap', 'dw-ng-commons',
         'seo', 'angulartics', 'angulartics.google.analytics', 'mailchimp', 'visualCaptcha',
-        'angular-cookie-law', 'ngSanitize'])
+        'ngSanitize'])
 
 .config([
 
