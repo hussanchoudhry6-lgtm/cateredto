@@ -22,7 +22,7 @@
             @import url('https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700;900&display=swap');
         </style>
 
-        <link rel="stylesheet" href="/scripts/vendor/angular-cookie-law.min.css">
+        <!-- <link rel="stylesheet" href="/scripts/vendor/angular-cookie-law.min.css"> -->
 
         <!-- facebook og tags -->
         <meta property="og:site_name" content="Catered To Vacation Homes" />
@@ -120,7 +120,7 @@
         <script type="text/javascript" src="/vendor.min.js?[[ $version ]]"></script>
         <script type="text/javascript" src="/CateredTo.min.js?[[ $version ]]"></script>
 
-        <script src="/scripts/vendor/angular-cookie-law.min.js"></script>
+        <!-- <script src="/scripts/vendor/angular-cookie-law.min.js"></script> -->
 
         <script type="text/javascript">
             angular.module('cateredTo').factory('StartupInfo', function() { return [[ json_encode($startupInfo) ]]; });
