@@ -19,7 +19,7 @@ h1 {
   line-height: 1.1;
   font-size: 21.6px;
   font-weight: 900;
-  font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: normal;
   letter-spacing: 0.9px;
   word-spacing: 0;
@@ -30,7 +30,7 @@ h2, #pages h3 {
   line-height: 1.1;
   font-size: 15.3px;
   font-weight: 500;
-  font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: italic;
   letter-spacing: 2.5px;
   word-spacing: 0;
@@ -45,7 +45,7 @@ h2.alt, #pages h3.alt {
   line-height: 1.1;
   font-size: 13.5px;
   font-weight: 500;
-  font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+  font-family: 'Catamaran', sans-serif;
   font-style: normal;
   letter-spacing: 2px;
   word-spacing: 0;
@@ -57,7 +57,7 @@ h2.alt, #pages h3.alt {
   line-height: 18px;
   font-size: 11.7px;
   font-weight: 500;
-  font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+  font-family: 'Catamaran', sans-serif;
   font-style: normal;
   letter-spacing: 0;
   word-spacing: 0;
@@ -86,7 +86,7 @@ a:focus {
   line-height: 9.9px;
   font-size: 10.8px;
   font-weight: 600;
-  font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+  font-family: 'Catamaran', sans-serif;
   font-style: normal;
   letter-spacing: 0.8px;
   word-spacing: 0;
@@ -179,7 +179,7 @@ ul {
   line-height: 1.1;
   font-size: 14.4px;
   font-weight: 500;
-  font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+  font-family: 'Catamaran', sans-serif;
   font-style: normal;
   letter-spacing: 0.2px;
   word-spacing: 0;
@@ -224,7 +224,7 @@ sup {
   line-height: 1.1;
   font-size: 11.7px;
   font-weight: 500;
-  font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+  font-family: 'Catamaran', sans-serif;
   font-style: normal;
   letter-spacing: 2px;
   word-spacing: 0;
@@ -332,7 +332,7 @@ body {
   line-height: 20.7px;
   font-size: 13.5px;
   font-weight: 500;
-  font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+  font-family: 'Catamaran', sans-serif;
   font-style: normal;
   letter-spacing: 1px;
   word-spacing: 0;
@@ -445,7 +445,7 @@ header .navbar .brand {
   line-height: 1;
   font-size: 14.4px;
   font-weight: 500;
-  font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: italic;
   letter-spacing: 1.6px;
   word-spacing: 0;
@@ -497,14 +497,15 @@ header .navbar #header-navigation .navbar-nav > li a {
   line-height: 1.1;
   font-size: 11.7px;
   font-weight: 900;
-  font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+  font-family: 'Catamaran', sans-serif;
   font-style: normal;
   letter-spacing: 2px;
   word-spacing: 0;
   text-transform: uppercase;
-  padding: 5px 20px;
+  padding: 0px 20px;
   color: #fff;
   float: left;
+  line-height: normal;
 }
 header .navbar #header-navigation .navbar-nav > li a:hover {
   background: #e7471b;
@@ -558,7 +559,7 @@ footer #footer-strapline h5 {
   line-height: 16.2px;
   font-size: 12.6px;
   font-weight: 500;
-  font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: normal;
   letter-spacing: 1.4px;
   word-spacing: 0;
@@ -569,7 +570,7 @@ footer #footer-strapline small {
   line-height: 16.2px;
   font-size: 9px;
   font-weight: 500;
-  font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: normal;
   letter-spacing: 1.4px;
   word-spacing: 0;
@@ -583,6 +584,12 @@ footer #footer-strapline a {
 footer #footer-strapline #flipkey-widget {
   padding: 0;
   text-align: right;
+}
+@media (min-width: 992px) {
+  footer #footer-strapline .flipkey-widget__two_logos {
+    position: relative;
+    top: 20px;
+  }
 }
 footer .footer-wrap {
   background: #ec6c49;
@@ -602,7 +609,7 @@ footer .footer-wrap ul li a {
   line-height: 1.1;
   font-size: 10.8px;
   font-weight: 600;
-  font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: normal;
   letter-spacing: 0.3px;
   word-spacing: 0;
@@ -663,12 +670,6 @@ footer .footer-wrap ul#footer-social {
 .day.empty {
   background-color: transparent;
   border: none;
-  cursor: default;
-}
-.day.disabled {
-  background-color: transparent;
-  filter: alpha(opacity=50);
-  opacity: 0.5;
   cursor: default;
 }
 .day .bg {
@@ -851,7 +852,7 @@ ul.block-controls > li .dropdown-menu input[type=text] {
   line-height: 18px;
   font-size: 11.7px;
   font-weight: 500;
-  font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+  font-family: 'Catamaran', sans-serif;
   font-style: normal;
   letter-spacing: 0;
   word-spacing: 0;
@@ -896,7 +897,7 @@ ul.search-nav li a .glyphicon {
   line-height: 1.1;
   font-size: 23.4px;
   font-weight: 500;
-  font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: normal;
   letter-spacing: 0.6px;
   word-spacing: 0;
@@ -966,7 +967,7 @@ ul.search-nav li a .glyphicon {
   line-height: 1.1;
   font-size: 36px;
   font-weight: 500;
-  font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: normal;
   letter-spacing: 0;
   word-spacing: 0;
@@ -1050,7 +1051,6 @@ ul.search-nav li a .glyphicon {
   left: 7%;
   width: 33px;
   height: 47px;
-  background-image: url("/images/special_banner.png");
   cursor: pointer;
 }
 .thumbnail:hover .selectable:after {
@@ -1108,18 +1108,19 @@ ul.search-nav li a .glyphicon {
   line-height: 1.1;
   font-size: 15.3px;
   font-weight: 500;
-  font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: normal;
   letter-spacing: 0;
   word-spacing: 0;
   text-transform: initial;
   color: #404040;
+  font-weight: 700;
 }
 .thumbnail-villa p {
   line-height: 1.1;
   font-size: 9.9px;
   font-weight: 500;
-  font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: normal;
   letter-spacing: 0.9px;
   word-spacing: 0;
@@ -1128,6 +1129,7 @@ ul.search-nav li a .glyphicon {
   margin-bottom: 0;
   text-align: center;
   letter-spacing: 0;
+  height: 24px;
 }
 .thumbnail-villa p span {
   padding: 0 3%;
@@ -1344,7 +1346,7 @@ ul.search-nav li a .glyphicon {
   line-height: 1.1;
   font-size: 36px;
   font-weight: 500;
-  font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: normal;
   letter-spacing: 0;
   word-spacing: 0;
@@ -1371,7 +1373,7 @@ ul.search-nav li a .glyphicon {
   line-height: 1.1;
   font-size: 36px;
   font-weight: 500;
-  font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: normal;
   letter-spacing: 0;
   word-spacing: 0;
@@ -1386,7 +1388,7 @@ ul.search-nav li a .glyphicon {
   line-height: 1.1;
   font-size: 9px;
   font-weight: 500;
-  font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+  font-family: 'Catamaran', sans-serif;
   font-style: normal;
   letter-spacing: 0;
   word-spacing: 0;
@@ -1403,7 +1405,7 @@ ul.search-nav li a .glyphicon {
   line-height: 9.9px;
   font-size: 10.8px;
   font-weight: 600;
-  font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+  font-family: 'Catamaran', sans-serif;
   font-style: normal;
   letter-spacing: 0.8px;
   word-spacing: 0;
@@ -1415,7 +1417,7 @@ ul.search-nav li a .glyphicon {
   line-height: 1.1;
   font-size: 27px;
   font-weight: 500;
-  font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: normal;
   letter-spacing: 0.6px;
   word-spacing: 0;
@@ -1427,7 +1429,7 @@ ul.search-nav li a .glyphicon {
   line-height: 27px;
   font-size: 13.5px;
   font-weight: 500;
-  font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: normal;
   letter-spacing: 2.4px;
   word-spacing: 0;
@@ -1477,7 +1479,7 @@ ul.search-nav li a .glyphicon {
   line-height: 1.1;
   font-size: 12.6px;
   font-weight: 500;
-  font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+  font-family: 'Catamaran', sans-serif;
   font-style: normal;
   letter-spacing: 0.2px;
   word-spacing: 0;
@@ -1511,7 +1513,7 @@ ul.search-nav li a .glyphicon {
   line-height: 18px;
   font-size: 11.7px;
   font-weight: 500;
-  font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+  font-family: 'Catamaran', sans-serif;
   font-style: normal;
   letter-spacing: 0;
   word-spacing: 0;
@@ -1538,7 +1540,7 @@ ul.search-nav li a .glyphicon {
   line-height: 1.1;
   font-size: 8.1px;
   font-weight: 500;
-  font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+  font-family: 'Catamaran', sans-serif;
   font-style: normal;
   letter-spacing: 1.3px;
   word-spacing: 0;
@@ -1602,7 +1604,7 @@ ul.search-nav li a .glyphicon {
   line-height: 1.1;
   font-size: 16.2px;
   font-weight: 500;
-  font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: italic;
   letter-spacing: 2px;
   word-spacing: 0;
@@ -1617,7 +1619,7 @@ ul.search-nav li a .glyphicon {
   line-height: 16.2px;
   font-size: 10.8px;
   font-weight: 500;
-  font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+  font-family: 'Catamaran', sans-serif;
   font-style: normal;
   letter-spacing: 0;
   word-spacing: 0;
@@ -1629,7 +1631,7 @@ ul.search-nav li a .glyphicon {
   line-height: 14.4px;
   font-size: 12.6px;
   font-weight: 500;
-  font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: normal;
   letter-spacing: 0;
   word-spacing: 0;
@@ -1704,18 +1706,22 @@ ul.search-nav li a .glyphicon {
 #masthead .logo h1 img {
   width: 100%;
 }
+#masthead .logo h2, #masthead .logo #pages h3, #pages #masthead .logo h3 {
+  padding: 10px;
+  color: #404040;
+}
 #masthead #details {
   width: 100%;
   margin-top: 144px;
   width: 460px;
-  margin-top: 0;
+  margin-top: 50px;
   float: right;
 }
 #masthead #details .lg {
   line-height: 1.1;
   font-size: 21.6px;
   font-weight: 900;
-  font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: normal;
   letter-spacing: 0.9px;
   word-spacing: 0;
@@ -1726,6 +1732,9 @@ ul.search-nav li a .glyphicon {
   font-variant: small-caps;
   text-transform: initial;
 }
+#masthead #details .unit {
+  margin-top: 20px;
+}
 #masthead #details .unit .top-wrap {
   float: left;
   width: 57.2%;
@@ -1735,7 +1744,7 @@ ul.search-nav li a .glyphicon {
   line-height: 1.1;
   font-size: 67.5px;
   font-weight: 500;
-  font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: normal;
   letter-spacing: 0;
   word-spacing: 0;
@@ -1760,7 +1769,7 @@ ul.search-nav li a .glyphicon {
   line-height: 18px;
   font-size: 12.6px;
   font-weight: 500;
-  font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+  font-family: 'Catamaran', sans-serif;
   font-style: normal;
   letter-spacing: 1.5px;
   word-spacing: 0;
@@ -1772,11 +1781,11 @@ ul.search-nav li a .glyphicon {
 }
 #masthead #details .unit .top-wrap #contacts p {
   margin: 0;
+  font-weight: 700;
 }
 #masthead #details .unit .top-wrap #contacts a {
   display: inline-block;
   color: #404040;
-  margin-top: 36px;
 }
 #masthead #details .unit #social {
   float: left;
@@ -1800,7 +1809,7 @@ ul.search-nav li a .glyphicon {
   line-height: 1.1;
   font-size: 12.6px;
   font-weight: 500;
-  font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+  font-family: 'Catamaran', sans-serif;
   font-style: normal;
   letter-spacing: 1.5px;
   word-spacing: 0;
@@ -1847,7 +1856,7 @@ ul.search-nav li a .glyphicon {
   line-height: 1.1;
   font-size: 31.5px;
   font-weight: 500;
-  font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: italic;
   letter-spacing: 2.5px;
   word-spacing: 0;
@@ -1862,7 +1871,7 @@ ul.search-nav li a .glyphicon {
   line-height: 1.1;
   font-size: 16.2px;
   font-weight: 500;
-  font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: italic;
   letter-spacing: 1.3px;
   word-spacing: 0;
@@ -1940,7 +1949,7 @@ a:focus, button:focus {
   line-height: 3.3;
   font-size: 11.7px;
   font-weight: 500;
-  font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+  font-family: 'Catamaran', sans-serif;
   font-style: normal;
   letter-spacing: 1.5px;
   word-spacing: 0;
@@ -1965,7 +1974,7 @@ a:focus, button:focus {
   line-height: 2.6;
   font-size: 15.3px;
   font-weight: 500;
-  font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+  font-family: 'Catamaran', sans-serif;
   font-style: normal;
   letter-spacing: 4px;
   word-spacing: 0;
@@ -1999,7 +2008,7 @@ a:focus, button:focus {
   line-height: 2.2;
   font-size: 18px;
   font-weight: 500;
-  font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: normal;
   letter-spacing: 2px;
   word-spacing: 0;
@@ -2039,7 +2048,7 @@ a:focus, button:focus {
   line-height: 1.1;
   font-size: 8.1px;
   font-weight: 500;
-  font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+  font-family: 'Catamaran', sans-serif;
   font-style: normal;
   letter-spacing: 1.3px;
   word-spacing: 0;
@@ -2365,7 +2374,7 @@ a:focus, button:focus {
   line-height: 22.5px;
   font-size: 14.4px;
   font-weight: 500;
-  font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+  font-family: 'Catamaran', sans-serif;
   font-style: normal;
   letter-spacing: 0;
   word-spacing: 0;
@@ -2375,7 +2384,7 @@ a:focus, button:focus {
   line-height: 1.1;
   font-size: 16.2px;
   font-weight: 500;
-  font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: italic;
   letter-spacing: 2px;
   word-spacing: 0;
@@ -2386,7 +2395,7 @@ a:focus, button:focus {
   line-height: 1.1;
   font-size: 40.5px;
   font-weight: 500;
-  font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: italic;
   letter-spacing: 2px;
   word-spacing: 0;
@@ -2397,7 +2406,7 @@ a:focus, button:focus {
   line-height: 20.7px;
   font-size: 14.4px;
   font-weight: 500;
-  font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: normal;
   letter-spacing: 0;
   word-spacing: 0;
@@ -2407,7 +2416,7 @@ a:focus, button:focus {
   line-height: 27px;
   font-size: 23.4px;
   font-weight: 500;
-  font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: normal;
   letter-spacing: 0;
   word-spacing: 0;
@@ -2417,7 +2426,7 @@ a:focus, button:focus {
   line-height: 1.4;
   font-size: 12.6px;
   font-weight: 500;
-  font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: normal;
   letter-spacing: 1.2px;
   word-spacing: 0;
@@ -2441,7 +2450,7 @@ a:focus, button:focus {
   line-height: 1.1;
   font-size: 11.7px;
   font-weight: 500;
-  font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: normal;
   letter-spacing: 0;
   word-spacing: 0;
@@ -2453,7 +2462,7 @@ a:focus, button:focus {
   line-height: 1.1;
   font-size: 16.2px;
   font-weight: 500;
-  font-family: "Farnham Text Semibold", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: italic;
   letter-spacing: 2px;
   word-spacing: 0;
@@ -2482,7 +2491,7 @@ a:focus, button:focus {
   line-height: 22.5px;
   font-size: 14.4px;
   font-weight: 500;
-  font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+  font-family: 'Catamaran', sans-serif;
   font-style: normal;
   letter-spacing: 0;
   word-spacing: 0;
@@ -2493,7 +2502,7 @@ a:focus, button:focus {
   line-height: 1.4;
   font-size: 12.6px;
   font-weight: 500;
-  font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: normal;
   letter-spacing: 1.2px;
   word-spacing: 0;
@@ -2693,7 +2702,7 @@ a:focus, button:focus {
   line-height: 1.1;
   font-size: 36px;
   font-weight: 500;
-  font-family: "Farnham Display Light", Helvetica, Arial, sans-serif;
+  font-family: 'Frank Ruhl Libre', serif;
   font-style: normal;
   letter-spacing: 0;
   word-spacing: 0;
@@ -2780,7 +2789,7 @@ a:focus, button:focus {
   line-height: 9.9px;
   font-size: 10.8px;
   font-weight: 600;
-  font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+  font-family: 'Catamaran', sans-serif;
   font-style: normal;
   letter-spacing: 0.8px;
   word-spacing: 0;
@@ -2807,7 +2816,7 @@ a:focus, button:focus {
   line-height: 20.7px;
   font-size: 13.5px;
   font-weight: 500;
-  font-family: 'Whitney SSm A', 'Whitney SSm B', Helvetica, Arial, sans-serif;
+  font-family: 'Catamaran', sans-serif;
   font-style: normal;
   letter-spacing: 1px;
   word-spacing: 0;
