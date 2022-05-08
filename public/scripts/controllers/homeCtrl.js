@@ -3,12 +3,13 @@
 angular.module('cateredTo')
 .controller('HomeCtrl', [
 
-        '$scope', 'properties', 'posts', 'reviews',
-function($scope,   properties,   posts,   reviews)
+        '$scope', 'data',
+function($scope,   data)
 {
-    $scope.search.results.list = properties;
-    $scope.posts = posts;
-    $scope.reviews = reviews;
+    console.log('data: ', data);
+    $scope.search.results.list = data.data.home.properties;
+    $scope.posts = data.data.home.blogPosts;
+    $scope.reviews = data.data.home.reviews;
 
     $scope.head.set({
         description: 'The on-island experts for St. John, USVI villas and vacation rentals since 1989. Whatever your holiday desires, we cater to you!'

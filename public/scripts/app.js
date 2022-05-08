@@ -1,8 +1,15 @@
 'use strict';
 
+angular.uppercase=function(text){
+ return text;
+ }
+ angular.lowercase=function(text){
+ return text;
+ }
+
 angular.module('cateredTo', ['ui.router', 'restfulResource', 'ui.bootstrap', 'dw-ng-commons',
         'seo', 'angulartics', 'angulartics.google.analytics', 'mailchimp', 'visualCaptcha',
-        'angular-cookie-law'])
+        'angular-cookie-law', 'ngSanitize'])
 
 .config([
 
@@ -29,19 +36,29 @@ function ($stateProvider,   $urlRouterProvider,   $httpProvider,   $locationProv
         templateUrl: 'views/home/home.html',
         controller: 'HomeCtrl',
         resolve: {
-            properties: ['Property', function(Property) {
-                return Property.query().$promise.then(function(data) {
-                    return data;
-                });
-            }],
-            posts: ['Post', function(Post) {
-                return Post.query({scope: 'home'}).$promise.then(function(data) {
-                    return data;
-                });
-            }],
-            reviews: ['Review', function(Review) {
-                return Review.query({scope: 'home'}).$promise.then(function(data) {
-                    return data;
+            data: ['Property', function(Property) {
+                console.log("Property init");
+
+                var myHeaders = new Headers();
+                myHeaders.append("Content-Type", "application/json");
+
+                var graphql = JSON.stringify({
+                    query: "query Home() {\n    home() {\n        properties {\n            id,\n            strName,\n            slug,\n            dblBeds,\n            dblBaths,\n            intOccu,\n            first_pic {\n                property_id,\n                thumbURL,\n                largeURL\n            }\n        },\n        blogPosts {\n            id,\n            title,\n            summary,\n            slug,\n            links {\n                thumb,\n                image\n            }\n        },\n        reviews {\n            id,\n            strReview,\n            strTitle,\n            dblRating,\n            strDisplayName\n        },\n    }\n}",
+                    variables: {}
+                  })
+                var requestOptions = {
+                    method: 'POST',
+                    headers: myHeaders,
+                    body: graphql,
+                    redirect: 'follow'
+                };
+
+                return fetch("http://127.0.0.1:9001", requestOptions)
+                .then(function(result) {
+                    return result.json();
+                })
+                .catch(function(error) {
+                    console.log('error', error)
                 });
             }]
         }

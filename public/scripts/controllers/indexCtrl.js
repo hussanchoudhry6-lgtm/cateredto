@@ -33,7 +33,7 @@ function($scope,       Loading,   alertModal,   ErrorHandler,   $modal,   Search
     $scope.startupInfo = StartupInfo;
     $scope.eCommerce = eCommerce;
 
-    $scope.isHome = false;
+    $scope.isHome = true;
     $scope.nav = {
         collapsed: true
     };
@@ -48,10 +48,10 @@ function($scope,       Loading,   alertModal,   ErrorHandler,   $modal,   Search
     ];
 
 
-    Page.query().$promise.then(function(data)
-    {
-        $scope.pages = data;
-    });
+    // Page.query().$promise.then(function(data)
+    // {
+    //     $scope.pages = data;
+    // });
 
     $scope.$on('$stateChangeSuccess',
     function(event, toState, toParams, fromState, fromParams)
