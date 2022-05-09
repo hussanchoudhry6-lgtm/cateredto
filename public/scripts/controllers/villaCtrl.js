@@ -373,7 +373,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
             }
 
             if (inDiff === 0) {
-                return 'checkin';
+                return 'reserved';
             }
 
             var outDiff = dateCmp(date, date_create(booking.dtToDate));
