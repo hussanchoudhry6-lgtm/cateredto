@@ -306,7 +306,8 @@ function()
 'use strict';
 
 angular.module('cateredTo', ['ui.router', 'restfulResource', 'ui.bootstrap', 'dw-ng-commons',
-        'seo', 'angulartics', 'angulartics.google.analytics', 'mailchimp', 'visualCaptcha'])
+        'seo', 'angulartics', 'angulartics.google.analytics', 'mailchimp', 'visualCaptcha',
+        'angular-cookie-law'])
 
 .config([
 
@@ -1017,9 +1018,9 @@ function($scope,   $modalInstance,   $http,   shareUrl,   $timeout,   $analytics
 
     $scope.makeShareToolbox = function()
     {
-        addthis.toolbox('#favorite_share_toolbox', null, {
-            url: shareUrl
-        });
+        // addthis.toolbox('#favorite_share_toolbox', null, {
+        //     url: shareUrl
+        // });
     };
 }]);
 
@@ -1053,8 +1054,16 @@ function($scope,       Loading,   alertModal,   ErrorHandler,   $modal,   Search
          $window,   $timeout,   Head,   Details,   MailingList,   StartupInfo,
          $location,   $state,   DwHttpInterceptor,   eCommerce)
 {
+    function doRedirect()
+    {
+        if(window.location.href === 'https://cateredto.com/#!/le-virage') {
+            window.location.replace("https://cateredto.com/#!/southern-breeze");
+        }
+    }
+
     function init()
     {
+        doRedirect();
         calcIsMobile();
         DwHttpInterceptor.setLoadingDelay(3000);
     }
@@ -1133,6 +1142,7 @@ function($scope,       Loading,   alertModal,   ErrorHandler,   $modal,   Search
 
     $scope.$on('404', function(event, url)
     {
+        doRedirect();
         $state.go('404');
     });
 
@@ -1450,6 +1460,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
 {
     function init()
     {
+        overrideRatesDates();
         recalcDetails();
         $scope.cycle.play();
         setHead();
@@ -1459,6 +1470,30 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
             '<a target="_blank" href="$1">$1</a>'
         );
         villa.strDesc = $sce.trustAsHtml(villa.strDesc);
+    }
+
+    function overrideRatesDates()
+    {
+        for (var i = 0; i < villa.pricing.length; i++) {
+            // if(villa.pricing[i].type === "Thanksgiving") {
+            //     villa.pricing[i].dates = "Nov 21st 2020 to Nov 27th 2020";
+            // }
+            if(villa.pricing[i].type === "Presidents Day") {
+                villa.pricing[i].dates = "Feb 17th 2018 to Feb 24th 2018";
+            }
+            if((villa.pricing[i].year === 2020) && villa.pricing[i].type === "Summer") {
+                villa.pricing[i].dates = "Apr 18th 2020 to Dec 17th 2020";
+            }
+            if((villa.pricing[i].year === 2020) && villa.pricing[i].type === "Winter") {
+                villa.pricing[i].dates = "Jan 4th 2020 to Apr 17th 2020";
+            }
+            if((villa.pricing[i].year === 2021) && villa.pricing[i].type === "Summer") {
+                villa.pricing[i].dates = "Apr 17th 2021 to Dec 16th 2021";
+            }
+            if((villa.pricing[i].year === 2021) && villa.pricing[i].type === "Winter") {
+                villa.pricing[i].dates = "Jan 4th 2021 to Apr 16th 2021";
+            }
+        }
     }
 
     function checkWhetherToAddBeachFrontBanner()
@@ -1492,6 +1527,11 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
     });
 
     $scope.villa = villa;
+
+    //hack specials not to show for
+    //https://cateredto.com/#!/2b-at-peter-bay
+    $scope.overrideHideSpecials = ($scope.villa.slug === '2b-at-peter-bay');
+
     $scope.markers = [villa];
 
     $scope.saved = false;
@@ -1644,17 +1684,47 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
 
     $scope.bookNow = function()
     {
-        $scope.getQuote().then(function()
-        {
-            var live = ['cateredto.com', 'www.cateredto.com'];
-            if (live.indexOf($location.host()) !== -1 && $location.protocol() == 'http') {
-                $window.location.href = 'https://' + $location.host() + '/#!/booking/details';
-            }
-            else {
-                $scope.eCommerce.reserveNow($scope.booking);
-                $state.go('booking.details', {id: $scope.booking.id});
-            }
-        });
+        var id = $scope.villa.strEscapiaId;
+        id = id.split('-');
+        id = id[1];
+
+        var arrive = $scope.details.strCheckIn;
+        var dept = formatDate(addDays(new Date(arrive), $scope.details.intNights));
+
+        var adults = $scope.details.intAdults;
+
+        var children = $scope.details.intChildren;
+
+        if(children === undefined) {
+            children = 0;
+        }
+
+        var promoCode = $scope.details.strPromotionCode;
+
+        var params = 'arrive=' + arrive + '&depart=' + dept + '&adults=' + adults + '&children=' + children;
+        params = replaceAll(params, '/', '%2F');
+        var url = 'https://bookings-cateredto.escapia.com/Booking/RateDetails/' + id + '?' + params;
+
+        if(promoCode !== null) {
+            url = url + "&promo=" + promoCode;
+        }
+        $window.location.href = url;
+        
+        // $scope.getQuote().then(function()
+        // {
+        //     var live = ['cateredto.com', 'www.cateredto.com', '165.227.12.145'];
+        //     if (live.indexOf($location.host()) !== -1 && $location.protocol() == 'http') {
+        //         if($location.host() === '165.227.12.145') {
+        //             $window.location.href = 'http://165.227.12.145/#!/booking/details';
+        //         } else {
+        //             $window.location.href = 'https://' + $location.host() + '/#!/booking/details';
+        //         }
+        //     }
+        //     else {
+        //         $scope.eCommerce.reserveNow($scope.booking);
+        //         $state.go('booking.details', {id: $scope.booking.id});
+        //     }
+        // });
     };
 
     $scope.strToDate = function(str)
@@ -1703,7 +1773,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
 
     $scope.$on('day.click', function(event, data)
     {
-        if (data.classes.disabled || data.classes.reserved || !data.date ) {
+        if (data.classes.reserved || !data.date ) {
             return;
         }
 
@@ -1753,7 +1823,7 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
             }
 
             if (inDiff === 0) {
-                return 'checkin';
+                return 'reserved';
             }
 
             var outDiff = dateCmp(date, date_create(booking.dtToDate));
@@ -1852,6 +1922,24 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         d.setHours(12, 0, 0);
 
         return d;
+    }
+
+    function addDays(date, days) {
+        var result = new Date(date);
+        result.setDate(date.getDate() + days);
+        return result;
+    }
+
+    function formatDate(date) {
+        return (date.getMonth() + 1) + '/' + date.getDate() + '/' + date.getFullYear();
+    }
+
+    function replaceAll(str, find, replace) {
+      return str.replace(new RegExp(escapeRegExp(find), 'g'), replace);
+    }
+
+    function escapeRegExp(string) {
+      return string.replace(/[.*+\-?^${}()|[\]\\]/g, '\\$&'); // $& means the whole matched string
     }
 
     init();
@@ -2778,7 +2866,7 @@ function(Search,   StartupInfo)
         strPromotionCode: null,
         missingRequired: function()
         {
-            return !this.checkin || !this.checkout || !this.intAdults;
+            return !this.checkin || !this.checkout || !this.intAdults || (this.intNights < 5);
         },
         minCheckoutDate: function()
         {
@@ -3334,6 +3422,219 @@ function()
     ];
 });
 
+/**
+ * @palmabit/angular-cookie-law - @version v0.5.0 - @author Palmabit Srl<hello@palmabit.com>
+ */
+'use strict';
+
+angular.module('angular-cookie-law', []);
+angular.module('angular-cookie-law')
+
+    .value('cookieLawName', '_cle')
+    .value('cookieLawAccepted', 'accepted')
+    .value('cookieLawDeclined', 'declined');
+angular.module('angular-cookie-law')
+
+    .directive('cookieLawBanner', ['$compile', 'CookieLawService', function ($compile, CookieLawService) {
+      return {
+        restrict: 'EA',
+        replace: true,
+        scope: {
+          position: '@',
+          message: '@',
+          acceptText: '@',
+          declineText: '@',
+          policyText: '@',
+          policyURL: '@',
+          acceptButton: '@',
+          declineButton: '@',
+          policyButton: '@',
+          policyBlank: '@',
+          expireDays: '@',
+          element: '@',
+        },
+        link: function (scope, element, attr) {
+          var template, options, expireDate;
+
+          scope.$watchGroup([
+            'position',
+            'message',
+            'acceptText',
+            'declineText',
+            'policyText',
+            'policyURL',
+            'acceptButton',
+            'declineButton',
+            'policyButton',
+            'policyBlank',
+            'expireDays',
+            'element',
+          ], function() {
+            if (CookieLawService.isEnabled()) {
+              return;
+            }
+
+            options = {
+              position: attr.position === 'bottom' ? 'bottom' : 'top', //Position of the banner. (Default: 'top')
+              message: attr.message || 'We use cookies to track usage and preferences.', //Message displayed on bar
+              acceptButton: attr.acceptButton === 'false' ? false : true, //Set to true to show accept/enable button
+              acceptText: attr.acceptText || 'Accept', //Text on accept/enable button
+              declineButton: attr.declineButton || false, //Set to true to show decline/disable button
+              declineText: attr.declineText || 'Disable Cookies', //Text on decline/disable button
+              policyButton: attr.policyButton || false, //Set to true to show Privacy Policy button
+              policyText: attr.policyText || 'Privacy Policy', //Text on Privacy Policy button
+              policyURL: attr.policyUrl || '/privacy-policy/', //URL of Privacy Policy
+              policyBlank: attr.policyBlank && attr.policyBlank === 'true' ? 'target="_blank"' : '',
+              expireDays: attr.expireDays || 365, //Number of days for cookieBar cookie to be stored for
+              element: attr.element || 'body' //Element to append/prepend cookieBar to. Remember "." for class or "#" for id.
+            };
+
+            //Sets expiration date for cookie
+            expireDate = new Date();
+            expireDate.setTime(expireDate.getTime() + (options.expireDays * 24 * 60 * 60 * 1000));
+            expireDate = expireDate.toGMTString();
+
+            var acceptButton = '<a href="" class="cl-accept" ng-click="accept()">' + options.acceptText + '</a>';
+
+            if (options.declineButton) {
+              declineButton = ' <a href="" class="cl-disable" ng-click="decline()">' + options.declineText + '</a>';
+            }
+
+            if (options.policyButton) {
+              policyButton =
+                ' <a href="' + options.policyURL + '" class="cl-policy" ' + options.policyBlank + '>' + options.policyText + '</a>';
+            }
+
+            template =
+              '<div class="cl-banner ' + options.position + '"><p>' + options.message + '<br>' + acceptButton + '</p></div>';
+
+            element.html(template);
+            $compile(element.contents())(scope);
+
+            scope.accept = function() {
+              CookieLawService.accept(expireDate);
+              scope.onAccept();
+              element.remove();
+              scope.onDismiss();
+            };
+
+            scope.decline = function() {
+              CookieLawService.decline(expireDate);
+              scope.onDecline();
+              element.remove();
+              scope.onDismiss();
+            };
+          });
+        },
+        controller: ['$rootScope', '$scope', function ($rootScope, scope) {
+          scope.onAccept = function () {
+            $rootScope.$broadcast('cookieLaw.accept');
+          };
+
+          scope.onDismiss = function () {
+            $rootScope.$broadcast('cookieLaw.dismiss');
+          };
+
+          scope.onDecline = function () {
+            $rootScope.$broadcast('cookieLaw.decline');
+          };
+        }]
+      }
+    }]);
+angular.module('angular-cookie-law')
+
+    .directive('cookieLawWait', ['CookieLawService', function (CookieLawService) {
+      return {
+        priority: 1,
+        terminal: true,
+        restrict: 'EA',
+        replace: true,
+        template: '<span ng-transclude></span>',
+        transclude: true,
+        scope: false,
+        link: function link(scope, element, attrs, controller, transclude) {
+          function loadTransclude () {
+            element.html('');
+
+            transclude(scope, function (clone) {
+              element.html('');
+              element.append(clone);
+            });
+          }
+
+          if (CookieLawService.isEnabled()) {
+            loadTransclude();
+          }
+
+          scope.$on('cookieLaw.accept', function () {
+            loadTransclude();
+          });
+        }
+      };
+    }]);
+angular.module('angular-cookie-law')
+
+    .factory('CookieLawService', [
+      'CookieService',
+      'cookieLawName',
+      'cookieLawAccepted',
+      'cookieLawDeclined',
+      function (CookieService, cookieLawName, cookieLawAccepted, cookieLawDeclined) {
+        var accept = function (expireDate) {
+          CookieService.set(cookieLawName, cookieLawAccepted + ';expires=' + expireDate);
+        };
+
+        var decline = function (expireDate) {
+          CookieService.set(cookieLawName, cookieLawDeclined + ';expires=' + expireDate);
+        };
+
+        var isEnabled = function () {
+          return CookieService.get(cookieLawName) === cookieLawAccepted || CookieService.get(cookieLawName) === cookieLawDeclined;
+        };
+
+        var isAccepted = function () {
+          return CookieService.get(cookieLawName) === cookieLawAccepted;
+        };
+
+        var isDeclined = function () {
+          return CookieService.get(cookieLawName) === cookieLawDeclined;
+        };
+
+        return {
+          accept: accept,
+          decline: decline,
+          isEnabled: isEnabled,
+          isAccepted: isAccepted,
+          isDeclined: isDeclined
+        }
+      }]);
+angular.module('angular-cookie-law')
+
+    .factory('CookieService', function () {
+      var readCookie = function (key) {
+        var nameEQ = key + "=";
+        var ca = document.cookie.split(';');
+        for (var i = 0; i < ca.length; i++) {
+          var c = ca[i];
+          while (c.charAt(0) == ' ') c = c.substring(1, c.length);
+          if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length, c.length);
+        }
+        return null;
+      }
+
+      var get = function (key) {
+        return readCookie(key);
+      };
+
+      var set = function (key, value) {
+        document.cookie = key + '=' + value;
+      };
+
+      return {
+        get: get,
+        set: set
+      }
+    });
 /**
  * angular-mailchimp
  * http://github.com/keithio/angular-mailchimp
