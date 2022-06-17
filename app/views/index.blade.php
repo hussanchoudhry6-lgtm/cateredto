@@ -8,7 +8,13 @@
         <meta name="description" ng-attr-content="{{ head.description }}" content="[[ Config::get('seo.description') ]]">
         <meta name="keywords" ng-attr-content="{{ head.keywords }}" content="[[ Config::get('seo.keywords') ]]">
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-        <link rel="icon" type="image/x-icon" href="favicon.ico">
+        <!-- <link rel="icon" type="image/x-icon" href="favicon.ico"> -->
+        <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+        <link rel="manifest" href="site.webmanifest">
+        <meta name="msapplication-TileColor" content="#da532c">
+        <meta name="theme-color" content="#ffffff">
         <!-- Visual Captcha CSS -->
         <link media="all" rel="stylesheet" type="text/css" href="/components/visualcaptcha.angular/visualcaptcha.css">
         <!-- Main CSS -->
