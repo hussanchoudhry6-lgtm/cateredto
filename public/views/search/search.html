@@ -131,7 +131,10 @@
         <div ui-view></div>
 
         <div class="row villa-grid">
-            <div class="col-lg-4 col-sm-6 thumbnail-villa" ng-repeat="villa in search.results.list | filter : {strName: search.args.name}">
+            <div class="col-lg-12 col-sm-12 thumbnail-villa" ng-if="(search.results.list|filter:{strName: search.args.name}).length == 0">
+                <p><span style="font-size: 1.4rem; line-height: 1.8rem;font-weight: 500;letter-spacing: 1.4px;">Unfortunately, there are no villas that meet your search criteria. Please modify your search and try again or give us a call at (340) 776-6641 from 8:30am-5pm AST Monday through Friday and 9am-4pm on Sunday to speak with a real, on-island human and hopefully we can find something that works for you!</span></p>
+            </div>
+            <div class="col-lg-4 col-sm-6 thumbnail-villa" ng-if="search.results.list.length > 0" ng-repeat="villa in search.results.list | filter : {strName: search.args.name}">
                 <div picture src="villa.first_pic.thumbURL" has-special="villa.specials_count"
                         ui-sref="villa.description({slug: villa.slug})"
                         ng-click="eCommerce.impression($index, 'Search', villa)"></div>
