@@ -26,6 +26,8 @@ class SpecialController extends ResourceController
         $today = Carbon::now();
 
         $props = $models->toArray();
+        $excludePropIDs = [67, 61, 8];
+
         for ($x = 0; $x < count($props); $x++) {
             // check if last minute special
             if($props[$x]['id'] == '1') {
@@ -70,6 +72,11 @@ class SpecialController extends ResourceController
                 for ($y = 0; $y < count($propsInSpecial); $y++) {
                     $windowAvail = false;
                     $specPropId = $propsInSpecial[$y]['property_id'];
+
+                    if (in_array($specPropId, $excludePropIDs)) {
+                        continue;
+                    }
+                    
                     for ($dayx = 0; $dayx < 30; $dayx++) {
                         if($counts->{"prop_" . $specPropId . "_window_$dayx"} == 0) {
                             $windowAvail = true;
