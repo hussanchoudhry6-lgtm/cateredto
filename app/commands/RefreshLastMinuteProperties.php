@@ -49,7 +49,16 @@ class RefreshLastMinuteSpecial extends ScheduledCommand {
         // Refresh applicable properties
         $list = $this->getPropertiesWithAvail($special->arrival_from, $special->arrival_thru);
 
-        $special->properties()->sync($list);
+
+        $excludePropIDs = [67, 61, 8];
+        $filteredProps = [];
+        for ($x = 0; $x < count($list); $x++) {
+            if (!in_array($list[$x], $excludePropIDs)) {
+                $filteredProps[] = $list[$x];
+            }
+        }
+
+        $special->properties()->sync($filteredProps);
     }
 
     /**
