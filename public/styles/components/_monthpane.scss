@@ -107,13 +107,13 @@
     }
 
     &.checkout .bg {
-        border-left-color: $primary;
-        border-top-color: $primary;
+        border-bottom-color: $primary;
+        border-right-color: $primary;
     }
 
     &.checkin .bg {
-        border-bottom-color: $primary;
-        border-right-color: $primary;
+        border-left-color: $primary;
+        border-top-color: $primary;
     }
 
     &.checkinout {

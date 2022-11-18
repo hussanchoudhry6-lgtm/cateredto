@@ -875,12 +875,12 @@ footer .footer-wrap ul#footer-social {
   background-color: #ec6c49;
 }
 .day.checkout .bg {
-  border-left-color: #ec6c49;
-  border-top-color: #ec6c49;
-}
-.day.checkin .bg {
   border-bottom-color: #ec6c49;
   border-right-color: #ec6c49;
+}
+.day.checkin .bg {
+  border-left-color: #ec6c49;
+  border-top-color: #ec6c49;
 }
 .day.checkinout {
   background-color: #ec6c49;
