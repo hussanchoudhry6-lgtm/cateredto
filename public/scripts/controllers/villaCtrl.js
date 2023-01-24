@@ -361,6 +361,13 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
         return classes;
     };
 
+    function isToday (someDate) {
+        const today = new Date()
+        return someDate.getDate() == today.getDate() &&
+            someDate.getMonth() == today.getMonth() &&
+            someDate.getFullYear() == today.getFullYear()
+    }
+
     function bookedType(date)
     {
         var booked = $scope.villa.non_avail_dates;
@@ -368,22 +375,30 @@ function($scope,   $state,    $modal,   villa,   Booking,   $filter,   Favorite,
 
             var booking = booked[idx];
             var inDiff = dateCmp(date, date_create(booking.dtFromDate));
+            var outDiff = dateCmp(date, date_create(booking.dtToDate));
+            var nxtBooking = booked[idx+1];
+            if (outDiff === 0 && nxtBooking) {
+                var nxtInDiff = dateCmp(date, date_create(nxtBooking.dtFromDate));
+            }
+            
             if (inDiff < 0) {
                 continue;
             }
 
             if (inDiff === 0) {
+                const istoday = isToday(date)
+                if (istoday && (nxtInDiff != 0)) {
+                    return false;
+                }
+
                 return 'checkout';
             }
 
-            var outDiff = dateCmp(date, date_create(booking.dtToDate));
             if (outDiff > 0) {
                 continue;
             }
-
-            var nxtBooking = booked[idx+1];
+            
             if (outDiff === 0 && nxtBooking) {
-                var nxtInDiff = dateCmp(date, date_create(nxtBooking.dtFromDate));
                 if (nxtInDiff === 0) {
                     return 'checkinout';
                 }
