@@ -37,7 +37,7 @@ return array(
             'driver'    => 'mysql',
             'host'      => '127.0.0.1',
             'database'  => 'cateredt_CateredTo_Live',
-            'username'  => 'cateredt',
+            'username'  => 'cateredt_live',
             'password'  => '2EtdK9yM5T369C2oUf64',
             'charset'   => 'utf8',
             'collation' => 'utf8_unicode_ci',
