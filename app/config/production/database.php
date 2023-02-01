@@ -38,7 +38,7 @@ return array(
             'host'      => '127.0.0.1',
             'database'  => 'cateredt_CateredTo_Live',
             'username'  => 'cateredt',
-            'password'  => 'QWpo1209#',
+            'password'  => '2EtdK9yM5T369C2oUf64',
             'charset'   => 'utf8',
             'collation' => 'utf8_unicode_ci',
             'prefix'    => '',
