@@ -159,6 +159,11 @@
     </div>
 
     <div class="col-lg-8 col-lg-pull-4 col-md-7 col-md-pull-5">
+        <div ng-if="isMobile">
+            <div ng-include src="'views/villa/map.html'"></div>
+        </div>
+    </div>
+    <div class="col-lg-8 col-lg-pull-4 col-md-7 col-md-pull-5">
 
         <div ng-if="!isMobile">
             <!-- main villa picture -->
@@ -192,7 +197,7 @@
             <ul class=" list-unstyled list-inline villa-nav">
                 <li><a ui-sref=".description" ui-sref-active="active"
                         ng-click="eCommerce.detail(villa, 'Description')">Description</a></li>
-                <li><a ui-sref=".map" ui-sref-active="active"
+                <li ng-if="!isMobile"><a ui-sref=".map" ui-sref-active="active"
                         ng-click="eCommerce.detail(villa, 'Map')">Map</a></li>
                 <li><a ui-sref=".reviews" ui-sref-active="active"
                         ng-click="eCommerce.detail(villa, 'Reviews')">Reviews</a></li>
