@@ -20,16 +20,16 @@ class Rate extends Eloquent
         switch (strtolower($type))
         {
             case 'summer':
-            return "Apr 15th ". ($year) ." to Dec 16th ". ($year);
+            return $year == date("Y") ? "Apr 15th ". ($year) ." to Dec 16th ". ($year) : "Apr 14th ".($year)." to Dec 16th ".($year) ;
 
             case 'winter':
-            return $year == date("Y") ? "Jan 4th ".($year)." to Apr 14th ".($year) : "Jan 4th ".($year)." to Apr 13th ".($year) ;
+            return $year == date("Y") ? "Jan 4th ".($year)." to Apr 14th ".($year) : "Jan 7th ".($year)." to Apr 13th ".($year) ;
 
             case 'thanksgiving':
             return "Nov 18th " . ($year) . " to Nov 24th " . ($year);
 
             case 'christmas/new years':
-            return "Dec 17th $year to Jan 17th " . ($year + 1);
+            return "Dec 17th $year to Jan 6th " . ($year + 1);
 
             case 'presidents day':
             return "Feb 14th $year to Feb 21st $year";
