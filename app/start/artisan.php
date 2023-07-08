@@ -23,3 +23,4 @@ Artisan::add(new RenderSeoCsv());
 Artisan::add(new RenderLastCommitHash());
 Artisan::add(new MakeSnapshots);
 Artisan::add(new MigrateEscapiaMapping);
+Artisan::add(new UpdateAvailabilityCalendar);
