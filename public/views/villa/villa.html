@@ -95,7 +95,7 @@
             </ul>
         </div>
 
-        <div class="specials-controls" ng-if="!overrideHideSpecials && (villa.specials.length || villa.global_specials.length) && (villa.id !== 67)">
+        <div class="specials-controls" ng-if="!overrideHideSpecials && (villa.specials.length || villa.global_specials.length) && (villa.id !== 67 || villa.id !== 45)">
             <h2>Villa Specials</h2>
             <div class="orange-border left right push-bottom">
                 <div class="special-summary tickbox clearfix" ng-repeat="s in villa.specials.concat(villa.global_specials)"
