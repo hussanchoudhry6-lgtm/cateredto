@@ -26,7 +26,7 @@ class Rate extends Eloquent
             return $year == date("Y") ? "Jan 4th ".($year)." to Apr 14th ".($year) : "Jan 7th ".($year)." to Apr 13th ".($year) ;
 
             case 'thanksgiving':
-            return "Nov 18th " . ($year) . " to Nov 24th " . ($year);
+            return "Nov 23rd " . ($year) . " to Nov 30th " . ($year);
 
             case 'christmas/new years':
             return "Dec 17th $year to Jan 6th " . ($year + 1);
