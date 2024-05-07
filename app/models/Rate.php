@@ -14,17 +14,24 @@ class Rate extends Eloquent
 
     public function getDatesAttribute()
     {
+        $onClearDayID = 61;
         $type = $this->getAttribute('type');
         $year = $this->getAttribute('year');
 
         switch (strtolower($type))
         {
             case 'summer':
-            return $year == date("Y") ? "Apr 15th ". ($year) ." to Dec 16th ". ($year) : "Apr 14th ".($year)." to Dec 16th ".($year) ;
-
+                if($this->property->id == $onClearDayID) {
+                    return $year == date("Y") ? "Apr 21st ". ($year) ." to Dec 15th ". ($year) : "Apr 14th ".($year)." to Dec 16th ".($year) ;
+                } else {
+                    return $year == date("Y") ? "Apr 15th ". ($year) ." to Dec 16th ". ($year) : "Apr 14th ".($year)." to Dec 16th ".($year) ;
+                }
             case 'winter':
-            return $year == date("Y") ? "Jan 4th ".($year)." to Apr 14th ".($year) : "Jan 7th ".($year)." to Apr 13th ".($year) ;
-
+                if($this->property->id == $onClearDayID) {
+                    return $year == date("Y") ? "Jan 16th ".($year)." to Apr 20th ".($year) : "Jan 6th ".($year)." to Apr 20th ".($year) ;
+                } else {
+                    return $year == date("Y") ? "Jan 4th ".($year)." to Apr 14th ".($year) : "Jan 7th ".($year)." to Apr 13th ".($year) ;
+                }
             case 'thanksgiving':
             return "Nov 23rd " . ($year) . " to Nov 30th " . ($year);
 
