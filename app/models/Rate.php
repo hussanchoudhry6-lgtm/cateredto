@@ -21,13 +21,21 @@ class Rate extends Eloquent
         switch (strtolower($type))
         {
             case 'summer':
-                if($this->property->id == $onClearDayID) {
+                $specialCase = false;
+                if (isset($this->property) && !empty($this->property) && $this->property->id == $onClearDayID) {
+                    $specialCase = true;
+                }
+                if($specialCase) {
                     return $year == date("Y") ? "Apr 21st ". ($year) ." to Dec 15th ". ($year) : "Apr 14th ".($year)." to Dec 16th ".($year) ;
                 } else {
                     return $year == date("Y") ? "Apr 15th ". ($year) ." to Dec 16th ". ($year) : "Apr 14th ".($year)." to Dec 16th ".($year) ;
                 }
             case 'winter':
-                if($this->property->id == $onClearDayID) {
+                $specialCase = false;
+                if (isset($this->property) && !empty($this->property) && $this->property->id == $onClearDayID) {
+                    $specialCase = true;
+                }
+                if($specialCase) {
                     return $year == date("Y") ? "Jan 16th ".($year)." to Apr 20th ".($year) : "Jan 6th ".($year)." to Apr 20th ".($year) ;
                 } else {
                     return $year == date("Y") ? "Jan 4th ".($year)." to Apr 14th ".($year) : "Jan 7th ".($year)." to Apr 13th ".($year) ;
