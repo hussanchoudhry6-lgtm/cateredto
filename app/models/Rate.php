@@ -22,7 +22,7 @@ class Rate extends Eloquent
         {
             case 'summer':
                 $specialCase = false;
-                if ($this->property->id == $onClearDayID) {
+                if (isset($this->property) && $this->property->id == $onClearDayID) {
                     $specialCase = true;
                 }
                 if($specialCase) {
@@ -32,7 +32,7 @@ class Rate extends Eloquent
                 }
             case 'winter':
                 $specialCase = false;
-                if ($this->property->id == $onClearDayID) {
+                if (isset($this->property) && $this->property->id == $onClearDayID) {
                     $specialCase = true;
                 }
                 if($specialCase) {
