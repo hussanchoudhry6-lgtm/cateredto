@@ -55,7 +55,15 @@ class Rate extends Eloquent
                     return $year == date("Y") ? "Jan 4th ".($year)." to Apr 14th ".($year) : "Jan 7th ".($year)." to Apr 13th ".($year) ;
                 }
             case 'thanksgiving':
-                return "Nov 23rd " . ($year) . " to Nov 30th " . ($year);
+                $specialCaseNew = false;
+                if (isset($this->property->id) && ($this->property->id == 69 || $this->property->id == 68 || $this->property->id == 70)) {
+                    $specialCaseNew = true;
+                }
+                if($specialCaseNew) {
+                    return "Nov 23rd " . ($year + 1) . " to Nov 30th " . ($year + 1);
+                } else {
+                    return "Nov 23rd " . ($year) . " to Nov 30th " . ($year);
+                }
             case 'christmas/new years':
                 $specialCaseNew = false;
                 if (isset($this->property->id) && ($this->property->id == 69 || $this->property->id == 68 || $this->property->id == 70)) {
