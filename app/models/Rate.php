@@ -27,7 +27,7 @@ class Rate extends Eloquent
                     $specialCase = true;
                 }
 
-                if (isset($this->property->id) && ($this->property->id == 69 || $this->property->id == 68 || $this->property->id == 70)) {
+                if (isset($this->property->id) && ($this->property->id == 69 || $this->property->id == 68 || $this->property->id == 70 || $this->property->id == 67)) {
                     $specialCaseNew = true;
                 }
 
@@ -44,7 +44,7 @@ class Rate extends Eloquent
                 if (isset($this->property->id) && $this->property->id == $onClearDayID) {
                     $specialCase = true;
                 }
-                if (isset($this->property->id) && ($this->property->id == 69 || $this->property->id == 68 || $this->property->id == 70)) {
+                if (isset($this->property->id) && ($this->property->id == 69 || $this->property->id == 68 || $this->property->id == 70 || $this->property->id == 67)) {
                     $specialCaseNew = true;
                 }
                 if($specialCase) {
@@ -56,7 +56,7 @@ class Rate extends Eloquent
                 }
             case 'thanksgiving':
                 $specialCaseNew = false;
-                if (isset($this->property->id) && ($this->property->id == 69 || $this->property->id == 68 || $this->property->id == 70)) {
+                if (isset($this->property->id) && ($this->property->id == 69 || $this->property->id == 68 || $this->property->id == 70 || $this->property->id == 67)) {
                     $specialCaseNew = true;
                 }
                 if($specialCaseNew) {
@@ -66,7 +66,7 @@ class Rate extends Eloquent
                 }
             case 'christmas/new years':
                 $specialCaseNew = false;
-                if (isset($this->property->id) && ($this->property->id == 69 || $this->property->id == 68 || $this->property->id == 70)) {
+                if (isset($this->property->id) && ($this->property->id == 69 || $this->property->id == 68 || $this->property->id == 70 || $this->property->id == 67)) {
                     $specialCaseNew = true;
                 }
                 if($specialCaseNew) {
