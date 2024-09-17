@@ -36,7 +36,7 @@ class Rate extends Eloquent
                 } else if($specialCaseNew) {
                     return $year == date("Y") ? "Apr 15th ". ($year) ." to Dec 16th ". ($year) : "May 16th ".($year)." to Dec 16th ".($year) ;
                 } else {
-                    return $year == date("Y") ? "Apr 15th ". ($year) ." to Dec 16th ". ($year) : "Apr 14th ".($year)." to Dec 16th ".($year) ;
+                    return $year == date("Y") ? "Apr 15th ". ($year) ." to Dec 16th ". ($year) : "May 3rd ".($year)." to Dec 16th ".($year) ;
                 }
             case 'winter':
                 $specialCase = false;
@@ -52,18 +52,19 @@ class Rate extends Eloquent
                 } else if($specialCaseNew) {
                     return $year == date("Y") ? "Jan 4th ". ($year) ." to Apr 14th ". ($year) : "Jan 4th ".($year)." to May 15th ".($year) ;
                 } else {
-                    return $year == date("Y") ? "Jan 4th ".($year)." to Apr 14th ".($year) : "Jan 7th ".($year)." to Apr 13th ".($year) ;
+                    return $year == date("Y") ? "Jan 4th ".($year)." to Apr 14th ".($year) : "Jan 7th ".($year)." to May 2nd ".($year) ;
                 }
             case 'thanksgiving':
-                $specialCaseNew = false;
-                if (isset($this->property->id) && ($this->property->id == 69 || $this->property->id == 68 || $this->property->id == 70 || $this->property->id == 67)) {
-                    $specialCaseNew = true;
-                }
-                if($specialCaseNew) {
-                    return "Nov 23rd " . ($year + 1) . " to Nov 30th " . ($year + 1);
-                } else {
-                    return "Nov 23rd " . ($year) . " to Nov 30th " . ($year);
-                }
+                // $specialCaseNew = false;
+                // if (isset($this->property->id) && ($this->property->id == 69 || $this->property->id == 68 || $this->property->id == 70 || $this->property->id == 67)) {
+                //     $specialCaseNew = true;
+                // }
+                // if($specialCaseNew) {
+                //     return "Nov 23rd " . ($year + 1) . " to Nov 30th " . ($year + 1);
+                // } else {
+                //     return "Nov 23rd " . ($year) . " to Nov 30th " . ($year);
+                // }
+                return "Nov 23rd " . ($year) . " to Nov 30th " . ($year);
             case 'christmas/new years':
                 $specialCaseNew = false;
                 if (isset($this->property->id) && ($this->property->id == 69 || $this->property->id == 68 || $this->property->id == 70 || $this->property->id == 67)) {
