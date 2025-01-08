@@ -36,7 +36,7 @@ class Rate extends Eloquent
                 } else if($specialCaseNew) {
                     return $year == date("Y") ? "Apr 15th ". ($year) ." to Dec 16th ". ($year) : "May 16th ".($year)." to Dec 16th ".($year) ;
                 } else {
-                    return $year == date("Y") ? "Apr 15th ". ($year) ." to Dec 16th ". ($year) : "May 3rd ".($year)." to Dec 16th ".($year) ;
+                    return $year == date("Y") ? "May 3rd ". ($year) ." to Dec 16th ". ($year) : "May 3rd ".($year)." to Dec 16th ".($year) ;
                 }
             case 'winter':
                 $specialCase = false;
@@ -52,7 +52,7 @@ class Rate extends Eloquent
                 } else if($specialCaseNew) {
                     return $year == date("Y") ? "Jan 4th ". ($year) ." to Apr 14th ". ($year) : "Jan 4th ".($year)." to May 15th ".($year) ;
                 } else {
-                    return $year == date("Y") ? "Jan 4th ".($year)." to Apr 14th ".($year) : "Jan 7th ".($year)." to May 2nd ".($year) ;
+                    return $year == date("Y") ? "Jan 7th ".($year)." to May 2nd ".($year) : "Jan 7th ".($year)." to May 2nd ".($year) ;
                 }
             case 'thanksgiving':
                 // $specialCaseNew = false;
@@ -64,7 +64,7 @@ class Rate extends Eloquent
                 // } else {
                 //     return "Nov 23rd " . ($year) . " to Nov 30th " . ($year);
                 // }
-                return "Nov 23rd " . ($year) . " to Nov 30th " . ($year);
+                return "Nov 22th " . ($year) . " to Nov 29th " . ($year);
             case 'christmas/new years':
                 $specialCaseNew = false;
                 if (isset($this->property->id) && ($this->property->id == 69 || $this->property->id == 68 || $this->property->id == 70 || $this->property->id == 67)) {
@@ -73,7 +73,7 @@ class Rate extends Eloquent
                 if($specialCaseNew) {
                     return "Dec 17th $year to Jan 3rd " . ($year + 1);
                 } else {
-                    return "Dec 17th $year to Jan 6th " . ($year + 1);
+                    return "Dec 17th $year to Jan 4th " . ($year + 1);
                 }
             case 'presidents day':
                 return "Feb 14th $year to Feb 21st $year";
