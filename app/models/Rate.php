@@ -62,7 +62,7 @@ class Rate extends Eloquent
                 } else if($specialCaseNew) {
                     return $year == date("Y") ? "Jan 4th ". ($year) ." to Apr 14th ". ($year) : "Jan 4th ".($year)." to May 15th ".($year) ;
                 } else if($specialCasePanache) {
-                    return $year == date("Y") ? "Nov 21st ". ($year) ." to Apr 30th ". ($year) : "Nov 21st ".($year)." to Apr 30th ".($year) ;
+                    return $year == date("Y") ? "Nov 21st ". ($year) ." to Apr 30th ". ($year + 1) : "Nov 21st ".($year)." to Apr 30th ".($year + 1) ;
                 } else {
                     return $year == date("Y") ? "Jan 5th ".($year)." to May 2nd ".($year) : "Jan 5th ".($year)." to May 2nd ".($year) ;
                 }
