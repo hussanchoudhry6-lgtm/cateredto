@@ -76,7 +76,7 @@ class Rate extends Eloquent
                 // } else {
                 //     return "Nov 23rd " . ($year) . " to Nov 30th " . ($year);
                 // }
-                return "Nov 22th " . ($year) . " to Nov 29th " . ($year);
+                return "Nov 22nd " . ($year) . " to Nov 29th " . ($year);
             case 'christmas/new years':
                 $specialCaseNew = false;
                 $specialCasePanache = false;
