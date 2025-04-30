@@ -37,6 +37,10 @@
     Please <a href="https://www.cateredto.com/pdf/rates/53.pdf" target="_blank">click here</a> to download a PDF to view rates for this villa
 </div>
 
+<div ng-if="villa.id === 45">
+    Please add an additional $350/week per guest after 12 guests.
+</div>
+
 <div ng-repeat="s in villa.specials">
     {{ s.strDesc }}
 </div>

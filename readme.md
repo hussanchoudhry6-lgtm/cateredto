@@ -63,6 +63,8 @@ cd public
 npm install grunt grunt-contrib-sass grunt-contrib-concat grunt-ng-annotate grunt-contrib-uglify grunt-contrib-watch grunt-contrib-jshint --save-dev 
 
 sudo apt-get install ruby-sass 
+
+grunt --force
 ```
 
 
