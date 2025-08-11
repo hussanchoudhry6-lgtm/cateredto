@@ -41,6 +41,10 @@
     Please add an additional $350/week per guest after 12 guests.
 </div>
 
+<div ng-if="villa.id === 85">
+    The villa accommodates an additional 4 children on rollaway beds. The additional cost is $50 per person, per night
+</div>
+
 <div ng-repeat="s in villa.specials">
     {{ s.strDesc }}
 </div>
